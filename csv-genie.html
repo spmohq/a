@@ -78,7 +78,7 @@
   main {
     position: relative;
     z-index: 1;
-    width: min(860px, 100% - 36px);
+    width: min(880px, 100% - 36px);
     margin: 44px auto;
     padding-bottom: 40px;
   }
@@ -161,12 +161,47 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .badge-row {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    width: fit-content;
+  }
+
+  .badge-title {
+    background: rgba(38, 72, 60, 0.12);
+    color: var(--forest-deep);
+    border: 1px solid rgba(38, 72, 60, 0.25);
+  }
+
+  .badge-data {
+    background: rgba(53, 130, 190, 0.12);
+    color: #1f5c8d;
+    border: 1px solid rgba(53, 130, 190, 0.28);
+  }
+
   label {
     display: block;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
     color: var(--forest-deep);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     letter-spacing: -0.01em;
   }
 
@@ -178,9 +213,9 @@
     border-radius: 14px;
     background: var(--input-bg);
     color: var(--ink-primary);
-    padding: 18px 20px;
+    padding: 16px 18px;
     font-family: inherit;
-    font-size: 18px;
+    font-size: 17.5px;
     line-height: 1.75;
     font-weight: 500;
     outline: none;
@@ -211,22 +246,43 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-    font-size: 16px;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 15px;
     color: var(--ink-secondary);
     font-weight: 600;
   }
 
-  #count,
-  #columnCount {
+  .pill-count {
     background: rgba(93, 141, 127, 0.16);
     color: var(--forest-deep);
-    padding: 5px 14px;
+    padding: 4px 13px;
     border-radius: 999px;
     border: 1px solid rgba(93, 141, 127, 0.35);
     font-weight: 700;
-    font-size: 15px;
+    font-size: 14.5px;
+  }
+
+  .pill-data {
+    background: rgba(53, 130, 190, 0.14);
+    color: #1b527e;
+    border-color: rgba(53, 130, 190, 0.32);
+  }
+
+  .mismatch-alert {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(250, 114, 220, 0.12);
+    border: 1px solid rgba(250, 114, 220, 0.45);
+    color: #781d63;
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+
+  .mismatch-alert.visible {
+    display: block;
   }
 
   /* Glossy Tactile Buttons */
@@ -234,7 +290,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin-top: 20px;
+    margin-top: 22px;
   }
 
   button {
@@ -312,7 +368,7 @@
   }
 
   th {
-    padding: 16px 22px;
+    padding: 15px 22px;
     text-align: left;
     white-space: nowrap;
     background: linear-gradient(180deg, #2b5244 0%, var(--forest-deep) 100%);
@@ -325,6 +381,27 @@
 
   th:last-child {
     border-right: 0;
+  }
+
+  td {
+    padding: 15px 22px;
+    text-align: left;
+    white-space: nowrap;
+    background: #f9fcfb;
+    color: var(--ink-primary);
+    border-right: 1px solid rgba(38, 72, 60, 0.14);
+    border-top: 2px solid rgba(53, 130, 190, 0.22);
+    font-weight: 600;
+  }
+
+  td:last-child {
+    border-right: 0;
+  }
+
+  td.empty-cell {
+    color: #93a79f;
+    font-style: italic;
+    font-weight: 400;
   }
 
   .empty {
@@ -387,6 +464,13 @@
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   }
 
+  @media (max-width: 720px) {
+    .input-grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+
   @media (max-width: 600px) {
     main {
       width: calc(100% - 24px);
@@ -411,98 +495,204 @@
 <header>
   <div class="eyebrow">Simple offline utility</div>
   <h1>List to CSV Converter</h1>
-  <p class="sub">আপনার Property List-কে Notion-এর জন্য CSV ফাইলে তৈরি করুন।</p>
+  <p class="sub">আপনার Title Row এবং Data Row-কে Notion-এর জন্য ২-সারির CSV ফাইলে তৈরি করুন।</p>
 </header>
 
 <section class="panel">
-  <label for="listInput">আপনার Property-র নাম লিখুন বা Paste করুন</label>
-  <textarea id="listInput" placeholder="Title of content&#10;Category&#10;Category2&#10;Status&#10;Status2"></textarea>
-  <div class="meta"><span>প্রতি লাইনে একটি নাম, অথবা কমা দিয়ে আলাদা করুন</span><span id="count">০টি Property</span></div>
+  <div class="input-grid">
+    <div class="input-group">
+      <span class="badge-row badge-title">Row 1 · Title Row</span>
+      <label for="listInput">Property-র নাম (Column Heading)</label>
+      <textarea id="listInput" placeholder="Title of content&#10;Category&#10;Category2&#10;Status&#10;Status2"></textarea>
+      <div class="meta">
+        <span>প্রতি লাইনে একটি, বা কমা দিয়ে আলাদা</span>
+        <span class="pill-count" id="count">০টি Title</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <span class="badge-row badge-data">Row 2 · Data Row</span>
+      <label for="dataInput">তথ্য বা নমুনা মান (Data Values)</label>
+      <textarea id="dataInput" placeholder="Sample Title&#10;Blog Post&#10;Tutorial&#10;Draft&#10;Pending"></textarea>
+      <div class="meta">
+        <span>প্রতি লাইনে একটি, বা কমা দিয়ে আলাদা</span>
+        <span class="pill-count pill-data" id="dataCount">০টি Data</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mismatch-alert" id="mismatchAlert"></div>
+
   <div class="actions">
     <button class="primary" id="previewBtn">Preview তৈরি করুন</button>
-    <button id="clearBtn" type="button">Clear</button>
+    <button id="clearBtn" type="button">Clear All</button>
   </div>
 </section>
 
 <section class="panel">
-  <label>CSV Preview</label>
-  <p class="hint">প্রথম ও একমাত্র Row-তে আপনার সব Column Heading থাকবে।</p>
-  <div class="preview" id="preview"><div class="empty">আপনার List লিখে Preview তৈরি করুন।</div></div>
-  <div class="meta"><span id="columnCount">০টি Column</span><span>Header only · No content records</span></div>
+  <label>CSV Preview (২টি Row)</label>
+  <p class="hint">প্রথম Row-তে Column Heading এবং দ্বিতীয় Row-তে আপনার Data থাকবে।</p>
+  <div class="preview" id="preview"><div class="empty">উপরের দুটি বক্সে List লিখে Preview তৈরি করুন।</div></div>
+  <div class="meta">
+    <span class="pill-count" id="columnCount">০টি Column · ২টি Row</span>
+    <span>Title Row + Data Row</span>
+  </div>
   <div class="actions">
-    <button class="primary" id="downloadBtn" disabled>↓ CSV Download</button>
+    <button class="primary" id="downloadBtn" disabled>↓ 2-Row CSV Download</button>
     <button id="copyBtn" disabled>CSV Copy</button>
   </div>
   <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
 
 <div class="notice">
-  <strong>Notion Import নোট:</strong> এই ফাইলটিতে শুধু Column Heading থাকবে, কোনও Content Record থাকবে না। Notion-এর CSV Import যদি অন্তত একটি Data Row চায়, তাহলে সাময়িক একটি নমুনা Row যোগ করে Import করতে হতে পারে; পরে Notion-এ সেই Row মুছে দিন।
+  <strong>Notion Import নোট:</strong> এই CSV ফাইলটিতে প্রথম সারিতে Column Heading এবং দ্বিতীয় সারিতে একটি Data Row থাকবে, যা Notion-এর CSV Import নিয়ম অনুযায়ী সরাসরি নতুন Database বা টেবিল তৈরি করতে সাহায্য করবে।
 </div>
-<footer>একটি স্বতন্ত্র HTML ফাইল · ইন্টারনেট বা Login প্রয়োজন নেই</footer>
+<footer>© Siva Prasad Mukherjee · একটি স্বতন্ত্র HTML ফাইল · ইন্টারনেট বা Login প্রয়োজন নেই</footer>
 </main>
 <script>
 (() => {
- const input=document.getElementById('listInput');
- const preview=document.getElementById('preview');
- const count=document.getElementById('count');
- const columnCount=document.getElementById('columnCount');
- const downloadBtn=document.getElementById('downloadBtn');
- const copyBtn=document.getElementById('copyBtn');
- const status=document.getElementById('status');
- let properties=[];
- const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
- function parseList(){
-   // Accept either one property per line or comma-separated property names.
-   return input.value.split(/[\r\n,]+/).map(s=>s.trim()).filter(Boolean);
+ const titleInput = document.getElementById('listInput');
+ const dataInput = document.getElementById('dataInput');
+ const preview = document.getElementById('preview');
+ const count = document.getElementById('count');
+ const dataCount = document.getElementById('dataCount');
+ const columnCount = document.getElementById('columnCount');
+ const mismatchAlert = document.getElementById('mismatchAlert');
+ const downloadBtn = document.getElementById('downloadBtn');
+ const copyBtn = document.getElementById('copyBtn');
+ const status = document.getElementById('status');
+
+ let titles = [];
+ let dataValues = [];
+
+ const bn = n => new Intl.NumberFormat('bn-BD').format(n);
+
+ function parseItems(raw) {
+   return raw.split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
  }
- function csvCell(value){return '"'+value.replace(/"/g,'""')+'"';}
- function csvContent(){return properties.map(csvCell).join(',')+'\r\n';}
- function render(){
-   properties=parseList();
-   count.textContent=bn(properties.length)+'টি Property';
-   columnCount.textContent=bn(properties.length)+'টি Column';
-   downloadBtn.disabled=copyBtn.disabled=properties.length===0;
-   if(!properties.length){
-     preview.innerHTML='<div class="empty">কোনও Property পাওয়া যায়নি। আপনার List লিখুন।</div>';
-     status.textContent='';return;
+
+ function csvCell(value) {
+   return '"' + (value ?? '').replace(/"/g, '""') + '"';
+ }
+
+ function getAlignedRows() {
+   const maxCols = Math.max(titles.length, dataValues.length);
+   const headerRow = [];
+   const bodyRow = [];
+   for (let i = 0; i < maxCols; i++) {
+     headerRow.push(titles[i] || '');
+     bodyRow.push(dataValues[i] || '');
    }
-   const table=document.createElement('table');
-   const row=document.createElement('tr');
-   properties.forEach((name,index)=>{
-     const th=document.createElement('th');
-     th.textContent=name;
-     th.title='Column '+(index+1);
-     row.appendChild(th);
-   });
-   table.appendChild(row);
-   preview.replaceChildren(table);
-   status.textContent=bn(properties.length)+'টি Property প্রস্তুত।';
+   return { headerRow, bodyRow, maxCols };
  }
- input.addEventListener('input',()=>{
-   count.textContent=bn(parseList().length)+'টি Property';
+
+ function csvContent() {
+   const { headerRow, bodyRow } = getAlignedRows();
+   const line1 = headerRow.map(csvCell).join(',');
+   const line2 = bodyRow.map(csvCell).join(',');
+   return line1 + '\r\n' + line2 + '\r\n';
+ }
+
+ function updateLiveCounts() {
+   const tLen = parseItems(titleInput.value).length;
+   const dLen = parseItems(dataInput.value).length;
+   count.textContent = bn(tLen) + 'টি Title';
+   dataCount.textContent = bn(dLen) + 'টি Data';
+
+   if (tLen > 0 && dLen > 0 && tLen !== dLen) {
+     mismatchAlert.textContent = `সতর্কতা: Title Row-তে ${bn(tLen)}টি এবং Data Row-তে ${bn(dLen)}টি আইটেম রয়েছে। ফাঁকা ঘরগুলো CSV-তে খালি রাখা হবে।`;
+     mismatchAlert.classList.add('visible');
+   } else {
+     mismatchAlert.classList.remove('visible');
+   }
+ }
+
+ function render() {
+   titles = parseItems(titleInput.value);
+   dataValues = parseItems(dataInput.value);
+   updateLiveCounts();
+
+   const { headerRow, bodyRow, maxCols } = getAlignedRows();
+   columnCount.textContent = bn(maxCols) + 'টি Column · ২টি Row';
+
+   const hasAny = titles.length > 0 || dataValues.length > 0;
+   downloadBtn.disabled = copyBtn.disabled = !hasAny;
+
+   if (!hasAny) {
+     preview.innerHTML = '<div class="empty">কোনও তথ্য পাওয়া যায়নি। Title এবং Data List লিখুন।</div>';
+     status.textContent = '';
+     return;
+   }
+
+   const table = document.createElement('table');
+   const thead = document.createElement('thead');
+   const tbody = document.createElement('tbody');
+
+   const trHead = document.createElement('tr');
+   headerRow.forEach((name, index) => {
+     const th = document.createElement('th');
+     th.textContent = name || `(Column ${index + 1})`;
+     th.title = 'Title Column ' + (index + 1);
+     trHead.appendChild(th);
+   });
+
+   const trBody = document.createElement('tr');
+   bodyRow.forEach((val, index) => {
+     const td = document.createElement('td');
+     if (val) {
+       td.textContent = val;
+     } else {
+       td.textContent = '(খালি)';
+       td.className = 'empty-cell';
+     }
+     td.title = 'Data Column ' + (index + 1);
+     trBody.appendChild(td);
+   });
+
+   thead.appendChild(trHead);
+   tbody.appendChild(trBody);
+   table.appendChild(thead);
+   table.appendChild(tbody);
+   preview.replaceChildren(table);
+
+   status.textContent = `${bn(maxCols)}টি Column সহ ২-সারির CSV প্রস্তুত।`;
+ }
+
+ titleInput.addEventListener('input', updateLiveCounts);
+ dataInput.addEventListener('input', updateLiveCounts);
+
+ document.getElementById('previewBtn').addEventListener('click', render);
+
+ document.getElementById('clearBtn').addEventListener('click', () => {
+   titleInput.value = '';
+   dataInput.value = '';
+   titles = [];
+   dataValues = [];
+   render();
+   status.textContent = 'দুটি Input বক্স পরিষ্কার করা হয়েছে।';
  });
- document.getElementById('previewBtn').addEventListener('click',render);
- document.getElementById('clearBtn').addEventListener('click',()=>{
-   input.value='';properties=[];render();status.textContent='Input পরিষ্কার করা হয়েছে।';
- });
- downloadBtn.addEventListener('click',()=>{
-   if(!properties.length)return;
-   const blob=new Blob(['\uFEFF'+csvContent()],{type:'text/csv;charset=utf-8;'});
-   const url=URL.createObjectURL(blob);
-   const link=document.createElement('a');
-   link.href=url;link.download='notion-database-properties.csv';
-   document.body.appendChild(link);link.click();link.remove();
+
+ downloadBtn.addEventListener('click', () => {
+   if (!titles.length && !dataValues.length) return;
+   const blob = new Blob(['\uFEFF' + csvContent()], { type: 'text/csv;charset=utf-8;' });
+   const url = URL.createObjectURL(blob);
+   const link = document.createElement('a');
+   link.href = url;
+   link.download = 'notion-database-2rows.csv';
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
    URL.revokeObjectURL(url);
-   status.textContent='CSV ফাইল ডাউনলোড করা হয়েছে।';
+   status.textContent = '২-সারির CSV ফাইল ডাউনলোড করা হয়েছে।';
  });
- copyBtn.addEventListener('click',async()=>{
-   if(!properties.length)return;
-   try{
+
+ copyBtn.addEventListener('click', async () => {
+   if (!titles.length && !dataValues.length) return;
+   try {
      await navigator.clipboard.writeText(csvContent());
-     status.textContent='CSV Content কপি হয়েছে।';
-   }catch(e){
-     status.textContent='এই Browser-এ Copy করা গেল না। CSV Download ব্যবহার করুন।';
+     status.textContent = '২-সারির CSV Content কপি হয়েছে।';
+   } catch (e) {
+     status.textContent = 'এই Browser-এ Copy করা গেল না। CSV Download ব্যবহার করুন।';
    }
  });
 })();
