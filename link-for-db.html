@@ -160,10 +160,27 @@
       border: none;
     }
 
+    .button-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     .copy-btn {
       background: rgba(34, 211, 238, 0.1);
       color: var(--accent-primary);
       border: 1px solid var(--accent-primary);
+    }
+
+    .open-btn {
+      background: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+      border: 1px solid #10b981;
+    }
+
+    .open-btn:hover {
+      background: #10b981;
+      color: #ffffff;
     }
 
     .copy-btn:hover {
@@ -232,6 +249,10 @@
       .dynamic-input {
         font-size: 16px;
       }
+
+      .button-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -269,9 +290,15 @@
 
         <div class="prompt-content" id="promptText">https://a.spmukherjee.co.in/[file name]</div>
 
-        <button class="btn copy-btn" id="copyButton" type="button" onclick="copyPrompt()">
-          Copy Prompt
-        </button>
+        <div class="button-row">
+          <button class="btn copy-btn" id="copyButton" type="button" onclick="copyPrompt()">
+            Copy Prompt
+          </button>
+
+          <button class="btn open-btn" type="button" onclick="openGeneratedLink()">
+            Open Link
+          </button>
+        </div>
       </div>
     </section>
 
@@ -296,6 +323,11 @@
       document.getElementById('fileName').value = '';
       updatePrompt();
       document.getElementById('fileName').focus();
+    }
+
+    function openGeneratedLink() {
+      const generatedLink = document.getElementById('promptText').textContent.trim();
+      window.open(generatedLink, '_blank', 'noopener,noreferrer');
     }
 
     async function copyPrompt() {
