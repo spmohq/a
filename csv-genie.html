@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26483c">
+<title>List to CSV Converter</title>
+<link rel="icon" href="spm.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest-deep: #26483c;
+    --sage-mid: #5d8d7f;
+    --azure-pro: #3582be;
+    --lime-glow: #d2da7e;
+    --magenta-luxe: #fa72dc;
+
+    --bg-gradient: linear-gradient(135deg, #1b362d 0%, #26483c 48%, #1e425e 100%);
+    --card-surface: rgba(255, 255, 255, 0.94);
+    --card-border: rgba(255, 255, 255, 0.65);
+    --ink-primary: #162a23;
+    --ink-secondary: #3d564d;
+    --ink-muted: #587067;
+    --input-bg: #f6f9f8;
+    --border-subtle: rgba(38, 72, 60, 0.16);
+    --shadow-card: 0 22px 48px -12px rgba(10, 24, 19, 0.42), 0 4px 16px rgba(38, 72, 60, 0.12);
+    --shadow-btn: 0 10px 22px -6px rgba(53, 130, 190, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ambient glossy background orbs using the brand palette */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(95px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.32;
+  }
+
+  body::before {
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, var(--azure-pro), transparent 70%);
+    top: -110px;
+    right: -90px;
+  }
+
+  body::after {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, var(--magenta-luxe), var(--lime-glow) 65%, transparent 80%);
+    bottom: -120px;
+    left: -90px;
+    opacity: 0.24;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: min(860px, 100% - 36px);
+    margin: 44px auto;
+    padding-bottom: 40px;
+  }
+
+  /* Glossy Header Card */
+  header {
+    background: linear-gradient(145deg, rgba(38, 72, 60, 0.88), rgba(45, 92, 82, 0.82));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(210, 218, 126, 0.35);
+    border-radius: 22px;
+    padding: 32px 34px;
+    margin-bottom: 26px;
+    box-shadow: 0 20px 44px rgba(10, 25, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lime-glow), var(--azure-pro), var(--magenta-luxe));
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest-deep);
+    background: linear-gradient(135deg, var(--lime-glow), #e4ea9e);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--magenta-luxe);
+    box-shadow: 0 0 8px var(--magenta-luxe);
+  }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.2;
+    margin: 16px 0 10px;
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .sub {
+    color: #e6f0ec;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  /* Glossy Corporate Panels */
+  .panel {
+    background: var(--card-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    padding: 28px 32px;
+    margin: 22px 0;
+    box-shadow: var(--shadow-card), inset 0 1px 0 #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  label {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--forest-deep);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 215px;
+    resize: vertical;
+    border: 2px solid var(--border-subtle);
+    border-radius: 14px;
+    background: var(--input-bg);
+    color: var(--ink-primary);
+    padding: 18px 20px;
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1.75;
+    font-weight: 500;
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(38, 72, 60, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  textarea::placeholder {
+    color: #7d938b;
+    opacity: 0.9;
+  }
+
+  textarea:focus {
+    background: #ffffff;
+    border-color: var(--azure-pro);
+    box-shadow: 0 0 0 4px rgba(53, 130, 190, 0.2), inset 0 1px 3px rgba(38, 72, 60, 0.05);
+  }
+
+  .hint {
+    font-size: 16px;
+    color: var(--ink-secondary);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 16px;
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  #count,
+  #columnCount {
+    background: rgba(93, 141, 127, 0.16);
+    color: var(--forest-deep);
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(93, 141, 127, 0.35);
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  /* Glossy Tactile Buttons */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  button {
+    border: 1px solid rgba(93, 141, 127, 0.4);
+    border-radius: 13px;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(180deg, #ffffff 0%, #eef4f2 100%);
+    color: var(--forest-deep);
+    box-shadow: 0 4px 12px rgba(38, 72, 60, 0.1), inset 0 1px 0 #ffffff;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--sage-mid);
+    background: linear-gradient(180deg, #ffffff 0%, #e4eeeb 100%);
+    box-shadow: 0 8px 18px rgba(38, 72, 60, 0.16), inset 0 1px 0 #ffffff;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  button.primary {
+    background: linear-gradient(135deg, var(--azure-pro) 0%, #266ca3 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    box-shadow: var(--shadow-btn), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+
+  button.primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  button.primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #3c8fd0 0%, var(--forest-deep) 100%);
+    box-shadow: 0 12px 26px -4px rgba(53, 130, 190, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* CSV Preview Table */
+  .preview {
+    overflow-x: auto;
+    border: 2px solid rgba(53, 130, 190, 0.25);
+    border-radius: 14px;
+    margin-top: 14px;
+    background: #ffffff;
+    box-shadow: inset 0 2px 6px rgba(38, 72, 60, 0.05);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 100%;
+    font-size: 17px;
+  }
+
+  th {
+    padding: 16px 22px;
+    text-align: left;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #2b5244 0%, var(--forest-deep) 100%);
+    color: #ffffff;
+    border-right: 1px solid rgba(210, 218, 126, 0.28);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  th:last-child {
+    border-right: 0;
+  }
+
+  .empty {
+    padding: 26px 22px;
+    color: var(--ink-muted);
+    font-size: 17px;
+    font-weight: 500;
+    background: #f8fbfa;
+  }
+
+  /* Status Feedback */
+  .status {
+    min-height: 28px;
+    margin-top: 14px;
+    color: var(--forest-deep);
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status:not(:empty)::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--magenta-luxe);
+    box-shadow: 0 0 8px var(--magenta-luxe);
+    flex-shrink: 0;
+  }
+
+  /* Corporate Notice Callout */
+  .notice {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(244, 248, 240, 0.94));
+    border: 1px solid rgba(210, 218, 126, 0.7);
+    border-left: 6px solid var(--magenta-luxe);
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink-primary);
+    box-shadow: 0 14px 30px rgba(10, 24, 19, 0.24);
+  }
+
+  .notice strong {
+    color: var(--forest-deep);
+    font-weight: 800;
+  }
+
+  /* Footer */
+  footer {
+    font-size: 15px;
+    color: #e4efe9;
+    text-align: center;
+    margin-top: 28px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (max-width: 600px) {
+    main {
+      width: calc(100% - 24px);
+      margin: 24px auto;
+    }
+
+    header,
+    .panel {
+      padding: 22px 20px;
+      border-radius: 18px;
+    }
+
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Simple offline utility</div>
+  <h1>List to CSV Converter</h1>
+  <p class="sub">আপনার Property List-কে Notion-এর জন্য CSV ফাইলে তৈরি করুন।</p>
+</header>
+
+<section class="panel">
+  <label for="listInput">আপনার Property-র নাম লিখুন বা Paste করুন</label>
+  <textarea id="listInput" placeholder="Title of content&#10;Category&#10;Category2&#10;Status&#10;Status2"></textarea>
+  <div class="meta"><span>প্রতি লাইনে একটি নাম, অথবা কমা দিয়ে আলাদা করুন</span><span id="count">০টি Property</span></div>
+  <div class="actions">
+    <button class="primary" id="previewBtn">Preview তৈরি করুন</button>
+    <button id="clearBtn" type="button">Clear</button>
+  </div>
+</section>
+
+<section class="panel">
+  <label>CSV Preview</label>
+  <p class="hint">প্রথম ও একমাত্র Row-তে আপনার সব Column Heading থাকবে।</p>
+  <div class="preview" id="preview"><div class="empty">আপনার List লিখে Preview তৈরি করুন।</div></div>
+  <div class="meta"><span id="columnCount">০টি Column</span><span>Header only · No content records</span></div>
+  <div class="actions">
+    <button class="primary" id="downloadBtn" disabled>↓ CSV Download</button>
+    <button id="copyBtn" disabled>CSV Copy</button>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+
+<div class="notice">
+  <strong>Notion Import নোট:</strong> এই ফাইলটিতে শুধু Column Heading থাকবে, কোনও Content Record থাকবে না। Notion-এর CSV Import যদি অন্তত একটি Data Row চায়, তাহলে সাময়িক একটি নমুনা Row যোগ করে Import করতে হতে পারে; পরে Notion-এ সেই Row মুছে দিন।
+</div>
+<footer>একটি স্বতন্ত্র HTML ফাইল · ইন্টারনেট বা Login প্রয়োজন নেই</footer>
+</main>
+<script>
+(() => {
+ const input=document.getElementById('listInput');
+ const preview=document.getElementById('preview');
+ const count=document.getElementById('count');
+ const columnCount=document.getElementById('columnCount');
+ const downloadBtn=document.getElementById('downloadBtn');
+ const copyBtn=document.getElementById('copyBtn');
+ const status=document.getElementById('status');
+ let properties=[];
+ const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
+ function parseList(){
+   // Accept either one property per line or comma-separated property names.
+   return input.value.split(/[\r\n,]+/).map(s=>s.trim()).filter(Boolean);
+ }
+ function csvCell(value){return '"'+value.replace(/"/g,'""')+'"';}
+ function csvContent(){return properties.map(csvCell).join(',')+'\r\n';}
+ function render(){
+   properties=parseList();
+   count.textContent=bn(properties.length)+'টি Property';
+   columnCount.textContent=bn(properties.length)+'টি Column';
+   downloadBtn.disabled=copyBtn.disabled=properties.length===0;
+   if(!properties.length){
+     preview.innerHTML='<div class="empty">কোনও Property পাওয়া যায়নি। আপনার List লিখুন।</div>';
+     status.textContent='';return;
+   }
+   const table=document.createElement('table');
+   const row=document.createElement('tr');
+   properties.forEach((name,index)=>{
+     const th=document.createElement('th');
+     th.textContent=name;
+     th.title='Column '+(index+1);
+     row.appendChild(th);
+   });
+   table.appendChild(row);
+   preview.replaceChildren(table);
+   status.textContent=bn(properties.length)+'টি Property প্রস্তুত।';
+ }
+ input.addEventListener('input',()=>{
+   count.textContent=bn(parseList().length)+'টি Property';
+ });
+ document.getElementById('previewBtn').addEventListener('click',render);
+ document.getElementById('clearBtn').addEventListener('click',()=>{
+   input.value='';properties=[];render();status.textContent='Input পরিষ্কার করা হয়েছে।';
+ });
+ downloadBtn.addEventListener('click',()=>{
+   if(!properties.length)return;
+   const blob=new Blob(['\uFEFF'+csvContent()],{type:'text/csv;charset=utf-8;'});
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement('a');
+   link.href=url;link.download='notion-database-properties.csv';
+   document.body.appendChild(link);link.click();link.remove();
+   URL.revokeObjectURL(url);
+   status.textContent='CSV ফাইল ডাউনলোড করা হয়েছে।';
+ });
+ copyBtn.addEventListener('click',async()=>{
+   if(!properties.length)return;
+   try{
+     await navigator.clipboard.writeText(csvContent());
+     status.textContent='CSV Content কপি হয়েছে।';
+   }catch(e){
+     status.textContent='এই Browser-এ Copy করা গেল না। CSV Download ব্যবহার করুন।';
+   }
+ });
+})();
+</script>
+</body>
+</html>
