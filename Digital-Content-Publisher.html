@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<!--
+VERSION: v10 (Oct 10, 2026)
+CHANGES IN THIS VERSION:
+- Sub-headings are now recognized even when bold is lost (Word / Google Docs paste): a short line on its own with no period, followed by a longer paragraph
+- Tutorial step 5 wording updated to match
+- Nothing else changed
+PREVIOUS: v9 renamed Digital Content Publisher + How to use tutorial; v8 blueprint length control; v7 backup file + 3 series slots; v6 bonus features; v5 length budgets; v4 chapter headings; v3 scrollbar + paragraphs; v2 futuristic interface; v1 first build
+--><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Content Publisher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060914;--glass:rgba(255,255,255,.045);--bd:rgba(255,255,255,.11);--a:#7c5cff;--b:#22d3c5;--c:#ff7ad9;--tx:#eef0f8;--dim:#9aa3bd;--gold:#e8b857}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:'Sora',system-ui,sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden;position:relative}
+body:before,body:after{content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(90px);opacity:.38;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+body:before{width:520px;height:520px;background:var(--a);top:-160px;left:-120px}
+body:after{width:460px;height:460px;background:var(--b);bottom:-160px;right:-100px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 26px;background:rgba(6,9,20,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;letter-spacing:.2px}
+.logo{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--b),var(--a) 70%);box-shadow:0 0 22px rgba(124,92,255,.7);animation:breathe 3s ease-in-out infinite}
+.brand small{display:block;font-weight:400;color:var(--dim);font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab,.ghost{font:600 12.5px 'Sora',sans-serif;color:var(--dim);background:transparent;border:1px solid var(--bd);border-radius:10px;padding:9px 15px;cursor:pointer;transition:.2s}
+.tab:hover,.ghost:hover{color:var(--tx);border-color:rgba(255,255,255,.3)}
+.tab.on{color:var(--tx);background:rgba(124,92,255,.2);border-color:var(--a)}
+.cover-btn{color:#fff;border:0;background:linear-gradient(90deg,var(--c),var(--a));box-shadow:0 6px 22px rgba(255,122,217,.25)}
+.wrap{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:34px 22px 60px}
+.hero{text-align:center;margin:6px 0 30px}
+.hero .eb{color:var(--b);letter-spacing:3px;font-size:11px;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);margin:10px 0 8px;font-weight:700;background:linear-gradient(90deg,#fff,#c9bfff 55%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);max-width:640px;margin:0 auto;font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--glass);border:1px solid var(--bd);border-radius:20px;padding:28px 26px;backdrop-filter:blur(14px);box-shadow:0 0 60px rgba(124,92,255,.08)}
+.panel h2{margin:0 0 4px;font-size:19px}
+.sub{color:var(--dim);font-size:13px;line-height:1.55;margin-bottom:6px}
+label{display:block;font-size:12.5px;color:var(--dim);margin:18px 0 7px;font-weight:600}
+input[type=text],textarea,select{width:100%;padding:13px 14px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:var(--tx);font:14px 'Sora',sans-serif;transition:.2s}
+textarea{resize:vertical;line-height:1.6}
+select option{background:#10142a;color:var(--tx)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(34,211,197,.14)}
+.err{border-color:#ff5d7a!important;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sw{display:flex;align-items:center;gap:12px;margin-top:20px;cursor:pointer;font-size:13px;color:var(--tx)}
+.sw input{display:none}
+.sw .tr{width:46px;height:26px;border-radius:20px;background:rgba(255,255,255,.12);position:relative;transition:.25s;flex:none}
+.sw .tr:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.sw input:checked+.tr{background:linear-gradient(90deg,var(--a),var(--b))}
+.sw input:checked+.tr:after{left:23px}
+.sw small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+.lever{width:100%;margin-top:26px;display:flex;align-items:center;gap:20px;padding:16px 20px;border-radius:16px;cursor:pointer;color:#fff;text-align:left;border:1px solid rgba(255,255,255,.18);background:linear-gradient(120deg,rgba(124,92,255,.5),rgba(34,211,197,.35));box-shadow:0 10px 40px rgba(124,92,255,.3);transition:.25s;font-family:'Sora',sans-serif}
+.lever:hover{transform:translateY(-2px);box-shadow:0 14px 48px rgba(124,92,255,.45)}
+.rail{position:relative;width:16px;height:78px;border-radius:12px;background:rgba(0,0,0,.45);box-shadow:inset 0 2px 6px rgba(0,0,0,.6);flex:none}
+.knob{position:absolute;left:50%;top:-10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1f1,var(--c) 60%,#b13a96);box-shadow:0 0 22px rgba(255,122,217,.8);transition:top .45s cubic-bezier(.6,-.2,.3,1.2)}
+.lever.pulled .knob{top:calc(100% - 30px)}
+.lever b{display:block;font-size:16px}
+.lever small{color:rgba(255,255,255,.75);font-size:12px}
+.stage{min-height:560px;position:relative}
+.ph{min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--bd);border-radius:20px;padding:40px;color:var(--dim);line-height:1.7;font-size:14px}
+.ph .orb{width:70px;height:70px;border-radius:50%;margin-bottom:18px;background:radial-gradient(circle at 35% 30%,rgba(34,211,197,.35),rgba(124,92,255,.35));border:1px solid var(--bd);animation:breathe 3.4s ease-in-out infinite}
+.load{display:none;min-height:560px;align-items:center;justify-content:center;flex-direction:column;border:1px solid var(--bd);border-radius:20px;background:var(--glass);padding:30px}
+.orbw{position:relative;width:200px;height:200px;margin-bottom:30px}
+.core{position:absolute;inset:55px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--b),var(--a) 70%);box-shadow:0 0 70px 12px rgba(124,92,255,.55);animation:breathe 1.8s ease-in-out infinite}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(124,92,255,.45);animation:spin 5s linear infinite}
+.ring.r2{inset:20px;border-color:rgba(34,211,197,.4);animation-duration:8s;animation-direction:reverse}
+.ring.r3{inset:-14px;border-color:rgba(255,122,217,.3);animation-duration:12s}
+.ring:before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 12px var(--b)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.1)}}
+#steps{list-style:none;margin:0;padding:0;width:min(380px,100%)}
+#steps li{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--dim);font-size:13.5px;transition:.3s}
+#steps li:before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd);flex:none;transition:.3s}
+#steps li.act{color:var(--tx)}
+#steps li.act:before{border-color:var(--b);box-shadow:0 0 12px var(--b);animation:breathe 1s infinite}
+#steps li.done{color:var(--tx)}
+#steps li.done:before{content:"\2713";display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#041014;background:var(--b);border-color:var(--b)}
+.res{display:none;animation:pop .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.res textarea{min-height:360px;font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:700 13px 'Sora',sans-serif;color:#fff;border:0;border-radius:11px;padding:13px 20px;cursor:pointer;background:linear-gradient(90deg,var(--a),var(--b));transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.s{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.guide{margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(34,211,197,.07);border:1px solid rgba(34,211,197,.25);font-size:13px;line-height:1.7;color:#cfeff0}
+.guide ol{margin:6px 0 0;padding-left:20px}
+.hint{font-size:12.5px;color:var(--dim);line-height:1.6;margin:6px 0 0}
+.stat{margin-top:14px;font-size:13px;line-height:1.6}
+.ok{color:var(--b)}.bad{color:#ff8fa3}
+.hidden{display:none!important}
+.prev{margin-top:22px;background:#f8f3e9;color:#241c14;border-radius:14px;max-height:620px;overflow:auto;padding:36px 40px;font-family:'Lora',serif}
+.prev .cover{text-align:center;padding:30px 10px 40px;border-bottom:2px solid #e3d5b8}
+.prev .kick{font-family:'Sora';letter-spacing:2px;font-size:11px;text-transform:uppercase;color:#a3762e;margin-bottom:12px}
+.prev h1{font-size:30px;line-height:1.3;margin:0 0 10px}
+.prev .tag{font-style:italic;color:#5a4c38}
+.prev .toc{padding:26px 0;border-bottom:2px solid #e3d5b8}
+.prev .toc h2,.prev .num{font-family:'Sora';font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#a3762e}
+.prev .chapter{padding:34px 0;border-bottom:1px solid #e3d5b8}
+.prev .chapter h2{font-size:24px;margin:6px 0 16px}
+.prev h3{font-family:'Sora';font-size:15px;margin:22px 0 8px}
+.prev p,.prev li{font-size:15px;line-height:1.7}
+.prev .callout{background:#eee3c8;border-left:4px solid #a3762e;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0}
+.prev blockquote{margin:16px 0;padding:10px 18px;border-left:3px solid #7c5cff;font-style:italic;background:rgba(124,92,255,.06)}
+.prev a{color:inherit;text-decoration:none}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,12,.78);backdrop-filter:blur(8px)}
+.modal.on{display:flex;animation:pop .35s}
+.mbox{width:min(720px,100%);max-height:92vh;overflow:auto;background:#0d1226;border:1px solid var(--bd);border-radius:20px;padding:26px;box-shadow:0 0 90px rgba(124,92,255,.3)}
+.mbox h2{margin:0 0 6px}
+.mbox textarea{min-height:250px;font-size:12.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.two{grid-template-columns:1fr}.prev{padding:22px}.top{padding:12px 14px}}
+.foot{text-align:center;color:var(--dim);font-size:11.5px;margin-top:34px;line-height:1.7}
+
+/* ===== FUTURISTIC SKIN ===== */
+.sw small{text-transform:none;font-family:'Sora',sans-serif;letter-spacing:0}
+:root{--bg:#02030a;--a:#00e5ff;--b:#8a5cff;--c:#ff2bd6;--gold:#ffd24a;--glass:rgba(8,14,34,.62);--bd:rgba(0,229,255,.22);--tx:#e9f6ff;--dim:#8fa7c4;--neon:0 0 18px rgba(0,229,255,.55)}
+body{background:radial-gradient(1200px 700px at 50% -10%,#0b1a3d 0%,#04081a 55%,#02030a 100%) fixed}
+body:before{width:620px;height:620px;background:var(--b);top:-220px;left:-160px;opacity:.30}
+body:after{width:560px;height:560px;background:var(--c);bottom:-220px;right:-140px;opacity:.22}
+.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;left:-50%;right:-50%;bottom:-8%;height:62%;background:linear-gradient(rgba(0,229,255,.28) 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,rgba(0,229,255,.28) 1px,transparent 1px) 0 0/56px 100%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;animation:grid 3.2s linear infinite;-webkit-mask-image:linear-gradient(transparent 0%,#000 70%);mask-image:linear-gradient(transparent 0%,#000 70%);opacity:.55}
+@keyframes grid{to{background-position:0 56px,56px 0}}
+.fx b{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.fx u{position:absolute;left:0;right:0;height:140px;top:-140px;background:linear-gradient(transparent,rgba(0,229,255,.07),transparent);animation:scan 7s linear infinite;text-decoration:none}
+@keyframes scan{to{top:105%}}
+.top{background:rgba(2,5,16,.78);border-bottom:1px solid var(--bd);box-shadow:0 1px 30px rgba(0,229,255,.12)}
+.brand{font-family:'Orbitron',sans-serif;font-weight:700;font-size:14px;letter-spacing:1.6px;text-transform:uppercase}
+.brand small{font-family:'JetBrains Mono',monospace;color:var(--a);letter-spacing:2.4px;font-size:10px}
+.logo{border-radius:8px;transform:rotate(45deg);background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));box-shadow:0 0 24px rgba(0,229,255,.8);animation:spin 6s linear infinite}
+.tab,.ghost{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;border-radius:4px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.tab.on{background:rgba(0,229,255,.14);border-color:var(--a);color:#fff;box-shadow:inset 0 0 18px rgba(0,229,255,.25)}
+.cover-btn{background:linear-gradient(90deg,var(--c),var(--b));box-shadow:0 0 24px rgba(255,43,214,.45)}
+.hero .eb{font-family:'JetBrains Mono',monospace;color:var(--a);letter-spacing:5px;text-shadow:var(--neon)}
+.hero h1{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:2px;font-size:clamp(22px,3.3vw,36px);text-wrap:balance;text-transform:uppercase;background:linear-gradient(90deg,#fff 0%,var(--a) 45%,var(--c) 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 22px rgba(0,229,255,.35))}
+.panel{position:relative;border-radius:6px;background:linear-gradient(160deg,rgba(10,18,44,.78),rgba(4,8,22,.78));border:1px solid var(--bd);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 50px rgba(0,229,255,.10),inset 0 0 40px rgba(0,229,255,.04)}
+.panel:before,.panel:after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--a);pointer-events:none;filter:drop-shadow(0 0 6px var(--a))}
+.panel:before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.panel:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.panel h2{font-family:'Orbitron',sans-serif;letter-spacing:1.5px;font-size:16px;text-transform:uppercase}
+label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--a);opacity:.9}
+input[type=text],textarea,select{border-radius:4px;background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.22);font-family:'Sora',sans-serif}
+input:focus,textarea:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(0,229,255,.14),0 0 24px rgba(0,229,255,.25)}
+.sw input:checked+.tr{background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 0 14px rgba(0,229,255,.6)}
+.lever{border-radius:6px;border:1px solid rgba(0,229,255,.5);background:linear-gradient(120deg,rgba(138,92,255,.45),rgba(0,229,255,.28));box-shadow:0 0 34px rgba(0,229,255,.25),inset 0 0 30px rgba(0,229,255,.08);position:relative;overflow:hidden}
+.lever:before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:sheen 3.4s ease-in-out infinite}
+@keyframes sheen{60%,100%{left:120%}}
+.lever b{font-family:'Orbitron',sans-serif;letter-spacing:1.5px;text-transform:uppercase;font-size:14px}
+.lever:hover{box-shadow:0 0 56px rgba(0,229,255,.55)}
+.knob{background:radial-gradient(circle at 35% 30%,#fff,var(--a) 55%,#007c9a);box-shadow:0 0 28px var(--a),0 0 60px rgba(0,229,255,.5)}
+.rail{border:1px solid rgba(0,229,255,.4)}
+.ph{border:1px dashed rgba(0,229,255,.3);border-radius:6px;background:radial-gradient(circle at 50% 40%,rgba(0,229,255,.06),transparent 60%)}
+.ph .orb{border-radius:50%;border:1px solid var(--a);background:radial-gradient(circle at 35% 30%,rgba(0,229,255,.5),rgba(138,92,255,.35));box-shadow:0 0 40px rgba(0,229,255,.5),0 0 0 14px rgba(0,229,255,.06),0 0 0 30px rgba(0,229,255,.03)}
+.load{border-radius:6px;border-color:var(--bd)}
+.core{background:radial-gradient(circle at 35% 30%,#fff,var(--a) 40%,var(--b) 80%);box-shadow:0 0 80px 16px rgba(0,229,255,.5)}
+.ring{border-color:rgba(0,229,255,.55);border-style:dashed}
+.ring.r2{border-color:rgba(138,92,255,.7)}.ring.r3{border-color:rgba(255,43,214,.5)}
+#steps li{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.4px}
+#steps li.act:before{box-shadow:0 0 14px var(--a);border-color:var(--a)}
+#steps li.done:before{background:var(--a);border-color:var(--a)}
+.btn{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;border-radius:4px;background:linear-gradient(90deg,var(--b),var(--a));color:#02121a;box-shadow:0 0 22px rgba(0,229,255,.35);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.s{background:rgba(0,229,255,.05);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
+.guide{border-radius:4px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.28);color:#cdefff}
+.mbox{border-radius:6px;background:#050b1f;border:1px solid var(--a);box-shadow:0 0 80px rgba(0,229,255,.3)}
+.mbox h2{font-family:'Orbitron',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:17px}
+.modal{background:rgba(1,3,10,.85)}
+.prev{border-radius:4px;box-shadow:0 0 40px rgba(0,229,255,.18)}
+.foot{font-family:'JetBrains Mono',monospace;letter-spacing:.6px}
+.ok{color:var(--a)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:rgba(0,229,255,.35);border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+
+.prev{overflow-y:scroll;scrollbar-width:auto;scrollbar-color:#00e5ff rgba(0,0,0,.18);padding-right:34px}
+.prev::-webkit-scrollbar{width:16px}
+.prev::-webkit-scrollbar-track{background:rgba(36,28,20,.12);border-radius:8px}
+.prev::-webkit-scrollbar-thumb{background:linear-gradient(#00e5ff,#8a5cff);border-radius:8px;border:3px solid #f8f3e9;min-height:48px}
+.prev p{margin:0 0 1.15em;line-height:1.85;font-size:16px}
+.prev li{margin-bottom:.6em;line-height:1.8}
+.prev ul{margin:0 0 1.3em;padding-left:26px}
+.prev h3{margin:2em 0 .7em;font-size:17px;padding-bottom:6px;border-bottom:1px solid #e3d5b8}
+.prev .chapter h2{margin-bottom:1.1em}
+.prev .callout{margin:1.8em 0 .4em;line-height:1.75}
+
+.prev .chapter h2{font-size:34px;line-height:1.25;margin:8px 0 1.1em}
+.prev .num{font-size:13px;letter-spacing:2.4px}
+.prev h1{font-size:38px}
+
+.chipbar{margin-top:16px}.cb-l{display:block;font-size:12px;color:var(--dim);margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 11.5px 'JetBrains Mono',monospace;letter-spacing:.6px;text-transform:uppercase;color:var(--tx);background:rgba(0,229,255,.06);border:1px solid var(--bd);border-radius:20px;padding:8px 14px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--a);box-shadow:0 0 16px rgba(0,229,255,.35);transform:translateY(-1px)}
+.health{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.health .hc{border:1px solid var(--bd);background:rgba(0,229,255,.05);border-radius:4px;padding:12px 14px}
+.health .hc b{display:block;font:700 20px 'Orbitron',sans-serif;color:#fff;letter-spacing:.5px}
+.health .hc span{font:11px 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--a)}
+.health .hm{grid-column:1/-1;font-size:13px;line-height:1.6;padding:10px 14px;border-radius:4px;border:1px solid var(--bd)}
+.health .hm.good{color:var(--a);border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.06)}
+.health .hm.warn{color:#ffc27a;border-color:rgba(255,194,122,.45);background:rgba(255,194,122,.06)}
+@media(max-width:700px){.health{grid-template-columns:1fr 1fr}}
+.kit{margin-top:22px;padding:18px;border:1px solid var(--bd);border-radius:6px;background:rgba(138,92,255,.06)}
+.kit label{margin-top:0}.kit #kitLbl{margin-top:20px}
+.burst{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;z-index:70;border:2px solid var(--a);box-shadow:0 0 30px var(--a),inset 0 0 20px var(--c);animation:burst .95s ease-out forwards}
+@keyframes burst{to{transform:scale(26);opacity:0}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:80;background:#071230;border:1px solid var(--a);color:var(--tx);font:12px 'JetBrains Mono',monospace;letter-spacing:.5px;padding:10px 16px;border-radius:4px;box-shadow:0 0 30px rgba(0,229,255,.3);opacity:0;pointer-events:none;transition:opacity .4s}
+.toast.on{opacity:1}
+
+#tutB.pulse{border-color:var(--c);color:#fff;box-shadow:0 0 18px rgba(255,43,214,.55);animation:tp 1.8s ease-in-out infinite}
+@keyframes tp{50%{box-shadow:0 0 30px rgba(255,43,214,.9)}}
+.tbox{width:min(820px,100%)}
+.tbar{display:flex;gap:6px;margin:6px 0 16px}
+.tbar i{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.1);cursor:pointer;transition:.3s}
+.tbar i.on{background:linear-gradient(90deg,var(--b),var(--a));box-shadow:0 0 10px var(--a)}
+.tstep{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;animation:pop .45s}
+@media(max-width:700px){.tstep{grid-template-columns:1fr}}
+.tnum{font:700 12px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--a);text-transform:uppercase}
+.tstep h3{font:700 22px 'Orbitron',sans-serif;letter-spacing:1px;margin:6px 0 10px;text-transform:uppercase}
+.tstep p{color:var(--dim);font-size:14px;line-height:1.7;margin:0 0 10px}
+.tstep ul{margin:0;padding-left:18px;color:var(--tx);font-size:13px;line-height:1.75}
+.tv{position:relative;min-height:210px;border:1px solid var(--bd);border-radius:6px;background:radial-gradient(circle at 50% 30%,rgba(0,229,255,.09),rgba(3,6,18,.9));padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.mk{border:1px solid var(--bd);border-radius:4px;background:rgba(0,229,255,.05);padding:9px 12px;font:12px 'JetBrains Mono',monospace;color:var(--tx)}
+.mk.l{color:var(--a);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;border:0;background:none;padding:0 0 3px}
+.mk .car{display:inline-block;width:7px;height:14px;background:var(--a);vertical-align:middle;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.mk.g{border-color:rgba(0,229,255,.7);box-shadow:0 0 16px rgba(0,229,255,.35)}
+.mk.k{border-color:var(--c);box-shadow:0 0 14px rgba(255,43,214,.4)}
+.mk.btn2{background:linear-gradient(90deg,var(--b),var(--a));color:#02121a;font-weight:700;text-align:center;border:0}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}.mrow .mk{flex:1;min-width:70px;text-align:center}
+.mlev{display:flex;align-items:center;gap:16px}
+.mrail{position:relative;width:14px;height:84px;border-radius:10px;background:rgba(0,0,0,.5);border:1px solid rgba(0,229,255,.4)}
+.mknob{position:absolute;left:50%;top:-8px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 55%,#007c9a);box-shadow:0 0 24px var(--a);animation:pullk 3s ease-in-out infinite}
+@keyframes pullk{0%,15%{top:-8px}45%,70%{top:56px}100%{top:-8px}}
+.arrow{text-align:center;color:var(--a);font:700 18px 'Orbitron',sans-serif;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.mdoc{display:flex;flex-direction:column;gap:6px}
+.mdoc b{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.14)}
+.mdoc b.w{width:60%}.mdoc b.x{width:85%}
+.mbub{align-self:flex-start;border:1px solid rgba(138,92,255,.6);background:rgba(138,92,255,.12);border-radius:14px 14px 14px 2px;padding:8px 12px;font:12px 'Sora',sans-serif}
+.mbub.r{align-self:flex-end;border-radius:14px 14px 2px 14px;border-color:var(--a);background:rgba(0,229,255,.1)}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tfoot .cnt{font:11px 'JetBrains Mono',monospace;color:var(--dim);letter-spacing:1px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fx"><i></i><b></b><u></u></div>
+<header class="top">
+ <div class="brand"><div class="logo"></div><div>Digital Content Publisher<small>Personal-use edition</small></div></div>
+ <div class="nav">
+  <button class="tab on" id="t1">1 &middot; Build Prompt</button>
+  <button class="tab" id="t2">2 &middot; Final Text &amp; Export</button>
+  <button class="ghost" id="tutB">How to use</button>
+  <button class="ghost" id="snd" title="Toggle sound effects">Sound: On</button>
+  <button class="tab cover-btn" id="coverBtn">Cover Prompt</button>
+ </div>
+</header>
+
+<div class="wrap">
+ <div class="hero">
+  <div class="eb">Keyword in. Book out.</div>
+  <h1>Turn any keyword string into a complete book</h1>
+  <p>Type your focus keywords, pull the lever, and the engine builds a precision master prompt. Paste it into ChatGPT to write the book, then bring your final text back here for Kindle-ready export.</p>
+ </div>
+
+ <section id="v1" class="grid">
+  <div class="panel">
+   <h2>Build your book</h2>
+   <div class="sub">Set the keywords and the reader, then pull the lever.</div>
+   <label for="kw">Focus keyword string</label>
+   <input type="text" id="kw" placeholder="e.g. beginner kettlebell training for busy women over 40">
+   <label for="pain">Reader pain point (optional)</label>
+   <textarea id="pain" rows="3" placeholder="What is the reader struggling with? Leave blank and the engine will infer it from your keywords."></textarea>
+   <div class="two">
+    <div><label for="tone">Tone</label>
+     <select id="tone"><option>Motivational / high-energy</option><option>Tough-love / no-excuses</option><option>Friendly mentor / step-by-step</option><option>No-nonsense / just-the-facts</option><option>Science-based / practical</option><option>Calm / reflective</option></select></div>
+    <div><label for="lang">Language</label>
+     <select id="lang"><option>English</option><option>Spanish</option><option>French</option><option>German</option><option>Portuguese</option><option>Italian</option><option>Hindi</option><option>Japanese</option><option>Arabic</option></select></div>
+   </div>
+   <label for="len">Document length</label>
+   <select id="len"></select>
+   <label class="sw"><input type="checkbox" id="deep"><span class="tr"></span><span>Deep Content Mode<small>Longer chapters, sharper examples, a mini case study per chapter</small></span></label>
+   <button class="lever" id="lever" type="button" aria-label="Pull the lever to build my master prompt">
+    <span class="rail"><span class="knob"></span></span>
+    <span><b>Pull the lever</b><small>Build my master prompt</small></span>
+   </button>
+  </div>
+
+  <div class="stage">
+   <div class="ph" id="ph"><div class="orb"></div><div><b style="color:var(--tx)">Your master prompt will appear here.</b><br>Enter your keywords and pull the lever.</div></div>
+   <div class="load" id="load">
+    <div class="orbw"><div class="ring r3"></div><div class="ring"></div><div class="ring r2"></div><div class="core"></div></div>
+    <ul id="steps"></ul>
+   </div>
+   <div class="res" id="res">
+    <div class="panel">
+     <h2>Your master prompt is ready</h2>
+     <div class="sub">Copy it and paste it into a new ChatGPT chat.</div>
+     <textarea id="out" readonly></textarea>
+     <div class="row">
+      <button class="btn" id="copyP">Copy prompt</button>
+      <button class="btn s" id="goFinal">I have my book: go to Final Text</button>
+     </div>
+     <div class="chipbar"><span class="cb-l">After ChatGPT replies, want changes? Copy a ready follow-up and paste it in the same chat:</span><div class="chips"><button class="chip" data-r="shorter">Make shorter</button><button class="chip" data-r="examples">Add more examples</button><button class="chip" data-r="simple">Simplify the language</button><button class="chip" data-r="hooks">Stronger chapter openings</button></div></div>
+     <div class="guide"><b>What to do next</b>
+      <ol>
+       <li>Paste the prompt into ChatGPT. Review the book and ask ChatGPT for any revisions in that same chat.</li>
+       <li>For longer documents, ChatGPT writes in sections and asks to continue. Reply "continue" until it finishes.</li>
+       <li>Copy the finished text and run it through your own rewriting software. Keep the chapter headings intact.</li>
+       <li>Come back here, open Final Text, paste it in, and export.</li>
+      </ol>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="v2" class="hidden">
+  <div class="panel">
+   <h2>Final text &amp; export</h2>
+   <div class="sub">Paste your finished book as text. The engine formats it into a Kindle-ready document, builds your Companion Workbook, and prepares the next book in your series. Your work is auto-saved in this browser only and never sent anywhere. Still keep your own copy of every version.</div>
+   <div class="row" style="margin:14px 0 2px"><button class="btn s" id="bkS">Save backup file</button><button class="btn s" id="bkO">Open backup</button><input type="file" id="bkF" accept=".json,application/json" class="hidden"></div>
+   <div class="hint">A backup file holds your keywords, settings and all three books as text, in one small file you can keep anywhere.</div>
+   <div class="two">
+    <div><label for="slot">Which book in the series is this?</label>
+     <select id="slot"><option value="1">Book 1</option><option value="2">Book 2</option><option value="3">Book 3</option></select></div>
+    <div><label>&nbsp;</label><div class="hint">Keep headings like "Chapter 1: ..." so the chapters split cleanly.</div></div>
+   </div>
+   <label for="final">Your final text</label>
+   <textarea id="final" rows="14" placeholder="Paste your finished book here..."></textarea>
+   <div class="row">
+    <button class="btn" id="fmt">Format my book</button>
+    <button class="btn s" id="clr">Clear</button>
+   </div>
+   <div class="stat" id="stat"></div>
+   <div id="health" class="health hidden"></div>
+   <div id="exp" class="hidden">
+    <div class="row">
+     <button class="btn" id="dlK">Download for Kindle</button>
+     <button class="btn s" id="dlW">Download Companion Workbook</button>
+     <button class="btn s" id="nextB">Build next book prompt</button>
+    </div>
+    <div id="nextWrap" class="hidden">
+     <label id="nextLbl">Next book prompt</label>
+     <textarea id="nextOut" readonly rows="10"></textarea>
+     <div class="row"><button class="btn" id="copyN">Copy prompt</button></div>
+     <div class="hint">Tip: paste this into the same ChatGPT chat where the earlier book was written, so it can see what is already covered. The engine builds the prompt; ChatGPT writes the book.</div>
+    </div>
+    <div class="kit"><label>Launch Kit</label><div class="hint">Your book is ready. Build a prompt for ChatGPT that writes your Amazon description, keywords, categories and author bio template from this exact book. Use a new chat.</div>
+     <div class="row"><button class="btn" id="kitB">Build Launch Kit prompt</button><button class="btn s" id="ttlB">Title ideas prompt</button></div>
+     <div id="kitWrap" class="hidden"><label id="kitLbl"></label><textarea id="kitOut" readonly rows="10"></textarea><div class="row"><button class="btn" id="copyK">Copy prompt</button></div>
+     <div class="hint">The engine only builds the prompt; ChatGPT writes the content, so read it before you publish. Amazon KDP asks you to declare AI-generated content when you publish, so answer that question honestly.</div></div></div>
+    <div class="prev" id="prev"></div>
+   </div>
+  </div>
+ </section>
+ <div class="foot">Personal-use edition. The engine builds prompts and formats text. It does not write or edit your books. Your work is auto-saved in this browser only. <a href="#" id="clearSaved" style="color:var(--a)">Clear saved work</a></div>
+</div>
+
+<div class="modal" id="modal">
+ <div class="mbox">
+  <h2>Cover Prompt</h2>
+  <div class="sub">Build a cover prompt for ChatGPT image generation. It follows the language selected on the main screen.</div>
+  <div class="two">
+   <div><label for="ct">Book title</label><input type="text" id="ct" placeholder="Leave blank to let ChatGPT create one"></div>
+   <div><label for="cs">Subtitle</label><input type="text" id="cs" placeholder="Optional"></div>
+  </div>
+  <label for="cout">Your cover prompt</label>
+  <textarea id="cout" readonly></textarea>
+  <div class="hint">Paste it into a <b>new</b> ChatGPT chat with image generation. Use a fresh chat, not the one where the book was written. To change the look, ask ChatGPT for another version in that chat.</div>
+  <div class="row"><button class="btn" id="copyC">Copy cover prompt</button><button class="btn s" id="closeC">Close</button></div>
+ </div>
+</div>
+
+
+<div class="modal" id="tut">
+ <div class="mbox tbox">
+  <h2>How to use Digital Content Publisher</h2>
+  <div class="tbar" id="tbar"></div>
+  <div id="tbody"></div>
+  <div class="tfoot"><button class="btn s" id="tPrev">Back</button><span class="cnt" id="tCnt"></span><div class="row" style="margin:0"><button class="btn" id="tNext">Next</button><button class="btn s" id="tClose">Close</button></div></div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LENGTHS=[
+ {name:'Lead Magnet (about 5-10 pages)',pages:'5-10',ch:'3',chunk:false,tmin:2250,tmax:4500,cmin:650,cmax:1300,over:1,story:5,subs:2,paras:3,sps:4},
+ {name:'Short Report (about 10-20 pages)',pages:'10-20',ch:'5',chunk:false,tmin:4500,tmax:9000,cmin:900,cmax:1700,over:2,story:6,subs:3,paras:3,sps:4},
+ {name:'Kindle Quick Read (about 20-40 pages)',pages:'20-40',ch:'6',chunk:true,tmin:9000,tmax:18000,cmin:1400,cmax:2900,over:3,story:7,subs:4,paras:4,sps:4},
+ {name:'Standard Ebook (about 50-100 pages)',pages:'50-100',ch:'8',chunk:true,tmin:22500,tmax:45000,cmin:2800,cmax:5400,over:5,story:8,subs:5,paras:6,sps:4},
+ {name:'Full-Length Ebook or Course (100+ pages)',pages:'100 or more',ch:'12',chunk:true,tmin:45000,tmax:0,cmin:3800,cmax:0,over:0,story:8,subs:5,paras:6,sps:4}
+];
+const LANGLAB={
+ English:{ch:'Chapter',act:'Action Step',toc:'Contents'},
+ Spanish:{ch:'Capítulo',act:'Paso de acción',toc:'Contenido'},
+ French:{ch:'Chapitre',act:"Étape d'action",toc:'Sommaire'},
+ German:{ch:'Kapitel',act:'Aktionsschritt',toc:'Inhalt'},
+ Portuguese:{ch:'Capítulo',act:'Passo de ação',toc:'Sumário'},
+ Italian:{ch:'Capitolo',act:'Passo operativo',toc:'Indice'},
+ Hindi:{ch:'अध्याय',act:'कार्य चरण',toc:'विषय सूची'},
+ Japanese:{ch:'第#章',act:'アクションステップ',toc:'目次'},
+ Arabic:{ch:'الفصل',act:'خطوة العمل',toc:'المحتويات'}
+};
+const chLabel=(n,l)=>{const c=LANGLAB[l].ch;return c.includes('#')?c.replace('#',n):c+' '+n};
+LENGTHS.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=l.name;if(i===3)o.selected=true;$('len').appendChild(o)});
+
+/* ---------- prompt builders ---------- */
+function buildPrompt(series){
+ const kw=$('kw').value.trim(),pain=$('pain').value.trim(),tone=$('tone').value,lang=$('lang').value,L=LENGTHS[+$('len').value],deep=$('deep').checked,lab=LANGLAB[lang];
+ const n=series?series.n:1;
+ const p=[];
+ p.push(`You are an experienced non-fiction author and book editor. Write a complete book (not an outline) built around this focus keyword string: "${kw}".`);
+ p.push(pain?`The reader's biggest struggle is: "${pain}". Speak directly to it throughout.`:`Work out the reader's single biggest struggle from the keywords and speak directly to it throughout.`);
+ p.push(`Tone: ${tone}, consistently from start to finish.`);
+ if(lang!=='English')p.push(`Write the entire book in ${lang}, including the title, subtitle, chapter headings and all body text.`);
+ if(series){
+  const lines=series.prior.map(b=>`- Book ${b.n}: "${b.title}". Chapters: ${b.chapters.join(' | ')}`).join('\n');
+  p.push(`SERIES CONTEXT: This is Book ${n} of a 3-book series on the same keywords. Books already written:\n${lines}\nBook ${n} must take the same reader to the next level: ${n===2?'turn what they learned into implementation, advanced application, troubleshooting and results':'move into mastery, scaling, long-term consistency and making the results permanent'}. Do not repeat any chapter topic, story, analogy, example or chapter title from the earlier books. If the earlier books are visible in this conversation, use them to avoid repetition.`);
+ }
+ p.push(L.tmax?`LENGTH LIMIT (strict, this overrides any urge to write more). A page means one standard Google Docs or Word page: 12 pt font, single-spaced, about 450 words. The finished book must be between ${L.pages.split('-')[0]} and ${L.pages.split('-')[1]} pages, which is ${L.tmin.toLocaleString('en-US')} to ${L.tmax.toLocaleString('en-US')} words. Each chapter must be ${L.cmin.toLocaleString('en-US')} to ${L.cmax.toLocaleString('en-US')} words, and never longer than ${L.cmax.toLocaleString('en-US')} words. AI writers usually run long, so write tight: when in doubt, cut. If the book must run over, it may exceed the page range by at most ${L.over} page${L.over>1?'s':''}, never more. Before sending any reply, silently count the words in each chapter and shorten anything that is over its limit. Write exactly ${L.ch} chapters: no bonus chapters, no appendix, no extra sections.`:`LENGTH: the book should be at least ${L.pages.replace(' or more','')} pages (a page is one Google Docs or Word page, 12 pt, single-spaced, about 450 words), which is at least ${L.tmin.toLocaleString('en-US')} words, with each chapter at least ${L.cmin.toLocaleString('en-US')} words. Write at least ${L.ch} chapters, and add no appendix or filler sections.`);
+p.push(`CHAPTER BLUEPRINT (this controls the length, so follow it exactly): every chapter has these parts and nothing more. (1) An opening story of exactly ${L.story} sentences. (2) ${deep?L.subs+1:L.subs} bolded sub-ideas, each with exactly ${L.paras} paragraphs of ${L.sps} sentences. (3) One analogy of 2 sentences. (4) One closing paragraph of ${L.sps} sentences. (5) The Action Step line. Do not add extra paragraphs, extra sentences, lists, recaps or summaries beyond this blueprint.`);
+ p.push(`Build the whole book around ONE repeatable, ownable named framework that you create from the keywords${n>1?' (a new framework that builds on the earlier book\'s, with its own memorable name)':''}. Give it a memorable name${lang!=='English'?` in natural ${lang}`:''}, introduce it in the first chapter, and reference it by name in every chapter. Do not switch frameworks partway through.`);
+ p.push(`Structure: ${L.tmax?'':'at least '}${L.ch} chapters, in a logical progression from the reader's problem, to a quick first win, to building the system, to avoiding mistakes, to a clear plan.`);
+ const ex=lang==='Japanese'?'第1章: <chapter title>':`${lab.ch} 1: <chapter title>`;
+ p.push(`FORMAT RULES (important, my software reads these):
+- Begin your reply with exactly two lines: "TITLE: <book title>" and "SUBTITLE: <subtitle>". Keep the words TITLE and SUBTITLE in English as markers; write the title and subtitle text itself in ${lang}.
+- Do not write a table of contents.
+- Start every chapter on its own line in exactly this format: ${ex}
+- End every chapter with one line in exactly this format: ${lab.act}: <one specific, doable action the reader can take this week>
+- Use plain text. You may use **bold** for sub-headings and key phrases. Do not use # symbols, tables or emojis.`);
+ p.push(`For every chapter:
+- Open with a short, specific story or scenario about an illustrative character with a first name, never a dry definition. Do not present illustrative characters as real people.
+- Explore each bolded sub-idea in real prose paragraphs, not bullet lists, following the chapter blueprint exactly.
+- Include at least one short, memorable analogy that makes the idea concrete.
+- Keep the tone confident and direct. No hedging, no filler, no generic advice.
+- Never use the em dash character; use commas or plain hyphens instead.
+- Do not invent statistics, studies, quotes or named experts. If you are unsure of a fact, leave it out.`);
+ if(deep)p.push(`DEEP CONTENT MODE: make every chapter richer and more specific, with sharper real-world examples, one mini case study per chapter and concrete practical detail the reader can apply immediately, but follow the chapter blueprint and stay under every length limit above. Deep mode only adds the one extra sub-idea the blueprint already allows.`);
+ p.push(L.chunk?`LONG-DOCUMENT RULE: do not try to write the whole book in one response. Write about 4 to 5 pages at a time (roughly one to two chapters), then stop, and keep every chapter inside its word limit however many times we continue. At every stop, give a one-line recap of exactly where you left off and what comes next, and ask: "Do you want me to continue?" Wait for my reply. Do not rush or summarize inside a chapter. After the final chapter's Action Step, stop completely: do not ask to continue, do not add extra chapters, and do not offer bonus material. Keep the same framework, tone and structure, never repeat earlier content, and do not invent facts.`:`Write the complete book in a single response.`);
+ p.push(`Begin now.`);
+ return p.join('\n\n');
+}
+function coverPrompt(title,sub){
+ const kw=$('kw').value.trim()||'(my book topic)',tone=$('tone').value,lang=$('lang').value;
+ let tb;
+ if(title){tb=lang!=='English'?`Translate the following title and subtitle into natural, idiomatic ${lang} if they are not already in ${lang}, and put ONLY the ${lang} version on the cover. Do not render any English text on the cover.\n\nTitle: "${title}"${sub?`\nSubtitle: "${sub}"`:''}`:`Book title: "${title}"${sub?`\nSubtitle: "${sub}"`:''}`;}
+ else tb=`I do not have a title yet. First create a short, strong, marketable title and subtitle in ${lang} from the topic below, then design the cover using them. Put only ${lang} text on the cover.`;
+ return `Design a professional, high-converting Amazon Kindle ebook cover for a non-fiction book.
+
+${tb}
+Topic keywords: ${kw}
+Tone: ${tone}
+
+Follow these proven Kindle cover principles:
+- Minimalist composition with one strong focal point, never busy or cluttered
+- Bold, oversized typography for the title, legible even at thumbnail size
+- No more than 2 or 3 colors, with strong contrast between the title text and the background
+- One evocative visual element or illustration that signals the book's theme and emotional tone, not a generic stock photo
+- Clear, uncluttered space behind the title so it never competes with the background art
+- Portrait orientation, ebook cover size (1600 x 2560 pixels, 1:1.6 ratio)
+- Do not include any author name, byline or publisher logo; leave that space empty
+
+Generate the cover now.`;
+}
+
+/* ---------- parser ---------- */
+const RE_CH=/^(?:chapter|cap[ií]tulo|chapitre|kapitel|capitolo|अध्याय|الفصل|module|m[oó]dulo)\s+([0-9٠-٩०-९]+|[ivxlc]+)(?=[\s:：.\-–—)]|$)\s*[:：.\-–—)]?\s*(.*)$/i;
+const RE_JP=/^第\s*([0-9０-９]+)\s*章\s*[:：.\-–—]?\s*(.*)$/;
+const RE_ACT=/^(?:[-*•]\s*)?(?:action steps?|paso de acci[oó]n|[eé]tape d['’]action|aktionsschritt|passo de a[cç][aã]o|passo operativo|कार्य चरण|アクションステップ|خطوة العمل)\s*[:：\-–—]\s*(.*)$/i;
+const RE_T=/^(?:title|titre|t[ií]tulo|titel|titolo|शीर्षक|タイトル|العنوان)\s*[:：]\s*(.+)$/i;
+const RE_S=/^(?:subtitle|sous-titre|subt[ií]tulo|untertitel|sottotitolo|उपशीर्षक|サブタイトル|العنوان الفرعي)\s*[:：]\s*(.+)$/i;
+const BUL=/^(?:[-•]|\*(?!\*)|\d{1,2}[.)])\s+/;
+function parseBook(text){
+ const lines=text.replace(/\r/g,'').split('\n');
+ let title='',sub='',chapters=[],cur=null,front=[],buf=[],actWait=false,titWait=false;
+ const tgt=()=>cur?cur.paras:front;
+ const TERM=/[.!?。！？؟।…"”’)]$/;
+ const isPlainHead=(li,r,plain)=>{
+  if(!cur||plain.length>80||TERM.test(plain)||/[,;]$/.test(plain))return false;
+  const cj=/[぀-ヿ一-鿿]/.test(plain);
+  const words=(plain.match(/\S+/g)||[]).length;
+  if(cj?plain.length>36:words>12)return false;
+  if(/:$/.test(plain)&&words>8)return false;
+  if(/^[a-zà-ÿ]/.test(plain))return false;
+  let pi=li-1;while(pi>=0&&!lines[pi].trim())pi--;
+  const prevBlank=pi<li-1||pi<0;const prev=pi>=0?lines[pi].replace(/\*\*|__/g,'').trim():'';
+  if(!prevBlank&&!TERM.test(prev)&&!(RE_CH.test(prev)||RE_JP.test(prev)))return false;
+  let ni=li+1;while(ni<lines.length&&!lines[ni].trim())ni++;
+  if(ni>=lines.length)return false;
+  const nx=lines[ni].replace(/\*\*|__/g,'').trim();
+  if(BUL.test(nx)||RE_ACT.test(nx)||RE_CH.test(nx)||RE_JP.test(nx))return false;
+  return nx.length>plain.length+15;
+ };
+
+ const ABBR=/(?:\b(?:Dr|Mr|Mrs|Ms|Prof|St|vs|etc|No)|\be\.g|\bi\.e)\.$/;
+ const split=t=>{if(t.length<380)return[t];const raw=t.split(/(?<=[.!?\u061F\u0964])["\u201D\u2019)]?\s+(?![a-z\u00e0-\u00ff])|(?<=[\u3002\uFF01\uFF1F])/);const sn=[];for(const x of raw){if(!x)continue;if(sn.length&&ABBR.test(sn[sn.length-1].trim()))sn[sn.length-1]+=' '+x;else sn.push(x)}const out=[];let c='';for(const x of sn){c+=(c&&!/[\u3002\uFF01\uFF1F]$/.test(c)?' ':'')+x;if(c.length>=240){out.push(c);c=''}}if(c){if(out.length&&c.length<90)out[out.length-1]+=' '+c;else out.push(c)}return out};
+ const flush=()=>{if(buf.length){for(const x of split(buf.join(' ')))tgt().push({t:'p',s:x});buf=[]}};
+ for(let li=0;li<lines.length;li++){const raw0=lines[li];
+  let r=raw0.replace(/\u00a0/g,' ').trim();
+  if(!r){flush();continue}
+  if(/^[-_*=]{3,}$/.test(r)){flush();continue}
+  r=r.replace(/^#{1,6}\s*/,'');
+  const quote=/^>/.test(r);if(quote)r=r.replace(/^>\s?/,'');
+  const plain=r.replace(/\*\*|__/g,'').trim();
+  const bold=/^(\*\*|__).+\1[:：]?$/.test(r);
+  if(titWait){titWait=false;if(cur&&!cur.title){cur.title=plain;continue}}
+  if(actWait){actWait=false;if(cur){cur.action=plain;cur.paras.push({t:'act',s:plain});continue}}
+  let m;
+  if(!cur&&!title&&(m=plain.match(RE_T))){title=m[1].trim();continue}
+  if(!cur&&!sub&&(m=plain.match(RE_S))){sub=m[1].trim();continue}
+  m=plain.match(RE_CH)||plain.match(RE_JP);
+  if(m&&plain.length<=120&&!/[.。]$/.test(plain)){flush();cur={num:chapters.length+1,title:(m[2]||'').trim(),paras:[],action:''};chapters.push(cur);if(!cur.title)titWait=true;continue}
+  if(cur&&(m=plain.match(RE_ACT))){flush();if(m[1].trim()){cur.action=m[1].trim();cur.paras.push({t:'act',s:cur.action})}else actWait=true;continue}
+  if(bold&&plain.length<140){flush();tgt().push({t:'h',s:plain});continue}
+  if(!quote&&!BUL.test(r)&&isPlainHead(li,r,plain)){flush();tgt().push({t:'h',s:plain.replace(/:$/,'')});continue}
+  if(quote){flush();tgt().push({t:'q',s:plain});continue}
+  if(BUL.test(r)){flush();tgt().push({t:'li',s:r.replace(BUL,'')});continue}
+  if(buf.length){const pv=buf[buf.length-1];if(/[.!?\u3002\uFF01\uFF1F\u061F\u0964:"\u201D\u2019)\u2026]$/.test(pv)||!/^[a-z\u00e0-\u00ff]/.test(r))flush()}
+  buf.push(r);
+ }
+ flush();
+ if(!title){const i=front.findIndex(p=>p.t==='p'&&p.s.length<120);if(i>-1){title=front[i].s.replace(/\*\*|__/g,'');front.splice(i,1)}}
+ if(!title)title='Untitled Book';
+ chapters.forEach(c=>{if(!c.title)c.title='Chapter '+c.num});
+ return{title,sub,front,chapters};
+}
+
+/* ---------- renderers ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function inl(s){s=esc(s);s=s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<b>$1</b>');s=s.replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>');s=s.replace(/(^|[\s(])_([^_\s][^_]*?)_(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>');return s.replace(/\*\*/g,'')}
+function paras(list,lang){
+ let h='',ul=false;
+ for(const p of list){
+  if(p.t!=='li'&&ul){h+='</ul>';ul=false}
+  if(p.t==='li'){if(!ul){h+='<ul>';ul=true}h+=`<li>${inl(p.s)}</li>`}
+  else if(p.t==='h')h+=`<h3>${esc(p.s)}</h3>`;
+  else if(p.t==='q')h+=`<blockquote>${inl(p.s)}</blockquote>`;
+  else if(p.t==='act')h+=`<div class="callout"><b>${esc(LANGLAB[lang].act)}:</b> ${inl(p.s)}</div>`;
+  else h+=`<p>${inl(p.s)}</p>`;
+ }
+ return h+(ul?'</ul>':'');
+}
+function renderBook(b,lang){
+ const lab=LANGLAB[lang];
+ let h=`<div class="cover"><h1>${esc(b.title)}</h1>${b.sub?`<div class="tag">${esc(b.sub)}</div>`:''}</div>`;
+ if(b.chapters.length)h+=`<div class="toc"><h2>${esc(lab.toc)}</h2><ol>${b.chapters.map((c,i)=>`<li><a href="#ch${i+1}">${esc(c.title)}</a></li>`).join('')}</ol></div>`;
+ if(b.front.length)h+=`<div class="chapter">${paras(b.front,lang)}</div>`;
+ b.chapters.forEach((c,i)=>{h+=`<div class="chapter"><a name="ch${i+1}"></a><div class="num">${esc(chLabel(c.num,lang))}</div><h2>${esc(c.title)}</h2>${paras(c.paras,lang)}</div>`});
+ return h;
+}
+const DOCSTYLE=`<style>body{font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.5;color:#000}h1{mso-style-name:"Title";font-size:22pt;text-align:center;margin-bottom:14pt}h2{mso-style-name:"Heading 1";font-size:24pt;margin-top:0;margin-bottom:12pt}h3{mso-style-name:"Heading 2";font-size:13pt;margin-top:18pt;margin-bottom:8pt}p{margin:0 0 13pt 0;line-height:1.6}li{margin-bottom:6pt}.num,.kick{font-size:10pt;letter-spacing:1px;text-transform:uppercase;color:#555}.kick{text-align:center}.tag{font-style:italic;text-align:center;color:#333}blockquote{font-style:italic;margin:12pt 24pt}.callout{border-left:3pt solid #999;padding-left:10pt;margin:12pt 0}.toc ol{margin-left:18pt}a{color:#000;text-decoration:none}</style>`;
+function wrapDoc(title,body,lang){return `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${esc(title)}</title>${DOCSTYLE}</head><body dir="${lang==='Arabic'?'rtl':'ltr'}">${body}</body></html>`}
+const PB=`<br clear=all style="mso-special-character:line-break;page-break-before:always">`;
+function kindleHtml(b,lang){let h=renderBook(b,lang).replace(/<div class="kick">.*?<\/div>/,'');h=h.replace(/<div class="toc">/,PB+'<div class="toc">').replace(/<div class="chapter">/g,PB+'<div class="chapter">');return wrapDoc(b.title,h,lang)}
+function workbookHtml(b,lang){
+ let items='';
+ b.chapters.forEach(c=>{items+=`<p style="margin-bottom:6pt"><b>${c.num}. ${esc(c.title)}</b><br>&#9744;&nbsp; ${c.action?inl(c.action):'(Write your own action step for this chapter)'}</p><p style="margin-bottom:16pt;color:#555">Notes: ______________________________________</p>`});
+ return wrapDoc(b.title+' - Workbook',`<h1>${esc(b.title)}</h1><h2 style="text-align:center;color:#555;font-size:14pt">Your Action Workbook</h2>${items}`,lang);
+}
+function dl(name,html){const b=new Blob(['\ufeff',html],{type:'application/msword'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(u),500)}
+const slug=s=>s.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'book';
+async function copyRobust(text,btn){
+ const o=btn.textContent;let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+ if(!ok){try{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-9999px';document.body.appendChild(t);t.focus();t.select();ok=document.execCommand('copy');document.body.removeChild(t)}catch(e){}}
+ btn.textContent=ok?'Copied!':'Copy failed: select the text and copy manually';
+ setTimeout(()=>btn.textContent=o,ok?1500:3200);
+}
+
+/* ---------- UI ---------- */
+function stage(w){$('ph').style.display=w==='ph'?'flex':'none';$('load').style.display=w==='load'?'flex':'none';$('res').style.display=w==='res'?'block':'none'}
+function view(n){$('v1').classList.toggle('hidden',n!==1);$('v2').classList.toggle('hidden',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);window.scrollTo({top:0,behavior:'smooth'})}
+$('t1').onclick=()=>view(1);$('t2').onclick=()=>view(2);$('goFinal').onclick=()=>view(2);
+const STEPS=['Reading your keyword string','Locking in your reader and tone','Shaping the framework and chapter architecture','Applying depth and length rules','Setting language and format markers','Assembling your master prompt'];
+let busy=false;
+function pull(){
+ if(busy)return;
+ const kw=$('kw');
+ if(!kw.value.trim()){kw.classList.add('err');kw.focus();setTimeout(()=>kw.classList.remove('err'),900);return}
+ busy=true;$('lever').classList.add('pulled');
+ const ul=$('steps');ul.innerHTML=STEPS.map(s=>`<li>${s}</li>`).join('');
+ setTimeout(()=>{
+  stage('load');const li=ul.children;let i=0;li[0].classList.add('act');
+  const iv=setInterval(()=>{
+   li[i].classList.remove('act');li[i].classList.add('done');i++;
+   if(i<li.length)li[i].classList.add('act');
+   else{clearInterval(iv);setTimeout(()=>{$('out').value=buildPrompt();stage('res');$('lever').classList.remove('pulled');busy=false},350)}
+  },520);
+ },500);
+}
+$('lever').onclick=pull;
+$('kw').addEventListener('keydown',e=>{if(e.key==='Enter')pull()});
+$('copyP').onclick=()=>copyRobust($('out').value,$('copyP'));
+
+/* final text + series */
+let curBook=null;const series={1:null,2:null,3:null};
+$('fmt').onclick=()=>{
+ const t=$('final').value.trim(),lang=$('lang').value;
+ if(!t){$('final').classList.add('err');setTimeout(()=>$('final').classList.remove('err'),900);return}
+ curBook=parseBook(t);
+ const slot=+$('slot').value;
+ series[slot]={title:curBook.title,chapters:curBook.chapters.map(c=>c.title)};
+ const acts=curBook.chapters.filter(c=>c.action).length,nc=curBook.chapters.length;
+ let msg='';
+ if(!nc)msg=`<span class="bad">No chapter headings found. Keep headings like "${chLabel(1,lang)}: ..." and paste again. You can still download, but the book will not be split into chapters.</span>`;
+ else msg=`<span class="ok">Detected "${esc(curBook.title)}" with ${nc} chapter${nc>1?'s':''} and ${acts} action step${acts===1?'':'s'}.</span>`+(acts<nc?` <span class="bad">${nc-acts} chapter${nc-acts>1?'s have':' has'} no action step line, so the workbook will show a blank action for ${nc-acts>1?'them':'it'}.</span>`:'');
+ $('stat').innerHTML=msg;
+ $('prev').innerHTML=renderBook(curBook,lang);$('prev').dir=lang==='Arabic'?'rtl':'ltr';
+ $('exp').classList.remove('hidden');$('nextWrap').classList.add('hidden');
+ $('nextB').style.display=slot>=3?'none':'';
+ if(slot>=3)$('stat').innerHTML+=' <span class="ok">Series complete: three books.</span>';
+ $('ct').value=curBook.title;$('cs').value=curBook.sub;
+};
+$('clr').onclick=()=>{$('final').value='';$('stat').innerHTML='';$('exp').classList.add('hidden');curBook=null};
+$('dlK').onclick=()=>curBook&&dl(slug(curBook.title)+'.doc',kindleHtml(curBook,$('lang').value));
+$('dlW').onclick=()=>curBook&&dl(slug(curBook.title)+'-workbook.doc',workbookHtml(curBook,$('lang').value));
+$('nextB').onclick=()=>{
+ const slot=+$('slot').value;if(slot>=3||!$('kw').value.trim()){if(!$('kw').value.trim()){$('stat').innerHTML+=' <span class="bad">Enter your focus keywords on the Build Prompt screen first.</span>'}return}
+ const prior=[];for(let i=1;i<=slot;i++)if(series[i])prior.push({n:i,title:series[i].title,chapters:series[i].chapters});
+ $('nextOut').value=buildPrompt({n:slot+1,prior});
+ $('nextLbl').textContent=`Book ${slot+1} prompt`;$('nextWrap').classList.remove('hidden');
+ $('nextWrap').scrollIntoView({behavior:'smooth',block:'center'});
+};
+$('copyN').onclick=()=>copyRobust($('nextOut').value,$('copyN'));
+
+/* cover modal */
+function refreshCover(){$('cout').value=coverPrompt($('ct').value.trim(),$('cs').value.trim())}
+$('coverBtn').onclick=()=>{$('modal').classList.add('on');refreshCover()};
+$('closeC').onclick=()=>$('modal').classList.remove('on');
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('on')});
+['ct','cs'].forEach(i=>$(i).addEventListener('input',refreshCover));
+['lang','tone'].forEach(i=>$(i).addEventListener('change',()=>{if($('modal').classList.contains('on'))refreshCover()}));
+$('copyC').onclick=()=>copyRobust($('cout').value,$('copyC'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
+
+/* ===== bonus features ===== */
+(function(){
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
+const toastEl=document.createElement('div');toastEl.className='toast';document.body.appendChild(toastEl);
+let tt;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2600)};
+
+/* --- sound + glow burst --- */
+let snd=LS.g('kbe_snd')!=='off',ac=null;
+const sndB=$('snd');const paintSnd=()=>{sndB.textContent='Sound: '+(snd?'On':'Off')};paintSnd();
+sndB.onclick=()=>{snd=!snd;LS.s('kbe_snd',snd?'on':'off');paintSnd()};
+function tone(f1,f2,t0,dur,type,vol){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f1,ac.currentTime+t0);o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+t0+dur);g.gain.setValueAtTime(0.0001,ac.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,ac.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t0+dur);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t0);o.stop(ac.currentTime+t0+dur+.05)}
+function sfx(kind){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ if(kind==='pull'){tone(170,55,0,.16,'triangle',.18);tone(380,1150,.12,.42,'sine',.07)}
+ else{tone(880,880,0,.35,'sine',.07);tone(1318,1318,.12,.5,'sine',.06);tone(1760,1760,.24,.6,'sine',.04)}}catch(e){}}
+function burst(el){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();const b=document.createElement('div');b.className='burst';b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),1000)}catch(e){}}
+const _pull=pull;pull=function(){const was=busy;_pull();if(!was&&busy){sfx('pull');burst($('lever').querySelector('.knob')||$('lever'))}};
+$('lever').onclick=pull;
+new MutationObserver(()=>{if($('res').style.display==='block'){sfx('done');burst($('res'))}}).observe($('res'),{attributes:true,attributeFilter:['style']});
+
+/* --- revision chips --- */
+function revPrompt(k){
+ const lang=$('lang').value,lab=LANGLAB[lang],L=LENGTHS[+$('len').value];
+ const keep=`Keep the exact same format as before: the "TITLE:" and "SUBTITLE:" lines first, every chapter starting on its own line as "${lang==='Japanese'?'第1章':lab.ch+' 1'}: <chapter title>", and every chapter ending with a line that starts "${lab.act}:". Keep the same framework, the same number of chapters and the same order. Use plain text with **bold** sub-headings, no # symbols, no em dash, and do not invent statistics, studies or quotes.`+(lang!=='English'?` Keep writing in ${lang}.`:'');
+ const m={
+  shorter:`Revise the book above so it is about 20 percent shorter. Tighten every chapter by cutting repetition, filler and the weakest examples, but keep the strongest story, the framework and every Action Step. ${L.tmin?'Stay at or above the minimum chapter length I originally set.':''} ${keep}`,
+  examples:`Revise the book above by adding more concrete, specific examples. In every chapter add one new realistic example or mini scenario with an illustrative first-name character (not a real person), placed where it makes the idea clearest. Keep each chapter inside its original word limit by trimming filler elsewhere. ${keep}`,
+  simple:`Revise the book above in simpler language. Use short sentences, everyday words and a reading level a 12-year-old could follow, replace jargon with plain explanations, and keep every idea, example and Action Step. ${keep}`,
+  hooks:`Revise only the opening of every chapter in the book above. Rewrite each chapter's first paragraph so it grabs attention in the first sentence with a specific moment, a surprising truth or a sharp question, then flows naturally into the rest of the chapter, which stays unchanged. ${keep}`
+ };
+ return m[k].replace(/\s{2,}/g,' ');
+}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>copyRobust(revPrompt(c.dataset.r),c));
+
+/* --- book health check --- */
+const wc=(str,cj)=>cj?Math.round(str.replace(/\s/g,'').length/2):(str.trim().match(/\S+/g)||[]).length;
+function health(){
+ const h=$('health');if(!curBook||!$('final').value.trim()){h.classList.add('hidden');return}
+ const lang=$('lang').value,cj=lang==='Japanese',L=LENGTHS[+$('len').value];
+ const txt=ps=>ps.map(p=>p.s).join(' ');
+ const cw=curBook.chapters.map(c=>wc(txt(c.paras),cj));
+ const total=cw.reduce((a,b)=>a+b,0)+wc(txt(curBook.front),cj)+wc(curBook.title+' '+curBook.sub,cj);
+ const pages=Math.max(1,Math.round(total/450)),mins=Math.max(1,Math.round(total/230));
+ const nf=n=>n.toLocaleString('en-US');
+ let msg='',cls='good';
+ const name=L.name.replace(/\s*\(.*\)/,'');
+ if(L.tmax&&total>L.tmax){const over=Math.round((total-L.tmax)/450);if(over<=L.over){msg=`Slightly over ${name} (about ${over} page${over===1?'':'s'}), within the allowed overrun.`}else{cls='warn';msg=`About ${over} pages over the ${name} length. Use "Make shorter" in ChatGPT, or choose a longer length on the first screen.`}}
+ else if(total<L.tmin){cls='warn';msg=`Shorter than ${name} (needs about ${nf(L.tmin)} words). Ask ChatGPT to expand the chapters, or choose a shorter length on the first screen.`}
+ else msg=`Inside your chosen length: ${name}.`;
+ if(L.cmax){const longs=cw.map((w,i)=>w>L.cmax*1.2?i+1:0).filter(Boolean);if(longs.length){cls='warn';msg+=` ${longs.length>1?'Chapters':'Chapter'} ${longs.join(', ')} ${longs.length>1?'run':'runs'} long.`}}
+ h.innerHTML=`<div class="hc"><b>${nf(total)}</b><span>Words</span></div><div class="hc"><b>~${pages}</b><span>Pages</span></div><div class="hc"><b>${mins} min</b><span>Reading time</span></div><div class="hc"><b>${cw.length}</b><span>Chapters</span></div><div class="hm ${cls}">${esc(msg)}</div>`;
+ h.classList.remove('hidden');
+}
+$('fmt').addEventListener('click',health);
+$('clr').addEventListener('click',()=>$('health').classList.add('hidden'));
+
+/* --- launch kit --- */
+function kitPrompt(){
+ const lang=$('lang').value,kw=$('kw').value.trim(),b=curBook;
+ const chs=b.chapters.map((c,i)=>`${i+1}. ${c.title}`).join('\n');
+ return `You are an experienced Amazon KDP publishing consultant and direct-response copywriter. Using ONLY the book details below, create a launch kit. Write everything in ${lang}.
+
+BOOK DETAILS
+Title: ${b.title}
+${b.sub?'Subtitle: '+b.sub+'\n':''}Focus keywords: ${kw||'(not provided)'}
+Chapters:
+${chs||'(not provided)'}
+
+Deliver these sections, each under its own plain-text heading:
+
+1. AMAZON BOOK DESCRIPTION: 150 to 220 words. Start with a sharp hook about the reader's problem, then what the book helps them do, then 4 to 6 short benefit lines drawn from the chapters, then a one-line call to action. Use short paragraphs and simple line breaks, no emojis.
+
+2. SEVEN KEYWORD PHRASES: seven different phrases a buyer would actually type into Amazon, each under 50 characters, without repeating words already in the title or subtitle.
+
+3. TWO CATEGORY SUGGESTIONS: two relevant Kindle categories, with one line on why each fits. Tell me to confirm the exact category names inside the KDP dashboard.
+
+4. AUTHOR BIO TEMPLATE: a short, warm 60 to 80 word template with [bracketed placeholders] for my name, background and one personal detail. Do not invent credentials.
+
+5. THREE SUBTITLE VARIATIONS: three alternative subtitles that include the strongest keyword naturally.
+
+RULES: Do not invent reviews, awards, statistics, bestseller claims or income and results guarantees. Do not use the em dash character. Keep the tone confident and honest.`;
+}
+function ttlPrompt(){
+ const lang=$('lang').value,kw=$('kw').value.trim(),b=curBook;
+ return `You are a bestselling non-fiction title strategist for Amazon Kindle. Write everything in ${lang}.
+
+My book is about: ${kw||'(not provided)'}
+Current working title: ${b.title}${b.sub?'\nCurrent subtitle: '+b.sub:''}
+Chapter titles: ${b.chapters.map(c=>c.title).join(' | ')||'(not provided)'}
+
+Give me 10 title and subtitle pairs. Make them clear before clever: the title should be short and memorable, and the subtitle should state the specific result or reader benefit and include a strong search keyword naturally. Mix styles (promise, curiosity, how-to, framework-name). Then mark your top 3 and explain in one line each why they would convert better than the current title.
+
+RULES: No fake claims, guarantees, statistics or bestseller language. Do not use the em dash character.`;
+}
+const showKit=(lbl,t)=>{$('kitLbl').textContent=lbl;$('kitOut').value=t;$('kitWrap').classList.remove('hidden');$('kitWrap').scrollIntoView({behavior:'smooth',block:'center'})};
+$('kitB').onclick=()=>{if(!curBook)return;showKit('Launch Kit prompt',kitPrompt())};
+$('ttlB').onclick=()=>{if(!curBook)return;showKit('Title ideas prompt',ttlPrompt())};
+$('copyK').onclick=()=>copyRobust($('kitOut').value,$('copyK'));
+$('fmt').addEventListener('click',()=>$('kitWrap').classList.add('hidden'));
+
+/* --- auto-save + backup (all three series slots) --- */
+const FIELDS=['kw','pain','tone','lang','len','slot'];
+const slots={1:'',2:'',3:''};let prev=$('slot').value;
+const snap=()=>{const o={app:'verbex-keyword-book-engine',v:2,deep:$('deep').checked,slots:{1:slots[1],2:slots[2],3:slots[3]}};FIELDS.forEach(f=>o[f]=$(f).value);o.slots[$('slot').value]=$('final').value;return o};
+const save=()=>{slots[$('slot').value]=$('final').value;LS.s('kbe_v1',JSON.stringify(snap()))};
+let st;const lazy=()=>{clearTimeout(st);st=setTimeout(save,400)};
+const rebuildSeries=()=>{[1,2,3].forEach(i=>{series[i]=null;if(slots[i]&&slots[i].trim()){const bk=parseBook(slots[i]);series[i]={title:bk.title,chapters:bk.chapters.map(c=>c.title)}}})};
+const hasOpt=(f,v)=>!$(f).options||[...$(f).options].some(op=>op.value===v);
+function apply(o){
+ FIELDS.forEach(f=>{if(typeof o[f]==='string'&&hasOpt(f,o[f]))$(f).value=o[f]});
+ $('deep').checked=!!o.deep;
+ const sl=o.slots&&typeof o.slots==='object'?o.slots:{};
+ [1,2,3].forEach(i=>{slots[i]=typeof sl[i]==='string'?sl[i]:''});
+ if(!o.slots&&typeof o.final==='string')slots[$('slot').value]=o.final;
+ prev=$('slot').value;$('final').value=slots[prev]||'';
+ rebuildSeries();
+ if($('final').value.trim())$('fmt').click();else $('clr').click();
+}
+try{const o=JSON.parse(LS.g('kbe_v1')||'null');if(o&&typeof o==='object'){apply(o);if(o.kw||[1,2,3].some(i=>slots[i]&&slots[i].trim()))toast('Welcome back. Your last session was restored.')}}catch(e){}
+FIELDS.concat(['deep','final']).forEach(f=>{$(f).addEventListener('input',lazy);$(f).addEventListener('change',lazy)});
+$('slot').addEventListener('change',()=>{slots[prev]=$('final').value;prev=$('slot').value;$('final').value=slots[prev]||'';if($('final').value.trim())$('fmt').click();else $('clr').click();lazy()});
+$('clr').addEventListener('click',()=>{slots[$('slot').value]='';series[+$('slot').value]=null});
+['fmt','clr','lever'].forEach(i=>$(i).addEventListener('click',lazy));
+$('clearSaved').onclick=e=>{e.preventDefault();LS.d('kbe_v1');toast('Saved work cleared from this browser.')};
+$('bkS').onclick=()=>{try{const o=snap();o.saved=new Date().toISOString();const u=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='book-project-'+o.saved.slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(u),500);toast('Backup file downloaded. Keep it anywhere you like.')}catch(e){toast('Could not create the backup file.')}};
+$('bkO').onclick=()=>$('bkF').click();
+$('bkF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>8e6){toast('That file is too large to be a backup.');return}const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='verbex-keyword-book-engine')throw 0;apply(o);save();toast('Backup opened. Your project is restored.')}catch(x){toast('That does not look like a backup file from this app.')}};r.readAsText(f)};
+})();
+
+/* ===== how-to tutorial ===== */
+(function(){
+const ST=[
+{n:'Step 1',t:'Type your keywords',d:'Everything starts with one line: the focus keywords for your book. There is no niche list. Whatever you type becomes the topic.',
+ l:['Use the exact phrase you want the book to be about','Optional: describe your reader\'s biggest struggle in the pain point box'],
+ v:'<div class="mk l">Focus keyword string</div><div class="mk g">keto meal prep for busy moms<span class="car"></span></div><div class="mk l">Reader pain point (optional)</div><div class="mk">No time to cook healthy meals...</div>'},
+{n:'Step 2',t:'Choose tone, language and length',d:'Pick how the book should sound, the language it is written in, and how long it should be. Deep Content Mode makes each chapter richer without breaking the length limit.',
+ l:['Lead Magnet, Short Report, Kindle Quick Read, Standard Ebook or Full-Length','Nine languages are supported, and the chapter labels follow your language'],
+ v:'<div class="mrow"><div class="mk">Tone</div><div class="mk">Language</div></div><div class="mk g">Short Report (10-20 pages)</div><div class="mrow"><div class="mk">Deep Content Mode</div><div class="mk btn2">ON</div></div>'},
+{n:'Step 3',t:'Pull the lever',d:'The engine reads your choices and builds a precise master prompt for ChatGPT. Watch the build steps, then your prompt appears on the right.',
+ l:['Press Enter in the keyword box as a shortcut','Use the Copy prompt button to copy it in one click'],
+ v:'<div class="mlev"><div class="mrail"><div class="mknob"></div></div><div><div class="mk l">Pull the lever</div><div class="mk g">Build my master prompt</div></div></div>'},
+{n:'Step 4',t:'Paste it into ChatGPT',d:'Open a new ChatGPT chat and paste your prompt. For longer books, ChatGPT writes a few pages at a time and asks if it should continue. Reply "continue" until it says it is finished.',
+ l:['Copy each section as it arrives into your own document, in order','Want changes? Use the one-click follow-up chips under the prompt'],
+ v:'<div class="mbub r">Your master prompt...</div><div class="mbub">Here is Chapter 1... Do you want me to continue?</div><div class="mbub r">continue</div>'},
+{n:'Step 5',t:'Edit in your own software',d:'Review the book and run it through your own writing and grammar software. Just protect the lines the app uses to organize the book.',
+ l:['Keep the TITLE and SUBTITLE lines at the top','Keep each "Chapter 1: ..." heading and every "Action Step:" line','Short sub-heading lines on their own line are recognized, bold or not'],
+ v:'<div class="mdoc"><div class="mk k">TITLE: Your book title</div><div class="mk k">Chapter 1: Chapter title</div><b class="x"></b><b></b><b class="w"></b><div class="mk k">Action Step: One thing to do this week</div></div>'},
+{n:'Step 6',t:'Paste your final book and format it',d:'Go to the second tab. Choose which book in the series this is, paste your whole finished book with Ctrl + A, Ctrl + C then Ctrl + V, and click Format my book.',
+ l:['The whole book can go in with a single paste','The health strip shows words, pages, reading time and length check','Your preview appears with a scrollbar on the right'],
+ v:'<div class="mk l">Your final text</div><div class="mk g">TITLE: ...<br>Chapter 1: ...<br>...</div><div class="mk btn2">Format my book</div><div class="mrow"><div class="mk">12,400 words</div><div class="mk">~28 pages</div></div>'},
+{n:'Step 7',t:'Download, then add the extras',d:'Download your Kindle-ready document and the Companion Workbook. Then use the Launch Kit and Cover Prompt for the rest of your publishing materials.',
+ l:['Download for Kindle gives a formatted document with a table of contents','Launch Kit builds a ChatGPT prompt for your book description, keywords and categories','Cover Prompt is in the top menu on every screen'],
+ v:'<div class="mk btn2">Download for Kindle</div><div class="mk">Download Companion Workbook</div><div class="mrow"><div class="mk k">Launch Kit prompt</div><div class="mk k">Cover prompt</div></div>'},
+{n:'Step 8',t:'Build a series and keep your work safe',d:'Make Book 2 and Book 3 from the same keywords. The engine remembers the earlier books so each one goes further and never repeats. Your work is saved in your browser, and a backup file keeps it anywhere you like.',
+ l:['Use Build next book prompt after formatting a book','Save backup file downloads your whole project in one small file','Open backup restores it, even on another computer'],
+ v:'<div class="mrow"><div class="mk g">Book 1</div><div class="mk g">Book 2</div><div class="mk">Book 3</div></div><div class="arrow">&#8595;</div><div class="mrow"><div class="mk btn2">Save backup file</div><div class="mk">Open backup</div></div>'}
+];
+let i=0;const $=id=>document.getElementById(id);
+function draw(){const s=ST[i];
+ $('tbar').innerHTML=ST.map((_,k)=>`<i class="${k<=i?'on':''}" data-k="${k}"></i>`).join('');
+ $('tbody').innerHTML=`<div class="tstep"><div><div class="tnum">${s.n} of ${ST.length}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="tv">${s.v}</div></div>`;
+ $('tCnt').textContent=(i+1)+' / '+ST.length;$('tPrev').disabled=i===0;$('tNext').textContent=i===ST.length-1?'Finish':'Next';
+ $('tbar').querySelectorAll('i').forEach(e=>e.onclick=()=>{i=+e.dataset.k;draw()});}
+const open=()=>{i=0;draw();$('tut').classList.add('on');$('tutB').classList.remove('pulse');try{localStorage.setItem('kbe_tut','1')}catch(e){}};
+const close=()=>$('tut').classList.remove('on');
+$('tutB').onclick=open;$('tClose').onclick=close;
+$('tPrev').onclick=()=>{if(i>0){i--;draw()}};
+$('tNext').onclick=()=>{if(i<ST.length-1){i++;draw()}else close()};
+$('tut').addEventListener('click',e=>{if(e.target===$('tut'))close()});
+document.addEventListener('keydown',e=>{if(!$('tut').classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')$('tNext').click();else if(e.key==='ArrowLeft')$('tPrev').click()});
+try{if(!localStorage.getItem('kbe_tut'))$('tutB').classList.add('pulse')}catch(e){}
+})();
+</script>
+</body>
+</html>
