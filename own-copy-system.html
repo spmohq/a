@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Digital Product Sales Copy System</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.inputs-card{margin-bottom:28px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.inputs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.inputs-title{margin:0;color:var(--gold-light);font-family:Manrope,sans-serif;font-size:1rem;font-weight:700}
+.inputs-hint{color:var(--subtle);font-size:.78rem}
+.input-stack{display:grid;gap:10px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field-label{color:var(--text);font-size:.9rem;font-weight:700;letter-spacing:.02em}
+.multi-input{width:100%;min-height:150px;padding:14px 16px;border:1px solid rgba(191,208,233,.22);border-radius:12px;color:var(--text);background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.7;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.multi-input::placeholder{color:var(--subtle)}
+.multi-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.18)}
+.reset-btn{min-height:38px;padding:0 15px;border:1px solid rgba(191,208,233,.24);border-radius:10px;color:var(--gold-light);background:rgba(217,189,131,.08);font-family:"DM Sans",sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;white-space:nowrap}
+.reset-btn:hover{background:rgba(217,189,131,.18);border-color:rgba(217,189,131,.5);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.875rem;line-height:1.78;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-card{padding:18px 16px;border-radius:16px}.inputs-head{flex-direction:column;align-items:flex-start}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.82rem;line-height:1.75;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Digital Product Sales Copy System</h1>
+<p class="subtitle">(for my product)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="inputs-card" aria-label="Dynamic input field">
+<div class="inputs-head">
+<h2 class="inputs-title">Product Source Content</h2>
+<span class="inputs-hint">Paste finished content to populate both prompts live.</span>
+</div>
+<div class="input-stack">
+<div class="field-top">
+<label class="field-label" for="input-finished-content">FINISHED CONTENT</label>
+<button class="reset-btn" type="button" data-reset="input-finished-content">Reset</button>
+</div>
+<textarea class="multi-input" id="input-finished-content" placeholder="Paste [finished content] here..."></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt#1</h2><span class="card-kicker">Sales Page Product Description</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt#1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt#2</h2><span class="card-kicker">Long-Form Sales Letter</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt#2</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates={
+prompt1:`Based on the finished content below as a digital product, write the best-and-final product description for the sales page.
+
+Use the exact official product title, exact Problem / Tagline, exact three payoffs, established author or brand name when provided, and the actual finished product content. Do not introduce a new angle that changes the product promise.
+
+PRODUCT CAMPAIGN STANDARD:
+- Treat the exact branded product title, exact Problem / Tagline, Payoff 1, Payoff 2, and Payoff 3 established in Step 2 as the permanent campaign source of truth
+- Keep every launch asset centered on the same original problem and the same three promised outcomes
+- Preserve the distinction between the branded title, the problem-based tagline, and the three-payoff subtitle
+- Lead with recognizable problem awareness or a clearly desirable payoff, depending on what best fits the asset
+- Make the buyer immediately understand why the problem matters and what becomes better after using the product
+- Pull hooks, mechanisms, examples, distinctions, implementation details, and benefits only from material genuinely developed in the finished product
+- Sell the transformation and usefulness of the product rather than merely describing sections or chapters
+- Keep the offer focused, practical, easy to understand, and consistent with the one-problem, three-payoff product created earlier
+- Do not broaden the product into a larger promise, add a fourth payoff, guarantee results, fabricate proof, or introduce a different core topic
+- Use curiosity only when it is honestly supported by the finished product. Never force a secret, insider, hidden-information, or information-gap angle unless the actual product genuinely contains one.
+
+Include:
+- One compelling benefit-driven headline
+- Exactly 4 persuasive paragraphs
+
+PARAGRAPH PURPOSE:
+1. Make the intended buyer immediately recognize the exact problem or desired result and why it matters.
+2. Explain the useful shift, mechanism, distinction, or reason the problem persists using what the finished product actually teaches.
+3. Make the three promised payoffs feel concrete, connected, and desirable without turning the paragraph into a mechanical list.
+4. Position the product as the focused, practical way to understand and apply the complete solution, then end with a natural reason to get it.
+
+Important rules:
+- Write from the finished product, not from generic assumptions about the niche
+- Emphasize concrete outcomes, useful distinctions, practical application, and relief from the exact problem
+- Keep the writing clear, natural, specific, benefit-rich, and easy to follow
+- Use contractions where they fit naturally
+- Make the product feel useful, focused, desirable, and worth keeping
+- Do not invent proof, testimonials, statistics, prices, guarantees, scarcity, bonuses, or unsupported claims
+- Do not mention prompts, ChatGPT, the SaaS, or the creation process
+- Return only the finished headline and 4 paragraphs with no setup commentary or closing notes
+
+FINISHED CONTENT
+[finished content]`,
+prompt2:`Review the finished content below as a digital product. 
+
+Write the complete best-and-final long-form sales letter for the finished product now.
+
+Use the exact product intelligence already established in this conversation:
+- Exact official product title
+- Exact Problem / Tagline
+- Exact Payoff 1, Payoff 2, and Payoff 3
+- Intended reader and recognizable situation
+- The real mechanisms, distinctions, examples, implementation details, mistakes, and practical takeaways taught in the finished product
+- The product description written earlier in this same chat
+- The exact author or brand identity when one was established in Step 2
+
+Do not rename the product, invent a brand, add a fourth payoff, or introduce a different promise.
+
+PRODUCT CAMPAIGN STANDARD:
+- Treat the exact branded product title, exact Problem / Tagline, Payoff 1, Payoff 2, and Payoff 3 established in Step 2 as the permanent campaign source of truth
+- Keep every launch asset centered on the same original problem and the same three promised outcomes
+- Preserve the distinction between the branded title, the problem-based tagline, and the three-payoff subtitle
+- Lead with recognizable problem awareness or a clearly desirable payoff, depending on what best fits the asset
+- Make the buyer immediately understand why the problem matters and what becomes better after using the product
+- Pull hooks, mechanisms, examples, distinctions, implementation details, and benefits only from material genuinely developed in the finished product
+- Sell the transformation and usefulness of the product rather than merely describing sections or chapters
+- Keep the offer focused, practical, easy to understand, and consistent with the one-problem, three-payoff product created earlier
+- Do not broaden the product into a larger promise, add a fourth payoff, guarantee results, fabricate proof, or introduce a different core topic
+- Use curiosity only when it is honestly supported by the finished product. Never force a secret, insider, hidden-information, or information-gap angle unless the actual product genuinely contains one.
+
+SALES-LETTER GOAL:
+Make the right reader recognize the exact problem, understand why their current approach may not be producing the result they want, see the practical value of the three promised payoffs, and want the finished product as the focused solution.
+
+Write the sales letter in this natural progression:
+1. A strong, specific headline built around the exact problem, desired result, or strongest payoff
+2. A supporting subheadline that clarifies who it is for and what it helps them accomplish
+3. An opening that enters the reader's current situation without generic warm-up language
+4. A problem-recognition section that makes the frustration, cost, missed result, or obstacle feel specific and familiar
+5. A useful shift section explaining the mechanism, misconception, bottleneck, mistake, or distinction that helps the reader understand why the problem persists
+6. A natural introduction of the exact official product as the focused solution
+7. A clear explanation of the three-payoff path and how the parts work together
+8. A benefit-rich section showing what the buyer will understand, change, use, simplify, avoid, improve, or gain
+9. Strong curiosity bullets pulled from real insights, examples, distinctions, decision rules, scripts, checklists, or implementation details inside the finished product
+10. A practical-use section showing how the product can be consumed and applied without making unsupported ease or speed claims
+11. A who-this-is-for section grounded in the intended reader established earlier
+12. A value section explaining why having the complete focused solution may save time, effort, uncertainty, frustration, or avoidable mistakes
+13. A clear call to action tied directly to the original problem and three promised payoffs
+14. A concise closing that reinforces the strongest truthful reason to act
+
+COPY STANDARDS:
+- Write like an elite direct-response copywriter who fully understands the completed product, but keep the language clear enough for an eighth-grade reader
+- Use contractions naturally throughout
+- Use specificity, contrast, curiosity, emotional recognition, and practical value without forced cleverness
+- Make the sales letter feel human, confident, conversational, and highly readable
+- Use short paragraphs, purposeful subheads, varied sentence length, and strong transitions
+- Make every section earn its place by increasing desire, clarity, trust, or perceived usefulness
+- Pull the strongest hooks and details from the actual finished product rather than inventing generic sales language
+- Keep the one-problem, three-payoff positioning intact
+- Do not broaden the product into a larger promise than the finished product fulfills
+
+TRUTH RULES:
+- Do not invent testimonials, customers, case studies, personal experiences, statistics, research findings, credentials, endorsements, bonuses, prices, discounts, scarcity, deadlines, guarantees, refund policies, or income claims
+- Do not claim the reader will definitely achieve a result
+- Do not use fake urgency, false scarcity, manipulative fear, exaggerated hype, or unsupported superlatives
+- Do not mention prompts, this workflow, ChatGPT, or how the asset was created
+- Do not explain your process or add setup commentary
+
+Final output: return only the polished, ready-to-use long-form sales letter with clean formatting, strong headings, persuasive bullets, and a clear call to action.
+
+FINISHED CONTENT
+[finished content]`
+};
+
+const finishedInput=document.getElementById("input-finished-content");
+
+function renderPrompts(){
+const raw=finishedInput.value.trim();
+const replacement=raw||"[finished content]";
+document.getElementById("prompt1").textContent=promptTemplates.prompt1.replaceAll("[finished content]",replacement);
+document.getElementById("prompt2").textContent=promptTemplates.prompt2.replaceAll("[finished content]",replacement);
+}
+
+finishedInput.addEventListener("input",renderPrompts);
+
+document.querySelectorAll("[data-reset]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){
+target.value="";
+target.focus();
+}
+renderPrompts();
+});
+});
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
