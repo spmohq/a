@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restructure</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { max-width: 900px; width: 100%; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 50px; }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sub-header {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-workflow { display: flex; flex-direction: column; gap: 30px; }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover { background: var(--accent-danger); color: white; }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      min-height: 180px;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus { border-color: var(--accent-primary); }
+
+    .prompt-card { margin-top: 0; }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 25px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 22px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 650px;
+      overflow-y: auto;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover { background: var(--accent-primary); color: #020617; }
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+      padding-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 35px 14px; }
+      h1 { font-size: 2rem; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 22px; }
+      .prompt-content { font-size: 0.85rem; padding: 18px; }
+      .dynamic-input { min-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Restructure</h1>
+      <p class="sub-header">()</p>
+    </header>
+
+    <section class="prompt-workflow" aria-label="Restructure prompt workflow">
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 1</span>
+          <button class="clear-btn" type="button" onclick="resetInput('myContent')">Reset</button>
+        </div>
+        <label for="myContent">My Content</label>
+        <textarea id="myContent" class="dynamic-input" placeholder="Type or paste your content here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 2</span>
+          <button class="clear-btn" type="button" onclick="resetInput('exampleContent')">Reset</button>
+        </div>
+        <label for="exampleContent">Example Content</label>
+        <textarea id="exampleContent" class="dynamic-input" placeholder="Type or paste the example content here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <div id="promptsContainer">
+        <div class="step-card prompt-card">
+          <div class="step-header">
+            <span class="step-label">Prompt #1</span>
+          </div>
+          <div class="prompt-content" id="prompt1"></div>
+          <button class="btn copy-btn" type="button" onclick="copyText('prompt1', this)">
+            <span>Copy Prompt #1</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    const promptTemplate = `Restructure “My Content” into a complete, polished, and publication-ready piece, using “Example Content” as the reference model.
+
+MANDATORY RULES
+
+1. Point of View: Maintain exactly the same point of view and narrative perspective used in “Example Content”.
+2. Tone and Style: Match the friendly, cordial, natural, and conversational tone and writing style of “Example Content”.
+3. Structure and Organisation: Follow the same overall structure, section sequence, content organisation, and section-heading pattern used in “Example Content”. Adapt individual headings where necessary to suit the subject matter of “My Content”.
+4. Originality: Do not copy sentences, expressions, or passages from “Example Content”. Use it exclusively as an internal reference for understanding the intended purpose, nature, tone, writing style, and structural approach.
+
+IMPORTANT: Preserve the original meaning, essential information, and intent of “My Content”. Do not omit important information or introduce unsupported facts. You may reorganise, rewrite, expand, or refine the content as necessary to make it complete and publication-ready.
+
+My Content
+
+[My Content]
+
+Example Content
+
+[Example Content]`;
+
+    function updatePrompts() {
+      const myContent = document.getElementById('myContent').value || '[My Content]';
+      const exampleContent = document.getElementById('exampleContent').value || '[Example Content]';
+
+      const updatedPrompt = promptTemplate
+        .split('[My Content]').join(myContent)
+        .split('[Example Content]').join(exampleContent);
+
+      document.getElementById('prompt1').textContent = updatedPrompt;
+    }
+
+    function resetInput(fieldId) {
+      document.getElementById(fieldId).value = '';
+      updatePrompts();
+    }
+
+    async function copyText(elementId, button) {
+      const promptText = document.getElementById(elementId).innerText;
+      const originalHTML = button.innerHTML;
+
+      try {
+        await navigator.clipboard.writeText(promptText);
+        button.innerHTML = '<span>Copied to Clipboard!</span>';
+        button.classList.add('copied');
+        window.setTimeout(() => {
+          button.innerHTML = originalHTML;
+          button.classList.remove('copied');
+        }, 2000);
+      } catch (error) {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById(elementId));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.innerHTML = '<span>Select the prompt and copy it</span>';
+        window.setTimeout(() => { button.innerHTML = originalHTML; }, 2500);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', updatePrompts);
+  </script>
+</body>
+</html>
