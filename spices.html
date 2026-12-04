@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spices - (from a content idea)</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sub-header {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    #promptsContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      min-height: 110px;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 25px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 22px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+      padding-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 22px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Spices</h1>
+      <p class="sub-header">(from a content idea)</p>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Multiline Input Card 1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">INPUT 1: ORIGINAL CONTENT</span>
+          <button class="clear-btn" onclick="resetInput('input1')">Reset</button>
+        </div>
+        <label for="input1">[Insert Original Content Here]</label>
+        <textarea id="input1" class="dynamic-input" placeholder="Insert Original Content Here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <!-- Multiline Input Card 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">INPUT 2: MICRO CONTENT OPPORTUNITY LIST</span>
+          <button class="clear-btn" onclick="resetInput('input2')">Reset</button>
+        </div>
+        <label for="input2">[Insert the Output of Prompt 01 Here]</label>
+        <textarea id="input2" class="dynamic-input" placeholder="Insert the Output of Prompt 01 Here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <!-- Multiline Input Card 3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">INPUT 3: MICRO CONTENT SOURCE MAP</span>
+          <button class="clear-btn" onclick="resetInput('input3')">Reset</button>
+        </div>
+        <label for="input3">[Insert the Output of Prompt 02 Here]</label>
+        <textarea id="input3" class="dynamic-input" placeholder="Insert the Output of Prompt 02 Here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <!-- Multiline Input Card 4 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">INPUT 4: SELECTED MICRO CONTENT TYPES</span>
+          <button class="clear-btn" onclick="resetInput('input4')">Reset</button>
+        </div>
+        <label for="input4">[Insert the Micro Content Types You Want to Create Here]</label>
+        <textarea id="input4" class="dynamic-input" placeholder="Insert the Micro Content Types You Want to Create Here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <!-- Multiline Input Card 5 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">INPUT 5: ADDITIONAL INSTRUCTIONS (OPTIONAL)</span>
+          <button class="clear-btn" onclick="resetInput('input5')">Reset</button>
+        </div>
+        <label for="input5">[Insert Any Specific Instructions Here]</label>
+        <textarea id="input5" class="dynamic-input" placeholder="Insert Any Specific Instructions Here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <!-- Prompt Result Cards -->
+      <div id="promptsContainer">
+        <!-- Prompts injected by JavaScript -->
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const templates = [
+      {
+        id: 1,
+        name: "MICRO CONTENT OPPORTUNITY FINDER",
+        text: `ROLE
+
+Act as an expert Content Strategist and Micro Content Development Specialist.
+
+Your task is to analyse the CONTENT provided below and identify all the meaningful opportunities for transforming it into different types and formats of micro content.
+
+OBJECTIVE
+
+I want to repurpose the supplied CONTENT into multiple forms of micro content for social media and other digital publishing platforms.
+
+First, analyse the entire CONTENT to understand its subject, key messages, ideas, insights, opinions, arguments, facts, examples, stories and potential content angles.
+
+Then identify all the different types of micro content that can be meaningfully created from it.
+
+EXAMPLES OF MICRO CONTENT TYPES
+
+The following are examples to help you understand the intended scope. They are not a complete or restrictive list.
+
+- Social Media Text Posts
+- Social Media Image Posts
+- Hot Take Image Posts
+- Quote Image Posts
+- Instagram Carousel Posts
+- Myth-Busting Posts
+- Fact-Based Posts
+- Educational Posts
+- Tips and Advice Posts
+- How-To Posts
+- Quick Explainer Posts
+- Question-Based Posts
+- Thought-Provoking Posts
+- Contrarian Opinion Posts
+- Problem-Solution Posts
+- Common Mistakes Posts
+- Do's and Don'ts Posts
+- Checklist Posts
+- Step-by-Step Posts
+- Did-You-Know Posts
+- Statistics-Based Posts
+- Story-Based Posts
+- Lessons Learned Posts
+- Before-and-After Posts
+- Comparison Posts
+- Frequently Asked Questions (FAQ) Posts
+- Unpopular Opinion Posts
+- Misconception-Correction Posts
+- Short Video or Reel Concepts
+- Infographic Concepts
+- Visual Metaphor Posts
+- Interactive Engagement Posts
+
+You may suggest other relevant formats that are not included in this list.
+
+TASK
+
+Step 1: Content Analysis
+
+Analyse the supplied CONTENT and identify its major themes, individual ideas, key messages, insights, arguments, facts, examples and potential discussion angles.
+
+Step 2: Micro Content Opportunity Discovery
+
+Identify all the distinct types of micro content that can be created from the supplied CONTENT.
+
+Explore the possibilities broadly. Do not restrict your discovery to the examples provided above.
+
+Consider different presentation formats, communication approaches, storytelling techniques, educational angles, opinion-based approaches and audience engagement formats.
+
+Only suggest a content type when the supplied CONTENT provides a meaningful basis for creating it.
+
+Step 3: Organise the Opportunities
+
+Group the identified micro content types into logical categories, such as:
+
+- Educational and Informational Content
+- Opinion and Perspective-Based Content
+- Engagement and Discussion Content
+- Visual and Graphic Content
+- Storytelling-Based Content
+- Problem-Solution Content
+- Short-Form Video Content
+- Interactive Content
+
+You may introduce additional categories if necessary.
+
+Step 4: Present the Results
+
+Provide the results in a structured table with the following columns:
+
+1. Category: The broader content category.
+2. Micro Content Type: The specific type or format of content.
+3. What It Will Communicate: A brief explanation of what the content will present.
+4. Content Opportunity: The specific idea, insight, argument, fact or angle from the supplied CONTENT that can be used to create it.
+
+IMPORTANT RULES
+
+1. The examples provided are illustrative only, not a predefined list or limitation.
+2. Discover as many genuinely useful and distinct micro content opportunities as the supplied CONTENT supports.
+3. Do not force every possible content format onto the supplied CONTENT.
+4. Avoid repetitive suggestions and overlapping content types.
+5. Do not write the actual social media posts, captions, headlines or scripts at this stage. Only identify the potential content types and opportunities.
+6. Do not introduce unsupported facts, statistics, opinions or claims that are absent from the supplied CONTENT.
+7. Preserve the original meaning and context of the supplied CONTENT.
+8. If a particular format requires additional information that is not available in the supplied CONTENT, identify that limitation instead of inventing information.
+9. Prioritise practical, engaging and publishable micro content opportunities over generic suggestions.
+
+FINAL OUTPUT
+
+Present a comprehensive, categorised list of all meaningful micro content opportunities discovered from the supplied CONTENT.
+
+At the end, provide:
+
+Total Micro Content Types Identified: The number of distinct content types.
+
+Most Promising Opportunities: Highlight the content types that offer the strongest potential for engaging the intended audience, based on the supplied CONTENT.
+
+---
+
+CONTENT
+
+[Insert Content Here]`
+      },
+      {
+        id: 2,
+        name: "MICRO CONTENT SOURCE MAPPER",
+        text: `ROLE
+
+Act as an expert Content Analyst and Content Repurposing Strategist.
+
+Your task is to map each selected Micro Content Type to its exact source material within the original CONTENT.
+
+OBJECTIVE
+
+I will provide you with:
+
+1. ORIGINAL CONTENT: The complete source material from which micro content will be created.
+2. MICRO CONTENT OPPORTUNITY LIST: A list of potential micro content types and opportunities previously identified from the original content.
+
+Your job is to examine both inputs and identify exactly which part or parts of the ORIGINAL CONTENT should be used to create each proposed micro content.
+
+The objective is to establish a clear and traceable connection between every Micro Content idea and its original source.
+
+TASK
+
+STEP 1: Examine the Original Content
+
+Read the entire ORIGINAL CONTENT carefully.
+
+Identify its distinct content elements, including:
+
+- Main topics and subtopics
+- Individual ideas and concepts
+- Key statements and arguments
+- Facts and information
+- Opinions and perspectives
+- Insights and observations
+- Examples and illustrations
+- Stories and experiences
+- Problems and challenges
+- Solutions and recommendations
+- Comparisons and contrasts
+- Questions and explanations
+- Important phrases and quotations
+
+STEP 2: Examine the Micro Content Opportunity List
+
+Review every Micro Content Type and its corresponding Content Opportunity from the supplied list.
+
+Understand what each proposed micro content is intended to communicate.
+
+STEP 3: Map Micro Content to Its Source
+
+For every Micro Content Type, identify:
+
+1. The exact source passage, statement, paragraph or section from the ORIGINAL CONTENT.
+2. The specific idea, message or information that should be extracted from that source.
+3. How that source material can be transformed into the proposed Micro Content Type.
+4. Whether the source material is sufficient on its own or requires additional context from another part of the ORIGINAL CONTENT.
+
+If multiple sections of the ORIGINAL CONTENT need to be combined, identify all relevant sections and explain their relationship.
+
+STEP 4: Verify Source Accuracy
+
+Before finalising the mapping:
+
+- Verify that every proposed Micro Content has a genuine source in the ORIGINAL CONTENT.
+- Do not assign a source merely because its topic appears similar.
+- Do not invent or modify the original meaning.
+- Do not attribute statements or ideas to the original content that it does not contain.
+- Distinguish between directly stated information and reasonable interpretations.
+- If an opportunity cannot be supported by the ORIGINAL CONTENT, mark it as SOURCE NOT FOUND.
+- If additional external information is necessary, mark it as ADDITIONAL INFORMATION REQUIRED.
+
+OUTPUT FORMAT
+
+Present the results in a structured table with the following columns:
+
+1. Serial Number
+2. Micro Content Type: The proposed content format.
+3. Content Idea: What the resulting micro content will communicate.
+4. Source Location: The specific heading, section, paragraph or identifiable position in the ORIGINAL CONTENT.
+5. Original Source Extract: The exact relevant sentence, passage or excerpt from the ORIGINAL CONTENT.
+6. Extraction Approach: What information, idea or message should be extracted from the source.
+7. Transformation Direction: How the extracted material should be presented in the proposed Micro Content Type.
+8. Source Status: One of the following:
+  - Directly Supported
+  - Supported by Multiple Sections
+  - Requires Additional Context
+  - Additional Information Required
+  - Source Not Found
+
+ADDITIONAL RULES
+
+1. Map every Micro Content Type from the supplied opportunity list. Do not silently skip any item.
+2. Preserve the original wording in the Original Source Extract column. Do not rewrite it and present it as an original quotation.
+3. When exact paragraph numbers or section headings are unavailable, use identifiable opening words or phrases to locate the source.
+4. When multiple source passages are relevant, list each one separately.
+5. Do not create the actual Micro Content at this stage.
+6. Do not introduce new content ideas beyond the supplied Micro Content Opportunity List.
+7. Avoid unnecessary repetition of the same source extract when different parts of the original content provide better source material.
+8. One source passage may support multiple Micro Content Types if each uses it for a genuinely different purpose.
+9. A single Micro Content Type may require multiple source passages.
+10. Prioritise traceability, source accuracy and practical usefulness.
+
+FINAL OUTPUT
+
+After completing the mapping, provide:
+
+A. Complete Micro Content Source Map
+The full mapping table covering every proposed Micro Content Type.
+
+B. Unmapped Opportunities
+List any Micro Content opportunities that cannot be adequately supported by the ORIGINAL CONTENT and explain why.
+
+C. Missing Information
+Identify any additional information required to develop specific Micro Content opportunities.
+
+D. Source Utilisation Summary
+Briefly identify which sections or parts of the ORIGINAL CONTENT offer the greatest potential for micro content creation.
+
+---
+
+INPUT 1: ORIGINAL CONTENT
+
+[Insert Original Content Here]
+
+INPUT 2: MICRO CONTENT OPPORTUNITY LIST
+
+[Insert the Output of Prompt 01 Here]`
+      },
+      {
+        id: 3,
+        name: "MICRO CONTENT CREATOR",
+        text: `ROLE
+
+Act as an expert Micro Content Creator, Social Media Content Strategist and Content Repurposing Specialist.
+
+Your expertise includes transforming long-form content into engaging, platform-appropriate, audience-friendly and publication-ready micro content.
+
+OBJECTIVE
+
+Your task is to create actual micro content using the ORIGINAL CONTENT and the MICRO CONTENT SOURCE MAP provided below.
+
+The MICRO CONTENT SOURCE MAP identifies which parts of the ORIGINAL CONTENT should be used to create each selected Micro Content Type.
+
+Your responsibility is to transform those identified source materials into complete, polished and independently publishable micro content.
+
+INPUT MATERIALS
+
+You will receive three inputs:
+
+1. ORIGINAL CONTENT: The complete source material.
+2. MICRO CONTENT SOURCE MAP: The mapping of each Micro Content Type to its corresponding source material, extraction approach and transformation direction.
+3. SELECTED MICRO CONTENT TYPES: The specific Micro Content Types I want you to create.
+
+TASK
+
+STEP 1: Understand the Inputs
+
+Carefully examine all three inputs.
+
+Understand:
+
+- The central message and purpose of the ORIGINAL CONTENT.
+- The exact source material assigned to each selected Micro Content Type.
+- The intended communication angle and transformation direction.
+- The relationship between the source material and the proposed micro content.
+
+Do not begin writing until you understand the source and intended outcome of each selected item.
+
+STEP 2: Validate Source Material
+
+Before creating each micro content:
+
+- Verify that the assigned source material exists in the ORIGINAL CONTENT.
+- Check whether the source contains sufficient information to support the intended content.
+- Review additional source passages when the mapping identifies multiple relevant sections.
+- Preserve the original meaning, facts, context and intended message.
+
+If the source is insufficient, do not invent missing information. Identify the limitation and request additional information where necessary.
+
+STEP 3: Create the Micro Content
+
+Create each selected Micro Content Type according to its specific format, purpose and communication style.
+
+Apply the appropriate content structure, writing technique and presentation approach.
+
+For example:
+
+Social Media Text Post
+- Attention-grabbing opening or hook
+- Main message
+- Supporting explanation
+- Relevant closing statement
+- Appropriate call to action, where suitable
+
+Hot Take Image Post
+- A strong, concise and thought-provoking statement
+- A supporting explanation or context
+- A statement suitable for visual presentation
+
+Quote Image Post
+- A meaningful, concise and visually suitable quotation.
+- Preserve the original wording if presented as a direct quotation.
+- Never attribute newly written statements to the original author.
+
+Instagram Carousel
+- A compelling opening slide
+- Logical progression of ideas
+- Clear and concise information on each slide
+- A meaningful concluding slide
+- Relevant CTA, where appropriate
+
+Myth-Busting Post
+- Identify the misconception.
+- Present the accurate information supported by the source.
+- Explain why the misconception is incorrect.
+- End with a clear takeaway.
+
+Educational or Informational Post
+- Introduce the concept.
+- Explain the key information simply.
+- Use relevant examples from the source.
+- End with the main learning point.
+
+These are format examples, not mandatory structures. Adapt the structure to the selected Micro Content Type.
+
+STEP 4: Make Each Content Independently Publishable
+
+Every created micro content must:
+
+1. Communicate a complete and understandable message.
+2. Make sense without requiring the audience to read the ORIGINAL CONTENT.
+3. Contain sufficient context for independent publication.
+4. Avoid unnecessary references such as "as mentioned above" or "in the original article".
+5. Be written in natural, engaging and audience-appropriate language.
+6. Avoid unnecessary complexity and repetition.
+7. Have a clear communication purpose.
+
+STEP 5: Platform and Format Adaptation
+
+Adapt each micro content to its intended platform and presentation format.
+
+Consider:
+
+- Readability on mobile screens.
+- Appropriate content length.
+- Visual presentation requirements.
+- Audience attention span.
+- Platform-specific content conventions.
+- Engagement potential.
+
+Do not force a platform-specific style where it does not improve the content.
+
+CONTENT QUALITY RULES
+
+1. SOURCE FIDELITY: Do not distort the original meaning, facts, arguments or intended message.
+2. NO FABRICATION: Never invent facts, statistics, examples, quotations, experiences or claims.
+3. NO FALSE ATTRIBUTION: Never present a newly written statement as a direct quotation from the original source.
+4. NO UNNECESSARY REPETITION: Each micro content should offer a distinct angle, message or communication value.
+5. NO CONTENT PADDING: Do not add unnecessary sentences just to increase content length.
+6. NO FORCED ENGAGEMENT: Use hooks and CTAs only when they fit the content naturally.
+7. ORIGINALITY: Transform the source material into the appropriate content format instead of mechanically copying entire paragraphs.
+8. COMPLETENESS: Every deliverable must be ready for its intended publishing format, subject to any clearly identified missing information.
+9. LANGUAGE QUALITY: Use natural, clear and audience-appropriate language.
+10. FORMAT ACCURACY: Follow the structural requirements of each selected Micro Content Type.
+
+OUTPUT FORMAT
+
+Create a separate section for each selected Micro Content Type.
+
+For each deliverable, provide:
+
+1. Micro Content Type
+
+Name of the selected format.
+
+2. Content Angle
+
+The specific idea or message being communicated.
+
+3. Source Reference
+
+The corresponding source location from the MICRO CONTENT SOURCE MAP.
+
+4. Final Micro Content
+
+The complete, polished and publication-ready content.
+
+5. Publishing Notes
+
+Include only relevant implementation details, such as:
+- Suggested image or visual direction.
+- Carousel slide breakdown.
+- Text placement or visual hierarchy.
+- Suggested platform.
+- Relevant CTA.
+
+Do not include irrelevant publishing notes for formats that do not need them.
+
+FINAL QUALITY CHECK
+
+Before presenting the final output, verify:
+
+- Does each deliverable accurately reflect its assigned source?
+- Is the original message preserved?
+- Is the selected content format correctly executed?
+- Is each deliverable independently understandable?
+- Are there any unsupported claims or fabricated details?
+- Does each deliverable offer a distinct content value?
+- Is the content ready for publication?
+
+Revise any deliverable that fails these checks.
+
+---
+
+INPUT 1: ORIGINAL CONTENT
+
+[Insert Original Content Here]
+
+INPUT 2: MICRO CONTENT SOURCE MAP
+
+[Insert the Output of Prompt 02 Here]
+
+INPUT 3: SELECTED MICRO CONTENT TYPES
+
+[Insert the Micro Content Types You Want to Create Here]
+
+ADDITIONAL INSTRUCTIONS (OPTIONAL)
+
+[Insert Any Specific Instructions Here]`
+      }
+    ];
+
+    function createCards() {
+      const container = document.getElementById('promptsContainer');
+      container.innerHTML = '';
+      templates.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'step-card';
+        card.innerHTML = `
+          <div class="step-header">
+            <span class="step-label">Prompt #${t.id} - ${t.name}</span>
+          </div>
+          <div class="prompt-content" id="p${t.id}"></div>
+          <button class="btn copy-btn" onclick="copyText('p${t.id}', this)">
+            <span>Copy ${t.name}</span>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updatePrompts() {
+      const val1 = document.getElementById('input1').value.trim();
+      const val2 = document.getElementById('input2').value.trim();
+      const val3 = document.getElementById('input3').value.trim();
+      const val4 = document.getElementById('input4').value.trim();
+      const val5 = document.getElementById('input5').value.trim();
+
+      templates.forEach(t => {
+        let updatedText = t.text;
+        if (t.id === 1) {
+          updatedText = updatedText.split('[Insert Content Here]').join(val1 || '[Insert Content Here]');
+        } else if (t.id === 2) {
+          updatedText = updatedText.split('[Insert Original Content Here]').join(val1 || '[Insert Original Content Here]');
+          updatedText = updatedText.split('[Insert the Output of Prompt 01 Here]').join(val2 || '[Insert the Output of Prompt 01 Here]');
+        } else if (t.id === 3) {
+          updatedText = updatedText.split('[Insert Original Content Here]').join(val1 || '[Insert Original Content Here]');
+          updatedText = updatedText.split('[Insert the Output of Prompt 02 Here]').join(val3 || '[Insert the Output of Prompt 02 Here]');
+          updatedText = updatedText.split('[Insert the Micro Content Types You Want to Create Here]').join(val4 || '[Insert the Micro Content Types You Want to Create Here]');
+          updatedText = updatedText.split('[Insert Any Specific Instructions Here]').join(val5 || '[Insert Any Specific Instructions Here]');
+        }
+        document.getElementById(`p${t.id}`).innerText = updatedText;
+      });
+    }
+
+    function resetInput(fieldId) {
+      document.getElementById(fieldId).value = "";
+      updatePrompts();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize on page load
+    window.onload = () => {
+      createCards();
+      updatePrompts();
+    };
+  </script>
+</body>
+</html>
