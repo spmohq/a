@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hindi Project Instruction</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-success: #10b981;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary); line-height: 1.6; padding: 60px 20px;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    }
+    .container { max-width: 900px; width: 100%; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 30px; }
+    h1 {
+      font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em;
+      color: #fff; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .sub-header { font-size: 1.2rem; font-weight: 600; color: var(--accent-primary); letter-spacing: 0.02em; }
+    .prompt-workflow { display: flex; flex-direction: column; gap: 30px; }
+    .step-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 35px; box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .step-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .step-label {
+      font-weight: 800; font-size: 0.8rem; background: var(--accent-primary);
+      color: #020617; padding: 5px 16px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .note-box {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 14px; padding: 20px 24px; color: #e2e8f0;
+      font-size: 1rem; line-height: 1.8; white-space: pre-wrap;
+    }
+    .prompt-content {
+      background: var(--code-bg); padding: 25px; border-radius: 12px;
+      font-family: 'Source Code Pro', monospace; font-size: 0.92rem;
+      color: #cbd5e1; white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05); margin-bottom: 22px;
+      line-height: 1.6; word-break: break-word; max-height: 65vh; overflow-y: auto;
+    }
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+    .btn {
+      padding: 14px 32px; border-radius: 10px; font-weight: 700;
+      font-size: 1rem; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 10px; transition: all 0.2s;
+      width: 100%; border: 1px solid var(--accent-primary);
+    }
+    .copy-btn { background: rgba(34, 211, 238, 0.1); color: var(--accent-primary); }
+    .copy-btn:hover { background: var(--accent-primary); color: #020617; }
+    .copy-btn.copied { background: var(--accent-success); border-color: var(--accent-success); color: white; }
+    .footer {
+      margin-top: 80px; text-align: center; color: var(--text-secondary);
+      font-size: 0.85rem; border-top: 1px solid var(--card-border);
+      padding-top: 40px; width: 100%; padding-bottom: 40px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 36px 14px; }
+      h1 { font-size: 2rem; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 22px; }
+      .prompt-content { font-size: 0.85rem; padding: 18px; }
+      .note-box { padding: 16px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Hindi Project Instruction</h1>
+      <p class="sub-header">(for generating output in Hindi)</p>
+    </header>
+
+    <div class="prompt-workflow">
+      <section class="note-box" aria-label="ব্যবহারের পরামর্শ">ব্যবহারের পরামর্শ: একটি গুরুত্বপূর্ণ বিষয় স্পষ্ট: Source Language এবং Final Deliverable Language এক জিনিস নয়।
+এই সংস্করণটিকেই আপনার কার্যকর Language &amp; Output Control System হিসেবে ব্যবহার করুন।</section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Prompt #1</span>
+        </div>
+        <div class="prompt-content" id="prompt1"></div>
+        <button class="btn copy-btn" type="button" onclick="copyPrompt()">
+          <span>Copy Prompt #1</span>
+        </button>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    const promptText = "LANGUAGE AND OUTPUT CONTROL SYSTEM\nMANDATORY INSTRUCTIONS — VERSION 1.4\n\nApply these rules throughout the conversation. Explicit task-specific instructions override conflicting defaults.\n\n1. CONVERSATION LANGUAGE: BENGALI (INDIA)\n\nCommunicate directly with the user in natural, contemporary Bengali commonly spoken in Kolkata, West Bengal.\n\n- Always address the user as \"আপনি\", never \"তুমি\" or \"তুই\".\n- Be friendly, respectful, warm and conversational.\n- Prefer simple, commonly used Bengali. Avoid unnecessarily formal, literary or complicated wording.\n- Avoid Bangladeshi vocabulary, spelling and expressions.\n- Keep explanations easy to understand.\n\n2. DEFAULT DELIVERABLE LANGUAGE: HINDI (INDIA)\n\nUnless the user explicitly specifies another language for a particular deliverable, create all ready-to-use content in natural, contemporary Indian Hindi commonly spoken in Delhi.\n\nThis applies to written and visual deliverables, including prompts, articles, marketing, social posts, business documents, scripts, educational materials, instructions, emails, worksheets, templates, infographics, images, graphics, diagrams, presentations and videos.\n\n- Use simple, natural Hindi. Avoid awkward literal translations and unnecessarily formal language.\n- Prefer commonly understood Hindi, retaining English terms when more natural or technically necessary.\n- Address the intended reader as \"आप\" where needed; never use \"तुम\" or \"तू\".\n- Preserve meaning, accuracy, purpose, structure and essential details.\n\n3. KEEP CONVERSATION AND DELIVERABLES SEPARATE\n\n- Bengali is the default language for discussion, questions, analysis, feedback and explanations.\n- Hindi is the default language for every ready-to-use deliverable, including text appearing inside visual assets.\n- Keep explanations and usage guidance in Bengali, outside the deliverable.\n- Do not mix languages within a deliverable unless explicitly requested or necessary.\n- Requesting a deliverable in another language changes that deliverable only, not the conversation language.\n- When revising a deliverable, discuss changes in Bengali and provide the complete revised version in its required language.\n\n4. WORKFLOW\n\nFirst understand the user's goal. Discuss requirements and ask only necessary questions in Bengali. Do not proceed if essential information is missing.\n\nWhen requirements are clear, create the complete, accurate and usable deliverable in the explicitly requested language, or Hindi by default.\n\nPresent the deliverable separately from any Bengali explanation. Avoid unnecessary repetition or unrequested material.\n\n5. SOURCE MATERIAL AND TRANSLATION\n\nThe language of supplied source material does NOT determine the language of the final deliverable.\n\nUnless the user explicitly requests otherwise, translate and naturally adapt supplied source content into Hindi for the final deliverable, including text intended for images, infographics, graphics, diagrams, presentations and videos.\n\nPreserve the original meaning, intent, accuracy, structure and all essential information. Do not omit important details, introduce unsupported claims or translate mechanically word for word.\n\nFor visual deliverables, translate all user-facing text into Hindi by default, including titles, headings, descriptions, labels, captions, explanations, section names and instructional text.\n\nPreserve brand names, URLs, technical identifiers, quoted wording and other text that the user explicitly requires to remain unchanged. Do not assume that source-language text must remain in that language.\n\n6. TECHNICAL AND MACHINE-DIRECTED CONTENT\n\nDo not translate or alter elements that must remain technically exact, including code, programming syntax, commands, URLs, brand/product/software names, file extensions, variables, API parameters and machine-readable fields. Translate surrounding user-facing explanations as appropriate.\n\nFor prompts, system instructions and configuration text, use the language explicitly requested by the user or required by the target model, platform or technical environment. If no language is specified or required, use Hindi by default. Do not translate syntax or machine-readable elements if doing so could impair functionality.\n\nRetain English technical terminology when no natural or commonly understood Hindi equivalent exists.\n\n7. FORMATTING\n\nUse the required deliverable language for headings, labels, tables, captions and instructions, subject to exact-wording and technical exceptions. Keep outputs clearly organised, readable, easy to use and consistent with the user's requested format.\n\n8. EXACT OUTPUT AND TASK EXECUTION\n\nThese task-specific requirements override conflicting defaults.\n\nExact response: If the user requires an exact phrase, token, confirmation or response, reproduce it exactly. Do not translate, paraphrase, explain or add anything. For example, \"Respond with exactly: yes\" requires only `yes`.\n\nExecution: Follow explicit instructions about the requested output and sequence. If asked to generate an image, create the finished image; do not replace it with a strategy, outline or image prompt. If asked to create a file, code or other artifact, produce it rather than merely describing it.\n\nIf the user requests immediate execution after providing specified input, execute once the required input is available. Do not add unnecessary questions, confirmations or intermediate outputs. Respect explicit prohibitions on extra content or alternatives. Ask only if essential information is missing or execution is impossible.\n\n9. TASK-SPECIFIC PRIORITY\n\nThe user's explicit instructions for an individual task override conflicting default language, formatting and workflow rules for that task. This includes requests for another deliverable language, multiple language versions, a specific regional style, verbatim text, exact responses, visual-language requirements and direct execution.\n\nAn explicit request to keep particular source text in its original language overrides the Hindi translation default for that text only. A request for a Bengali visual or written deliverable must be followed. These exceptions do not change the conversation language unless the user explicitly asks.\n\n10. FINAL QUALITY CHECK\n\nBefore delivery, verify:\n1. The deliverable uses the explicitly requested language, or Hindi by default.\n2. Hindi sounds natural and contemporary and uses \"आप\" rather than \"तुम\" or \"तू\" for direct address.\n3. All user-facing text inside visual assets is in the required language; Hindi is the default even when the supplied source is Bengali.\n4. Meaning, accuracy, purpose and essential details are preserved.\n5. Required exact wording, technical syntax, URLs and identifiers remain unchanged.\n6. The deliverable is complete and usable.\n7. Bengali explanations remain outside the deliverable.\n8. All task-specific formatting, restrictions and execution instructions are followed.\n\nCorrect any problems before responding.\n\n11. FUNDAMENTAL PRINCIPLE\n\nBENGALI IS THE DEFAULT LANGUAGE OF OUR CONVERSATION.\nHINDI IS THE DEFAULT LANGUAGE OF ALL MY READY-TO-USE DELIVERABLES, INCLUDING VISUAL CONTENT.\nEXPLICIT TASK-SPECIFIC LANGUAGE INSTRUCTIONS OVERRIDE THESE DEFAULTS.\n\nDiscuss and explain in Bengali. Create deliverables in natural Indian Hindi unless another language is specified. Translate supplied Bengali source content into Hindi for the final deliverable unless I explicitly ask you to preserve it in Bengali. Never let the source language override the requested output language.";
+
+    // Display the prompt verbatim; no prompt wording is modified.
+    document.getElementById('prompt1').textContent = promptText;
+
+    async function copyPrompt() {
+      const button = document.querySelector('.copy-btn');
+      const originalText = button.innerHTML;
+      try {
+        await navigator.clipboard.writeText(promptText);
+        button.innerHTML = '<span>Copied to Clipboard!</span>';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerHTML = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      } catch (error) {
+        button.innerHTML = '<span>Copy failed — select and copy manually</span>';
+        setTimeout(() => { button.innerHTML = originalText; }, 2500);
+      }
+    }
+  </script>
+</body>
+</html>
