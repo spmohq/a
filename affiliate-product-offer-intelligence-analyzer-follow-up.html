@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Affiliate Product &amp; Offer Intelligence Analyzer Follow-up</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.48);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-success: #10b981;
+      --code-bg: rgba(0, 0, 0, 0.30);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 54px 20px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 1000px; width: 100%; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 30px; }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .sub-header {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+    .prompt-workflow { display: flex; flex-direction: column; gap: 28px; }
+    .note-box {
+      background: rgba(34, 211, 238, 0.07);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin: 0 0 28px;
+      box-shadow: var(--shadow);
+    }
+    .note-box p { color: #dbeafe; margin: 4px 0; }
+    .note-box p:first-child { color: var(--accent-primary); font-weight: 700; }
+    .note-box p:nth-child(2) { color: #fff; font-weight: 700; margin-bottom: 10px; }
+    .prompt-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(18px, 3.5vw, 35px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .step-label {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 6px 15px;
+      border-radius: 7px;
+      letter-spacing: 0.045em;
+    }
+    .prompt-content {
+      background: var(--code-bg);
+      padding: clamp(16px, 2.7vw, 25px);
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.91rem;
+      color: #d5deeb;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      border: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 22px;
+      line-height: 1.65;
+      max-height: 680px;
+      overflow-y: auto;
+      user-select: text;
+    }
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      border: 1px solid var(--accent-primary);
+      background: rgba(34, 211, 238, 0.10);
+      color: var(--accent-primary);
+    }
+    .btn:hover { background: var(--accent-primary); color: #020617; }
+    .btn.copied { background: var(--accent-success); border-color: var(--accent-success); color: #fff; }
+    .footer {
+      margin-top: 58px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 18px;
+      width: 100%;
+    }
+    @media (max-width: 600px) {
+      body { padding: 34px 13px 18px; }
+      .sub-header { font-size: 1rem; }
+      .note-box { padding: 18px; }
+      .prompt-content { font-size: 0.82rem; max-height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Affiliate Product &amp; Offer Intelligence Analyzer Follow-up</h1>
+      <p class="sub-header">(Understand Before You Promote)</p>
+    </header>
+
+    <section class="note-box" aria-label="Analyzer overview">
+      <p>Affiliate Product &amp; Offer Intelligence Analyzer</p>
+      <p>Master Prompt — Version 2.0</p>
+      <p>মূল উদ্দেশ্য: Understand Before You Promote</p>
+      <p>কাজের ধরন: পণ্য বিশ্লেষণ, ক্রেতা বিশ্লেষণ, ওটিও মূল্যায়ন, অফার তুলনা এবং প্রচারের উপযুক্ততা নির্ধারণ।</p>
+      <p>চূড়ান্ত ফলাফল: কোনও অ্যাফিলিয়েট পণ্য প্রচার করার আগে তার সম্পূর্ণ ও নিরপেক্ষ ধারণা তৈরি।</p>
+    </section>
+
+    <div class="prompt-workflow">
+
+    <section class="prompt-card" aria-label="Prompt 1">
+      <div class="step-header">
+        <span class="step-label">PROMPT #1</span>
+      </div>
+      <pre class="prompt-content" id="prompt1">Respond to the following prompt and generate its output in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় &quot;আপনি&quot; বলে সম্বোধন করবেন। কখনও &quot;তুমি&quot; বা &quot;তুই&quot; ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT:
+
+এক একধরণের ideal buyer-কে একাধিক angle থেকে এই প্রোডাক্ট (FE) কে present করা যায়। কোন ধরণের buyer-কে কোন কোন angle থেকে এই প্রোডাক্ট (FE) কে present করা যায় - তার একটা Table বানিয়ে দাও - আমার internal understanding and use-র জন্য</pre>
+      <button class="btn copy-btn" type="button" data-copy-target="prompt1">
+        <span>Copy Prompt #1</span>
+      </button>
+    </section>
+    <section class="prompt-card" aria-label="Prompt 2">
+      <div class="step-header">
+        <span class="step-label">PROMPT #2</span>
+      </div>
+      <pre class="prompt-content" id="prompt2">সাবজেক্ট।  টপিক
+ডিজায়ার,
+চ্যালেঞ্জ,
+সলিউসন,
+প্রসেস
+
+
+যাদের প্রফেশন [প্রফেশনাল অ্যাকটিভিটি নেম], তাদের সংশ্লিষ্ট প্রফেশনাল অ্যাকটিভিটিতে কোন অ্যাচিভমেন্ট তারা ডিজায়ার করে?
+সেই ডিজায়ার ফুলফিল করার কাজে তাদের কোন বাধাটা আসে?
+সেই বাধার সমাধান কি? 
+সেই সমাধানের কাজের প্রসেসটা কি?</pre>
+      <button class="btn copy-btn" type="button" data-copy-target="prompt2">
+        <span>Copy Prompt #2</span>
+      </button>
+    </section>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-copy-target]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const targetId = button.getAttribute('data-copy-target');
+        const promptText = document.getElementById(targetId).innerText;
+        const label = button.querySelector('span');
+        const originalLabel = label.textContent;
+        try {
+          await navigator.clipboard.writeText(promptText);
+          label.textContent = 'Copied to Clipboard!';
+          button.classList.add('copied');
+          window.setTimeout(() => {
+            label.textContent = originalLabel;
+            button.classList.remove('copied');
+          }, 2000);
+        } catch (error) {
+          label.textContent = 'Copy failed — select and copy the prompt';
+          window.setTimeout(() => {
+            label.textContent = originalLabel;
+          }, 3000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
