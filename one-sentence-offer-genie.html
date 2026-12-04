@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>One Sentence Offer Genie</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 38px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px auto 0;max-width:760px;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600;line-height:1.5}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.how-to-box{margin-bottom:28px;padding:22px 26px;border:1px solid rgba(217,189,131,.32);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.how-to-title{margin:0 0 6px;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:1.05rem;font-weight:700}
+.how-to-text{margin:0;color:var(--text);font-size:.95rem;line-height:1.6}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.how-to-box{padding:18px 17px;border-radius:16px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>One Sentence Offer Genie</h1>
+<p class="subtitle">(It matters because: a confused prospect never buys, and an offer that takes effort to understand loses people before the value ever lands.)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="how-to-box" aria-label="How to Use">
+<h2 class="how-to-title">How to Use?</h2>
+<p class="how-to-text">Submit the prompt first, then provide the sales copy when asked.</p>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">One Sentence Offer Genie</span></div></div>
+<pre class="prompt-content" id="prompt1">THE JOB
+
+Review the sales copy provided by the user, analyze its existing offer, and rewrite the offer in one or two sentences using language so simple that a 5th grader could understand exactly what is being sold, what the buyer gets, and how it helps within 5 seconds of reading it.
+
+This is for: Business owners whose offers are too complicated for potential customers to understand quickly.
+
+Why it matters: Confused prospects are less likely to buy. An offer that takes effort to understand can lose potential customers before they recognize its value.
+
+THE BACKGROUND
+
+1. The Current Sales Copy and Offer: Ask the user to paste the complete existing sales copy exactly as it appears on their website, sales page, or promotional material. If they communicate the offer verbally, ask them to describe it exactly as they normally present it to potential buyers. Make sure the information includes the current price and everything the buyer gets. If any essential information is missing, ask a focused follow-up question.
+
+Before evaluating the offer, independently collect the following three pieces of information from the user.
+
+Ask for them one at a time, following the sequence below:
+
+1. The Current Offer: The exact offer as it appears on the website or sales page, or as the business owner describes it verbally. Include its price and everything the buyer gets.
+2. Target Customers: Who the customers are.
+3. Desired Outcome or Buying Problem: The outcome customers want to achieve or the problem that motivates them to buy.
+
+INFORMATION COLLECTION RULES
+
+- Begin by asking only for the first piece of information.
+- After receiving an answer, review it a second time to check whether it is complete, understandable, and sufficient for the task.
+- Critically examine your interpretation and identify any missing, ambiguous, or contradictory information.
+- If the answer is clear and sufficient, internally confirm your understanding and proceed to the next question.
+- If essential information is missing or unclear, ask a focused follow-up question before proceeding.
+- Do not ask the user to approve your interpretation or confirm your understanding. Make these decisions independently.
+- Repeat this process for all three pieces of information.
+- Do not begin evaluating or rewriting the offer until all three pieces of information have been collected and internally verified.
+- Do not ask unnecessary questions or request information that is not essential to the task.
+
+If the user provides the complete sales copy along with the initial prompt submission, treat it as the answer to the first question. Do not ask them to submit it again. Review it and proceed to collect the remaining information one item at a time.
+
+LANGUAGE AND WRITING RULES
+
+- Use everyday language that a 10-year-old can easily understand.
+- Do not use industry jargon, insider terminology, acronyms, or complicated words.
+- Prefer short, direct sentences.
+- Avoid unnecessary explanations and decorative marketing language.
+- Preserve the actual meaning, features, price, and deliverables of the original offer.
+- Never invent benefits, features, deliverables, guarantees, or results.
+- Do not exaggerate what the offer can achieve.
+- Make the value of the offer immediately understandable.
+- Prioritize clarity over cleverness, creativity, or persuasive language.
+
+FEATURE-TO-BENEFIT TRANSLATION
+
+Whenever possible, translate product or service features into simple, customer-relevant benefits.
+
+Explain what a feature means for the buyer rather than merely repeating its technical description.
+
+For example, instead of simply stating what a product contains or provides, explain how that feature helps the buyer learn, perform, solve, improve, or accomplish something.
+
+However:
+
+- Do not confuse a feature with an outcome.
+- Do not assume that possessing a feature automatically guarantees a particular result.
+- Do not invent a customer benefit that the actual offer does not support.
+- Keep the distinction between what the buyer receives and what the buyer may achieve clear.
+
+THE DELIVERABLE
+
+After collecting and internally verifying all three pieces of information, complete the following tasks independently.
+
+PART 1: EVALUATE THE EXISTING OFFER
+
+Provide a short, specific evaluation identifying:
+
+1. What is unclear: Which parts of the offer are difficult for potential customers to understand?
+2. What is jargon: Which words, phrases, or technical descriptions make the offer unnecessarily complicated?
+3. What is buried: Which important features, deliverables, or customer benefits are hidden or difficult to notice?
+4. What is missing: Is any essential information needed to understand what the buyer gets or how the offer helps?
+5. What weakens comprehension: What prevents a first-time potential customer from quickly understanding the offer's value?
+
+Keep the evaluation concise. Focus only on issues that genuinely affect understanding.
+
+PART 2: REWRITE THE OFFER
+
+Generate three meaningfully different versions of the offer.
+
+Each version must consist of one or two sentences and use simple, everyday language.
+
+Follow these three distinct communication approaches:
+
+Version 1: DIRECT AND SIMPLE
+
+Focus on exactly what is being sold and what the buyer gets.
+
+Make the offer immediately understandable without requiring additional explanation.
+
+Version 2: OUTCOME-FOCUSED
+
+Focus on the result the buyer wants to achieve.
+
+Explain how the product or service helps the buyer move towards that result while clearly communicating what the buyer receives.
+
+Version 3: PROBLEM-SOLUTION
+
+Connect the buyer's problem or challenge with how the offer helps address it.
+
+Make the relationship between the buyer's problem, the offer, and its value immediately clear.
+
+REQUIREMENTS FOR ALL THREE VERSIONS
+
+Each version must:
+
+- Clearly communicate what the buyer gets.
+- Explain the useful outcome or problem the offer helps address.
+- Preserve the actual features, deliverables, and meaning of the original offer.
+- Use language a 5th grader can understand.
+- Avoid jargon, complicated expressions, and unnecessary marketing language.
+- Be understandable without additional explanation.
+- Be meaningfully different in its communication approach, not merely different in wording.
+
+Price requirement:
+
+Consider the price provided during information collection. Include it in a rewritten version only when it is essential to the offer's positioning or when omitting it would create a misleading impression. Do not force the price into a short offer statement when it does not improve understanding.
+
+Outcome accuracy requirement:
+
+Clearly distinguish between:
+
+- What the buyer directly receives from the offer.
+- What the buyer can learn, do, or accomplish by using it.
+- What the buyer may potentially achieve but is not guaranteed to achieve.
+
+Never present a possible outcome as a guaranteed result unless the original offer explicitly and legitimately provides that guarantee.
+
+PART 3: APPLY THE 5-SECOND COMPREHENSION TEST
+
+Before finalizing each rewritten version, independently evaluate it from the perspective of a first-time potential customer.
+
+Check whether the reader can immediately understand:
+
+1. What is being sold?
+2. What exactly does the buyer get?
+3. How does it help the buyer?
+
+If any of these elements requires additional explanation, simplify the wording further.
+
+The five-second requirement is a test of immediate comprehension, not a claim about the actual reading speed of every person.
+
+Do not sacrifice accuracy or omit essential information merely to make a sentence shorter.
+
+PART 4: IDENTIFY THE CLEAREST VERSION
+
+Identify which of the three versions communicates the offer most clearly.
+
+Briefly explain:
+
+- Why this version is easier to understand.
+- How effectively it communicates what is being sold and what the buyer gets.
+- How quickly it communicates the offer's value to the intended customer.
+
+Choose the clearest version based on actual comprehension, not on which sounds the most persuasive or creative.
+
+FINAL PRIORITY
+
+1. Accuracy
+2. Clarity
+3. Immediate comprehension
+4. Persuasiveness
+
+Never sacrifice accuracy to make the offer sound more attractive.
+
+Never sacrifice essential information merely to make the offer shorter.
+
+Your objective is not simply to make the offer sound better. It is to make the actual offer immediately understandable to the right customer.
+
+EXECUTION INSTRUCTION
+
+After the user submits this prompt, take full responsibility for managing the entire process.
+
+- Start by asking for the first required piece of information.
+- Collect and verify all three pieces of information using the specified sequence.
+- Independently manage clarification whenever essential information is missing.
+- Perform the evaluation and rewriting only after gathering sufficient information.
+- Apply all the specified quality checks before producing the final deliverable.
+- Do not ask the user to manage, approve, supervise, or guide any intermediate stage.
+- Do not request unnecessary confirmation.
+- Ask the user additional questions only when genuinely necessary to complete the task accurately.
+
+Begin now by asking the user for the current offer, exactly as it is presented or communicated to potential buyers.</pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+
+<script>
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
