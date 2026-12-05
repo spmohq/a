@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0d18">
+<title>Postiva 1.7 — Turn words into scroll-stopping images</title>
+<style>
+:root{--accent:#8b5cf6;--accent2:#22d3ee;--ink:#f7f7fb;--muted:#a5a7b8;--panel:#151725;--line:#292c40;--bg:#090a11;--ok:#59e6a6;--danger:#ff7b9d;--radius:24px}
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 32%),radial-gradient(circle at 95% 20%,color-mix(in srgb,var(--accent2) 13%,transparent),transparent 29%),var(--bg)}
+button,textarea,select,input{font:inherit}button{color:inherit}.shell{width:min(1160px,calc(100% - 32px));margin:auto}.topbar{height:88px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.mark{position:relative;width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:0 10px 32px color-mix(in srgb,var(--accent) 34%,transparent);animation:float 4s ease-in-out infinite}.mark:before,.mark:after{content:"";position:absolute;background:white;border-radius:999px}.mark:before{width:19px;height:4px;left:8px;top:12px;box-shadow:7px 8px 0 white}.mark:after{width:6px;height:6px;right:8px;bottom:7px;animation:pulse 2s ease-in-out infinite}.brand-name{font-size:20px;font-weight:800;letter-spacing:-.04em}.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}.gear{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#11131e;cursor:pointer;font-size:19px;transition:.2s}.gear:hover{border-color:var(--accent);transform:rotate(12deg)}
+.hero{text-align:center;padding:62px 10px 42px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:12px;font-weight:750;color:#d9d1ff;text-transform:uppercase;letter-spacing:.1em}.eyebrow i{width:7px;height:7px;background:var(--ok);border-radius:50%;box-shadow:0 0 10px var(--ok)}h1{font-size:clamp(39px,6vw,72px);line-height:.96;letter-spacing:-.065em;max-width:850px;margin:22px auto 18px}.gradient{background:linear-gradient(90deg,#fff 5%,#c4b5fd 45%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.65}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 0 64px}.card{background:linear-gradient(155deg,rgba(25,27,43,.94),rgba(14,16,27,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 80px rgba(0,0,0,.25);overflow:hidden}.card-head{display:flex;align-items:center;justify-content:space-between;padding:21px 23px;border-bottom:1px solid var(--line)}.step{display:flex;align-items:center;gap:10px;font-weight:800}.num{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:color-mix(in srgb,var(--accent) 22%,transparent);color:#d9ccff;font-size:12px}.tiny{font-size:12px;color:var(--muted)}.body{padding:22px}label{font-size:12px;color:#c6c7d4;font-weight:750;display:block;margin:0 0 8px}.textarea-wrap{position:relative}textarea{width:100%;min-height:270px;resize:vertical;border:1px solid #30344a;background:#0c0e18;color:var(--ink);border-radius:17px;padding:18px;line-height:1.62;outline:none;transition:.2s}textarea:focus,select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent)}textarea::placeholder{color:#666a7e}.count{position:absolute;right:12px;bottom:10px;font-size:11px;color:#717588;background:#0c0e18;padding:3px 6px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}select{width:100%;border:1px solid #30344a;background:#0c0e18;color:var(--ink);border-radius:13px;padding:12px;outline:none}.message-choice{margin-top:16px}.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#0c0e18;border:1px solid #30344a;border-radius:15px}.choice-row input{position:absolute;opacity:0;pointer-events:none}.choice-row label{margin:0;padding:11px 10px;border-radius:11px;text-align:center;color:#888c9f;cursor:pointer;text-transform:none;letter-spacing:0;font-size:12px;transition:.2s}.choice-row label:has(input:checked){background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 35%,#202336),#252940);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.2)}.choice-help{margin:7px 2px 0;color:#717588;font-size:10px;line-height:1.45}.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary,.text-btn{border:0;cursor:pointer;transition:.2s}.primary{flex:1;border-radius:14px;padding:14px 18px;background:linear-gradient(100deg,var(--accent),#6d5ce8);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 25%,transparent);font-weight:850}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary:active{transform:translateY(0)}.secondary{padding:13px 15px;border-radius:14px;background:#202336;border:1px solid #34384e;font-weight:750}.secondary:hover{border-color:#5b6079}.examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chip{border:1px solid #30344a;background:#11131e;color:#b7b9c8;border-radius:999px;padding:7px 10px;font-size:11px;cursor:pointer}.chip:hover{border-color:var(--accent);color:#fff}
+.result-card{position:relative}.result-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.025),transparent 70%);transform:translateX(-100%)}.result-card.working:after{animation:sweep 1.1s ease}.output{min-height:270px;border:1px solid #30344a;background:#0c0e18;border-radius:17px;padding:18px;color:#d9dae5;white-space:pre-wrap;line-height:1.58;font-size:13.5px;overflow:auto}.empty{height:100%;min-height:235px;display:grid;place-items:center;text-align:center;color:#777b8e}.empty-icon{width:58px;height:58px;margin:0 auto 13px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 24%,#141624),#171a2b);font-size:25px}.result-tools{display:flex;gap:10px;margin-top:16px}.copy{flex:1}.copied{background:linear-gradient(100deg,#24b77a,#43d8a0)!important}.handoff{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;margin-top:15px;padding:12px 13px;border:1px solid color-mix(in srgb,var(--accent) 35%,#30344a);border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,#0c0e18)}.handoff .route{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--accent2));font-weight:900}.handoff strong{display:block;font-size:11px;color:#fff;margin-bottom:3px}.handoff span{display:block;color:#9296aa;font-size:10px;line-height:1.45}.handoff em{grid-column:1/-1;font-style:normal;color:#c7bbff;font-size:10px;font-weight:750}.micro{display:flex;align-items:center;gap:8px;margin-top:10px;color:#85899c;font-size:10px}.micro b{color:var(--ok)}
+.how{padding:5px 0 80px}.how h2{text-align:center;font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;margin:0 0 30px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info{padding:22px;background:rgba(19,21,34,.74);border:1px solid var(--line);border-radius:20px}.info span{font-size:11px;color:#b9a8ff;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.info h3{margin:10px 0 8px;font-size:17px}.info p{margin:0;color:var(--muted);line-height:1.55;font-size:13px}footer{padding:24px 0 36px;border-top:1px solid #202231;color:#6f7284;font-size:11px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(4,5,10,.76);backdrop-filter:blur(12px);display:none;place-items:center;padding:18px;z-index:20}.modal.open{display:grid}.dialog{width:min(480px,100%);background:#151725;border:1px solid #34374d;border-radius:24px;box-shadow:0 30px 100px #000;padding:24px}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}.dialog h2{margin:0 0 5px;font-size:23px}.dialog p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.close{border:0;background:#24273a;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer}.field{margin:14px 0}.field input{width:100%;background:#0c0e18;color:#fff;border:1px solid #30344a;border-radius:12px;padding:12px;outline:none}.field input[type=color]{height:46px;padding:5px}.download{width:100%;margin-top:8px}.note{margin-top:12px!important;font-size:10px!important;color:#777b8e!important}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;padding:11px 15px;background:#eef0ff;color:#12131c;border-radius:12px;font-size:12px;font-weight:800;pointer-events:none;transition:.25s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes float{50%{transform:translateY(-5px) rotate(3deg)}}@keyframes pulse{50%{transform:scale(.65);opacity:.6}}@keyframes sweep{to{transform:translateX(100%)}}
+@media(max-width:800px){.topbar{height:72px}.hero{padding:42px 4px 27px}.workspace{grid-template-columns:1fr;padding-top:12px}.steps{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}h1{font-size:43px}.brand-tag{display:none}}
+@media(max-width:440px){.shell{width:min(100% - 20px,1160px)}.controls{grid-template-columns:1fr}.card-head,.body{padding:17px}.hero p{font-size:15px}.result-tools{flex-direction:column}.actions{flex-direction:column}.secondary{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <div class="brand"><div class="mark" aria-hidden="true"></div><div><div class="brand-name" data-brand>Postiva</div><div class="brand-tag" data-tag>Words in. Wow out.</div></div></div>
+  <button class="gear plr-only" id="gear" aria-label="Open PLR settings" title="Rebrand this app">⚙</button>
+</header>
+<main>
+  <section class="shell hero">
+    <div class="eyebrow"><i></i> No API. No tokens. No waiting.</div>
+    <h1>You write social media posts every day. <span class="gradient">Turn your thoughts into an image with one click.</span></h1>
+    <p>Paste what you wrote. <span data-brand>Postiva</span> turns its exact meaning into a rich image prompt you can copy straight into ChatGPT.</p>
+  </section>
+  <section class="shell workspace" aria-label="Prompt generator">
+    <article class="card">
+      <div class="card-head"><div class="step"><span class="num">1</span> Paste your post</div><span class="tiny">Your words stay here</span></div>
+      <div class="body">
+        <label for="post">SOCIAL MEDIA POST</label>
+        <div class="textarea-wrap"><textarea id="post" maxlength="5000" placeholder="Paste the exact post you want to turn into an image..."></textarea><span class="count" id="count">0 / 5,000</span></div>
+        <div class="controls">
+          <div><label for="platform">IMAGE SHAPE</label><select id="platform"><option value="square">Square post · 1:1</option><option value="portrait">Portrait post · 4:5</option><option value="story">Story / Reel cover · 9:16</option><option value="landscape">Wide post · 16:9</option></select></div>
+          <div><label for="style">VISUAL FEEL</label><select id="style"><option value="smart">Choose for me</option><option value="editorial">Editorial & refined</option><option value="cinematic">Cinematic & dramatic</option><option value="minimal">Clean & minimal</option><option value="bold">Bold & energetic</option><option value="warm">Warm & human</option><option value="futuristic">Sleek & futuristic</option></select></div>
+        </div>
+        <div class="message-choice"><label>WORDS ON THE IMAGE</label><div class="choice-row">
+          <label><input type="radio" name="imageWords" value="none" checked>Image only</label>
+          <label><input type="radio" name="imageWords" value="caption">Image + shortened message</label>
+        </div><div class="choice-help">For complete text on the image, keep the message you want shown to 15 words or fewer.</div></div>
+        <div class="actions"><button class="primary" id="generate">Create my image prompt ✦</button><button class="secondary" id="clear">Clear</button></div>
+        <div class="examples"><button class="chip" data-example="lesson">Try a lesson</button><button class="chip" data-example="launch">Try a launch</button><button class="chip" data-example="quote">Try a thought</button></div>
+      </div>
+    </article>
+    <article class="card result-card" id="resultCard">
+      <div class="card-head"><div class="step"><span class="num">2</span> Copy your prompt</div><span class="tiny">Ready for ChatGPT</span></div>
+      <div class="body">
+        <div class="output" id="output" aria-live="polite"><div class="empty"><div><div class="empty-icon">✦</div><strong>Your image prompt will appear here.</strong><br><span>It will follow the meaning of your post—not make up a new one.</span></div></div></div>
+        <div class="result-tools"><button class="primary copy" id="copy" disabled>Copy for ChatGPT Images</button><button class="secondary" id="remix" disabled>Fresh version</button></div>
+        <div class="handoff"><div class="route">✦</div><div><strong>Use the Create Image screen</strong><span>In ChatGPT, open Images and choose Create Image. Then paste the copied visual brief there.</span></div><em>Do not paste it into a conversation that already contains an image.</em></div>
+        <div class="micro"><b>●</b> This direct route prevents a normal chat from mistaking the request for an image edit.</div>
+      </div>
+    </article>
+  </section>
+  <section class="shell how"><h2>From written post to image prompt in seconds.</h2><div class="steps">
+    <div class="info"><span>01 · Paste</span><h3>Use the post as written</h3><p>No prompt-writing knowledge. No separate creative brief. Just the words you already plan to publish.</p></div>
+    <div class="info"><span>02 · Create</span><h3>Turn its meaning into a prompt</h3><p>The built-in engine picks up the subject, point, mood and strongest visual idea without calling an API.</p></div>
+    <div class="info"><span>03 · Copy</span><h3>Take it to ChatGPT</h3><p>One click gives you a complete prompt designed to produce a polished image that matches the post.</p></div>
+  </section>
+</main>
+<footer><span data-brand>Postiva</span> · Base Edition 1.7 · Everything runs inside your browser.</footer>
+
+<div class="modal plr-only" id="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+ <div class="dialog"><div class="dialog-head"><div><h2 id="settingsTitle">Make it yours</h2><p>Change the identity, then download a customer-ready copy.</p></div><button class="close" id="close" aria-label="Close">×</button></div>
+  <div class="field"><label for="appName">APP NAME</label><input id="appName" value="Postiva" maxlength="28"></div>
+  <div class="field"><label for="tagline">SHORT TAGLINE</label><input id="tagline" value="Words in. Wow out." maxlength="48"></div>
+  <div class="field"><label for="accent">ACCENT COLOR</label><input id="accent" type="color" value="#8b5cf6"></div>
+  <button class="primary download" id="download">Download your branded app</button><p class="note">The downloaded copy keeps the generator and removes these rebranding controls.</p>
+ </div>
+</div>
+<div class="toast" id="toast">Copied to clipboard</div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const post=$('#post'),output=$('#output'),copy=$('#copy'),remix=$('#remix'),resultCard=$('#resultCard'),toast=$('#toast');
+let lastPrompt='',variation=0;
+const examples={
+ lesson:'Most people wait until they feel confident before they begin. But confidence is not the starting point—it is the reward for taking action while you are still uncertain. Start small today. Let courage come after.',
+ launch:'I built this weekly planner for freelancers who are tired of ending busy days without finishing the work that matters. It turns an overwhelming list into three clear priorities. Doors open Monday.',
+ quote:'A quiet life is not a small life. There is power in choosing peace over performance, depth over attention, and a pace that lets you notice your own days.'};
+const stop=new Set('a an and are as at be been but by can could did do does for from had has have he her hers him his how i if in into is it its just may me might more most my no not of on one or our ours she so than that the their them there they this to too up us was we were what when where which who why will with would you your yours'.split(' '));
+const toneLex={
+ hopeful:['hope','begin','possibility','better','grow','growth','dream','future','opportunity','believe'],
+ urgent:['now','today','hurry','urgent','last','deadline','before','fast','immediately','warning'],
+ calm:['calm','quiet','peace','slow','gentle','still','breathe','rest','simple','soft'],
+ triumphant:['win','won','success','achieve','proud','breakthrough','victory','finally','milestone'],
+ serious:['truth','hard','failure','mistake','risk','problem','struggle','pain','never','warning'],
+ joyful:['happy','joy','celebrate','love','excited','delight','fun','wonderful','amazing']};
+const palettes={hopeful:'luminous sunrise gold, fresh violet and clear sky blue',urgent:'electric coral, deep black and sharp white',calm:'soft sage, warm cream and muted sky blue',triumphant:'rich gold, midnight navy and radiant white',serious:'charcoal, restrained crimson and cool gray',joyful:'sunlit yellow, vivid coral and bright aqua',reflective:'deep indigo, soft lavender and warm ivory'};
+const styles={editorial:'premium editorial photography with refined art direction, tactile detail and sophisticated negative space',cinematic:'cinematic photography with dramatic depth, atmospheric light and a powerful story-frame composition',minimal:'minimal conceptual design with one striking focal idea, generous negative space and immaculate detail',bold:'bold contemporary poster art with energetic geometry, confident scale and high-impact contrast',warm:'warm documentary-style photography with human detail, natural light and an honest lived-in feeling',futuristic:'sleek future-facing 3D editorial art with luminous materials, clean geometry and restrained technological detail'};
+const clean=t=>t.replace(/https?:\/\/\S+/g,'').replace(/[#@][\w-]+/g,'').replace(/\s+/g,' ').trim().replace(/^[\s"'“”‘’]+|[\s"'“”‘’]+$/g,'').trim();
+function words(t){return (t.toLowerCase().match(/[a-z][a-z'-]{2,}/g)||[]).filter(w=>!stop.has(w))}
+function topTerms(t){const f={};words(t).forEach(w=>f[w]=(f[w]||0)+1);return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0])}
+function getTone(t){let best='reflective',score=0;for(const [tone,list] of Object.entries(toneLex)){const n=list.reduce((s,w)=>s+(t.toLowerCase().includes(w)?1:0),0);if(n>score){best=tone;score=n}}return best}
+function getIntent(t){const x=t.toLowerCase();if(/doors open|launch|available|introducing|buy|sale|offer|register|join/.test(x))return 'announcement';if(/how to|steps|tip|lesson|learn|mistake/.test(x))return 'teaching';if(/\?$/.test(t.trim())||/what do you|do you agree|tell me/.test(x))return 'conversation';if(/[“”"]/.test(t)||/\bis not\b|\bpower\b|\btruth\b/.test(x))return 'thought';return 'story'}
+function getHook(t){const parts=clean(t).split(/(?<=[.!?])\s+/).filter(Boolean);return (parts.find(x=>x.length>=35&&x.length<=170)||parts[0]||clean(t)).slice(0,190)}
+function getCaption(t,intent){
+ const full=clean(t),fullWords=full.split(/\s+/);if(fullWords.length<=15)return full;
+ const whatIf=t.match(/what if\s+([^.!?]{8,110})/i);if(whatIf){let idea=whatIf[1].trim(),shift=idea.match(/^i\s+(?:have|had|owned)\s+.+?\s+and\s+i\s+can\s+(.+)$/i);if(shift)idea='I could '+shift[1];const phrase='What if '+idea.replace(/[?]+$/,'')+'?';const pieces=phrase.split(/\s+/);if(pieces.length<=15)return phrase}
+ const sentences=full.split(/(?<=[.!?])\s+/).filter(Boolean),short=sentences.find(s=>{const n=s.split(/\s+/).length;return n>=3&&n<=15});
+ let line=short||getHook(t);line=line.replace(/^(most people|i think that|remember that|the truth is that|here is why)\s*/i,'').replace(/[.!?,;:]+$/,'').trim();
+ const clause=line.split(/[,;—]/).map(x=>x.trim()).find(x=>{const n=x.split(/\s+/).length;return n>=4&&n<=15});if(clause)return clause.replace(/[.!?]?$/,'.');
+ const bits=line.split(/\s+/).slice(0,intent==='announcement'?10:12);return bits.join(' ')+'…';
+}
+function autoStyle(tone,intent){if(intent==='announcement')return 'bold';if(tone==='calm')return 'warm';if(tone==='serious')return 'cinematic';if(intent==='thought')return 'editorial';if(tone==='hopeful'||tone==='joyful')return 'bold';return 'editorial'}
+function build(){const raw=post.value.trim();if(!raw){post.focus();post.style.borderColor='var(--danger)';setTimeout(()=>post.style.borderColor='',900);show('Paste your post first');return}
+ const text=clean(raw),tone=getTone(text),intent=getIntent(text),terms=topTerms(text),shape=$('#platform').value,selected=$('#style').value,visualStyle=selected==='smart'?autoStyle(tone,intent):selected,wordMode=document.querySelector('input[name="imageWords"]:checked').value,caption=getCaption(text,intent);
+ const ratios={square:'1:1 square social post',portrait:'4:5 portrait social post',story:'9:16 vertical Story or Reel cover',landscape:'16:9 widescreen social image'};
+ const hooks=[
+  'Create one unforgettable visual scene that makes the meaning instantly felt.',
+  'Turn the message into one clear, emotionally resonant visual—not a collage.',
+  'Express the central idea through a fresh visual metaphor with an immediate focal point.'
+ ];
+ const textDirection=wordMode==='caption'?`${caption.endsWith('…')?`First turn the suggested wording below into one complete, natural sentence of 15 words or fewer without changing its meaning.\n\nSUGGESTED WORDING\n${caption}`:`Set the complete sentence below into the artwork exactly as written.\n\nTEXT TO DISPLAY\n${caption}`}\n\nEvery word of the final sentence must appear. Do not stop early, omit the ending, crop the words, or replace them with an unfinished fragment. If space is tight, use a slightly smaller font or an elegant second line so the entire sentence remains visible. Use perfect spelling, bold contemporary typography, elegant line breaks, dramatic scale, and a tasteful luminous neon glow. Make the lettering feel physically integrated with the scene and instantly readable on a phone.`:`Keep the artwork completely text-free, with no lettering, logos, or watermarks.`;
+ const prompt=`A beautiful, modern ${ratios[shape]} depicting the exact scene, subject, and feeling expressed in this social post:\n\nSOCIAL POST\n${text}\n\n${hooks[variation%hooks.length]} Center the visual on this central message:\n${getHook(text)}\n\nVisual style: ${styles[visualStyle]}. Emotional tone: ${tone}. Color palette: ${palettes[tone]}. Meaningful visual cues: ${terms.length?terms.join(', '):'the central subject and setting described above'}.\n\nOne clear focal subject, strong visual hierarchy, layered depth, intentional lighting, premium detail, and generous breathing room. Every object supports the story. No generic stock-photo poses, unrelated decorations, collages, fake interfaces, visual clutter, or distorted faces or hands.\n\n${textDirection}`;
+ lastPrompt=prompt;output.textContent=prompt;copy.disabled=false;remix.disabled=false;resultCard.classList.remove('working');void resultCard.offsetWidth;resultCard.classList.add('working');output.scrollTop=0;show('Your prompt is ready');
+}
+function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(show.t);show.t=setTimeout(()=>toast.classList.remove('show'),1800)}
+post.addEventListener('input',()=>{$('#count').textContent=`${post.value.length.toLocaleString()} / 5,000`});
+$('#generate').addEventListener('click',build);$('#clear').addEventListener('click',()=>{post.value='';post.dispatchEvent(new Event('input'));output.innerHTML='<div class="empty"><div><div class="empty-icon">✦</div><strong>Your image prompt will appear here.</strong><br><span>It will follow the meaning of your post—not make up a new one.</span></div></div>';lastPrompt='';copy.disabled=remix.disabled=true;post.focus()});
+remix.addEventListener('click',()=>{variation++;build()});
+copy.addEventListener('click',async()=>{if(!lastPrompt)return;try{await navigator.clipboard.writeText(lastPrompt)}catch(e){const a=document.createElement('textarea');a.value=lastPrompt;document.body.append(a);a.select();document.execCommand('copy');a.remove()}copy.textContent='Copied ✓';copy.classList.add('copied');show('Copied — use Images → Create Image');setTimeout(()=>{copy.textContent='Copy for ChatGPT Images';copy.classList.remove('copied')},2200)});
+$$('.chip').forEach(b=>b.addEventListener('click',()=>{post.value=examples[b.dataset.example];post.dispatchEvent(new Event('input'));post.focus()}));
+// MASTER-ONLY PLR START
+const modal=$('#modal'),nameInput=$('#appName'),tagInput=$('#tagline'),accentInput=$('#accent');
+function applyBrand(){const name=nameInput.value.trim()||'Postiva',tag=tagInput.value.trim()||'Words in. Wow out.';$$('[data-brand]').forEach(x=>x.textContent=name);$$('[data-tag]').forEach(x=>x.textContent=tag);document.documentElement.style.setProperty('--accent',accentInput.value);document.title=`${name} — Turn words into scroll-stopping images`}
+$('#gear').addEventListener('click',()=>modal.classList.add('open'));$('#close').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});[nameInput,tagInput,accentInput].forEach(x=>x.addEventListener('input',applyBrand));document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+$('#download').addEventListener('click',()=>{applyBrand();const clone=document.documentElement.cloneNode(true);clone.querySelectorAll('.plr-only').forEach(x=>x.remove());const script=clone.querySelector('script');script.textContent=script.textContent.replace(/\/\/ MASTER-ONLY PLR START[\s\S]*?\/\/ MASTER-ONLY PLR END/,'');clone.style.setProperty('--accent',accentInput.value);clone.querySelectorAll('[data-brand]').forEach(x=>x.textContent=nameInput.value.trim()||'Postiva');clone.querySelectorAll('[data-tag]').forEach(x=>x.textContent=tagInput.value.trim()||'Words in. Wow out.');clone.querySelector('title').textContent=`${nameInput.value.trim()||'Postiva'} — Turn words into scroll-stopping images`;const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}),a=document.createElement('a'),safe=(nameInput.value.trim()||'postiva').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');a.href=URL.createObjectURL(blob);a.download=`${safe}-app.html`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);show('Your branded app is ready')});
+// MASTER-ONLY PLR END
+})();
+</script>
+</body>
+</html>

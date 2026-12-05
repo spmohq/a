@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<!--
+  ANIMATED PHOTO TITLES MAKER  (bump offer)
+  FILE VERSION: bump-v1 - first full build
+  WHAT THIS FILE IS:
+   - A small standalone add-on for the Animated Image Motion Effects Maker. It adds big, movie-style animated TITLES on top of a photo.
+   - It contains ONLY title features: 10 title animations, 5 fonts, 3 positions, size, colour, optional text backdrop and a slow
+     cinematic photo drift. None of the 12 photo effects from the main app are in this file.
+   - Downloads: Animated GIF, HD video (MP4 or WebM), PNG photo, JPG photo.
+   - Tabs: Create | Easy Guide | Make Money. PLR gear (top right) rebrands the app and exports a locked, branded copy.
+  No API, no database, no login. Everything runs in the browser (canvas).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animated Photo Titles Maker</title>
+<style>
+:root{--acc:#ffb020;--acc2:#ff5a36;--accL:#ffd27a;--accGlow:rgba(255,120,40,.38);--accSoft:rgba(255,176,32,.28);--bgA:#3b2410;--bgB:#3a0f12;--onacc:#1b1005}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 650px at 85% -10%,var(--bgA) 0%,transparent 60%),radial-gradient(1000px 600px at 0% 0%,var(--bgB) 0%,transparent 55%),#0b0806;color:#f6efe6;min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 18px 40px;position:relative}
+header{text-align:center;margin-bottom:24px}
+.logo{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,var(--accL),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:6px;color:#c7b8a4;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 390px;gap:20px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,200,120,.16);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.film{background:#0c0805;border:1px solid rgba(255,176,32,.28);border-radius:14px;padding:12px 0;display:flex;flex-direction:column;gap:12px}
+.film::before,.film::after{content:"";display:block;height:8px;margin:0 12px;background:repeating-linear-gradient(90deg,rgba(255,176,32,.55) 0 12px,transparent 12px 26px);border-radius:3px}
+.stage{position:relative;min-height:340px;margin:0 12px;border-radius:8px;background:repeating-conic-gradient(#14100b 0% 25%,#0f0b08 0% 50%) 0 0/22px 22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#view{display:none;max-width:100%;max-height:60vh;width:auto;height:auto;touch-action:none;cursor:pointer}
+.empty{color:#9c8d79;font-size:15px;padding:30px;text-align:center;line-height:1.5}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pill{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#fff;padding:8px 16px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer}
+.pill:hover:not(:disabled){background:rgba(255,255,255,.17)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.ctl span{font-size:12.5px;color:#a89885}
+.big{width:100%;margin-top:14px;padding:19px 18px;font-size:20px;font-weight:800;letter-spacing:.3px;color:var(--onacc);border:0;border-radius:16px;cursor:pointer;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 12px 30px var(--accGlow);transition:.15s}
+.big:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}
+.big:disabled{background:#2e251c;color:#8d7f6d;box-shadow:none;cursor:not-allowed}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.sec{padding:14px 8px;font-size:15px;font-weight:700;color:#fff;border-radius:13px;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);transition:.15s}
+.sec:hover:not(:disabled){background:var(--accSoft);border-color:var(--accL)}
+.sec:disabled{opacity:.4;cursor:not-allowed}
+.status{min-height:20px;margin-top:10px;text-align:center;font-size:13.5px;color:#9fe9c0}
+.step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin:0 0 10px;color:#fbeedb}
+.step span{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--acc),var(--acc2));font-size:13px;color:var(--onacc)}
+.sep{height:1px;background:rgba(255,255,255,.1);margin:18px 0}
+.drop{display:flex;align-items:center;gap:12px;border:2px dashed rgba(255,200,120,.4);border-radius:14px;padding:14px;cursor:pointer;transition:.2s;background:rgba(255,176,32,.05)}
+.drop:hover,.drop.over{border-color:var(--acc);background:rgba(255,255,255,.07)}
+.drop .icon{font-size:26px;line-height:1}
+.drop b{display:block;font-size:15px}
+.drop small{color:#a89885}
+.fn{margin:8px 2px 0;font-size:12.5px;color:#7fe3b0;min-height:16px;word-break:break-all}
+.linkbtn{background:none;border:0;color:#ffcf8a;font-size:13px;cursor:pointer;text-decoration:underline;margin:2px 2px 0}
+.linkbtn:hover{color:#fff}
+textarea,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#17110b;color:#fff;font-size:16px;font-weight:600;outline:none;font-family:inherit}
+textarea{resize:none;line-height:1.35}
+select{cursor:pointer}
+textarea:focus,select:focus{border-color:var(--acc)}
+textarea:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e9dcc9;font-size:12.5px;cursor:pointer}
+.chips button:hover{border-color:var(--accL);color:#fff}
+.lab{display:block;font-size:12.5px;font-weight:700;color:#d9c9b3;margin:12px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{padding:10px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e9dcc9;font-size:13.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:var(--onacc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.cols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cols button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.28);cursor:pointer}
+.cols button.on{outline:2px solid #fff;outline-offset:2px}
+.cols input[type=color]{width:42px;height:32px;border:0;background:none;padding:0;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:#e9dcc9;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+footer{margin-top:22px;text-align:center;font-size:12.5px;color:#9c8d79}
+.tabs{display:flex;justify-content:center;gap:8px;margin:-6px 0 22px;flex-wrap:wrap}
+.tabs button{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:30px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e0d3c0;font-size:15px;font-weight:700;cursor:pointer;transition:.18s}
+.tabs button:hover{border-color:var(--accL);color:#fff}
+.tabs button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:var(--onacc);box-shadow:0 8px 22px var(--accGlow)}
+.tabs svg{width:18px;height:18px;flex:none}
+.tabpanel[hidden]{display:none}
+.doc{max-width:900px;margin:0 auto}
+.doc h2{font-size:26px;font-weight:800;text-align:center;margin-bottom:6px}
+.doc .lead{text-align:center;color:#c7b8a4;font-size:16px;margin-bottom:24px;line-height:1.5}
+.stp{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.stp .n{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--onacc);background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 6px 16px var(--accGlow)}
+.stp b{display:block;font-size:18px;margin-bottom:4px}
+.stp p{color:#cdbfaa;font-size:15px;line-height:1.55}
+.box{margin-top:22px;padding:20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.box h3{font-size:18px;margin-bottom:12px}
+.fxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.fxg div{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cdbfaa;line-height:1.45}
+.fxg i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:4px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.fxg b{color:#fff}
+.pick{width:100%;border-collapse:collapse;font-size:14.5px}
+.pick td{padding:10px 8px;border-top:1px solid rgba(255,255,255,.1);color:#cdbfaa;vertical-align:top}
+.pick td:first-child{color:#fff;font-weight:700;white-space:nowrap;padding-right:14px}
+.fix p{color:#cdbfaa;font-size:14.5px;line-height:1.55;margin-bottom:8px}
+.fix b{color:#fff}
+.idea{padding:20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.idea h3{font-size:19px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.idea h3 span{flex:none;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;color:var(--onacc);background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.idea p{color:#cdbfaa;font-size:15px;line-height:1.55;margin-bottom:8px}
+.idea ol{margin:6px 0 0 22px;color:#e0d3c0;font-size:14.5px;line-height:1.7}
+.rights{border-color:var(--accL)}
+.note{margin-top:18px;text-align:center;font-size:12.5px;color:#a89885;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.logo{font-size:26px}.big{font-size:18px}.sec{font-size:13px}.stp{padding:14px}.doc h2{font-size:22px}}
+</style>
+<style data-plr>
+.gear{position:absolute;top:22px;right:18px;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:20}
+.gear:hover{background:var(--accSoft);border-color:var(--accL);transform:rotate(45deg)}
+.plr{position:fixed;top:0;right:0;height:100%;width:340px;max-width:92vw;background:rgba(18,13,9,.97);border-left:1px solid rgba(255,255,255,.15);box-shadow:-20px 0 50px rgba(0,0,0,.5);padding:22px 20px;transform:translateX(105%);transition:transform .28s ease;z-index:60;overflow:auto}
+.plr.open{transform:none}
+.plr-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.plr-h b{font-size:18px}
+.plr-x{background:none;border:0;color:#c7b8a4;font-size:28px;line-height:1;cursor:pointer}
+.plr-sub{font-size:12.5px;color:#a89885;margin-bottom:16px;line-height:1.5}
+.plr label{display:block;font-size:12.5px;font-weight:700;color:#e0d3c0;margin:14px 0 6px}
+.plr input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#17110b;color:#fff;font-size:14.5px;outline:none}
+.plr input[type=text]:focus{border-color:var(--acc)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}
+.sw input[type=color]{width:42px;height:32px;border:0;background:none;padding:0;cursor:pointer}
+.plr-link{background:none;border:0;color:#ffcf8a;font-size:13px;cursor:pointer;text-decoration:underline;margin:14px 0 0}
+.plr-dl{width:100%;margin-top:18px;padding:15px;border:0;border-radius:13px;color:var(--onacc);font-size:16px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 10px 24px var(--accGlow)}
+.plr-dl:hover{filter:brightness(1.08)}
+.plr-note{margin-top:12px;font-size:12px;color:#a89885;line-height:1.55}
+.plrlic{margin-top:14px;text-align:center}
+.plrlic a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e0d3c0;font-size:12.5px;font-weight:700;text-decoration:none}
+.plrlic a:hover{border-color:var(--accL);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="gear" id="plrGear" data-plr type="button" title="Rebrand settings" aria-label="Rebrand settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></svg></button>
+  <header>
+    <div class="logo">Animated Photo Titles Maker</div>
+    <p class="tag">Put a big, moving, movie-style title on any photo.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="App sections">
+    <button type="button" class="on" data-tab="create" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M4 7l2.5-4 3 4 3-4 3 4 3-4 1.5 4"/></svg>Create</button>
+    <button type="button" data-tab="guide" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M9 8h6M9 12h6"/></svg>Easy Guide</button>
+    <button type="button" data-tab="money" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 1.8 3 2.2 3 1.1 3 2.3-1.3 2-3 2-3-.9-3-2"/></svg>Make Money</button>
+  </nav>
+
+  <div id="tab-create" class="tabpanel">
+  <main class="grid">
+    <section class="card">
+      <div class="film">
+        <div class="stage" id="stage">
+          <div class="empty" id="empty">Your titled photo will play here.<br>Upload a photo on the right to begin.</div>
+          <canvas id="view"></canvas>
+        </div>
+      </div>
+      <div class="ctl"><button class="pill" id="pp" disabled>⏸ Pause</button><span>Pause on your best moment, then save it as a photo.</span></div>
+      <button class="big" id="gif" disabled>🎞 Download Animated GIF</button>
+      <div class="row3">
+        <button class="sec" id="vid" disabled>🎥 HD Video</button>
+        <button class="sec" id="png" disabled>🖼 PNG Photo</button>
+        <button class="sec" id="jpg" disabled>🖼 JPG Photo</button>
+      </div>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="step"><span>1</span> Upload your photo</div>
+      <div class="drop" id="drop" role="button" tabindex="0">
+        <div class="icon">📁</div>
+        <div><b>Click to Browse</b><small>or drag &amp; drop a photo here</small></div>
+      </div>
+      <input type="file" id="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0" tabindex="-1">
+      <div class="fn" id="fname"></div>
+      <button class="linkbtn" id="sample" type="button">No photo handy? Try a sample</button>
+
+      <div class="sep"></div>
+      <div class="step"><span>2</span> Type your title</div>
+      <textarea id="ttl" rows="2" maxlength="80" placeholder="Type your title here"></textarea>
+      <div class="chips" id="chips"></div>
+
+      <div class="sep"></div>
+      <div class="step"><span>3</span> Make it look amazing</div>
+      <label class="lab" for="sty" style="margin-top:0">Title animation</label>
+      <select id="sty">
+        <option value="rise">✨ Fade &amp; Rise</option>
+        <option value="type">⌨️ Typewriter</option>
+        <option value="pop">🎈 Letter Pop</option>
+        <option value="slide">➡️ Slide Reveal</option>
+        <option value="zoom">🎬 Cinematic Zoom</option>
+        <option value="glow">💡 Glow Pulse</option>
+        <option value="neon">🌆 Neon Flicker</option>
+        <option value="slam">💥 Impact Slam</option>
+        <option value="glitch">📺 Glitch</option>
+        <option value="shine">🌟 Gold Shimmer</option>
+      </select>
+      <label class="lab" for="fnt">Font</label>
+      <select id="fnt">
+        <option value="poster">Bold Poster</option>
+        <option value="serif">Movie Serif</option>
+        <option value="modern">Clean Modern</option>
+        <option value="script">Handwritten</option>
+        <option value="type">Typewriter</option>
+      </select>
+      <span class="lab">Where on the photo</span>
+      <div class="seg" id="pos"><button type="button" data-v="top">Top</button><button type="button" data-v="mid">Middle</button><button type="button" data-v="bottom">Bottom</button></div>
+      <label class="lab" for="siz">Text size</label>
+      <input type="range" id="siz" min="3" max="16" step="0.5" value="8">
+      <span class="lab">Text colour</span>
+      <div class="cols" id="cols"><input type="color" id="colPick" value="#ffd23f" aria-label="Pick any colour"></div>
+      <label class="chk"><input type="checkbox" id="dim"> Soft dark band behind the text</label>
+      <label class="chk"><input type="checkbox" id="drift"> Slow cinematic photo drift</label>
+    </section>
+  </main>
+  </div>
+
+  <section id="tab-guide" class="tabpanel" hidden>
+  <div class="doc">
+    <h2>Easy Guide</h2>
+    <p class="lead">Six tiny steps. If you can use a phone, you can do this.</p>
+    <div class="stp"><div class="n">1</div><div><b>Pick a photo</b><p>Go to the Create tab. Tap the box that says Click to Browse and choose any photo from your device. You can also drag a photo onto the page, or copy a picture and press Ctrl+V to paste it. No photo handy? Tap Try a sample.</p></div></div>
+    <div class="stp"><div class="n">2</div><div><b>Type your title</b><p>Click the title box and type your words, like Happy Birthday or Coming Soon. In a hurry? Tap one of the little idea buttons under the box and it fills in for you.</p></div></div>
+    <div class="stp"><div class="n">3</div><div><b>Pick how it moves</b><p>Open the Title animation box and choose one of the 10 styles. Your title starts moving over your photo straight away. Switch as many times as you like.</p></div></div>
+    <div class="stp"><div class="n">4</div><div><b>Make it yours</b><p>Choose a font, move the title to the top, middle or bottom, make the letters bigger or smaller and pick a colour. If the words are hard to read on a busy photo, tick the soft dark band. Tick slow cinematic photo drift if you want the photo itself to move gently too.</p></div></div>
+    <div class="stp"><div class="n">5</div><div><b>Download it</b><p>Tap the big button for a moving GIF. Want the sharpest, smoothest version? Tap HD Video. Want a still picture with the title on it? Pause on your favourite moment and tap PNG Photo or JPG Photo.</p></div></div>
+    <div class="stp"><div class="n">6</div><div><b>Share it</b><p>Post it, send it, or save it. That is all. Come back and make another one whenever you like.</p></div></div>
+
+    <div class="box"><h3>The 10 title animations at a glance</h3><div class="fxg">
+      <div><i></i><span><b>Fade &amp; Rise</b><br>Letters float up and fade in one after another, then fade away.</span></div>
+      <div><i></i><span><b>Typewriter</b><br>Letters appear one at a time with a blinking cursor.</span></div>
+      <div><i></i><span><b>Letter Pop</b><br>Each letter bounces into place with a little pop.</span></div>
+      <div><i></i><span><b>Slide Reveal</b><br>Each line slides in from the side and slides away at the end.</span></div>
+      <div><i></i><span><b>Cinematic Zoom</b><br>The title swoops in big and settles, like a movie opening.</span></div>
+      <div><i></i><span><b>Glow Pulse</b><br>The title stays on screen with a soft glow that breathes.</span></div>
+      <div><i></i><span><b>Neon Flicker</b><br>A glowing neon sign that flickers now and then.</span></div>
+      <div><i></i><span><b>Impact Slam</b><br>The title crashes in hard and shakes, then settles.</span></div>
+      <div><i></i><span><b>Glitch</b><br>The title stays put but glitches with colour-split flashes.</span></div>
+      <div><i></i><span><b>Gold Shimmer</b><br>A shiny streak of light sweeps across the letters.</span></div>
+    </div></div>
+
+    <div class="box"><h3>Which download should I pick?</h3>
+      <table class="pick">
+        <tr><td>Animated GIF</td><td>Moves forever in a loop (about 4 seconds). Works almost everywhere, in chats, emails and websites. The colours are a little simpler than a video.</td></tr>
+        <tr><td>HD Video</td><td>The best quality and the smoothest movement (about 8 seconds). Great for social media. It records while you watch, so keep this tab open until it finishes.</td></tr>
+        <tr><td>PNG Photo</td><td>A still picture with the title on it, at your photo's full size. If the preview is playing, you get the moment when the title is fully showing. If it is paused, you get the moment you paused on.</td></tr>
+        <tr><td>JPG Photo</td><td>The same still picture in a smaller file. Easy to send and post.</td></tr>
+      </table>
+    </div>
+
+    <div class="box fix"><h3>If something looks odd</h3>
+      <p><b>My photo will not show up.</b> Save it as a JPG or PNG and try again. Photos straight from some phones (called HEIC) cannot be opened by a browser.</p>
+      <p><b>I cannot read my title.</b> Tick the soft dark band, pick a brighter or darker colour, or move the title to a calmer part of the photo.</p>
+      <p><b>My title got smaller on its own.</b> Long titles shrink to fit the photo. Use shorter words or two short lines for bigger letters.</p>
+      <p><b>The font looks different on another device.</b> Fonts come from the device you are using, so the look can change a little between computers and phones. Your downloaded GIF or video keeps exactly what you saw when you made it.</p>
+      <p><b>The HD Video button says my browser cannot record.</b> Use the GIF or a photo download instead, or try the app in Chrome on a computer.</p>
+    </div>
+  </div>
+  </section>
+
+  <section id="tab-money" class="tabpanel" hidden>
+    <div class="doc">
+      <h2>Put Your Moving Titles To Work</h2>
+      <p class="lead">A photo with a moving title grabs attention fast. Here are five simple ways beginners can use them. These are ideas, not promises.</p>
+
+      <div class="idea"><h3><span>1</span>Quote and message posts for your own pages</h3>
+        <p>A moving line of text over a nice photo stands out in a feed full of still pictures.</p>
+        <ol><li>Pick a photo that fits your page, like a sunset, a city or a cozy room.</li><li>Type a short quote or message you wrote, and choose Cinematic Zoom or Fade &amp; Rise.</li><li>Download the GIF or HD Video and post it.</li></ol></div>
+
+      <div class="idea"><h3><span>2</span>Name cards and greeting cards</h3>
+        <p>Turn a family photo or a pretty scene into a moving birthday, holiday or thank-you card with a name on it.</p>
+        <ol><li>Choose a photo you took yourself.</li><li>Type the greeting, for example Happy Birthday and the name, and pick Letter Pop or Gold Shimmer.</li><li>Send the GIF or video in a message, or offer ready-made cards as digital downloads.</li></ol></div>
+
+      <div class="idea"><h3><span>3</span>Announcements for your own shop, page or event</h3>
+        <p>Coming Soon, Now Open, Big Sale, Join Us Friday. A moving title makes a plain photo feel like an ad.</p>
+        <ol><li>Use a photo of your own product, place or logo background.</li><li>Pick Impact Slam or Neon Flicker for a loud announcement.</li><li>Post the GIF or video on your page or send it to your list.</li></ol></div>
+
+      <div class="idea"><h3><span>4</span>Title cards for your own videos</h3>
+        <p>Open a video with a big moving title card, or end it with a thank-you card.</p>
+        <ol><li>Pick a calm photo with room for words.</li><li>Type your video title and choose Typewriter or Slide Reveal.</li><li>Download the HD Video and place it at the start of your own video.</li></ol></div>
+
+      <div class="idea"><h3><span>5</span>Themed title packs to sell as digital downloads</h3>
+        <p>Make a small themed set, for example ten moving motivation quotes or ten Happy Birthday cards, and offer the set as a digital download on a marketplace for digital products.</p>
+        <ol><li>Choose one theme and gather ten photos you have the right to sell.</li><li>Type your own short lines and give each a matching animation, then download the GIF or video.</li><li>Bundle the files, add a simple cover picture and list the pack. Check each marketplace's rules for animated files first.</li></ol></div>
+
+      <div class="idea rights"><h3><span>!</span>Photo and words rules to keep you safe</h3>
+        <p>Only use photos you took yourself, photos you have bought or been given the right to use, or pictures you made. Do not use someone else's photos or pictures of other people without their permission. Use words you wrote yourself, or words you are allowed to use. Famous quotes and song lines may be protected. If you plan to sell something, make sure your photos and words allow selling. Always check the rules of the site or marketplace where you post.</p></div>
+
+      <p class="note">These are ideas, not promises. Results vary and depend on your effort, your photos, your niche and the platform. No income is guaranteed.</p>
+    </div>
+  </section>
+
+  <div class="plrlic" data-plr><a href="https://easysimplesystem.com/plr-license.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>PLR License</a></div>
+  <footer>Everything runs privately inside your browser. Your photo is never uploaded anywhere.</footer>
+</div>
+<aside class="plr" id="plrPanel" data-plr aria-label="Rebrand settings">
+  <div class="plr-h"><b>Rebrand Settings</b><button class="plr-x" id="plrClose" type="button" aria-label="Close">&times;</button></div>
+  <p class="plr-sub">Make this app yours. Changes show instantly.</p>
+  <label for="plrName">App name</label><input type="text" id="plrName" maxlength="60">
+  <label for="plrTag">Tagline</label><input type="text" id="plrTag" maxlength="120">
+  <label>Accent colour</label>
+  <div class="sw" id="plrSw"><input type="color" id="plrColor" value="#ffb020" aria-label="Pick any colour"></div>
+  <button class="plr-link" id="plrReset" type="button">Reset to original</button>
+  <button class="plr-dl" id="plrDl" type="button">⬇ Download your branded app</button>
+  <p class="plr-note">Your download is a standalone file with your name, tagline and colour built in for good. This settings panel is removed from it, so whoever receives it cannot rebrand it again.</p>
+</aside>
+
+<!-- ============ TITLE ENGINE (pure canvas, no libraries) ============ -->
+<script id="engine">
+const TAU=Math.PI*2,L=4;                         /* one loop = 4 seconds */
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x;
+const eob=x=>1+2.70158*Math.pow(x-1,3)+1.70158*Math.pow(x-1,2);
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const hash=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};
+function rgb(hex){return[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]}
+function mix(hex,to,k){const a=rgb(hex),b=rgb(to);return'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')'}
+function rgba(hex,a){const c=rgb(hex);return'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+
+const FONTS={
+  poster:{css:'800 {s}px Impact,"Arial Black","Helvetica Neue",Arial,sans-serif',upper:1,sp:.03,k:1},
+  serif:{css:'700 {s}px Georgia,"Times New Roman",serif',upper:1,sp:.14,k:.9},
+  modern:{css:'800 {s}px "Segoe UI",Inter,Helvetica,Arial,sans-serif',upper:0,sp:.01,k:1},
+  script:{css:'italic 700 {s}px "Brush Script MT","Segoe Script","Snell Roundhand","Lucida Handwriting",cursive',upper:0,sp:.02,k:1.3},
+  type:{css:'700 {s}px "Courier New",Courier,monospace',upper:0,sp:.02,k:.9}
+};
+
+/* lay the words out: wrap, shrink to fit, give every letter its own position */
+const cache={key:'',val:null};
+function layout(ctx,cfg,w,h){
+  const key=[cfg.text,cfg.font,cfg.size,w,h].join('|');
+  if(cache.key===key)return cache.val;
+  const F=FONTS[cfg.font],base=Math.min(w,h*1.35),maxW=w*.88;
+  let fs=base*cfg.size/100*F.k,lines=[];
+  const raw=(F.upper?cfg.text.toUpperCase():cfg.text).replace(/\r/g,'').split('\n').slice(0,3);
+  for(let tries=0;tries<14;tries++){
+    ctx.font=F.css.replace('{s}',fs);
+    const meas=s=>{let tot=0;const cs=[];for(const ch of s){const cw=ctx.measureText(ch).width;cs.push({ch,w:cw,adv:cw+fs*F.sp});tot+=cw+fs*F.sp}return{cs,w:Math.max(0,tot-fs*F.sp)}};
+    lines=[];
+    for(const para of raw){
+      const words=para.split(/\s+/).filter(Boolean);
+      if(!words.length)continue;
+      let cur='';
+      for(const wd of words){const t=cur?cur+' '+wd:wd;if(cur&&meas(t).w>maxW){lines.push(meas(cur));cur=wd}else cur=t}
+      lines.push(meas(cur));
+    }
+    const widest=lines.length?Math.max(...lines.map(l=>l.w)):0;
+    if((widest>maxW||lines.length>4)&&fs>base*.025)fs*=.9;else break;
+  }
+  const lh=fs*1.22;let gi=0;
+  const out=lines.map((l,li)=>{
+    let x=-l.w/2;
+    const chars=l.cs.map(c=>{const o={ch:c.ch,w:c.w,x:x+c.w/2,gi:gi++};x+=c.adv;return o});
+    return{chars,w:l.w,li,y:(li-(lines.length-1)/2)*lh};
+  });
+  const val={fs,lh,lines:out,n:gi,bh:out.length*lh};
+  cache.key=key;cache.val=val;return val;
+}
+
+function drawPhoto(ctx,base,w,h,t,drift){
+  if(!drift){ctx.drawImage(base,0,0,w,h);return}
+  const th=TAU*t/L,k=.5-.5*Math.cos(th),z=1+.07*k,sw=w/z,sh=h/z;
+  const sx=clamp((w-sw)/2+w*.012*k*Math.sin(th),0,w-sw),sy=(h-sh)/2;
+  ctx.drawImage(base,sx,sy,sw,sh,0,0,w,h);
+}
+
+function drawTitle(ctx,w,h,t,cfg){
+  const lay=layout(ctx,cfg,w,h);
+  if(!lay.n)return;
+  const F=FONTS[cfg.font],fs=lay.fs,bh=lay.bh,col=cfg.color,style=cfg.style;
+  const cx=w/2,cy=cfg.pos==='top'?Math.max(h*.2,bh/2+h*.06):cfg.pos==='bottom'?Math.min(h*.8,h-bh/2-h*.06):h*.5;
+  if(cfg.dim){
+    const y0=cy-bh/2-fs*.9,y1=cy+bh/2+fs*.9,g=ctx.createLinearGradient(0,y0,0,y1);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(0,0,0,.45)');g.addColorStop(.7,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,y0,w,y1-y0);
+  }
+  ctx.save();
+  ctx.font=F.css.replace('{s}',fs);ctx.textAlign='center';ctx.textBaseline='middle';
+  const ou=eo(clamp((t-3.3)/.6));                 /* fade-out factor near the end of the loop */
+  const base={a:1,dx:0,dy:0,sx:1,sy:1,rot:0};
+  const S=(c,l)=>{
+    const st=Object.assign({},base);
+    switch(style){
+      case'rise':{const d=c.gi/lay.n*.5,p=clamp((t-d)/.55);st.a=eo(p)*(1-ou);st.dy=(1-eo(p))*fs*.4;break}
+      case'type':{const v=lay.n*clamp(t/1.6);st.a=c.gi<v?(1-ou):0;break}
+      case'pop':{const p=clamp((t-c.gi*.05)/.5),sc=p<=0?0:eob(p);st.a=clamp(p*4)*(1-ou);st.sx=st.sy=sc;st.dy=(1-p)*fs*.15;break}
+      case'slide':{const p=clamp((t-l.li*.22)/.7),q=clamp((t-3.2-l.li*.08)/.6);st.dx=-(1-eo(p))*w*.6+ei(q)*w*.6;st.a=clamp(p*2)*(1-clamp(q*1.5));break}
+      case'zoom':{const p=eo(clamp(t/1.4)),sc=1.5-.5*p+.03*clamp((t-1.4)/1.9);st.a=p*(1-ou);st.sx=st.sy=sc;st.dx=c.x*(sc-1);st.dy=l.y*(sc-1);break}
+      case'glow':{const sc=1+.012*Math.sin(TAU*t/L);st.sx=st.sy=sc;st.dx=c.x*(sc-1);st.dy=l.y*(sc-1);break}
+      case'neon':{let f=1;[.55,.62,2.1,2.15,3.05].forEach(td=>{if(Math.abs(t-td)<.025)f=.25});if(Math.abs(t-(hash(c.gi)*3.4+.3))<.04)f=Math.min(f,.2);st.a=f;break}
+      case'slam':{const t0=.15;if(t<t0){st.a=0;break}const p=clamp((t-t0)/.2),sc=1+1.6*(1-p)*(1-p);st.a=clamp(p*5)*(1-ou);st.sx=st.sy=sc;st.dx=c.x*(sc-1);st.dy=l.y*(sc-1);
+        if(t>t0+.2){const amp=fs*.05*Math.exp(-(t-t0-.2)*7);st.dx+=amp*Math.sin(t*70);st.dy+=amp*Math.cos(t*83)}break}
+    }
+    return st;
+  };
+  const sts=lay.lines.map(l=>l.chars.map(c=>S(c,l)));
+  function pass(ps){
+    for(let li=0;li<lay.lines.length;li++){
+      const l=lay.lines[li];
+      for(let ci=0;ci<l.chars.length;ci++){
+        const c=l.chars[ci],st=sts[li][ci],a=st.a*(ps.am===undefined?1:ps.am);
+        if(a<.004||c.ch===' ')continue;
+        const X=cx+c.x+st.dx+(ps.dx||0),Y=cy+l.y+st.dy+(ps.dy||0);
+        ctx.save();ctx.globalAlpha=a;ctx.translate(X,Y);
+        if(st.rot)ctx.rotate(st.rot);
+        if(st.sx!==1||st.sy!==1)ctx.scale(st.sx,st.sy);
+        ctx.fillStyle=ps.fillFn?ps.fillFn(X):ps.fill;
+        ctx.shadowColor=ps.sc||'rgba(0,0,0,0)';ctx.shadowBlur=ps.sb||0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=ps.so||0;
+        ctx.fillText(c.ch,0,0);
+        ctx.restore();
+      }
+    }
+  }
+  const soft={sc:'rgba(0,0,0,.6)',sb:fs*.14,so:fs*.04};
+  if(style==='glow'){
+    const pu=.5+.5*Math.sin(TAU*2*t/L);
+    pass({fill:col,sc:rgba(col,.95),sb:fs*(.22+.28*pu)});
+    pass({fill:mix(col,'#ffffff',.35),sc:rgba(col,.8),sb:fs*.1});
+  }else if(style==='neon'){
+    const core=mix(col,'#ffffff',.75);
+    pass({fill:core,sc:rgba(col,1),sb:fs*.55});
+    pass({fill:core,sc:rgba(col,1),sb:fs*.22});
+    pass({fill:core});
+  }else if(style==='glitch'){
+    const wins=[[.7,.84],[1.9,2.02],[2.9,3.08]];
+    const burst=wins.some(w2=>t>=w2[0]&&t<=w2[1]);
+    if(burst){
+      const k=Math.floor(t*40),off=fs*.05*(.5+hash(k)),sg=hash(k+9)>.5?1:-1;
+      pass({fill:'#ff2a55',dx:-off*sg,am:.85});
+      pass({fill:'#22e1ff',dx:off*sg,dy:fs*.01,am:.85});
+      pass({fill:col,dx:sg*off*.3,...soft});
+    }else pass({fill:col,...soft});
+  }else if(style==='shine'){
+    const x0=cx-Math.max(...lay.lines.map(l=>l.w))/2,x1=cx+Math.max(...lay.lines.map(l=>l.w))/2,bw=Math.max(fs*1.6,(x1-x0)*.18);
+    const bx=x0-bw+(x1-x0+bw*2)*(t/L);
+    pass({fillFn:X=>{const g=ctx.createLinearGradient(bx-bw-X,0,bx+bw-X,0);g.addColorStop(0,col);g.addColorStop(.38,col);g.addColorStop(.5,'#fffef2');g.addColorStop(.62,col);g.addColorStop(1,col);return g},...soft});
+  }else pass({fill:col,...soft});
+
+  if(style==='type'){                              /* blinking cursor */
+    const v=lay.n*clamp(t/1.6);let last=null,ll=null;
+    lay.lines.forEach(l=>l.chars.forEach(c=>{if(c.gi<v){last=c;ll=l}}));
+    if(last&&t<3.4&&(t<1.6||Math.floor(t*3.5)%2===0)){
+      ctx.globalAlpha=1-ou;ctx.fillStyle=col;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=fs*.14;ctx.shadowOffsetY=fs*.04;
+      ctx.fillText('|',cx+last.x+last.w/2+fs*.12,cy+ll.y);
+    }
+  }
+  ctx.restore();
+}
+
+function makeRenderer(base,cfg){
+  const w=base.width,h=base.height;
+  return{w,h,draw(ctx,t){
+    ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0;ctx.shadowColor='rgba(0,0,0,0)';
+    drawPhoto(ctx,base,w,h,t,cfg.drift);
+    drawTitle(ctx,w,h,t,cfg);
+    ctx.restore();
+  }};
+}
+function fitTo(src,max){
+  const iw=src.naturalWidth||src.width,ih=src.naturalHeight||src.height,k=Math.min(1,max/Math.max(iw,ih));
+  const c=mk(Math.max(2,Math.round(iw*k)&~1),Math.max(2,Math.round(ih*k)&~1)),x=c.getContext('2d');
+  x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c;
+}
+function makeSample(){
+  const W=1600,H=1000,c=mk(W,H),x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,H*.7);g.addColorStop(0,'#1d2b5e');g.addColorStop(.5,'#b25b86');g.addColorStop(1,'#ffb36b');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const sun=x.createRadialGradient(W*.5,H*.58,0,W*.5,H*.58,200);sun.addColorStop(0,'#fff6d8');sun.addColorStop(.3,'#ffd08a');sun.addColorStop(1,'rgba(255,170,90,0)');x.fillStyle=sun;x.fillRect(0,0,W,H);
+  [['#4a3a6d',.62,.12],['#33294f',.72,.1],['#1c1631',.82,.08]].forEach((m,i)=>{
+    x.fillStyle=m[0];x.beginPath();x.moveTo(0,H);
+    for(let px=0;px<=W;px+=20)x.lineTo(px,H*m[1]+Math.sin(px*.006+i*2)*H*m[2]*.6+Math.sin(px*.017+i)*H*m[2]*.35);
+    x.lineTo(W,H);x.closePath();x.fill();});
+  return c;
+}
+
+/* =====================  ANIMATED GIF ENCODER (no libraries)  ===================== */
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function buildPalette(S){
+  const n=S.length/3;
+  const stats=b=>{let a0=255,a1=255,a2=255,b0=0,b1=0,b2=0;
+    for(let i=0;i<b.length;i++){const j=b[i]*3,r=S[j],g=S[j+1],bl=S[j+2];
+      if(r<a0)a0=r;if(r>b0)b0=r;if(g<a1)a1=g;if(g>b1)b1=g;if(bl<a2)a2=bl;if(bl>b2)b2=bl}
+    const r0=b0-a0,r1=b1-a1,r2=b2-a2,m=Math.max(r0,r1,r2);return{b,ch:m===r0?0:m===r1?1:2,score:m*Math.sqrt(b.length)}};
+  const all=new Array(n);for(let i=0;i<n;i++)all[i]=i;
+  let boxes=[stats(all)];
+  while(boxes.length<256){
+    let bi=-1,best=0;for(let i=0;i<boxes.length;i++)if(boxes[i].b.length>1&&boxes[i].score>best){best=boxes[i].score;bi=i}
+    if(bi<0)break;
+    const bx=boxes[bi],ch=bx.ch;bx.b.sort((p,q)=>S[p*3+ch]-S[q*3+ch]);
+    const mid=bx.b.length>>1;boxes.splice(bi,1,stats(bx.b.slice(0,mid)),stats(bx.b.slice(mid)));
+  }
+  const pal=new Uint8Array(768);
+  boxes.forEach((bx,i)=>{let r=0,g=0,b=0;for(const j of bx.b){r+=S[j*3];g+=S[j*3+1];b+=S[j*3+2]}const k=bx.b.length||1;pal[i*3]=r/k;pal[i*3+1]=g/k;pal[i*3+2]=b/k});
+  return pal;
+}
+function buildLUT(pal){
+  const lut=new Uint8Array(32768);
+  for(let q=0;q<32768;q++){
+    const r=((q>>10)&31)*8+4,g=((q>>5)&31)*8+4,b=(q&31)*8+4;let best=1e9,bi=0;
+    for(let i=0;i<256;i++){const dr=pal[i*3]-r,dg=pal[i*3+1]-g,db=pal[i*3+2]-b,d=dr*dr+dg*dg+db*db;if(d<best){best=d;bi=i}}
+    lut[q]=bi;
+  }
+  return lut;
+}
+function lzw(px,minCode){
+  const clear=1<<minCode,eoi=clear+1;let n=minCode+1,next=eoi+1;const out=[];let acc=0,nb=0;
+  const emit=c=>{acc|=c<<nb;nb+=n;while(nb>=8){out.push(acc&255);acc>>>=8;nb-=8}};
+  let dict=new Map();emit(clear);let pre=px[0];
+  for(let i=1;i<px.length;i++){
+    const k=px[i],key=(pre<<8)|k,v=dict.get(key);
+    if(v!==undefined){pre=v;continue}
+    emit(pre);
+    if(next>=(1<<n)&&n<12)n++;
+    if(next<4096)dict.set(key,next++);else{emit(clear);dict=new Map();n=minCode+1;next=eoi+1}
+    pre=k;
+  }
+  emit(pre);if(next>=(1<<n)&&n<12)n++;emit(eoi);if(nb>0)out.push(acc&255);
+  return out;
+}
+async function exportGIF(base,cfg,onProg){
+  const gb=fitTo(base,720),rend=makeRenderer(gb,cfg),W=gb.width,H=gb.height,FPS=12,N=L*FPS;
+  const c=mk(W,H),ctx=c.getContext('2d',{willReadFrequently:true}),frames=[];
+  for(let i=0;i<N;i++){rend.draw(ctx,i/FPS);frames.push(ctx.getImageData(0,0,W,H).data);onProg&&onProg('Capturing frames… '+Math.round((i+1)/N*40)+'%');await new Promise(r=>setTimeout(r,0))}
+  const pick=[0,Math.floor(N*.2),Math.floor(N*.4),Math.floor(N*.55),Math.floor(N*.75)],per=Math.max(1,Math.floor(W*H/12000)),smp=[];
+  for(const f of pick)for(let p=0;p<W*H;p+=per){smp.push(frames[f][p*4],frames[f][p*4+1],frames[f][p*4+2])}
+  const pal=buildPalette(Uint8Array.from(smp)),lut=buildLUT(pal);
+  const parts=[];const u16=v=>[v&255,(v>>8)&255];
+  parts.push(Uint8Array.from([71,73,70,56,57,97,...u16(W),...u16(H),0xF7,0,0]),pal,
+    Uint8Array.from([0x21,0xFF,0x0B,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0]));
+  const idx=new Uint8Array(W*H);
+  for(let f=0;f<N;f++){
+    const d=frames[f];
+    for(let y=0,p=0;y<H;y++){for(let x=0;x<W;x++,p++){
+      const bv=(BAYER[((y&3)<<2)|(x&3)]-7.5)*.8,i4=p*4;
+      let r=d[i4]+bv,g=d[i4+1]+bv,b=d[i4+2]+bv;r=r<0?0:r>255?255:r;g=g<0?0:g>255?255:g;b=b<0?0:b>255?255:b;
+      idx[p]=lut[((r>>3)<<10)|((g>>3)<<5)|(b>>3)];}}
+    parts.push(Uint8Array.from([0x21,0xF9,4,4,8,0,0,0,0x2C,0,0,0,0,...u16(W),...u16(H),0,8]));
+    const code=lzw(idx,8),blocks=[];
+    for(let o=0;o<code.length;o+=255){const ch=code.slice(o,o+255);blocks.push(ch.length,...ch)}
+    blocks.push(0);parts.push(Uint8Array.from(blocks));
+    onProg&&onProg('Encoding GIF… '+(40+Math.round((f+1)/N*60))+'%');await new Promise(r=>setTimeout(r,0));
+  }
+  parts.push(Uint8Array.from([0x3B]));
+  return new Blob(parts,{type:'image/gif'});
+}
+/* =====================  HD VIDEO (MP4 where the browser can, else WebM)  ===================== */
+async function exportVideo(base,cfg,onProg){
+  if(!window.MediaRecorder)throw new Error('no-recorder');
+  const gb=fitTo(base,1280),rend=makeRenderer(gb,cfg),c=mk(gb.width,gb.height),ctx=c.getContext('2d');
+  rend.draw(ctx,0);
+  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw new Error('no-codec');
+  const rec=new MediaRecorder(c.captureStream(30),{mimeType:mime,videoBitsPerSecond:10e6}),chunks=[];
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const done=new Promise(r=>rec.onstop=r);rec.start();
+  const total=L*2,t0=performance.now();
+  await new Promise(res=>{(function step(){
+    const el=(performance.now()-t0)/1000;
+    if(el>=total){res();return}
+    rend.draw(ctx,el%L);onProg&&onProg('Recording video… '+Math.round(el/total*100)+'%');requestAnimationFrame(step);
+  })()});
+  rec.stop();await done;
+  return{blob:new Blob(chunks,{type:mime.split(';')[0]}),ext:mime.indexOf('mp4')>-1?'mp4':'webm'};
+}
+</script>
+
+<!-- ============ APP UI ============ -->
+<script id="tabs">
+(function(){
+  const btns=[...document.querySelectorAll('#tabs button')];
+  function show(name){
+    btns.forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    ['create','guide','money'].forEach(n=>{const el=document.getElementById('tab-'+n);if(el)el.hidden=n!==name});
+    window.__createHidden=name!=='create';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+  window.__createHidden=false;
+})();
+</script>
+<script id="ui">
+(function(){
+  const $=id=>document.getElementById(id);
+  const view=$('view'),vctx=view.getContext('2d'),statusEl=$('status');
+  const btn={gif:$('gif'),vid:$('vid'),png:$('png'),jpg:$('jpg'),pp:$('pp')};
+  const DEFAULTS={text:'Your Story Starts Here',style:'zoom',font:'serif',pos:'mid',size:8,color:'#ffd23f',dim:true,drift:false};
+  const cfg=Object.assign({},DEFAULTS);
+  const COLS=['#ffd23f','#ffffff','#ff4d5a','#3cf0ff','#ff6bd6','#b6ff3c'];
+  const IDEAS=['Happy Birthday!','Coming Soon','Never Give Up','Once Upon A Time','Good Morning','Grand Opening'];
+  let baseFull=null,basePrev=null,rend=null,playing=true,tNow=0,lastTs=0,holdOrig=false,dirty=true,working=false;
+
+  const status=t=>{statusEl.textContent=t||''};
+  const hasText=()=>cfg.text.replace(/\s/g,'').length>0;
+  function refresh(){
+    const ready=!!baseFull&&hasText()&&!working;
+    ['gif','vid','png','jpg'].forEach(k=>btn[k].disabled=!ready);
+    btn.pp.disabled=!baseFull;
+    btn.gif.textContent=!baseFull?'🎞 Upload a photo to begin':(!hasText()?'🎞 Type a title first':'🎞 Download Animated GIF');
+    btn.pp.textContent=playing?'⏸ Pause':'▶ Play';
+  }
+  function rebuild(){
+    if(!basePrev)return;
+    $('empty').style.display='none';view.style.display='block';
+    view.width=basePrev.width;view.height=basePrev.height;
+    rend=makeRenderer(basePrev,cfg);dirty=true;refresh();
+  }
+  /* ---- controls ---- */
+  $('ttl').value=cfg.text;$('sty').value=cfg.style;$('fnt').value=cfg.font;$('siz').value=cfg.size;$('dim').checked=cfg.dim;$('drift').checked=cfg.drift;$('colPick').value=cfg.color;
+  const touch=()=>{dirty=true;refresh()};
+  $('ttl').addEventListener('input',e=>{cfg.text=e.target.value;touch()});
+  $('sty').addEventListener('change',e=>{cfg.style=e.target.value;tNow=0;touch()});
+  $('fnt').addEventListener('change',e=>{cfg.font=e.target.value;touch()});
+  $('siz').addEventListener('input',e=>{cfg.size=+e.target.value;touch()});
+  $('dim').addEventListener('change',e=>{cfg.dim=e.target.checked;touch()});
+  $('drift').addEventListener('change',e=>{cfg.drift=e.target.checked;touch()});
+  const posBtns=[...document.querySelectorAll('#pos button')];
+  function setPos(v){cfg.pos=v;posBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===v));touch()}
+  posBtns.forEach(b=>b.addEventListener('click',()=>setPos(b.dataset.v)));
+  const colsEl=$('cols'),colBtns=[];
+  function setCol(c){cfg.color=c;colBtns.forEach(b=>b.classList.toggle('on',b.dataset.c===c));$('colPick').value=c;touch()}
+  COLS.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label','Use colour '+c);b.onclick=()=>setCol(c);colsEl.insertBefore(b,$('colPick'));colBtns.push(b)});
+  $('colPick').addEventListener('input',e=>setCol(e.target.value));
+  IDEAS.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{cfg.text=t;$('ttl').value=t;tNow=0;touch()};$('chips').appendChild(b)});
+  setPos(cfg.pos);setCol(cfg.color);
+
+  /* ---- loading a photo ---- */
+  function uploadMsg(t,bad){const f=$('fname');f.textContent=t||'';f.style.color=bad?'#ff9d9d':'#7fe3b0'}
+  function setBase(src,name){
+    baseFull=fitTo(src,4096);basePrev=fitTo(baseFull,820);
+    uploadMsg(name?('✓ '+name+'  ('+baseFull.width+' × '+baseFull.height+')'):'');
+    tNow=0;rebuild();
+  }
+  function loadFile(f){
+    if(!f)return;
+    const nm=(f.name||'').toLowerCase();
+    if(/\.(heic|heif)$/.test(nm)||/hei[cf]/.test(f.type||'')){uploadMsg("HEIC photos from iPhones can't be opened by browsers. Please export it as a JPG or PNG first.",true);return}
+    uploadMsg('Loading '+(f.name||'image')+'…');
+    const done=src=>{
+      try{setBase(src,f.name||'image');status('')}
+      catch(e){console.error(e);uploadMsg('That photo could not be processed. Try a smaller copy saved as JPG or PNG.',true)}
+      if(src&&src.close)try{src.close()}catch(e){}
+    };
+    const viaReader=()=>{
+      const fr=new FileReader();
+      fr.onload=()=>{const img=new Image();img.onload=()=>done(img);img.onerror=()=>uploadMsg('That file could not be opened as an image. Try saving it as a JPG or PNG.',true);img.src=fr.result};
+      fr.onerror=()=>uploadMsg('That file could not be read. Please try again.',true);
+      fr.readAsDataURL(f);
+    };
+    if(window.createImageBitmap){createImageBitmap(f).then(done).catch(viaReader)}else viaReader();
+  }
+  const fileInput=$('file'),drop=$('drop');
+  fileInput.addEventListener('change',()=>{const f=fileInput.files&&fileInput.files[0];if(f)loadFile(f);fileInput.value=''});
+  drop.addEventListener('click',()=>fileInput.click());
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click()}});
+  window.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+  window.addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.remove('over')});
+  window.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadFile(f)});
+  window.addEventListener('paste',e=>{if(document.activeElement&&document.activeElement.id==='ttl')return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.indexOf('image')===0);if(it)loadFile(it.getAsFile())});
+  $('sample').addEventListener('click',()=>setBase(makeSample(),'sample-image'));
+  btn.pp.addEventListener('click',()=>{playing=!playing;dirty=true;refresh()});
+
+  /* ---- live loop ---- */
+  function tick(ts){
+    requestAnimationFrame(tick);
+    const dt=Math.min(.1,(ts-lastTs)/1000||0);lastTs=ts;
+    if(!basePrev||window.__createHidden)return;
+    if(playing)tNow=(tNow+dt)%L;
+    if(!(playing||dirty))return;
+    dirty=false;
+    try{if(!rend)return;if(holdOrig)vctx.drawImage(basePrev,0,0);else rend.draw(vctx,tNow)}catch(e){console.error(e)}
+  }
+  requestAnimationFrame(tick);
+  view.addEventListener('pointerdown',()=>{holdOrig=true;dirty=true});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>view.addEventListener(ev,()=>{holdOrig=false;dirty=true}));
+
+  /* ---- downloads ---- */
+  function save(blob,name){
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
+  }
+  async function run(label,fn){
+    if(!baseFull||!hasText()||working)return;
+    working=true;refresh();status(label);
+    try{await fn()}catch(e){console.error(e);status(e&&(e.message==='no-recorder'||e.message==='no-codec')?'Your browser cannot record video here. Please use the GIF or photo download.':'Something went wrong. Try a smaller photo.')}
+    working=false;refresh();
+  }
+  const snap=()=>Object.assign({},cfg);
+  btn.gif.addEventListener('click',()=>run('Preparing your GIF…',async()=>{
+    const b=await exportGIF(baseFull,snap(),status);save(b,'photo-title-'+cfg.style+'.gif');status('✓ Animated GIF downloaded ('+(b.size/1048576).toFixed(1)+' MB)');}));
+  btn.vid.addEventListener('click',()=>run('Preparing your HD video…',async()=>{
+    const v=await exportVideo(baseFull,snap(),status);save(v.blob,'photo-title-'+cfg.style+'.'+v.ext);status('✓ HD video downloaded ('+v.ext.toUpperCase()+')');}));
+  function still(kind){
+    run('Rendering your photo…',()=>new Promise((res,rej)=>setTimeout(()=>{
+      try{
+        const c=mk(baseFull.width,baseFull.height),at=playing?2.0:tNow;
+        makeRenderer(baseFull,snap()).draw(c.getContext('2d'),at);
+        c.toBlob(b=>{if(!b){rej(new Error('big'));return}save(b,'photo-title-'+c.width+'x'+c.height+'.'+kind);status('✓ '+kind.toUpperCase()+' photo downloaded ('+c.width+' × '+c.height+')');res()},kind==='png'?'image/png':'image/jpeg',.95);
+      }catch(e){rej(e)}},40)));
+  }
+  btn.png.addEventListener('click',()=>still('png'));
+  btn.jpg.addEventListener('click',()=>still('jpg'));
+  window.__titleTest={cfg,get tNow(){return tNow},set tNow(v){tNow=v;dirty=true},get playing(){return playing}};   /* test hook, removed in branded exports */
+  refresh();
+})();
+</script>
+
+<script data-plr>
+(function(){
+  const $=id=>document.getElementById(id),root=document.documentElement;
+  const DEF={name:'Animated Photo Titles Maker',tag:'Put a big, moving, movie-style title on any photo.',color:'#ffb020'};
+  const KEY='apt_branding_v1',SW=['#ffb020','#ff4d6d','#7c4dff','#2ec4b6','#3a86ff','#06d6a0','#f72585'];
+  let cfg=Object.assign({},DEF);
+  try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')cfg=Object.assign(cfg,j)}catch(e){}
+  function hsl(hex){
+    const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+    let h=0,s=0,l=(mx+mn)/2;
+    if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+    return[h,s*100,l*100];
+  }
+  function rgbaS(hex,a){return 'rgba('+parseInt(hex.slice(1,3),16)+','+parseInt(hex.slice(3,5),16)+','+parseInt(hex.slice(5,7),16)+','+a+')'}
+  function lum(hex){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+  function theme(hex){
+    if(hex.toLowerCase()===DEF.color)return{'--acc':'#ffb020','--acc2':'#ff5a36','--accL':'#ffd27a','--accGlow':'rgba(255,120,40,.38)','--accSoft':'rgba(255,176,32,.28)','--bgA':'#3b2410','--bgB':'#3a0f12','--onacc':'#1b1005'};
+    const[h,s,l]=hsl(hex),S=Math.max(s,55),h2=(h+35)%360;
+    return{'--acc':hex,'--acc2':'hsl('+h2+','+Math.max(S,70)+'%,'+Math.min(Math.max(l,50),60)+'%)','--accL':'hsl('+h+','+S+'%,'+Math.min(l+16,80)+'%)',
+      '--accGlow':rgbaS(hex,.4),'--accSoft':rgbaS(hex,.3),'--bgA':'hsl('+h+',50%,15%)','--bgB':'hsl('+h2+',60%,13%)','--onacc':lum(hex)>.32?'#1b1005':'#ffffff'};
+  }
+  function apply(){
+    const t=theme(cfg.color);for(const k in t)root.style.setProperty(k,t[k]);
+    const nm=cfg.name.trim()||DEF.name,tg=cfg.tag.trim()||DEF.tag;
+    document.title=nm;document.querySelector('.logo').textContent=nm;document.querySelector('.tag').textContent=tg;
+    if(document.activeElement!==$('plrName'))$('plrName').value=cfg.name;
+    if(document.activeElement!==$('plrTag'))$('plrTag').value=cfg.tag;
+    $('plrColor').value=cfg.color;
+    try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}
+  }
+  const sw=$('plrSw');
+  SW.forEach(c=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('aria-label','Use colour '+c);b.onclick=()=>{cfg.color=c;apply()};sw.insertBefore(b,$('plrColor'))});
+  $('plrName').addEventListener('input',e=>{cfg.name=e.target.value.trim()?e.target.value:DEF.name;apply()});
+  $('plrTag').addEventListener('input',e=>{cfg.tag=e.target.value.trim()?e.target.value:DEF.tag;apply()});
+  $('plrColor').addEventListener('input',e=>{cfg.color=e.target.value;apply()});
+  $('plrReset').addEventListener('click',()=>{cfg=Object.assign({},DEF);$('plrName').value=cfg.name;$('plrTag').value=cfg.tag;apply()});
+  const panel=$('plrPanel'),toggle=o=>panel.classList.toggle('open',o);
+  $('plrGear').addEventListener('click',()=>toggle());
+  $('plrClose').addEventListener('click',()=>toggle(false));
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+
+  /* branded export: standalone copy with branding baked in and every rebrand control removed */
+  function buildExport(){
+    const c=root.cloneNode(true);
+    c.querySelectorAll('[data-plr]').forEach(n=>n.remove());
+    const q=sel=>c.querySelector(sel);
+    const nm=cfg.name.trim()||DEF.name,tg=cfg.tag.trim()||DEF.tag;
+    q('title').textContent=nm;q('.logo').textContent=nm;q('.tag').textContent=tg;
+    q('#fname').textContent='';q('#status').textContent='';
+    ['#view','#empty'].forEach(i=>q(i).removeAttribute('style'));q('#view').removeAttribute('width');q('#view').removeAttribute('height');
+    q('#drop').classList.remove('over');
+    q('#tab-create').removeAttribute('hidden');q('#tab-guide').setAttribute('hidden','');q('#tab-money').setAttribute('hidden','');
+    c.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.tab==='create';b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+    ['#gif','#vid','#png','#jpg','#pp'].forEach(i=>q(i).setAttribute('disabled',''));
+    q('#gif').textContent='🎞 Upload a photo to begin';q('#pp').textContent='⏸ Pause';
+    q('#ttl').textContent='';q('#chips').innerHTML='';q('#cols').querySelectorAll('button').forEach(b=>b.remove());q('#pos').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    const slug=(nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'photo-title').slice(0,40);
+    const ui=q('#ui');ui.textContent=ui.textContent.split("'photo-title-'").join("'"+slug+"-'").replace(/\n\s*window\.__titleTest=[^\n]*/,'');
+    const safe=nm.replace(/--/g,'-').replace(/[<>]/g,'');
+    return{html:'<!DOCTYPE html>\n<!-- '+safe+' -->\n'+c.outerHTML,slug};
+  }
+  $('plrDl').addEventListener('click',()=>{
+    const r=buildExport(),a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([r.html],{type:'text/html'}));a.download=r.slug+'.html';
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
+  });
+  window.__plrBuildExport=buildExport;
+  apply();
+})();
+</script>
+</body>
+</html>
