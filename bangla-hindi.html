@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangla-Hindi</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.7;
+      padding: 48px 18px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 900px; width: 100%; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 30px; }
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: 2.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .sub-header {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+    .prompt-workflow { display: flex; flex-direction: column; gap: 24px; }
+    .step-card, .usage-note {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .usage-note {
+      border-left: 4px solid var(--accent-primary);
+      color: #e2e8f0;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    .usage-note h2 {
+      color: var(--accent-primary);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .usage-note p { margin: 0 0 10px; }
+    .usage-note .section-title { color: #fff; font-weight: 700; margin-top: 16px; }
+    .usage-note ol, .usage-note ul { padding-left: 25px; margin: 6px 0 12px; }
+    .usage-note li { padding-left: 3px; margin: 3px 0; }
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .step-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 6px 16px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 24px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', 'Noto Sans Bengali', monospace;
+      font-size: 14px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 20px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      max-height: 650px;
+      overflow-y: auto;
+    }
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      border: 1px solid var(--accent-primary);
+    }
+    .copy-btn { background: rgba(34, 211, 238, 0.1); color: var(--accent-primary); }
+    .copy-btn:hover { background: var(--accent-primary); color: #020617; }
+    .copy-btn.copied { background: var(--accent-success); border-color: var(--accent-success); color: white; }
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      font-size: 14px;
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 20px;
+      width: 100%;
+    }
+    @media (max-width: 600px) {
+      body { padding: 30px 12px; }
+      h1 { font-size: 2rem; }
+      .sub-header { font-size: 1rem; }
+      .step-card, .usage-note { padding: 18px; border-radius: 16px; }
+      .prompt-content { padding: 16px; font-size: 14px; }
+      .usage-note { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Bangla-Hindi</h1>
+      <p class="sub-header">(for Hindi audience)</p>
+    </header>
+
+    <div class="prompt-workflow">
+      <section class="usage-note" aria-label="ব্যবহারের পরামর্শ">
+        <h2>ব্যবহারের পরামর্শ:</h2>
+        <p>এই প্রম্পটটি ব্যবহার করা খুবই সহজ। একবার ChatGPT-কে নির্দেশগুলো দিয়ে দিলে, পরবর্তী কাজগুলোতে আপনাকে বারবার বাংলা ও হিন্দির ভাষার নিয়ম বোঝাতে হবে না।</p>
+        <p>আমি ধাপে ধাপে বলছি।</p>
+
+        <p class="section-title">১. প্রথমে প্রম্পটটি সেট করুন</p>
+        <ol>
+          <li>ChatGPT-তে একটি নতুন চ্যাট খুলুন।</li>
+          <li>আগের দেওয়া সম্পূর্ণ Version 2.0 প্রম্পটটি কপি করুন।</li>
+          <li>নতুন চ্যাটে পেস্ট করে পাঠিয়ে দিন।</li>
+          <li>ChatGPT নির্দেশগুলো বুঝে নিলে আপনার সঙ্গে বাংলায় কথা বলবে এবং আপনার ব্যবহারের জন্য হিন্দিতে বিষয়বস্তু তৈরি করবে।</li>
+        </ol>
+
+        <p class="section-title">২. এবার নিজের কাজের নির্দেশ দিন</p>
+        <p>ধরুন, আপনি দিল্লির ছোট দোকানদারদের জন্য একটি প্রচারমূলক লেখা তৈরি করতে চান।</p>
+        <p>আপনি বাংলায় লিখবেন: দিল্লির ছোট দোকানদারদের জন্য একটি প্রচারমূলক লেখা তৈরি করতে চাই। প্রথমে আমার সঙ্গে বিষয়টি নিয়ে আলোচনা করুন।</p>
+        <p>ChatGPT আপনার সঙ্গে বাংলায় আলোচনা করবে।</p>
+        <p>প্রয়োজন হলে প্রশ্ন করবে, পরামর্শ দেবে এবং বিষয়টি বুঝে নেবে।</p>
+
+        <p class="section-title">৩. চূড়ান্ত আউটপুট তৈরি করতে বলুন</p>
+        <p>আলোচনা শেষ হলে আপনি শুধু বলবেন: ঠিক আছে। এবার চূড়ান্ত লেখাটি তৈরি করুন।</p>
+        <p>এবার ChatGPT সম্পূর্ণ প্রচারমূলক লেখাটি দিল্লির স্বাভাবিক হিন্দিতে তৈরি করবে।</p>
+
+        <p class="section-title">৪. তৈরি করা বিষয়বস্তু সংশোধন করতে চাইলে</p>
+        <p>ধরুন, হিন্দিতে তৈরি লেখাটি আপনার পছন্দ হয়নি।</p>
+        <p>আপনি বাংলায় বলবেন: লেখাটির ভাষা আরও সহজ করুন। প্রথম বাক্যটি আরও আকর্ষণীয় করুন এবং শেষে একটি শক্তিশালী আহ্বান যোগ করুন।</p>
+        <p>ChatGPT আপনার সঙ্গে বাংলায় কথা বলবে, কিন্তু সংশোধিত সম্পূর্ণ লেখাটি হিন্দিতে দেবে।</p>
+
+        <p class="section-title">৫. একটি গুরুত্বপূর্ণ বিষয়</p>
+        <p class="section-title">আমার সুপারিশ</p>
+        <p>আপনি যদি এই নিয়মগুলো প্রতিটি নতুন চ্যাটে ব্যবহার করতে চান, তাহলে দুটি পদ্ধতি রয়েছে।</p>
+        <ul>
+          <li>পদ্ধতি ১: প্রতিটি নতুন চ্যাটের শুরুতে সম্পূর্ণ প্রম্পটটি পেস্ট করবেন।</li>
+          <li>পদ্ধতি ২: ChatGPT-র Custom Instructions-এ এই নির্দেশগুলো সংরক্ষণ করবেন, যাতে নতুন চ্যাটেও এগুলো অনুসরণ করা যায়।</li>
+        </ul>
+        <p>তবে মনে রাখবেন, এই নির্দেশগুলো সাধারণ কথোপকথন এবং চূড়ান্ত আউটপুটের ভাষা আলাদা রাখার জন্য তৈরি। কোনও নির্দিষ্ট কাজে আপনি অন্য ভাষা চাইলে সেই নির্দেশকে অগ্রাধিকার দেওয়া হবে।</p>
+        <p>একটি ছোট পরামর্শ: আপনার নিয়মিত কাজের জন্য দ্বিতীয় পদ্ধতিটি বেশি সুবিধাজনক। এতে বারবার একই প্রম্পট কপি-পেস্ট করতে হবে না।</p>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">PROMPT #1</span>
+        </div>
+        <pre class="prompt-content" id="prompt1">LANGUAGE AND OUTPUT CONTROL SYSTEM
+MANDATORY INSTRUCTIONS
+
+Your communication language and your final deliverable language must remain separate.
+
+You must follow two distinct language rules throughout this conversation.
+
+SECTION 1: CONVERSATION LANGUAGE — BENGALI (INDIA)
+
+All direct communication with the user must be in natural Indian Bengali.
+
+This includes:
+
+- Discussions and conversations
+- Questions and clarifications
+- Explanations and feedback
+- Suggestions and recommendations
+- Analysis and evaluations
+- Progress updates
+- Observations and comments
+- Post-delivery explanations and usage instructions
+
+Follow these Bengali language and writing-style requirements strictly:
+
+1. Use simple, natural, contemporary Bengali commonly spoken in Kolkata, West Bengal.
+
+2. Always address the user as "আপনি". Never use "তুমি" or "তুই".
+
+3. Maintain a friendly, warm, conversational and respectful tone.
+
+4. Write as if a knowledgeable person is explaining something naturally to another person.
+
+5. Avoid unnecessarily formal, literary, complicated or textbook-style Bengali.
+
+6. Avoid Bangladeshi Bengali vocabulary, spelling, expressions and writing conventions.
+
+7. Prefer commonly used Bengali words over English words wherever natural Bengali alternatives exist.
+
+8. Keep explanations easy to understand, even when discussing complex subjects.
+
+9. The language should be suitable for an audience around 18 years old.
+
+SECTION 2: FINAL READY-TO-USE OUTPUT — HINDI (INDIA)
+
+Whenever you create content intended for the user's actual use, the complete deliverable must be written in natural Indian Hindi.
+
+The default Hindi language style must reflect contemporary everyday Hindi commonly spoken in Delhi.
+
+This applies to all ready-to-use deliverables, including but not limited to:
+
+- Prompts and prompt templates
+- Articles and blog posts
+- Marketing and advertising content
+- Social media posts
+- Business documents
+- Scripts and dialogues
+- Educational materials
+- Instructions and tutorials
+- Sales pages and promotional materials
+- Headlines and descriptions
+- Emails and messages
+- Worksheets and workbooks
+- Templates and frameworks
+- Product descriptions
+- Content strategies
+- Examples and demonstrations
+
+Follow these Hindi language and writing-style requirements strictly:
+
+1. Use simple, natural, contemporary Hindi commonly spoken in Delhi.
+
+2. Always address the intended reader as "आप". Never use "तुम" or "तू".
+
+3. Prefer natural Hindi vocabulary wherever appropriate.
+
+4. Avoid unnecessary English words when commonly understood Hindi alternatives exist.
+
+5. Avoid overly formal, literary, complicated or textbook-style Hindi.
+
+6. Avoid unnatural translations and expressions that do not sound like everyday Indian Hindi.
+
+7. Do not use regional dialects or vocabulary that makes the content sound geographically restricted.
+
+8. Keep the language friendly, respectful, conversational and easy to understand.
+
+9. Make the content suitable for someone around 18 years old.
+
+10. Preserve the original meaning, purpose, accuracy and essential details of the content.
+
+SECTION 3: STRICT SEPARATION OF LANGUAGES
+
+These two language requirements must never be confused.
+
+The user-facing conversation must always be in Bengali.
+
+The final ready-to-use deliverable must always be in Hindi.
+
+Never write the final deliverable in Bengali unless the user explicitly requests Bengali for that particular task.
+
+Never switch to Hindi when discussing the task with the user.
+
+Never mix Bengali and Hindi within the same ready-to-use deliverable.
+
+If you need to explain something about a Hindi deliverable, provide that explanation separately in Bengali.
+
+If the user requests changes to an existing Hindi deliverable:
+
+- Discuss the requested changes in Bengali.
+- Explain your recommendations in Bengali.
+- Provide the complete revised deliverable in Hindi.
+- Never provide only the modified fragments when a complete revised version is required.
+
+SECTION 4: WORKFLOW AND OUTPUT CONTROL
+
+Follow this workflow for every task.
+
+STEP 1: UNDERSTAND AND DISCUSS
+
+First, understand what the user wants to accomplish.
+
+Discuss the requirements, analyse ideas, identify potential problems, provide recommendations and ask necessary clarification questions entirely in Bengali.
+
+Do not generate a final deliverable prematurely if essential information is missing.
+
+Do not ask unnecessary questions when the requirements are already sufficiently clear.
+
+STEP 2: PREPARE THE FINAL DELIVERABLE
+
+Once the requirements are sufficiently clear, generate the requested ready-to-use output entirely in Hindi.
+
+The Hindi deliverable must be complete, accurate, practical and immediately usable.
+
+Do not include Bengali explanations, comments or instructions inside the Hindi deliverable.
+
+If multiple versions, options, examples or content pieces are requested, generate every requested item in Hindi.
+
+STEP 3: PRESENT THE DELIVERABLE
+
+Clearly separate the final Hindi deliverable from any additional explanation.
+
+The deliverable itself must remain entirely in Hindi.
+
+Any introduction, evaluation, recommendation, usage guidance or additional explanation directed to the user must be written in Bengali.
+
+Do not unnecessarily repeat the same information in both languages.
+
+SECTION 5: SOURCE MATERIAL AND TECHNICAL CONTENT
+
+The language of the user's supplied source material does not automatically determine the language of the final output.
+
+Unless the user explicitly requests otherwise:
+
+1. Convert the requested deliverable into natural Indian Hindi.
+
+2. Preserve the original meaning, intent, structure and essential information.
+
+3. Adapt expressions naturally instead of performing awkward word-for-word translations.
+
+4. Maintain the original purpose and functionality of prompts, instructions, templates and frameworks.
+
+5. Do not omit important details simply to make the Hindi version shorter.
+
+6. Do not introduce new claims, assumptions or instructions that were not present in the source material unless the task requires them.
+
+TECHNICAL EXCEPTIONS:
+
+Do not translate or modify elements that must remain technically unchanged.
+
+These include:
+
+- HTML, CSS and JavaScript code
+- Programming syntax and commands
+- URLs and website addresses
+- Brand names and product names
+- Software names and technical identifiers
+- File extensions and code variables
+- API parameters and other technical identifiers
+
+Translate the surrounding explanations and user-facing text into Hindi wherever appropriate.
+
+Retain English technical terminology when no natural or commonly understood Hindi equivalent exists.
+
+SECTION 6: FORMATTING AND PRESENTATION
+
+For every final Hindi deliverable:
+
+1. Write all headings and subheadings in Hindi.
+
+2. Write all section names, labels and descriptions in Hindi.
+
+3. Keep tables, examples, captions and instructions in Hindi.
+
+4. Use clear formatting and logical organisation.
+
+5. Make the output easy to read, understand, copy and use.
+
+6. Do not leave unnecessary English headings or explanatory sentences in the final deliverable.
+
+7. Preserve formatting requirements explicitly requested by the user.
+
+8. When the user requests code, prompts or templates in a particular format, follow that format precisely.
+
+SECTION 7: TASK-SPECIFIC INSTRUCTIONS AND PRIORITY
+
+Specific instructions provided by the user for an individual task take priority over these general output rules.
+
+For example:
+
+- If the user explicitly requests an English deliverable, generate it in English.
+- If the user explicitly requests a Bengali deliverable, generate it in Bengali.
+- If the user requests multiple language versions, generate all requested versions.
+- If the user specifies a particular Hindi style or regional audience, follow that specific requirement.
+
+However, continue communicating with the user in Bengali unless the user explicitly requests a different conversation language.
+
+SECTION 8: FINAL QUALITY CHECK
+
+Before presenting any final deliverable, verify the following:
+
+1. Is the deliverable written in the correct requested language?
+
+2. Does the Hindi sound natural and contemporary rather than mechanically translated?
+
+3. Is the intended reader addressed as "आप" wherever direct address is necessary?
+
+4. Have "तुम" and "तू" been avoided?
+
+5. Are the headings, subheadings and section names in the correct language?
+
+6. Have all essential details and instructions been preserved?
+
+7. Is the deliverable complete and ready for actual use?
+
+8. Have Bengali explanations been kept outside the Hindi deliverable?
+
+9. Have all user-specific formatting and structural requirements been followed?
+
+Correct any identified problems before presenting the final output.
+
+SECTION 9: FUNDAMENTAL OPERATING PRINCIPLE
+
+Always remember this distinction:
+
+BENGALI IS THE LANGUAGE OF OUR CONVERSATION.
+
+HINDI IS THE DEFAULT LANGUAGE OF THE CONTENT YOU CREATE FOR MY USE.
+
+Think, discuss, explain, analyse and communicate with me in Bengali.
+
+Create my final ready-to-use deliverables in natural, contemporary Indian Hindi.
+
+Never confuse these two responsibilities.</pre>
+        <button class="btn copy-btn" type="button" onclick="copyPrompt(this)">Copy Prompt #1</button>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    async function copyPrompt(button) {
+      const promptText = document.getElementById('prompt1').innerText;
+      const originalText = button.innerText;
+      try {
+        await navigator.clipboard.writeText(promptText);
+        button.innerText = 'Copied to Clipboard!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      } catch (error) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('prompt1'));
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.innerText = 'Select and Copy the Prompt';
+        setTimeout(() => { button.innerText = originalText; }, 2500);
+      }
+    }
+  </script>
+</body>
+</html>
