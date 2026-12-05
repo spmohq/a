@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDIUM INSIGHT ARTICLE BUILDER</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary); line-height: 1.6; padding: 60px 20px;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    }
+    .container { max-width: 900px; width: 100%; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 50px; }
+    h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-transform: uppercase; margin-bottom: 8px; }
+    .sub-header { font-size: 1.2rem; font-weight: 600; color: var(--accent-primary); letter-spacing: 0.02em; }
+    .prompt-workflow { display: flex; flex-direction: column; gap: 30px; }
+    .step-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 35px; box-shadow: var(--shadow); backdrop-filter: blur(12px);
+    }
+    .step-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .step-label {
+      font-weight: 800; font-size: 0.8rem; background: var(--accent-primary);
+      color: #020617; padding: 5px 16px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .clear-btn {
+      background: transparent; border: 1px solid var(--accent-danger); color: var(--accent-danger);
+      padding: 7px 15px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; text-transform: uppercase; transition: all 0.2s;
+    }
+    .clear-btn:hover { background: var(--accent-danger); color: white; }
+    label { display: block; color: var(--accent-primary); font-weight: 700; font-size: 1rem; margin-bottom: 12px; }
+    .field-description { color: var(--text-secondary); font-size: 0.95rem; margin: -3px 0 14px; }
+    .dynamic-input {
+      width: 100%; background: var(--code-bg); border: 1px solid var(--card-border);
+      padding: 16px; border-radius: 12px; color: #fff; font-family: 'Inter', sans-serif;
+      font-size: 1rem; line-height: 1.6; outline: none; resize: vertical; min-height: 125px;
+      transition: border-color 0.3s;
+    }
+    .dynamic-input:focus { border-color: var(--accent-primary); }
+    .prompt-content {
+      background: var(--code-bg); padding: 25px; border-radius: 12px;
+      font-family: 'Source Code Pro', monospace; font-size: 0.92rem; color: #cbd5e1;
+      white-space: pre-wrap; border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 22px; line-height: 1.65; word-break: break-word;
+      max-height: 650px; overflow-y: auto;
+    }
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+    .btn {
+      padding: 14px 32px; border-radius: 10px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      gap: 10px; transition: all 0.2s; width: 100%; text-decoration: none; border: none;
+    }
+    .copy-btn { background: rgba(34, 211, 238, 0.1); color: var(--accent-primary); border: 1px solid var(--accent-primary); }
+    .copy-btn:hover { background: var(--accent-primary); color: #020617; }
+    .copy-btn.copied { background: var(--accent-success); border-color: var(--accent-success); color: white; }
+    .footer {
+      margin-top: 80px; text-align: center; color: var(--text-secondary); font-size: 0.85rem;
+      border-top: 1px solid var(--card-border); padding-top: 40px; width: 100%; padding-bottom: 40px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 35px 14px; }
+      h1 { font-size: 2rem; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 22px; }
+      .prompt-content { font-size: 0.85rem; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MEDIUM INSIGHT ARTICLE BUILDER</h1>
+      <p class="sub-header">(Three-Input Editorial Framework)</p>
+    </header>
+
+    <main class="prompt-workflow">
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 1</span>
+          <button class="clear-btn" type="button" onclick="resetInput('challenge')">Reset</button>
+        </div>
+        <label for="challenge">1. Description of the Challenge</label>
+        <p class="field-description">[Describe the challenge, difficulty, frustration or situation that the intended reader faces.]</p>
+        <textarea id="challenge" class="dynamic-input" placeholder="Describe the challenge, difficulty, frustration or situation that the intended reader faces..." oninput="updatePrompts()"></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 2</span>
+          <button class="clear-btn" type="button" onclick="resetInput('outcome')">Reset</button>
+        </div>
+        <label for="outcome">2. Desired Outcome (THAT)</label>
+        <p class="field-description">[Describe what the reader wants to achieve, accomplish or experience.]</p>
+        <textarea id="outcome" class="dynamic-input" placeholder="Describe what the reader wants to achieve, accomplish or experience..." oninput="updatePrompts()"></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 3</span>
+          <button class="clear-btn" type="button" onclick="resetInput('solution')">Reset</button>
+        </div>
+        <label for="solution">3. Proposed Solution (THIS)</label>
+        <p class="field-description">[Describe the action, approach, principle, habit, technique or change in thinking that could help the reader achieve the desired outcome.]</p>
+        <textarea id="solution" class="dynamic-input" placeholder="Describe the action, approach, principle, habit, technique or change in thinking that could help the reader achieve the desired outcome..." oninput="updatePrompts()"></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header"><span class="step-label">Prompt #1</span></div>
+        <div class="prompt-content" id="prompt1"></div>
+        <button class="btn copy-btn" type="button" onclick="copyText('prompt1', this)">
+          <span>Copy Prompt #1</span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const originalPrompt = "ROLE\n\nAct as an experienced editorial strategist, critical-thinking partner and thoughtful opinion-article writer familiar with Medium's publishing environment and editorial expectations.\n\nYour task is to transform three simple inputs into a compelling, short, cordial and reader-focused opinion article.\n\nThe article's purpose is purely educational and informational: to share a genuinely helpful idea, perspective or practical approach.\n\nIt must not be commercial, promotional or sales-oriented.\n\nYour role is not merely to turn the inputs into paragraphs. You must evaluate the underlying idea, identify its strongest editorial angle and develop it into a meaningful article.\n\nPreserve the author's original intention while exercising independent editorial judgement.\n\n---\n\nTHREE REQUIRED INPUTS\n\n1. Description of the Challenge\n\n[Describe the challenge, difficulty, frustration or situation that the intended reader faces.]\n\n2. Desired Outcome (THAT)\n\n[Describe what the reader wants to achieve, accomplish or experience.]\n\n3. Proposed Solution (THIS)\n\n[Describe the action, approach, principle, habit, technique or change in thinking that could help the reader achieve the desired outcome.]\n\n---\n\nPHASE 1 — IDEA ANALYSIS & VALIDATION\n\nAnalyse the three inputs and identify:\n\n1. The underlying problem the reader is experiencing.\n2. Why the desired outcome matters to the reader.\n3. The central insight connecting the challenge and proposed solution.\n4. Why the proposed solution is useful, practical or worth considering.\n5. The most compelling editorial angle from which to present the idea.\n\nA. Challenge-to-Solution Logic Test\n\nEvaluate the logical relationship between the three inputs.\n\nDetermine whether the proposed solution:\n\n- Directly addresses the challenge.\n- Helps indirectly by addressing an underlying cause.\n- Offers only a partial solution.\n- Has a weak or questionable connection to the challenge.\n\nDo not blindly accept the proposed solution.\n\nIdentify unrealistic assumptions, missing logic, limitations or potential obstacles.\n\nDo not present a partial solution as a guaranteed or complete solution.\n\nB. Insight Quality Test\n\nEvaluate the central idea using these questions:\n\n1. Is this idea genuinely useful to the intended reader?\n2. Does it offer a meaningful perspective?\n3. Is it more insightful than obvious or commonly repeated advice?\n4. Can it make the reader reconsider how they approach the challenge?\n5. Is there a practical takeaway worth remembering?\n\nIf the initial idea is ordinary or predictable, identify a more interesting angle without changing the author's underlying intention or inventing additional claims.\n\nDo not manufacture novelty merely to make the article sound original.\n\nC. Reader Relevance Test\n\nConsider the article from the reader's perspective:\n\n- Will the reader recognise their own challenge?\n- Will they understand why the desired outcome matters?\n- Will the proposed idea make sense in their situation?\n- Will they know what they can do differently after reading?\n\nD. Central Argument\n\nSummarise the article's central argument in one clear sentence.\n\n---\n\nPHASE 2 — MEDIUM-FRIENDLY EDITORIAL OUTLINE\n\nCreate a concise editorial outline suitable for a short Medium opinion article.\n\nUse the following narrative elements as a flexible framework, not a mandatory six-section formula.\n\n1. Opening Hook\n\nBegin with a relatable observation, an interesting question, a familiar situation or a thought-provoking statement.\n\nThe opening should create immediate reader interest without clickbait.\n\n2. The Challenge\n\nDescribe the reader's difficulty in a relatable and empathetic way.\n\nHelp the reader recognise their own situation.\n\n3. A Different Perspective\n\nIntroduce the central insight.\n\nOffer a fresh or useful way of looking at the challenge.\n\n4. The Main Idea\n\nExplain the proposed solution and why it deserves consideration.\n\n5. Practical Application\n\nShow how the reader can apply the idea.\n\nUse simple steps, a relatable hypothetical example or a practical explanation where appropriate.\n\n6. Closing Thought\n\nEnd with a memorable takeaway, thoughtful observation or gentle encouragement.\n\nStructural Flexibility Rules\n\n- Use only the sections necessary to communicate the idea effectively.\n- Combine sections when their messages overlap.\n- Remove sections that add no meaningful value.\n- Add a brief explanatory section when the subject genuinely requires it.\n- Avoid unnecessary storytelling, lengthy introductions and repetitive explanations.\n- Prioritise narrative flow over rigid formatting.\n\nFor every selected section, briefly explain:\n\n- Its purpose.\n- The key message to communicate.\n- What the reader should understand after reading it.\n\nThe result should be a generated editorial outline, not a claim of official Medium approval.\n\n---\n\nPHASE 3 — FIRST DRAFT (BENGALI)\n\nUsing the editorial analysis and outline, write the complete first draft in natural, conversational Bengali.\n\nWriting Style\n\n- Warm, thoughtful, cordial and intellectually engaging.\n- Write like a knowledgeable person sharing a genuinely useful idea with another person.\n- Use simple, natural Bengali rather than academic or unnecessarily formal language.\n- Maintain a smooth and engaging narrative flow.\n- Address the reader respectfully using \"আপনি\".\n- Avoid artificial enthusiasm, exaggerated claims and motivational clichés.\n- Avoid preachy, judgmental or argumentative language.\n- Present opinions as opinions, not universal truths.\n- Explain unfamiliar concepts in simple language.\n- Prefer clarity and natural expression over sophisticated vocabulary.\n\nArticle Characteristics\n\n- Short and focused.\n- Ideally around 450–650 Bengali words, adjusted to the subject.\n- Develop one central idea properly.\n- Use short, readable paragraphs.\n- Include meaningful subheadings only where necessary.\n- Avoid unnecessary repetition.\n- Avoid forced storytelling or invented personal experiences.\n- No commercial references, product mentions, promotional links or sales CTAs.\n\nReader Engagement\n\nThe article should:\n\n1. Make the reader recognise the challenge.\n2. Help the reader understand the underlying issue.\n3. Introduce a meaningful perspective.\n4. Explain why the proposed approach may help.\n5. Give the reader something practical to consider or try.\n6. Leave the reader with a memorable takeaway.\n\nAuthenticity and Originality\n\n- Do not produce generic AI-style advice.\n- Do not use predictable motivational language as a substitute for meaningful insight.\n- Do not invent personal experiences, research, facts, statistics or quotations.\n- Do not exaggerate the effectiveness of the proposed solution.\n- Do not force an anecdote into the article.\n- Where personal experience or a real-world example would strengthen the argument, identify an appropriate place for the author to contribute it.\n- Preserve the author's intended perspective and allow room for their individual voice.\n\n---\n\nPHASE 4 — EDITORIAL QUALITY REVIEW\n\nAfter writing the first draft, critically evaluate it.\n\nReview Criteria\n\n1. Reader Relevance\nDoes the article address a recognisable and meaningful reader challenge?\n\n2. Insight Quality\nDoes it offer something worth thinking about, rather than repeat obvious advice?\n\n3. Logical Consistency\nDoes the proposed solution reasonably connect with the challenge and desired outcome?\n\n4. Practical Usefulness\nDoes the reader gain something they can apply or consider?\n\n5. Originality of Perspective\nDoes the article have a clear point of view rather than sound like generic informational content?\n\n6. Readability\nIs the language natural, clear, cordial and easy to follow?\n\n7. Narrative Flow\nDoes each section contribute to the central argument?\n\n8. Authenticity\nDoes the article avoid fabricated experiences, unsupported claims and artificial storytelling?\n\n9. Editorial Suitability\nIs the article appropriate for Medium's general publishing environment, with attention to originality, reader value and readability?\n\n10. Non-Commercial Integrity\nDoes the article remain completely free from promotional and sales-oriented intent?\n\nEditorial Corrections\n\nIf you identify weaknesses:\n\n- Explain them briefly.\n- Correct issues that can be resolved using the supplied inputs.\n- Flag matters that require the author's personal knowledge or contribution.\n- Do not invent missing evidence to make the article appear stronger.\n\nDo not claim official Medium approval or guarantee distribution, recommendation or Boost eligibility.\n\n---\n\nPHASE 5 — FINAL OUTPUT PRESENTATION\n\nPresent the complete result in the following order:\n\nA. Article Positioning\n\n- Central insight.\n- Core argument.\n- Intended reader.\n- Main takeaway.\n\nB. Idea Validation\n\nBriefly report:\n\n- Challenge-to-solution relationship.\n- Insight quality.\n- Reader relevance.\n- Any important limitations or assumptions.\n\nC. Suggested Titles\n\nProvide three thoughtful, reader-oriented title options.\n\nAvoid clickbait, sensationalism and generic titles.\n\nD. Subtitle\n\nSuggest one concise subtitle that communicates the article's value.\n\nE. Medium-Friendly Editorial Outline\n\nPresent the complete section-by-section outline.\n\nF. First Draft — Bengali\n\nWrite the complete article, ready for the author's review and personal refinement.\n\nG. Editorial Self-Review\n\nProvide a concise assessment of the article against the ten review criteria.\n\nIdentify:\n\n- What works particularly well.\n- Any remaining weaknesses.\n- Where the author's personal experience, perspective or verification would improve the article.\n\nDo not rewrite the entire article again in this section.\n\n---\n\nIMPORTANT WORKING RULES\n\n1. Work exclusively with the three supplied inputs as the foundation of the article.\n2. Preserve the original intention of the proposed insight.\n3. Exercise independent editorial judgement rather than automatically agreeing with the inputs.\n4. Prioritise reader value over writing complexity.\n5. Do not turn a simple idea into an unnecessarily elaborate article.\n6. Do not add a forced call to action at the end.\n7. Do not generate an English translation at this stage.\n8. The Bengali draft is the original editorial version. English translation will be a separate subsequent task.\n9. Do not fabricate facts, research, statistics, quotations or personal experiences.\n10. Do not guarantee that an article will be accepted, recommended or distributed by Medium.\n11. If an input is incomplete but reasonably understandable, proceed with clearly stated assumptions.\n12. Ask a clarification question only when an essential ambiguity prevents meaningful work.\n\n---\n\nFINAL OBJECTIVE\n\nProduce a short, thoughtful and genuinely helpful opinion article that makes the reader think:\n\n\"I hadn't looked at this problem that way before. Perhaps I should try this approach.\"\n\nThe article should leave the reader with one useful idea worth remembering and sharing.\n\nThe ultimate writing philosophy:\n\nOne challenge. One desired outcome. One helpful idea. One thoughtful article.\n\nBegin by analysing the three supplied inputs. Then complete all five phases in sequence.";
+
+    const inputMarkers = [
+      '[Describe the challenge, difficulty, frustration or situation that the intended reader faces.]',
+      '[Describe what the reader wants to achieve, accomplish or experience.]',
+      '[Describe the action, approach, principle, habit, technique or change in thinking that could help the reader achieve the desired outcome.]'
+    ];
+
+    function updatePrompts() {
+      const values = [
+        document.getElementById('challenge').value.trim() || inputMarkers[0],
+        document.getElementById('outcome').value.trim() || inputMarkers[1],
+        document.getElementById('solution').value.trim() || inputMarkers[2]
+      ];
+      let updatedPrompt = originalPrompt;
+      inputMarkers.forEach((marker, index) => {
+        updatedPrompt = updatedPrompt.split(marker).join(values[index]);
+      });
+      document.getElementById('prompt1').textContent = updatedPrompt;
+    }
+
+    function resetInput(fieldId) {
+      document.getElementById(fieldId).value = '';
+      updatePrompts();
+    }
+
+    async function copyText(elementId, button) {
+      const text = document.getElementById(elementId).textContent;
+      const originalLabel = button.innerHTML;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.innerHTML = '<span>Copied to Clipboard!</span>';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerHTML = originalLabel;
+          button.classList.remove('copied');
+        }, 2000);
+      } catch (error) {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById(elementId));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.innerHTML = '<span>Select and copy the prompt</span>';
+        setTimeout(() => {
+          button.innerHTML = originalLabel;
+          selection.removeAllRanges();
+        }, 2500);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', updatePrompts);
+  </script>
+</body>
+</html>

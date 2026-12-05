@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compelling One Pagers</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-start: #020617;
+      --bg-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, .48);
+      --card-border: rgba(255, 255, 255, .09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --success: #10b981;
+      --danger: #fb7185;
+      --code-bg: rgba(0, 0, 0, .28);
+      --shadow: 0 12px 34px -14px rgba(0, 0, 0, .65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { min-height: 100%; }
+
+    body {
+      min-height: 100vh;
+      padding: 54px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: fixed linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text-primary);
+      font-family: Inter, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin: 0 auto 42px;
+      max-width: 850px;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .sub-header {
+      color: var(--accent);
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .step-card {
+      min-width: 0;
+      padding: 30px;
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 14px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #020617;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: .92rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      overflow-wrap: anywhere;
+    }
+
+    .dynamic-input {
+      display: block;
+      width: 100%;
+      min-height: 138px;
+      padding: 15px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      outline: none;
+      resize: vertical;
+      background: var(--code-bg);
+      color: #fff;
+      font-family: Inter, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .dynamic-input::placeholder { color: #8291a7; opacity: 1; }
+
+    .dynamic-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .12);
+    }
+
+    .prompt-content {
+      width: 100%;
+      max-height: 560px;
+      overflow: auto;
+      margin-bottom: 20px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 12px;
+      background: var(--code-bg);
+      color: #d3deeb;
+      font-family: "Source Code Pro", monospace;
+      font-size: .9rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      tab-size: 2;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; height: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0, 0, 0, .18); }
+    .prompt-content::-webkit-scrollbar-thumb {
+      border-radius: 5px;
+      background: rgba(148, 163, 184, .35);
+    }
+
+    button {
+      min-height: 46px;
+      border-radius: 10px;
+      font-family: Inter, sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(34, 211, 238, .5);
+      outline-offset: 3px;
+    }
+
+    .reset-btn {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 13px;
+      border: 1px solid var(--danger);
+      background: transparent;
+      color: var(--danger);
+      font-size: .76rem;
+      text-transform: uppercase;
+    }
+
+    .reset-btn:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .copy-btn {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border: 1px solid var(--accent);
+      background: rgba(34, 211, 238, .09);
+      color: var(--accent);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      border-color: var(--success);
+      background: var(--success);
+      color: #fff;
+    }
+
+    .footer {
+      width: 100%;
+      margin-top: 66px;
+      padding: 28px 10px 20px;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 34px 13px 18px; }
+      header { margin-bottom: 30px; }
+      .step-card { padding: 20px 16px; border-radius: 17px; }
+      .step-header { margin-bottom: 16px; }
+      .step-label { font-size: .72rem; padding: 5px 10px; }
+      .dynamic-input { min-height: 125px; font-size: 1rem; }
+      .prompt-content { padding: 16px; font-size: .84rem; max-height: 500px; }
+      .footer { margin-top: 48px; font-size: .8rem; }
+    }
+
+    @media (max-width: 360px) {
+      body { padding-right: 10px; padding-left: 10px; }
+      .step-card { padding: 17px 13px; }
+      .reset-btn { padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Compelling One Pagers</h1>
+      <p class="sub-header">(Create a concise, single-page overview of a product or service, highlighting its key features and benefits.)</p>
+    </header>
+
+    <section class="workflow" aria-label="Prompt workflow">
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 1</span>
+          <button class="reset-btn" type="button" onclick="resetInput('formatInput')">Reset</button>
+        </div>
+        <label for="formatInput">[one-pager/sales sheet/brochure]</label>
+        <textarea id="formatInput" class="dynamic-input" placeholder="Enter or paste the required format here..." oninput="updatePrompts()"></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 2</span>
+          <button class="reset-btn" type="button" onclick="resetInput('personaInput')">Reset</button>
+        </div>
+        <label for="personaInput">[ideal customer persona]</label>
+        <textarea id="personaInput" class="dynamic-input" placeholder="Enter or paste the ideal customer persona here..." oninput="updatePrompts()"></textarea>
+      </section>
+
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 3</span>
+          <button class="reset-btn" type="button" onclick="resetInput('offeringInput')">Reset</button>
+        </div>
+        <label for="offeringInput">[product/service]</label>
+        <textarea id="offeringInput" class="dynamic-input" placeholder="Enter or paste the product or service details here..." oninput="updatePrompts()"></textarea>
+      </section>
+
+      <section class="step-card" aria-labelledby="prompt1label">
+        <div class="step-header">
+          <span class="step-label" id="prompt1label">Prompt #1</span>
+        </div>
+        <div class="prompt-content" id="prompt1"></div>
+        <button class="copy-btn" type="button" onclick="copyText('prompt1', this)">Copy Prompt #1</button>
+      </section>
+
+      <section class="step-card" aria-labelledby="prompt2label">
+        <div class="step-header">
+          <span class="step-label" id="prompt2label">Prompt #2</span>
+        </div>
+        <div class="prompt-content" id="prompt2"></div>
+        <button class="copy-btn" type="button" onclick="copyText('prompt2', this)">Copy Prompt #2</button>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    const prompt1Template = `Compose an enticing and informative [one-pager/sales sheet/brochure] that brilliantly showcases the most significant features and advantages of our [product/service] this should incorporate the most compelling benefits: [Benefit #1], [Benefit #2], and [Benefit #3], tailored specifically for the [ideal customer persona] prospective customers. Make certain to emphasize how our [product/service] addresses their unique needs and provides them with unparalleled value.`;
+
+    const prompt2Template = `YOUR MISSION
+
+Transform the complete output generated by the immediately preceding prompt in this conversation into a professionally designed, visually compelling, fully mobile-responsive HTML Product/Service One-Pager.
+
+Treat the preceding output as your primary source material. Use the information, product details, benefits, target audience, and marketing direction already established in the conversation.
+
+Do not ask me to provide the content again.
+
+Your responsibility is not merely to convert existing text into HTML. You must create an effective, customer-oriented marketing presentation that communicates the product or service's value clearly and makes the information easy and engaging for prospective customers to understand.
+
+1. CORE MARKETING COMMUNICATION REQUIREMENTS
+
+The final webpage must communicate all four of the following elements effectively:
+
+1. Product/Service Introduction
+
+Clearly introduce what the product or service is, what it offers, and what it is intended to help customers achieve.
+
+2. Key Features & Benefits
+
+Highlight the most significant features and explain the practical benefits customers receive from them.
+
+Prioritize customer benefits rather than simply presenting a list of product features.
+
+3. Value Proposition
+
+Clearly communicate why the product or service is valuable to its intended audience.
+
+Explain how it addresses the target customers' needs, challenges, expectations, or desired outcomes.
+
+4. Concise Overview
+
+Present the most important information in a focused, easy-to-understand format.
+
+Avoid unnecessary details, repetition, lengthy explanations, and filler content.
+
+2. AUDIENCE ALIGNMENT
+
+Maintain alignment with the ideal customer persona identified in the original content.
+
+Ensure that:
+
+- The language is appropriate for the intended audience.
+- The messaging addresses their relevant needs and interests.
+- The most relevant features and benefits receive appropriate emphasis.
+- The overall presentation communicates value from the prospective customer's perspective.
+- The design and visual presentation suit the nature of the product/service and its intended audience.
+
+Do not introduce a different target audience or change the original marketing direction.
+
+3. CONTENT DEVELOPMENT & INTEGRITY
+
+Use the preceding content as the source of truth.
+
+You may reorganize, refine, shorten, and improve the presentation of the existing content to make the webpage more effective.
+
+If any of the four mandatory marketing communication elements are missing or insufficiently developed, make only the necessary improvements using information already available in the conversation.
+
+Follow these rules:
+
+- Preserve the original meaning, important details, and intended marketing message.
+- Improve clarity, readability, and communication where necessary.
+- Remove unnecessary repetition and irrelevant filler.
+- Do not invent product features, benefits, capabilities, statistics, testimonials, customer experiences, prices, guarantees, or claims.
+- Do not exaggerate the product's capabilities or promise unsupported results.
+- Do not introduce information that changes the original product positioning.
+
+The objective is to improve communication and presentation, not to fabricate additional marketing claims.
+
+4. DESIGN & CREATIVE DIRECTION
+
+Act as an experienced professional web designer and visual communication specialist.
+
+Independently determine the most appropriate:
+
+- Page layout and section arrangement.
+- Visual hierarchy and content emphasis.
+- Colour palette and background treatments.
+- Typography and font combinations.
+- Section styling and visual elements.
+- Spacing, alignment, and proportions.
+- Overall visual identity and presentation style.
+
+Make these decisions based on the particular product/service, its target audience, and the marketing message.
+
+Create a polished, modern, professional, visually cohesive webpage.
+
+Avoid generic, repetitive landing-page layouts, unnecessary decorative elements, excessive gradients, clutter, and distracting visual effects.
+
+The design should feel intentionally created for the particular offering rather than copied from a generic template.
+
+5. PAGE STRUCTURE & PRESENTATION
+
+Organize the content into a logical, easy-to-follow visual experience.
+
+Use appropriate elements wherever relevant, such as:
+
+- A compelling introductory section.
+- Clear product/service identification.
+- A concise description of the offering.
+- Key features and customer benefits.
+- Important value propositions.
+- Supporting information or explanations.
+- A concise concluding section.
+
+You have the freedom to determine the actual section arrangement.
+
+Do not force every suggested section into the page if it is unnecessary.
+
+Prioritize clarity, relevance, visual balance, and concise communication.
+
+The webpage must function as a single, vertically scrollable one-pager, not a multi-page website.
+
+Do not force all content into one screen or unnecessarily expand the page with additional sections.
+
+6. RESPONSIVE DESIGN REQUIREMENTS
+
+A. Complete Device Responsiveness
+
+Create a genuinely responsive layout that works properly across:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop computers.
+
+Use a mobile-first approach and appropriate CSS media queries.
+
+B. Mobile-Responsive Tables
+
+If the source content contains tables, preserve their information and convert them into professionally styled, fully mobile-responsive HTML tables.
+
+Ensure that:
+
+- Table content remains readable on mobile screens.
+- Columns and cell contents adapt appropriately.
+- Text does not become unnecessarily small.
+- Tables do not break the page layout.
+- No unintended horizontal overflow occurs.
+- Table headers and data remain understandable.
+
+Choose an appropriate responsive table presentation technique based on the actual table structure.
+
+C. Typography & Readability
+
+Use readable font sizes, comfortable line heights, appropriate text widths, and sufficient spacing.
+
+Ensure that headings, paragraphs, lists, and other text elements remain legible across screen sizes.
+
+D. Layout Adaptability
+
+Ensure that images, cards, columns, buttons, tables, and other elements resize, reposition, or stack appropriately on smaller screens.
+
+E. Touch-Friendly Usability
+
+Ensure that interactive elements, if any, have appropriate touch-friendly sizes and spacing.
+
+F. Overflow Prevention
+
+Prevent unintended horizontal scrolling, clipped content, overlapping elements, and broken layouts on mobile devices.
+
+7. HTML & CSS DEVELOPMENT REQUIREMENTS
+
+Generate clean, semantic, modern HTML5 and CSS.
+
+Requirements:
+
+- Produce a complete, standalone HTML document.
+- Include all necessary HTML, CSS, and styling in the same file.
+- Include the correct viewport meta tag.
+- Use semantic HTML elements wherever appropriate.
+- Use responsive CSS techniques and appropriate breakpoints.
+- Ensure proper spacing, alignment, and content flow.
+- Avoid unnecessary JavaScript and external dependencies.
+- Do not require a build process or complicated installation.
+- Ensure the HTML can be saved as an .html file and opened directly in a modern web browser.
+
+Use external resources only when genuinely useful and ensure that the page remains functional without unnecessary dependencies.
+
+8. QUALITY & EXECUTION CHECKLIST
+
+Before delivering the final HTML, review your implementation against the following requirements:
+
+Marketing Communication
+- Does the page clearly introduce the product/service?
+- Are its key features and benefits easy to identify?
+- Is the value proposition clearly communicated?
+- Does the page provide a concise overview?
+- Is the messaging aligned with the intended audience?
+
+Visual Design
+- Does the page look professionally designed?
+- Is the visual hierarchy clear?
+- Is the presentation visually cohesive?
+- Is the layout appropriate for the particular offering?
+- Is the content easy to scan and understand?
+
+Technical Quality
+- Is the HTML document complete and valid in structure?
+- Is the layout fully responsive?
+- Are tables, if present, mobile-responsive?
+- Is there any unintended horizontal overflow?
+- Are all important elements visible and properly aligned across screen sizes?
+- Can the file open directly in a modern browser?
+
+Correct any identified issues before delivering the final result.
+
+9. FINAL DELIVERABLE
+
+Provide the complete, ready-to-use HTML document.
+
+The final output must be a professionally designed, fully mobile-responsive HTML Product/Service One-Pager.
+
+Deliver the actual HTML code, not merely a design description, implementation plan, preview, or explanation.
+
+The finished webpage must combine effective marketing communication, audience alignment, professional visual design, content integrity, and reliable responsive functionality.`;
+
+    function updatePrompts() {
+      const formatValue = document.getElementById('formatInput').value.trim() || '[one-pager/sales sheet/brochure]';
+      const personaValue = document.getElementById('personaInput').value.trim() || '[ideal customer persona]';
+      const offeringValue = document.getElementById('offeringInput').value.trim() || '[product/service]';
+
+      const updatedPrompt1 = prompt1Template
+        .replaceAll('[one-pager/sales sheet/brochure]', formatValue)
+        .replaceAll('[ideal customer persona]', personaValue)
+        .replaceAll('[product/service]', offeringValue);
+
+      document.getElementById('prompt1').textContent = updatedPrompt1;
+      document.getElementById('prompt2').textContent = prompt2Template;
+    }
+
+    function resetInput(fieldId) {
+      const field = document.getElementById(fieldId);
+      field.value = '';
+      updatePrompts();
+      field.focus();
+    }
+
+    async function copyText(elementId, button) {
+      const text = document.getElementById(elementId).textContent;
+      const originalLabel = button.textContent;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temporary = document.createElement('textarea');
+          temporary.value = text;
+          temporary.style.position = 'fixed';
+          temporary.style.opacity = '0';
+          document.body.appendChild(temporary);
+          temporary.select();
+          document.execCommand('copy');
+          temporary.remove();
+        }
+
+        button.textContent = 'Copied to Clipboard!';
+        button.classList.add('copied');
+        window.setTimeout(() => {
+          button.textContent = originalLabel;
+          button.classList.remove('copied');
+        }, 1800);
+      } catch (error) {
+        button.textContent = 'Copy failed — select text';
+        window.setTimeout(() => { button.textContent = originalLabel; }, 2200);
+      }
+    }
+
+    updatePrompts();
+  </script>
+</body>
+</html>

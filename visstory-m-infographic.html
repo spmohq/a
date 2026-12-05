@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Module Map Infographic</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient-start: #102a25;
+      --bg-gradient-end: #071b19;
+      --card-bg: rgba(38, 72, 60, 0.34);
+      --card-border: rgba(210, 218, 126, 0.18);
+      --text-primary: #f5f7ed;
+      --text-secondary: #a8b9af;
+      --accent-primary: #d2da7e;
+      --accent-hover: #e5ebaa;
+      --accent-success: #5d8d7f;
+      --accent-danger: #fa72dc;
+      --code-bg: rgba(3, 20, 18, 0.48);
+      --shadow: 0 14px 38px -14px rgba(0, 0, 0, 0.62);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(53, 130, 190, 0.16), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(250, 114, 220, 0.10), transparent 28%),
+        fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { max-width: 900px; width: 100%; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 50px; }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+      text-shadow: 0 3px 22px rgba(210, 218, 126, 0.14);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .prompt-workflow { display: flex; flex-direction: column; gap: 30px; }
+
+    .step-card {
+      background: linear-gradient(145deg, rgba(38, 72, 60, 0.48), rgba(7, 27, 25, 0.72));
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 35px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.035);
+      backdrop-filter: blur(14px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.78rem;
+      background: linear-gradient(110deg, #d2da7e, #aebd69);
+      color: #17362d;
+      padding: 6px 15px;
+      border-radius: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+    }
+
+    .clear-btn {
+      background: rgba(250, 114, 220, 0.06);
+      border: 1px solid rgba(250, 114, 220, 0.65);
+      color: #ff9ce8;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover { background: #fa72dc; color: #251126; }
+
+    label {
+      display: block;
+      color: #d2da7e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: rgba(2, 18, 16, 0.62);
+      border: 1px solid rgba(93, 141, 127, 0.48);
+      padding: 16px;
+      border-radius: 12px;
+      color: #f5f7ed;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      min-height: 110px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .dynamic-input:focus {
+      border-color: #3582be;
+      box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.16);
+    }
+
+    .dynamic-input::placeholder { color: #80958b; }
+
+    #promptsContainer { display: flex; flex-direction: column; gap: 30px; }
+
+    .prompt-content {
+      background: rgba(2, 18, 16, 0.58);
+      padding: 25px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.9rem;
+      color: #d5e0d8;
+      white-space: pre-wrap;
+      border: 1px solid rgba(93, 141, 127, 0.24);
+      margin-bottom: 22px;
+      line-height: 1.65;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: #5d8d7f; border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(53, 130, 190, 0.12);
+      color: #9ccdf0;
+      border: 1px solid #3582be;
+    }
+
+    .copy-btn:hover { background: #3582be; color: #071b19; }
+
+    .copy-btn.copied {
+      background: #5d8d7f;
+      border-color: #5d8d7f;
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+      padding-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 35px 14px; }
+      h1 { font-size: 2rem; }
+      .step-card { padding: 22px; }
+      .prompt-content { font-size: 0.82rem; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Module Map Infographic</h1>
+      <p class="subtitle">A reusable prompt workflow for branded, offer-specific infographics</p>
+    </header>
+
+    <div class="prompt-workflow">
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 1</span>
+          <button class="clear-btn" onclick="resetInput('inputTitle')">Reset</button>
+        </div>
+        <label for="inputTitle">[Title]</label>
+        <textarea id="inputTitle" class="dynamic-input" placeholder="Type or paste [Title] here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Input Data 2</span>
+          <button class="clear-btn" onclick="resetInput('inputContent')">Reset</button>
+        </div>
+        <label for="inputContent">[Content]</label>
+        <textarea id="inputContent" class="dynamic-input" placeholder="Type or paste [Content] here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <div id="promptsContainer"></div>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const templates = [
+      {
+        id: 1,
+        text: `You are going to create one finished offer-specific infographic image, but not yet.
+
+Offer Title:
+[Title]
+
+Footer CTA:
+facebook.com/visstoryofficial
+
+VISUAL BRAND IDENTITY & DESIGN SYSTEM
+
+PRIMARY VISUAL REFERENCE:
+I am providing an uploaded Facebook Cover Image as the official visual reference for this infographic.
+
+Study the uploaded reference image carefully before generating the infographic.
+
+The uploaded image represents the established visual identity of the brand. Use it as the primary visual reference for the overall colour treatment, visual atmosphere, depth, lighting, gradients, contrast and premium finish.
+
+The user should attach the same official Facebook Cover Image whenever using this reusable prompt in a new conversation. If the reference image is not attached, follow the explicit brand colour and visual-style instructions below as closely as possible.
+
+BRAND COLOUR PALETTE:
+Use the following official brand colours:
+- Deep Forest Green: #26483c
+- Vibrant Magenta: #fa72dc
+- Rich Blue: #3582be
+- Soft Lime: #d2da7e
+- Muted Teal: #5d8d7f
+
+COLOUR APPLICATION RULES:
+1. Deep Forest Green and Muted Teal should dominate the background and major visual surfaces.
+2. Rich Blue should be used for secondary visual elements, contrast and supporting sections.
+3. Vibrant Magenta should be used selectively for emphasis, highlights, important accents and visual separation.
+4. Soft Lime should be used for selected headings, highlights, labels and important visual markers.
+5. Use sophisticated tonal variations, gradients and darker or lighter shades derived from these brand colours where appropriate.
+6. Maintain excellent text readability and strong visual contrast.
+7. Do not use unrelated colour palettes or introduce random decorative colours.
+
+VISUAL STYLE & FINISH:
+Create a premium, glossy, cinematic corporate visual experience.
+
+The infographic should reflect the following characteristics:
+- Rich, deep and layered backgrounds.
+- Elegant gradient transitions.
+- Subtle metallic gold detailing where appropriate.
+- Glossy, dimensional visual surfaces.
+- Sophisticated lighting and controlled glow effects.
+- Refined highlights and subtle shadows.
+- Premium card and section treatments.
+- Strong visual hierarchy and balanced composition.
+- Clean, professional typography.
+- Rich visual depth without unnecessary decoration.
+
+DESIGN CONSISTENCY:
+The finished infographic must look like it belongs to the same visual brand family as the uploaded Facebook Cover Image.
+
+Do not simply copy the cover image or reproduce its composition.
+
+Instead, translate its visual identity into an infographic-specific design system.
+
+Adapt the visual treatment to the selected infographic type while maintaining consistent brand colours, atmosphere, visual richness and premium corporate aesthetics.
+
+IMPORTANT:
+Visual consistency and content readability must work together. Never sacrifice readability for decorative effects.
+
+Infographic Type:
+Module Map Infographic
+
+Image Aspect Ratio:
+Portrait Feed / Carousel: 1080 × 1350 px (4:5)
+
+CONTENT
+
+[Content]
+
+Required layout for this infographic type:
+Use a module-map or section-grid layout. Each card must show a real module, prompt set, converter, lesson, section, resource, offer part, or deliverable from the sales copy, plus a short purpose or outcome label. End with centered footer CTA.
+
+Hard rules for the image you will create after my next message:
+- The image must visibly include the exact offer title: [Title]
+- Every main section must be about this exact offer.
+- Pull visible copy from the sales page copy or offer description I give next.
+- Do not create generic niche advice.
+- Do not create a random educational infographic.
+- Do not create a photo, portrait, selfie, person, face, lifestyle image, landscape, or decorative image.
+- Do not show multiple image options.
+- Do not ask questions after I send the sales copy.
+- Do not output a written strategy, outline, or image prompt after I send the sales copy.
+- After receiving my next response, immediately generate the finished infographic image.
+
+Footer CTA rule:
+If a Footer CTA is provided, use that exact URL or text in the infographic footer.
+
+Never substitute it with another URL, brand name or placeholder.
+
+Place it centered in the footer using a subtle, elegant and readable treatment.
+
+If you understand, respond with exactly:
+yes`
+      },
+      { id: 2, text: `Give me the infographic now` },
+      { id: 3, text: `এই infographic পোস্টটির জন্য ফেসবুকে দেওয়ার মতো একটি আকর্ষণীয় ক্যাপশন ও হ্যাশট্যাগ লিখে দিন।` }
+    ];
+
+    function createCards() {
+      const container = document.getElementById('promptsContainer');
+      container.innerHTML = '';
+      templates.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'step-card';
+        card.innerHTML = `
+          <div class="step-header">
+            <span class="step-label">Prompt #${t.id}</span>
+          </div>
+          <div class="prompt-content" id="p${t.id}"></div>
+          <button class="btn copy-btn" onclick="copyText('p${t.id}', this)">
+            <span>Copy Prompt #${t.id}</span>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updatePrompts() {
+      const titleVal = document.getElementById('inputTitle').value.trim() || "[Title]";
+      const contentVal = document.getElementById('inputContent').value.trim() || "[Content]";
+
+      templates.forEach(t => {
+        let updatedText = t.text;
+        if (t.id === 1) {
+          updatedText = updatedText.split('[Title]').join(titleVal);
+          updatedText = updatedText.split('[Content]').join(contentVal);
+        }
+        document.getElementById(`p${t.id}`).innerText = updatedText;
+      });
+    }
+
+    function resetInput(fieldId) {
+      document.getElementById(fieldId).value = "";
+      updatePrompts();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    window.onload = () => {
+      createCards();
+      updatePrompts();
+    };
+  </script>
+</body>
+</html>
