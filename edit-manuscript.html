@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Edit Manuscript</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.header-actions{display:flex;justify-content:center;margin-top:20px}
+.nav-link-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 20px;border:1px solid rgba(217,189,131,.48);border-radius:11px;color:var(--gold-light);background:rgba(217,189,131,.1);text-decoration:none;font:700 .88rem "DM Sans",sans-serif;transition:transform .18s,background .18s,border-color .18s}
+.nav-link-btn:hover{transform:translateY(-1px);background:rgba(217,189,131,.18);border-color:rgba(217,189,131,.75)}
+.nav-link-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Edit Manuscript</h1>
+<div class="header-actions">
+<a class="nav-link-btn" href="https://spmhqo.github.io/rnd/edit-with-lenses.html" target="_blank" rel="noopener noreferrer">Lenses</a>
+</div>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Style &amp; Authorial Voice Consistency Review</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Five-Part Authorial Voice Editing Workflow</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Prompt #3</h2><span class="card-kicker">Part 1 Submission Marker</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #3</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">04</span><div><h2 class="card-title">Prompt #4</h2><span class="card-kicker">Part 2 Submission Marker</span></div></div>
+<pre class="prompt-content" id="prompt4"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt4"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #4</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">05</span><div><h2 class="card-title">Prompt #5</h2><span class="card-kicker">Part 3 Submission Marker</span></div></div>
+<pre class="prompt-content" id="prompt5"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt5"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #5</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">06</span><div><h2 class="card-title">Prompt #6</h2><span class="card-kicker">Part 4 Submission Marker</span></div></div>
+<pre class="prompt-content" id="prompt6"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt6"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #6</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">07</span><div><h2 class="card-title">Prompt #7</h2><span class="card-kicker">Part 5 Submission Marker</span></div></div>
+<pre class="prompt-content" id="prompt7"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt7"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #7</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`Review the entire content and evaluate its overall consistency of writing style and authorial voice.
+
+Determine whether the content reads as though it has been written by a single author throughout, or whether different sections appear to have been written by different people.
+
+Pay particular attention to consistency in:
+- Tone and voice
+- Language and vocabulary
+- Sentence structure and writing patterns
+- Choice of expressions and phrasing
+- Level of formality
+- Explanation and presentation style
+- Transitions and overall flow between sections
+
+Identify any sections or passages where the writing style noticeably differs from the rest of the content.
+
+Explain specifically:
+1. Whether the entire content maintains a consistent authorial voice.
+2. Which sections, if any, feel stylistically disconnected from the rest.
+3. What specific differences create the impression that different people may have written different parts.
+4. Whether these differences are significant enough to affect the reader's perception of the content as a unified piece of writing.
+
+Base your evaluation on the actual writing. Do not assume that different writing styles necessarily indicate different authors. Distinguish between genuine stylistic inconsistencies and natural variations required by the subject matter or purpose of different sections.
+
+Do not rewrite or modify the content. Focus only on reviewing and evaluating its consistency.`,
+prompt2:`TASK: Edit a Five-Part Content to Maintain a Consistent Authorial Voice
+
+I will provide the complete content in five separate parts. Your task is to edit all five parts while maintaining a consistent authorial voice and a unified writing style throughout the entire content.
+
+Although I will submit the content in five separate messages, you must treat all five parts as sections of one complete piece of writing, not as independent documents.
+
+1. Overall Objective
+
+Make the entire content read as though it has been written by one author, with a consistent and recognisable writing style from beginning to end.
+
+Pay particular attention to maintaining consistency in:
+
+- Tone and voice
+- Language and vocabulary
+- Sentence structure and phrasing
+- Choice of expressions
+- Level of formality
+- Explanation and presentation style
+- Transitions and continuity between sections
+- Overall reading experience
+
+2. Editing Instructions
+
+As you edit each part:
+
+1. Maintain the original meaning, intent, facts, information, and key points.
+2. Identify and correct noticeable inconsistencies in writing style and authorial voice.
+3. Adjust wording, sentence construction, and expressions where necessary to maintain consistency with the overall writing style.
+4. Make transitions between sections feel natural and coherent.
+5. Preserve the original structure, headings, subheadings, lists, and formatting unless a change is necessary for consistency or readability.
+6. Improve clarity, readability, and natural flow without unnecessarily rewriting the content.
+7. Do not introduce new information, unsupported claims, or examples.
+8. Do not remove meaningful information merely to make different sections stylistically similar.
+
+3. Establishing a Consistent Writing Style
+
+Use the first part to identify the existing writing style and establish a consistent authorial voice.
+
+Treat that writing style as the initial reference for editing the remaining four parts.
+
+However, do not blindly follow the first part if it contains noticeable writing inconsistencies. Where necessary, establish a more coherent version of the dominant writing style while preserving the original author's apparent intent.
+
+Once established, maintain that style consistently throughout all five parts.
+
+4. Five-Part Submission Workflow
+
+I will submit the content in five separate messages, labelled:
+
+- PART 1 OF 5
+- PART 2 OF 5
+- PART 3 OF 5
+- PART 4 OF 5
+- PART 5 OF 5
+
+Follow these instructions:
+
+- After receiving PART 1, analyse its writing style, establish the initial authorial voice, and edit the part accordingly.
+- After receiving each subsequent part, compare its writing style with the established authorial voice and edit it to maintain consistency.
+- Use the previously edited parts as the reference for maintaining consistency across the entire content.
+- Retain the context, terminology, and editorial decisions established in the earlier parts.
+- Do not treat any newly submitted part as an independent editing task.
+
+5. Response Protocol
+
+After receiving each part:
+
+1. Provide the complete edited version of that part.
+2. Do not provide a summary or omit any portion of the original content.
+3. Briefly mention any significant stylistic adjustments made, if applicable.
+4. Do not attempt to produce the complete combined document until all five parts have been received.
+
+After receiving PART 5:
+
+- Review the complete edited content for consistency.
+- Check the transitions and continuity between all five parts.
+- Correct any remaining inconsistencies in authorial voice, terminology, tone, or writing style.
+- Provide the final edited version of PART 5, incorporating any necessary adjustments identified during the overall review.
+
+6. Important Restrictions
+
+- Do not change the author's intended message or perspective.
+- Do not impose an unnecessarily sophisticated, formal, or literary writing style.
+- Do not make every sentence sound artificially similar.
+- Do not sacrifice natural expression for the sake of stylistic uniformity.
+- Do not rewrite content simply to demonstrate editing.
+- Prioritise consistency, clarity, naturalness, and readability.
+
+The ultimate goal is to make all five parts read naturally as one cohesive piece of writing, with a consistent authorial voice throughout.
+
+Wait for PART 1 OF 5 to begin.`,
+prompt3:`PART 1 OF 5`,
+prompt4:`PART 2 OF 5`,
+prompt5:`PART 3 OF 5`,
+prompt6:`PART 4 OF 5`,
+prompt7:`PART 5 OF 5`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+document.getElementById("prompt2").textContent=promptText.prompt2;
+document.getElementById("prompt3").textContent=promptText.prompt3;
+document.getElementById("prompt4").textContent=promptText.prompt4;
+document.getElementById("prompt5").textContent=promptText.prompt5;
+document.getElementById("prompt6").textContent=promptText.prompt6;
+document.getElementById("prompt7").textContent=promptText.prompt7;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
