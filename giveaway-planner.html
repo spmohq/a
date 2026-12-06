@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giveaway Promotion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --text-primary: #182032;
+      --text-secondary: #4b5565;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #dce3ee;
+      --row-hover: #f9fbff;
+      --empty-bg: #fafbfd;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Hind Siliguri", "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .notes-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .notes-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .notes-list li {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .html-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: "Inter", monospace;
+      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .html-btn:hover,
+    .html-btn:focus-visible {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      outline: none;
+    }
+
+    .html-btn:active {
+      transform: translateY(0);
+    }
+
+    .html-btn::after {
+      content: "↗";
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 0.95em;
+      flex-shrink: 0;
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .responsive-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .responsive-table thead th {
+      background: #eef3fa;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .responsive-table thead th:last-child {
+      border-right: none;
+    }
+
+    .responsive-table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      font-size: clamp(0.92rem, 1.5vw, 1rem);
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .responsive-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .responsive-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .responsive-table tbody tr:hover {
+      background-color: var(--row-hover);
+    }
+
+    .line-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .empty-cell {
+      background-color: var(--empty-bg);
+      color: var(--text-secondary);
+    }
+
+    .empty-placeholder::before {
+      content: "—";
+      opacity: 0.45;
+    }
+
+    /* Tablet & smaller desktop adjustments */
+    @media (max-width: 900px) {
+      body {
+        padding: 12px;
+      }
+
+      .page-header {
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+
+      .notes-card {
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      .responsive-table thead th,
+      .responsive-table tbody td {
+        padding: 12px;
+      }
+    }
+
+    /* 100% Mobile card layout (no horizontal scroll) */
+    @media (max-width: 767px) {
+      body {
+        padding: 10px;
+      }
+
+      .page-header {
+        padding: 16px 18px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+      }
+
+      .notes-card {
+        padding: 14px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+      }
+
+      .notes-list {
+        gap: 10px;
+      }
+
+      .notes-list li {
+        padding: 10px 12px;
+        font-size: 0.96rem;
+      }
+
+      .html-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 14px;
+      }
+
+      .table-card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .responsive-table,
+      .responsive-table thead,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table th,
+      .responsive-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .responsive-table tbody tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+        overflow: hidden;
+      }
+
+      .responsive-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .responsive-table tbody tr:hover {
+        background-color: var(--bg-card);
+      }
+
+      .responsive-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.96rem;
+      }
+
+      .responsive-table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      .responsive-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 4px 8px;
+        border-radius: 6px;
+        align-self: flex-start;
+      }
+
+      .empty-cell {
+        background-color: var(--empty-bg);
+      }
+
+      .empty-placeholder::before {
+        content: "খালি";
+        font-size: 0.88rem;
+        font-style: italic;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Giveaway Promotion</h1>
+    </header>
+
+    <section class="notes-card" aria-label="মূল নোটসমূহ">
+      <ul class="notes-list">
+        <li>একটা গীভ-অ্যাওয়ে পিডিএফ তৈরি করে নাও</li>
+        <li>
+          <a
+            href="https://a.spmukherjee.co.in/perfect-product-topic-builder.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="html-btn"
+          >
+            Topic Builder
+          </a>
+        </li>
+        <li>ইমেজ [Facebook / Instagram Image (1080 &times; 1080 square)]+ ক্যাপসন (Link is in the comments) + হ্যাশট্যাগ</li>
+        <li>
+          <a
+            href="five-line-selling.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="html-btn"
+          >
+            Sell In Just 5 Lines
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="table-card" aria-label="তালিকা">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">পিডিএফ</th>
+            <th scope="col">বেসিক থ্রীডি ইমেজ</th>
+            <th scope="col">বেসিক ডেসক্রিপসন + বেসিক সেলস লেটার কপি</th>
+            <th scope="col">বেসিক বায়ার্স কোয়েশ্চেন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="পিডিএফ">
+              <div class="line-stack">
+                <span>S#1: কীওয়ার্ড / টপিক বিল্ডার</span>
+                <span>S#2: দ্য এক্স্যাক্ট কীওয়ার্ড Prompt</span>
+                <span>S#3: বেসিক কনটেন্ট</span>
+                <span>S#4: ইচ পেজ ইন আ নিউ চ্যাট – গুগল ডক</span>
+                <span>S#5: অ্যামপ্লিফায়ার</span>
+                <span>S#6: গুগল ডক - gemini</span>
+              </div>
+            </td>
+            <td data-label="বেসিক থ্রীডি ইমেজ">
+              <div class="line-stack">
+              <span>Content Genie Tool</span>
+              </div>
+            </td>
+            <td data-label="বেসিক ডেসক্রিপসন + বেসিক সেলস লেটার কপি">
+              <div class="line-stack">
+              <span class="empty-placeholder" aria-label="খালি ঘর"></span>
+              </div>
+            </td>
+            <td data-label="বেসিক বায়ার্স কোয়েশ্চেন">
+              <div class="line-stack">
+              <span class="empty-placeholder" aria-label="খালি ঘর"></span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td data-label="পিডিএফ">
+             <div class="line-stack">
+                <span>S#1: বেসিক বায়ার্স কোয়েশ্চেন</span>
+              <a
+                href="perfect-product-topic-builder.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Topic Builder
+              </a>
+
+                <span>S#2: দ্য এক্স্যাক্ট কীওয়ার্ড Prompt</span>
+              <a
+                href="https://a.spmukherjee.co.in/perfect-product-2.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                EXACT QUERY MATCH SELECTION
+              </a>
+                <span>Additional Instructions</span>
+              <a
+                href="https://a.spmukherjee.co.in/perfect-product-3.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Additional Instructions
+              </a>
+
+                <span>S#4: ইচ পেজ ইন আ নিউ চ্যাট – গুগল ডক</span>
+              <a
+                href="https://a.spmukherjee.co.in/perfect-product-6-chapter-name.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Chapter Name
+              </a>
+                <span>গুগল ডক</span>
+              <a
+                href="google-doc-pdf.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Google Doc Prompt
+              </a>
+
+                <span>S#5: অ্যামপ্লিফায়ার</span>
+              <a
+                href="https://a.spmukherjee.co.in/amplifier.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Amplifier
+              </a>
+
+                <span>S#6: গুগল ডক - gemini</span>
+              <a
+                href="https://a.spmukherjee.co.in/google-doc-gemini.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Create Google Doc in Gemini
+              </a>
+
+              </div>
+            </td>
+            <td data-label="বেসিক থ্রীডি ইমেজ" class="empty-cell">
+              <span class="empty-placeholder" aria-label="খালি ঘর"></span>
+            </td>
+
+            <td data-label="বেসিক ডেসক্রিপসন + বেসিক সেলস লেটার কপি">
+              <div class="line-stack">
+                <span>১, ডেসক্রিপসন থেকে সেলসলেটার তৈরি</span>
+              <a
+                href="https://a.spmukherjee.co.in/own-copy-system.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Own Copy System
+              </a>
+                <span>২, ক্লিন কপি</span>
+              <a
+                href="https://a.spmukherjee.co.in/clean-doctor-5x.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Clean, Doctor & 5x
+              </a>
+                <span>৩, সেলস লেটার ফ্রম নিউ অ্যাঙ্গেল</span>
+              <a
+                href="https://a.spmukherjee.co.in/create-multiple-sales-angles.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Sales Angle Multiplier Engine
+              </a>
+              </div>
+            </td>
+
+            <td data-label="বেসিক বায়ার্স কোয়েশ্চেন">
+              <div class="line-stack">
+                <span>বেসিক বায়ার্স কোয়েশ্চেন</span>
+              <a
+                href="perfect-product-topic-builder.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="html-btn"
+              >
+                Question Builder
+              </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
