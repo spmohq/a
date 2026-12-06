@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fix My Ad Please · Find out why it's not working</title><style>
+:root{--bg:#070a0c;--ink:#e9f6f7;--muted:#9fb0b3;--line:#ffffff17;--accent:#22d3ee;--violet:#8b5cf6;--tint:color-mix(in srgb,var(--accent) 9%,transparent)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#0f2a3266,transparent 58%),radial-gradient(ellipse at 90% 60%,#241a3a20,transparent 50%),var(--bg);color:var(--ink);font:14px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(#8fe9ff22 1px,transparent 1px);background-size:61px 61px;pointer-events:none}
+h1,h2,p{margin:0}
+button,textarea,input,select{font:inherit}
+button{border:1px solid var(--line);background:#ffffff05;color:var(--ink);padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
+button:hover{border-color:#ffffff50;background:#ffffff0b;transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+a{color:var(--accent);text-underline-offset:4px}
+.primary{background:var(--accent);color:#04222a;border-color:var(--accent);box-shadow:0 0 26px var(--tint);padding:13px 21px}
+.primary:hover{background:color-mix(in srgb,var(--accent) 80%,white);color:#04222a}
+.small{font-size:12px;padding:8px 12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.micro{font-size:11px;color:var(--muted)}
+.eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header{max-width:1180px;padding:20px 30px;margin:auto;display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;border:none;background:none;padding:2px;border-radius:12px}
+.brand:hover{background:#ffffff08;transform:none}
+.logo-mark{position:relative;flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,var(--accent),var(--violet));display:grid;place-items:center;box-shadow:0 0 22px var(--tint)}
+.logo-mark:before{content:"";position:absolute;inset:-5px;border-radius:13px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);opacity:.55;animation:logoSpin 7s linear infinite}
+.logo-mark svg{width:19px;height:19px;position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.logo-pulse{transform-box:fill-box;transform-origin:center;animation:logoPulse 2.2s ease-in-out infinite}
+@keyframes logoSpin{to{transform:rotate(360deg)}}
+@keyframes logoPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+.wordmark{font-weight:750;font-size:20px;letter-spacing:.5px}
+.top-actions{display:flex;gap:6px}
+.top-actions button{font-size:11px}
+main{max-width:1120px;margin:auto;padding:0 25px 40px}
+.hero{text-align:center;padding:42px 0 26px}
+h1{font-size:clamp(28px,4vw,44px);font-weight:650;line-height:1.16;letter-spacing:-1.3px;margin:8px 0 12px}
+.hero p{color:var(--muted);max-width:540px;margin:auto;font-size:14px}
+.workspace{display:grid;grid-template-columns:1fr 46px 1fr;gap:0 18px;align-items:stretch;margin-top:10px}
+.flow{display:flex;align-items:center;justify-content:center}
+.flow svg{width:22px;height:22px;color:var(--accent);filter:drop-shadow(0 0 8px var(--tint))}
+@media(max-width:880px){.flow{display:none}}
+.panel{position:relative;overflow:hidden;border:1px solid #8fe9ff26;border-radius:20px;background:linear-gradient(145deg,#10202bc9,#0a1419);padding:26px 28px;box-shadow:0 14px 60px #0002;display:flex;flex-direction:column}
+.panel:before{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:var(--accent);box-shadow:0 0 16px 2px var(--accent);opacity:.45}
+.panel label{font-size:15px;font-weight:600;display:block;margin-bottom:12px}
+textarea,input,select{width:100%;border:1px solid #ffffff23;border-radius:10px;background:#0d1a20;color:var(--ink);padding:12px 14px;line-height:1.6;resize:vertical}
+#description{min-height:190px;font-size:13px}
+.examples{gap:7px!important;margin-top:12px}
+.examples button{font-size:10px;padding:5px 10px;color:#d4ecef;font-weight:500}
+.field{margin-top:18px}
+.field label{font-size:12px;font-weight:600;margin-bottom:6px}
+.field .micro{margin-top:6px}
+.prompt-panel{position:relative;transition:box-shadow .4s,border-color .4s}
+.prompt-panel.pulse{border-color:var(--accent);box-shadow:0 0 34px var(--tint)}
+#promptOut{flex:1;min-height:320px;font-size:12.5px;line-height:1.8;white-space:pre-wrap;background:#0d1a20}
+#promptOut.empty{color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.prompt-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.prompt-actions .primary{flex:1;min-width:180px}
+@media(max-width:880px){.workspace{grid-template-columns:1fr}}
+footer{max-width:1120px;margin:0 auto;padding:20px 25px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+dialog{padding:0;width:calc(100% - 32px);max-width:620px;max-height:88vh;border:1px solid #8fe9ff3d;background:#0c161a;color:var(--ink);border-radius:20px;box-shadow:0 30px 90px #0009}
+dialog::backdrop{background:#0a0603cc;backdrop-filter:blur(8px)}
+.dialog-inner{padding:25px}
+.dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.dialog-top h2{font-size:22px;letter-spacing:-.5px}
+.dialog-top button{padding:6px 12px}
+.dialog-inner label{display:block;margin:15px 0 6px;font-size:12px;font-weight:600}
+.error{font-size:12px;color:#ffc0ab;margin-top:12px}
+.error:empty{display:none}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);border:1px solid #8fe9ff33;color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.step h3{font-size:13px;margin:0 0 4px}
+.step p{font-size:12px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;border-radius:11px;background:#e7fbff;color:#0b2c33;padding:11px 18px;font-size:12px;z-index:100;max-width:90vw;box-shadow:0 10px 30px #0005}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<header><button type="button" class="brand" id="logoHome" aria-label="Reset app"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 13 H8 L10 7 L14 19 L16 13 H22" stroke="#04121a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle class="logo-pulse" cx="16" cy="13" r="1.7" fill="#04121a"/></svg></span><span class="wordmark" data-brand>Fix My Ad Please</span></button><div class="top-actions"><button id="help">▷ How to use</button><!--OWNER_BEGIN--><button id="brandOpen" aria-label="PLR branding settings">⚙</button><!--OWNER_END--></div></header>
+
+<main>
+<div class="hero"><h1>Paste the ad that isn't working.<br>Get a prompt that diagnoses why<br>and rewrites it 5 stronger ads.</h1><p id="tagline">One prompt reads your underperforming ad and has ChatGPT pinpoint exactly why it's failing, then rewrite it into 5 stronger versions.</p></div>
+
+<div class="workspace">
+<div class="panel" id="inputPanel">
+<label for="description">Paste the ad that isn't working</label>
+<textarea id="description" maxlength="8000" placeholder="Paste the headline and primary text of the ad that's underperforming. The more of the actual ad, the sharper the diagnosis."></textarea>
+<div class="row examples"><span class="micro">Try an example</span><button type="button" data-example="0">Low CTR ad</button><button type="button" data-example="1">Clicks, no sales</button><button type="button" data-example="2">Flat, generic ad</button></div>
+<div class="field"><label for="emphasis">What's it doing wrong? <span class="micro">(optional)</span></label><input id="emphasis" maxlength="200" placeholder="e.g. low CTR, lots of clicks but no sales"><p class="micro">Leave blank and ChatGPT will diagnose it from the ad copy alone.</p></div>
+</div>
+
+<div class="flow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+<div class="panel prompt-panel" id="promptPanel">
+<label for="promptOut">Your ChatGPT prompt</label>
+<textarea id="promptOut" class="empty" readonly>Start pasting a failing ad on the left. Your prompt will appear here.</textarea>
+<div class="prompt-actions"><button class="primary" id="copyPrompt" disabled>Copy prompt ↗</button><a id="openChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener"><button type="button" class="small">Open ChatGPT</button></a></div>
+<p class="micro" style="margin-top:12px">ChatGPT is separate and uses your own account's limits. This app makes no AI calls.</p>
+</div>
+</div>
+</main>
+
+<footer><span><span data-brand>Fix My Ad Please</span> · find out why, then fix it</span><span>No AI calls made in this app.</span></footer>
+
+<dialog id="tour"><div class="dialog-inner"><div class="dialog-top"><div><div class="eyebrow">HOW TO USE</div><h2>Three steps, start to finish.</h2></div><button data-close="tour" aria-label="Close">✕</button></div>
+<div class="steps">
+<div class="step"><i>1</i><div><h3>Paste the failing ad</h3><p>Drop in the headline and primary text of the ad that isn't performing, on the left.</p></div></div>
+<div class="step"><i>2</i><div><h3>Copy your prompt</h3><p>The right side builds a complete ChatGPT prompt as you type. When it's ready, copy it.</p></div></div>
+<div class="step"><i>3</i><div><h3>Paste into ChatGPT</h3><p>ChatGPT diagnoses the 3 biggest problems, then rewrites the ad into 5 stronger versions.</p></div></div>
+</div>
+</div></dialog>
+
+<!--OWNER_BEGIN--><dialog id="brandDialog"><div class="dialog-inner"><div class="dialog-top"><h2>Your name. Your app.</h2><button data-close="brandDialog" aria-label="Close branding">✕</button></div><p class="micro">Master-only PLR settings. Your customer copy keeps the working app, with rebranding controls removed.</p><label for="brandName">App name</label><input id="brandName" maxlength="35"><label for="brandTagline">Tagline</label><input id="brandTagline" maxlength="140"><label for="brandAccent">Illumination</label><select id="brandAccent"><option value="#22d3ee">Cyan</option><option value="#8b5cf6">Violet</option><option value="#ffb238">Amber</option><option value="#ff3b5c">Crimson</option></select><p class="error" id="brandError" role="alert"></p><div class="row" style="margin-top:20px"><button class="primary" id="brandExport">Download branded app</button></div><p class="micro" style="margin-top:14px">The exported app starts fresh, without your ad or prompt.</p></div></dialog><!--OWNER_END-->
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script id="config" type="application/json">{"name":"Fix My Ad Please","tagline":"One prompt reads your underperforming ad and has ChatGPT pinpoint exactly why it's failing, then rewrite it into 5 stronger versions.","accent":"#22d3ee","customer":false}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let brand=JSON.parse($('config').textContent),toastTimer;
+function applyBrand(){document.querySelectorAll('[data-brand]').forEach(x=>x.textContent=brand.name);$('tagline').textContent=brand.tagline;document.title=brand.name+' · find out why it\'s not working';document.documentElement.style.setProperty('--accent',brand.accent)}
+applyBrand();
+
+const examples=[
+"Headline: Learn Design Today. Primary text: We teach you how to design printable planners. Sign up now to get started with our course. Limited spots available.",
+"Headline: The Meal Planning App. Primary text: Plan your meals easily with our app. Download today and save time in the kitchen every week.",
+"Headline: AI Content Tool. Primary text: Create social media content faster with AI. Try our tool and see the difference for your business."
+];
+document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{$('description').value=examples[+b.dataset.example];build()});
+
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
+
+function buildPrompt(desc,emph){
+desc=desc.trim();
+if(!desc)return '';
+let emphLine=emph?`What I'm seeing: ${emph}`:`No specific symptom given. Diagnose it from the ad copy alone.`;
+return `===== START PROMPT =====
+Act as the world's best direct-response ad diagnostician and copywriter.
+
+THE UNDERPERFORMING AD:
+"""
+${desc}
+"""
+
+${emphLine}
+
+First, diagnose exactly why this ad is likely underperforming. Check for: a missing or unclear buyer persona, a weak or buried hook, no real urgency or stakes, the wrong angle entirely, vague benefit language, or a weak call to action. Name the 3 biggest problems specifically, quoting the exact weak phrase from the ad for each one and explaining why it's costing clicks or sales.
+
+Then rewrite the ad into exactly 5 stronger versions, one for each of these fixed strategies, in this exact order:
+1. Story Hook Rewrite: open with a specific, concrete scene or moment instead of a generic claim
+2. Benefit-Led Rewrite: lead hard with the single biggest outcome, stated plainly, no hedging
+3. Urgency Rewrite: make the real cost of waiting or missing out the center of the ad
+4. Social Proof Rewrite: lead with what other people are already doing or getting from this
+5. Direct Callout Rewrite: open by naming the exact buyer this is for, so they feel personally spoken to
+
+Every single rewrite, not just the story one, must hit this premium bar: open with a specific, sensory, time-stamped, or physically concrete moment the exact buyer would instantly recognize, never a vague or abstract statement. Paint the felt problem in real detail: what they are actually doing, seeing, or feeling right then. Transition into the product as the natural resolution to that exact moment. Close with a call to action that echoes the specific language or scene you opened with, never a generic "download now" or "sign up today."
+
+Label each one exactly "Rewrite 1 of 5: Story Hook" through "Rewrite 5 of 5: Direct Callout", in that order, and do not skip, merge, or renumber any of them. For EACH of the 5, give:
+1. Headline
+2. Primary text: 4-6 full sentences, vivid, specific, and persuasive, longer and more powerful than the original ad's copy, never generic or vague
+3. A short, punchy call to action line that echoes the specific scene or language of that rewrite, not a generic line
+
+Open each rewrite with a strong pattern interrupt. Keep language plain and specific, not generic marketing-speak. All 5 rewrites must read as genuinely different, exceptionally well-crafted ads, not the same ad reworded.
+
+Do not ask clarifying questions. Do not include planning notes or meta-commentary beyond the diagnosis itself. Write the diagnosis and all 5 complete rewrites directly, in full, without stopping early.
+
+Do not stop, pause, or ask a question after any rewrite, including the first one. Do not summarize, wrap up, or ask if I want you to continue. Write Rewrite 1 of 5 through Rewrite 5 of 5 back to back in this single response, and only end your response once Rewrite 5 of 5 is fully written.
+
+If your response is cut off, I'll reply "Continue." Pick up exactly where you stopped.
+===== END PROMPT =====`;
+}
+
+function build(){
+let text=buildPrompt($('description').value,$('emphasis').value.trim());
+let out=$('promptOut');
+if(!text){out.value='Start pasting a failing ad on the left. Your prompt will appear here.';out.classList.add('empty');$('copyPrompt').disabled=true;return}
+out.value=text;out.classList.remove('empty');$('copyPrompt').disabled=false;
+$('promptPanel').classList.add('pulse');clearTimeout(build._t);build._t=setTimeout(()=>$('promptPanel').classList.remove('pulse'),500);
+}
+$('description').oninput=build;$('emphasis').oninput=build;
+
+async function copyText(text,sourceEl){
+try{await navigator.clipboard.writeText(text);notify('Copied. Paste it into ChatGPT.');return}catch(e){}
+if(sourceEl){sourceEl.focus();sourceEl.select();
+try{document.execCommand('copy');notify('Copied. Paste it into ChatGPT.')}catch(e){notify('Selected. Press Ctrl+C to copy.')}
+}
+}
+$('copyPrompt').onclick=()=>copyText($('promptOut').value,$('promptOut'));
+$('logoHome').onclick=()=>{$('description').value='';$('emphasis').value='';build();window.scrollTo({top:0,behavior:'smooth'})};
+
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('help').onclick=()=>$('tour').showModal();
+
+<!--OWNER_BEGIN-->
+$('brandOpen').onclick=()=>{$('brandName').value=brand.name;$('brandTagline').value=brand.tagline;$('brandAccent').value=brand.accent;$('brandDialog').showModal()};
+function updateBrand(){brand.name=$('brandName').value.trim()||'Fix My Ad Please';brand.tagline=$('brandTagline').value;brand.accent=$('brandAccent').value;applyBrand()}
+['brandName','brandTagline','brandAccent'].forEach(id=>$(id).oninput=updateBrand);
+let originalDocument;window.addEventListener('DOMContentLoaded',()=>{originalDocument=document.documentElement.outerHTML});
+$('brandExport').onclick=()=>{
+updateBrand();
+let safe=JSON.stringify({...brand,customer:true}).replace(/</g,'\\u003c');
+let source=originalDocument
+.replace(new RegExp('<!--OWNER_'+'BEGIN-->[\\s\\S]*?<!--OWNER_'+'END-->','g'),'')
+.replace(/(<script id="config" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+safe+b);
+let clean=new DOMParser().parseFromString(source,'text/html');
+clean.getElementById('description').textContent='';
+clean.getElementById('emphasis').value='';
+clean.getElementById('promptOut').value='Start pasting a failing ad on the left. Your prompt will appear here.';
+clean.getElementById('promptOut').classList.add('empty');
+clean.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand.name);
+clean.getElementById('tagline').textContent=brand.tagline;
+clean.title=brand.name+' · find out why it\'s not working';
+download('<!doctype html>\n'+clean.documentElement.outerHTML,slug(brand.name)+'-fix-my-ad-please-customer.html','text/html');
+notify('Your branded customer app is downloaded.');
+};
+<!--OWNER_END-->
+
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')||'fix-my-ad-please'}
+function download(content,filename,type){let blob=new Blob([content],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script>
+</body></html>
