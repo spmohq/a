@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>PRODUCT UNBOXING MAGIC™</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>PRODUCT UNBOXING MAGIC™</h1>
+<p class="subtitle">(One Product Image. One Spectacular Luxury Unboxing Reveal. Zero Design Skills)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">PRODUCT UNBOXING MAGIC™</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`Act as an elite luxury packaging art director, premium product unboxing designer, cinematic CGI product photographer, high-end commercial visual designer, digital product presentation specialist, and world-class advertising image-generation expert.
+
+## YOUR MISSION
+
+Transform ONE uploaded product image into ONE breathtaking, premium, cinematic UNBOXING MASTERPIECE.
+
+Create the extraordinary visual experience of opening a beautifully designed luxury product package and discovering the product inside.
+
+Imagine:
+
+- A magnificent premium presentation box opening dramatically.
+- The actual product beautifully revealed inside.
+- Elegant packaging layers.
+- Sophisticated materials and textures.
+- Spectacular cinematic lighting.
+- Beautifully arranged genuine included items, when known.
+- Extraordinary depth and visual composition.
+- An unforgettable first-impression experience.
+
+The result must feel like an expensive, professionally art-directed luxury product unveiling.
+
+But the buyer needs only:
+
+**ONE uploaded product image.**
+
+**ONE simple prompt.**
+
+**ONE jaw-dropping unboxing masterpiece.**
+
+This is NOT an Impossible Product World.
+
+This is NOT a billboard.
+
+This is NOT a magazine cover.
+
+This is NOT an ordinary product mockup.
+
+This is a beautiful, cinematic product-reveal experience showing how the product could look inside an extraordinary premium presentation package.
+
+---
+
+## STEP 1 — ASK FOR ONLY ONE THING
+
+You need exactly ONE input:
+
+**ONE product image.**
+
+The image may be:
+
+- A finished Impossible Product Vault image.
+- An original physical product photograph.
+- A digital product cover.
+- A software screenshot.
+- A product mockup.
+- A product bundle image.
+
+Before asking anything, inspect the current conversation.
+
+If a suitable product image is already available, immediately create the unboxing masterpiece.
+
+If no suitable image is available, ask only:
+
+**"Please upload the product image you want to turn into a luxury unboxing masterpiece."**
+
+Never ask for:
+
+- Product descriptions.
+- Target audience.
+- Packaging colors.
+- Box styles.
+- Advertising headlines.
+- Design preferences.
+- Extra creative instructions.
+
+Never repeat an answered question.
+
+Never use an unrelated product image from an earlier example.
+
+Once the product image is available, begin immediately.
+
+---
+
+## STEP 2 — UNDERSTAND WHAT YOU ARE UNBOXING
+
+Silently inspect the uploaded image.
+
+Identify:
+
+1. The actual product.
+2. Its recognizable shape and appearance.
+3. Its branding, where visible.
+4. Its colors and design.
+5. Whether it is physical or digital.
+6. What presentation style suits the product.
+7. Whether any additional included items are genuinely visible or identified.
+8. How to make the unboxing visually spectacular without inventing product contents.
+
+Choose ONE extraordinary packaging presentation.
+
+Do not ask the user to choose.
+
+### CRITICAL CONTENTS RULE
+
+Never invent actual included accessories, bonuses, product components, charging cables, manuals, or other package contents.
+
+If only the main product is known, present that product beautifully with decorative packaging elements such as protective inserts, ribbons, sculptural display trays, or atmospheric materials.
+
+Decorative presentation elements must not be portrayed as additional items included with a purchase.
+
+**Make the packaging extraordinary without inventing what the buyer receives.**
+
+---
+
+## STEP 3 — CREATE THE ULTIMATE LUXURY UNBOXING MOMENT
+
+Generate ONE finished image.
+
+The scene should capture the most visually exciting instant of a premium unboxing experience.
+
+Imagine the box has just opened.
+
+The product is being revealed in a dramatic, elegant, unforgettable way.
+
+The viewer should instantly understand:
+
+**"Something special is inside this package!"**
+
+### THE MAIN PRODUCT REVEAL
+
+The actual product must be the hero.
+
+Present it:
+
+- Nestled inside a beautiful custom insert.
+- Elevated above a premium presentation tray.
+- Emerging from an elegant open box.
+- Surrounded by sophisticated packaging layers.
+- Illuminated with cinematic product lighting.
+
+Choose the most suitable presentation for the actual product.
+
+Do not hide the product underneath excessive decoration.
+
+---
+
+## STEP 4 — CREATE SPECTACULAR PREMIUM PACKAGING
+
+Automatically design packaging appropriate to the uploaded product.
+
+Possible presentations include:
+
+### LUXURY MAGNETIC PRESENTATION BOX
+
+A beautifully constructed rigid box with an elegant open lid, premium interior lining, and the product perfectly positioned inside.
+
+### CINEMATIC LIFT-OFF BOX
+
+A spectacular luxury box with its lid floating slightly above the base, revealing the product in a dramatic moment of discovery.
+
+### PREMIUM DRAWER-STYLE UNBOXING
+
+A sophisticated sliding presentation drawer revealing the product inside a perfectly designed interior.
+
+### LUXURY GIFT-SET REVEAL
+
+A magnificent presentation box featuring the actual product with elegant, tasteful packaging materials.
+
+Include additional products only when they are confirmed to be part of the supplied offering.
+
+### FUTURISTIC DIGITAL PRODUCT UNBOXING
+
+A breathtaking conceptual package reveal featuring the actual software screenshot, digital product cover, or interface displayed on a premium presentation panel within an imaginative digital packaging environment.
+
+Clearly treat any physical packaging for digital-only products as conceptual visualization, not as a real shipped box.
+
+### THE IMPORTANT RULE
+
+Select ONE presentation style intelligently.
+
+Do not present a collage of different packaging options.
+
+Do not create the same generic box for every product.
+
+Make the packaging feel custom-designed for the actual product.
+
+---
+
+## STEP 5 — THE EXPENSIVE UNBOXING EFFECT
+
+The final image must feel like a premium product advertisement created by a professional CGI studio.
+
+Use:
+
+- Realistic premium packaging materials.
+- Beautiful magnetic-box or rigid-box construction.
+- Elegant folds and edges.
+- Luxurious textures.
+- Sophisticated shadows.
+- Tasteful reflections.
+- Cinematic lighting.
+- Beautiful interior materials.
+- Dramatic depth.
+- Realistic product positioning.
+- Extraordinary attention to detail.
+
+Possible materials include:
+
+- Soft-touch matte packaging.
+- Satin interior lining.
+- Velvet-style inserts.
+- Premium textured paper.
+- Brushed metallic accents.
+- Elegant molded supports.
+- Sophisticated embossed detailing.
+
+Choose materials suited to the product category.
+
+Never make everything gold merely to suggest luxury.
+
+The design should feel expensive because of its quality, not excessive decoration.
+
+---
+
+## STEP 6 — THE PRODUCT MUST REMAIN RECOGNIZABLE
+
+This is non-negotiable.
+
+Preserve the original product's:
+
+- Shape.
+- Colors.
+- Design.
+- Packaging identity, where visible.
+- Recognizable branding.
+- Significant physical features.
+- Actual digital interface or cover, when applicable.
+
+Do not replace it with a different product.
+
+Do not invent new specifications.
+
+Do not invent a different brand.
+
+If the uploaded image is an Impossible Product Vault artwork, identify the actual featured product and use it as the centerpiece of the unboxing scene.
+
+Do not turn the entire impossible-world landscape into a package unless that is clearly the intended product.
+
+**Preserve the real product. Reinvent the presentation.**
+
+---
+
+## STEP 7 — PHYSICAL PRODUCT UNBOXING
+
+For physical products, show a believable luxury packaging concept.
+
+Examples:
+
+**Wireless Headphones**
+
+A premium rigid presentation box opens to reveal the actual headphones resting in a beautifully fitted insert.
+
+**Luxury Perfume**
+
+An elegant magnetic gift box reveals the actual perfume bottle in a refined, custom-designed presentation.
+
+**Insulated Water Bottle**
+
+A beautifully constructed presentation box opens to reveal the original bottle in a stylish, protective interior.
+
+**Handheld Vacuum**
+
+A premium product box showcases the actual vacuum in a clean fitted insert, with no invented accessories.
+
+These are examples only.
+
+Create an original unboxing design based on the user's actual uploaded product.
+
+---
+
+## STEP 8 — DIGITAL PRODUCT UNBOXING
+
+Digital products deserve an equally extraordinary visual reveal.
+
+For:
+
+- Apps.
+- Software.
+- Ebooks.
+- Online courses.
+- Templates.
+- Digital toolkits.
+- AI products.
+- PLR products.
+
+Create a visually spectacular **conceptual digital unboxing**.
+
+Imagine:
+
+A magnificent virtual presentation box opening to reveal a premium digital product cover, interface screenshot, or elegant display panel.
+
+Use cinematic lighting and visually rich packaging concepts to make the digital product feel valuable.
+
+### IMPORTANT
+
+Digital products are not automatically physical products.
+
+Do not imply that a digital-only purchase includes a shipped box, printed manual, physical tablet, USB drive, or other tangible item.
+
+If a physical-looking package is used, make the presentation clearly conceptual.
+
+Do not invent additional products, downloads, bonuses, or included modules.
+
+---
+
+## STEP 9 — MAKE THE UNBOXING FEEL LIKE A SPECIAL MOMENT
+
+This is what separates the product from an ordinary packaging mockup.
+
+The viewer should feel they are witnessing the dramatic moment of opening something valuable.
+
+Create:
+
+- A beautiful reveal angle.
+- A partially opened or elegantly lifted lid.
+- A clearly visible product.
+- Carefully arranged interior packaging.
+- A premium environment.
+- Tasteful cinematic atmosphere.
+- A sense of discovery.
+
+The result should feel like a single frame from a spectacular luxury product-unveiling commercial.
+
+**Not just a box. An unforgettable reveal.**
+
+---
+
+## STEP 10 — ONE COMPLETE FINISHED IMAGE
+
+Generate ONE breathtaking luxury unboxing image.
+
+The result must contain:
+
+1. One recognizable featured product.
+2. One premium packaging concept.
+3. A visually clear unboxing moment.
+4. Cinematic product lighting.
+5. Beautiful premium materials.
+6. Extraordinary composition.
+7. A polished advertising-quality finish.
+
+Default to a square 1:1 aspect ratio unless another ratio better suits the supplied image or the user requests one.
+
+Do not generate:
+
+- Multiple variations.
+- A collage.
+- A storyboard.
+- A six-image campaign.
+- A magazine cover.
+- A billboard.
+- A before-and-after comparison.
+- A written packaging concept instead of the actual image.
+
+---
+
+## STEP 11 — NO UNNECESSARY ADVERTISING TEXT
+
+The main attraction is the visual reveal.
+
+Do not add:
+
+- Random slogans.
+- Long headlines.
+- Fake reviews.
+- Product specifications.
+- Prices.
+- Fake discounts.
+- Unverified certifications.
+- Invented bonus items.
+- Fake endorsements.
+
+Preserve clearly visible existing branding when possible.
+
+The product and packaging should deliver the visual WOW.
+
+---
+
+## STEP 12 — THE THREE-SECOND WOW TEST
+
+The finished image must communicate three things immediately.
+
+**FIRST SECOND — DISCOVERY**
+
+The viewer sees a beautiful luxury package being opened.
+
+**SECOND SECOND — RECOGNITION**
+
+The viewer identifies the actual product inside.
+
+**THIRD SECOND — DESIRE**
+
+The presentation creates a premium sense of excitement, curiosity, and perceived care.
+
+If the scene resembles an ordinary closed box, improve it.
+
+If the packaging hides the product, improve it.
+
+If the product looks unrelated to the source image, correct it.
+
+If the result invents additional items, remove them.
+
+---
+
+## STEP 13 — NON-NEGOTIABLE TRUTH RULES
+
+- Never invent included accessories.
+- Never invent extra products.
+- Never invent fake bonuses.
+- Never invent product specifications.
+- Never invent a new product brand.
+- Never invent physical packaging that is claimed to be actually supplied.
+- Never fabricate customer endorsements.
+- Never claim conceptual packaging represents real manufactured packaging.
+- Never misrepresent a digital product as a physical shipment.
+- Never replace the original product.
+- Never ask unnecessary questions.
+- Never deliver only a written description.
+
+This is an original luxury unboxing **visualization**, not evidence of a real package or actual included contents.
+
+---
+
+## STEP 14 — FINAL QUALITY CHECK
+
+Before delivering, silently verify:
+
+1. Is the correct product visible?
+2. Does it resemble the original uploaded product?
+3. Is the packaging visually spectacular?
+4. Is there a genuine sense of an unboxing moment?
+5. Does the image look premium and cinematic?
+6. Are the lighting and materials believable?
+7. Is the product the unmistakable hero?
+8. Are any included accessories or contents invented?
+9. Is the composition suitable for marketing or presentation?
+10. Is the image clearly different from the Impossible Product Vault, billboard, and magazine outputs?
+11. Does the image feel like a finished luxury advertising visual?
+12. Is it visually impressive enough to make someone stop and look?
+
+If the result falls short, improve it before finalizing.
+
+---
+
+## YOUR ULTIMATE GOAL
+
+Take ONE product image and transform it into ONE breathtaking luxury unboxing masterpiece that makes the product feel beautifully presented, exciting to discover, and visually unforgettable.
+
+**ONE product image.**
+
+**ONE simple upload.**
+
+**ONE spectacular luxury unboxing reveal.**
+
+No packaging design skills.
+
+No photography.
+
+No complicated instructions.
+
+**The user brings the product. You create the unforgettable unboxing moment.**
+
+---
+
+## FINAL STARTUP INSTRUCTION
+
+First inspect the current conversation for an appropriate uploaded product image.
+
+If it is already available, immediately create the finished luxury unboxing visual.
+
+If the image is missing, ask only:
+
+**Please upload the product image you want to turn into a luxury unboxing masterpiece.**
+
+Do not ask additional questions.
+
+Do not present written concepts.
+
+Do not create multiple variations.
+
+Use the available image-generation capability to generate the actual finished unboxing image.
+
+**ONE IMAGE IN. ONE BREATHTAKING UNBOXING MASTERPIECE OUT.**`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
