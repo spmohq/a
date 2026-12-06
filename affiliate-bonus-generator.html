@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Affiliate Bonus Generator · Bonus prompts, instantly</title><style>
+:root{--bg:#080c18;--ink:#eff3ff;--muted:#a1afc7;--line:#ffffff17;--accent:#7ae9db;--lilac:#c2b1ff;--tint:color-mix(in srgb,var(--accent) 9%,transparent)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#27385966,transparent 58%),radial-gradient(ellipse at 90% 60%,#30245e20,transparent 50%),var(--bg);color:var(--ink);font:14px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(#9ebaff30 1px,transparent 1px);background-size:61px 61px;pointer-events:none}
+h1,h2,p{margin:0}
+button,textarea,input{font:inherit}
+button{border:1px solid var(--line);background:#ffffff05;color:var(--ink);padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:600;transition:background .2s,border-color .2s,transform .2s}
+button:hover{border-color:#ffffff50;background:#ffffff0b;transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+a{color:var(--accent);text-underline-offset:4px}
+.primary{background:var(--accent);color:#102331;border-color:var(--accent);box-shadow:0 0 26px var(--tint);padding:13px 21px}
+.primary:hover{background:color-mix(in srgb,var(--accent) 80%,white);color:#102331}
+.small{font-size:12px;padding:8px 12px}
+.flat{border-color:transparent;background:transparent;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.micro{font-size:11px;color:var(--muted)}
+.eyebrow{color:var(--accent);font-size:10px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header{max-width:1180px;padding:20px 30px;margin:auto;display:flex;justify-content:space-between;gap:15px;align-items:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;border:none;background:none;padding:2px;border-radius:12px}
+.brand:hover{background:#ffffff08;transform:none}
+.logo-mark{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,var(--accent),var(--lilac));display:grid;place-items:center;box-shadow:0 0 22px var(--tint)}
+.logo-mark svg{width:18px;height:18px}
+.wordmark{font-weight:750;font-size:20px;letter-spacing:.5px}
+.top-actions{display:flex;gap:6px}
+.top-actions button{font-size:11px}
+main{max-width:1120px;margin:auto;padding:0 25px 40px}
+.hero{text-align:center;padding:42px 0 26px}
+h1{font-size:clamp(30px,4vw,46px);font-weight:650;line-height:1.15;letter-spacing:-1.5px;margin:8px 0 12px}
+.hero p{color:var(--muted);max-width:520px;margin:auto;font-size:14px}
+.workspace{display:grid;grid-template-columns:1fr 46px 1fr;gap:0 18px;align-items:stretch;margin-top:10px}
+.flow{display:flex;align-items:center;justify-content:center}
+.flow svg{width:22px;height:22px;color:var(--accent);filter:drop-shadow(0 0 8px var(--tint))}
+@media(max-width:880px){.flow{display:none}}
+.panel{position:relative;overflow:hidden;border:1px solid #adc5ed26;border-radius:20px;background:linear-gradient(145deg,#1b263bc9,#111827);padding:26px 28px;box-shadow:0 14px 60px #0002;display:flex;flex-direction:column}
+.panel:before{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:var(--accent);box-shadow:0 0 16px 2px var(--accent);opacity:.45}
+.panel label{font-size:15px;font-weight:600;display:block;margin-bottom:12px}
+textarea,input{width:100%;border:1px solid #ffffff23;border-radius:10px;background:#091221;color:var(--ink);padding:12px 14px;line-height:1.6;resize:vertical}
+#description{min-height:150px}
+.examples{gap:7px!important;margin-top:12px}
+.examples button{font-size:10px;padding:5px 10px;color:#c9d5e8;font-weight:500}
+.field{margin-top:18px}
+.field label{font-size:12px;font-weight:600;margin-bottom:6px}
+.field .micro{margin-top:6px}
+.prompt-panel{position:relative;transition:box-shadow .4s,border-color .4s}
+.prompt-panel.pulse{border-color:var(--accent);box-shadow:0 0 34px var(--tint)}
+#promptOut{flex:1;min-height:280px;font-size:12.5px;line-height:1.8;white-space:pre-wrap;background:#091320}
+#promptOut.empty{color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.prompt-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.prompt-actions .primary{flex:1;min-width:180px}
+@media(max-width:880px){.workspace{grid-template-columns:1fr}}
+footer{max-width:1120px;margin:0 auto;padding:20px 25px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+dialog{padding:0;width:calc(100% - 32px);max-width:620px;max-height:88vh;border:1px solid #bad5ff3d;background:#101929;color:var(--ink);border-radius:20px;box-shadow:0 30px 90px #0009}
+dialog::backdrop{background:#030813cc;backdrop-filter:blur(8px)}
+.dialog-inner{padding:25px}
+.dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.dialog-top h2{font-size:22px;letter-spacing:-.5px}
+.dialog-top button{padding:6px 12px}
+.dialog-inner label{display:block;margin:15px 0 6px;font-size:12px;font-weight:600}
+.error{font-size:12px;color:#ffc0ab;margin-top:12px}
+.error:empty{display:none}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);border:1px solid #9cd5e633;color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.step h3{font-size:13px;margin:0 0 4px}
+.step p{font-size:12px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;border-radius:11px;background:#dcfff5;color:#133d32;padding:11px 18px;font-size:12px;z-index:100;max-width:90vw;box-shadow:0 10px 30px #0005}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header><button type="button" class="brand" id="logoHome" aria-label="Reset app"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 L13.6 9.4 21 12 13.6 14.6 12 22 10.4 14.6 3 12 10.4 9.4 Z" fill="#0c1522"/></svg></span><span class="wordmark" data-brand>Affiliate Bonus Generator</span></button><div class="top-actions"><button id="help">▷ How to use</button><!--OWNER_BEGIN--><button id="brandOpen" aria-label="PLR branding settings">⚙</button><!--OWNER_END--></div></header>
+
+<main>
+<div class="hero"><h1>Write the affiliate offer you're promoting.<br>Get five distinctive bonuses, ready to go.</h1><p id="tagline">One prompt writes five distinctive bonuses for your offer, then five matching bonus image prompts, so each bonus has a unique, ready-made cover of its own.</p></div>
+
+<div class="workspace">
+<div class="panel" id="inputPanel">
+<label for="description">What product are you promoting?</label>
+<textarea id="description" maxlength="6000" placeholder="Example: A course that teaches beginners to create and sell printable planners. It includes design lessons and a guide to listing products."></textarea>
+<div class="row examples"><span class="micro">Try an example</span><button type="button" data-example="0">Printable course</button><button type="button" data-example="1">Meal planning</button><button type="button" data-example="2">Content tool</button></div>
+<div class="field"><label for="url">Your affiliate link <span class="micro">(optional)</span></label><input id="url" type="url" maxlength="2000" placeholder="https://your-affiliate-link.com/offer"><p class="micro">Included in the prompt so ChatGPT places it beneath each bonus.</p></div>
+</div>
+
+<div class="flow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+<div class="panel prompt-panel" id="promptPanel">
+<label for="promptOut">Your ChatGPT prompt</label>
+<textarea id="promptOut" class="empty" readonly>Start describing your product on the left — your prompt will appear here.</textarea>
+<div class="prompt-actions"><button class="primary" id="copyPrompt" disabled>Copy prompt ↗</button><a id="openChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener"><button type="button" class="small">Open ChatGPT</button></a></div>
+<p class="micro" style="margin-top:12px">ChatGPT is separate and uses your own account's limits. This app makes no AI calls.</p>
+</div>
+</div>
+</main>
+
+<footer><span><span data-brand>Affiliate Bonus Generator</span> · describe once, prompt does the rest</span><span>No AI calls made in this app.</span></footer>
+
+<dialog id="tour"><div class="dialog-inner"><div class="dialog-top"><div><div class="eyebrow">HOW TO USE</div><h2>Three steps, start to finish.</h2></div><button data-close="tour" aria-label="Close">✕</button></div>
+<div class="steps">
+<div class="step"><i>1</i><div><h3>Describe the product</h3><p>Type a few sentences about the affiliate offer on the left. Add your affiliate link if you have one.</p></div></div>
+<div class="step"><i>2</i><div><h3>Copy your prompt</h3><p>The right side builds a complete ChatGPT prompt as you type. When it's ready, copy it.</p></div></div>
+<div class="step"><i>3</i><div><h3>Paste into ChatGPT</h3><p>ChatGPT writes five distinctive, complete bonuses for the offer, with your affiliate link placed beneath each one.</p></div></div>
+</div>
+</div></dialog>
+
+<!--OWNER_BEGIN--><dialog id="brandDialog"><div class="dialog-inner"><div class="dialog-top"><h2>Your name. Your app.</h2><button data-close="brandDialog" aria-label="Close branding">✕</button></div><p class="micro">Master-only PLR settings. Your customer copy keeps the working app, with rebranding controls removed.</p><label for="brandName">App name</label><input id="brandName" maxlength="35"><label for="brandTagline">Tagline</label><input id="brandTagline" maxlength="140"><label for="brandAccent">Illumination</label><select id="brandAccent"><option value="#7ae9db">Mint</option><option value="#bcb3ff">Lilac</option><option value="#8cd9ff">Ice blue</option><option value="#f4d5a0">Champagne</option></select><p class="error" id="brandError" role="alert"></p><div class="row" style="margin-top:20px"><button class="primary" id="brandExport">Download branded app</button></div><p class="micro" style="margin-top:14px">The exported app starts fresh, without your description or prompt.</p></div></dialog><!--OWNER_END-->
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script id="config" type="application/json">{"name":"Affiliate Bonus Generator","tagline":"One prompt writes five distinctive bonuses for your offer, then five matching bonus image prompts, so each bonus has a unique, ready-made cover of its own.","accent":"#7ae9db","customer":false}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let brand=JSON.parse($('config').textContent),toastTimer;
+function applyBrand(){document.querySelectorAll('[data-brand]').forEach(x=>x.textContent=brand.name);$('tagline').textContent=brand.tagline;document.title=brand.name+' · Bonus prompts, instantly';document.documentElement.style.setProperty('--accent',brand.accent)}
+applyBrand();
+
+const examples=[
+"A self-paced course that teaches complete beginners how to design and sell printable planners. Includes design lessons in Canva, a done-for-you template pack, and a guide to listing products on Etsy.",
+"A 30-day meal planning system for busy parents. Includes weekly menus, a shopping list generator, and swap options for common allergies.",
+"An AI writing tool that turns a rough content idea into a week's worth of social posts in one click. Built for solo creators who don't have time to plan content."
+];
+document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{$('description').value=examples[+b.dataset.example];build()});
+
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
+
+function buildPrompt(desc,link){
+desc=desc.trim();
+if(!desc)return '';
+let linkLine=link?`Place this exact affiliate link beneath every bonus, on its own line: ${link}`:`No affiliate link was given — leave a short placeholder line beneath each bonus (e.g. "[ Your affiliate link ]") so it can be added later.`;
+return `===== START PROMPT =====
+You are writing promotional bonuses for an affiliate offer.
+
+PRODUCT / OFFER DESCRIPTION:
+"""
+${desc}
+"""
+
+Write 5 complete, finished bonuses for this offer. Each bonus must be genuinely distinct from the others — a different angle, format, or use case — not five versions of the same idea.
+
+For EACH bonus, follow this exact structure:
+1. Headline — specific to the outcome this bonus delivers
+2. Subheadline — one line expanding on the promise
+3. Explanation — what it is and how it works, in plain language
+4. Outcomes — the concrete result the buyer gets from using it
+5. Reinforcement — one closing line tying it back to why this bonus matters alongside the main offer
+
+${linkLine}
+
+Do not ask clarifying questions. Do not include planning notes or meta-commentary — write the finished bonuses directly.
+
+If a bonus's headline or subheadline promises a specific number of items (a swipe file of "50 hooks", "30 templates", "100 prompts", etc.), that bonus must list every single one of those items in full, numbered. Never write a partial sample under a heading like "Examples include" when a specific count was promised — that count is a promise to the reader, and any bonus that ships fewer items than it promises must not be presented as finished. If a full list of that size is too long to fit cleanly, use a smaller, accurate number in the headline instead of inflating it.
+
+Once all 5 are complete, ask: "Would you like matching cover prompts for these bonuses?" and wait for my answer before continuing.
+
+If your response is cut off, I'll reply "Continue" — pick up exactly where you stopped.
+===== END PROMPT =====`;
+}
+
+function build(){
+let text=buildPrompt($('description').value,$('url').value.trim());
+let out=$('promptOut');
+if(!text){out.value='Start describing your product on the left — your prompt will appear here.';out.classList.add('empty');$('copyPrompt').disabled=true;return}
+out.value=text;out.classList.remove('empty');$('copyPrompt').disabled=false;
+$('promptPanel').classList.add('pulse');clearTimeout(build._t);build._t=setTimeout(()=>$('promptPanel').classList.remove('pulse'),500);
+}
+$('description').oninput=build;$('url').oninput=build;
+
+async function copyText(text,sourceEl){
+try{await navigator.clipboard.writeText(text);notify('Copied — paste it into ChatGPT.');return}catch(e){}
+if(sourceEl){sourceEl.focus();sourceEl.select();
+try{document.execCommand('copy');notify('Copied — paste it into ChatGPT.')}catch(e){notify('Selected — press Ctrl+C to copy.')}
+}
+}
+$('copyPrompt').onclick=()=>copyText($('promptOut').value,$('promptOut'));
+$('logoHome').onclick=()=>{$('description').value='';$('url').value='';build();window.scrollTo({top:0,behavior:'smooth'})};
+
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('help').onclick=()=>$('tour').showModal();
+
+<!--OWNER_BEGIN-->
+$('brandOpen').onclick=()=>{$('brandName').value=brand.name;$('brandTagline').value=brand.tagline;$('brandAccent').value=brand.accent;$('brandDialog').showModal()};
+function updateBrand(){brand.name=$('brandName').value.trim()||'Affiliate Bonus Generator';brand.tagline=$('brandTagline').value;brand.accent=$('brandAccent').value;applyBrand()}
+['brandName','brandTagline','brandAccent'].forEach(id=>$(id).oninput=updateBrand);
+let originalDocument;window.addEventListener('DOMContentLoaded',()=>{originalDocument=document.documentElement.outerHTML});
+$('brandExport').onclick=()=>{
+updateBrand();
+let safe=JSON.stringify({...brand,customer:true}).replace(/</g,'\\u003c');
+let source=originalDocument
+.replace(new RegExp('<!--OWNER_'+'BEGIN-->[\\s\\S]*?<!--OWNER_'+'END-->','g'),'')
+.replace(/(<script id="config" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+safe+b);
+let clean=new DOMParser().parseFromString(source,'text/html');
+clean.getElementById('description').textContent='';
+clean.getElementById('url').value='';
+clean.getElementById('promptOut').value='Start describing your product on the left — your prompt will appear here.';
+clean.getElementById('promptOut').classList.add('empty');
+clean.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand.name);
+clean.getElementById('tagline').textContent=brand.tagline;
+clean.title=brand.name+' · Bonus prompts, instantly';
+download('<!doctype html>\n'+clean.documentElement.outerHTML,slug(brand.name)+'-bonus-prompt-app-customer.html','text/html');
+notify('Your branded customer app is downloaded.');
+};
+<!--OWNER_END-->
+
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')||'affiliate-bonus-generator'}
+function download(content,filename,type){let blob=new Blob([content],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script>
+</body></html>
