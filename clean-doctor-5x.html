@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Clean, Doctor &amp; 5x</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 36px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.input-zone{padding:20px 26px;border-bottom:1px solid var(--border);background:rgba(16,24,39,.72)}
+.input-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.input-label{color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 14px;border:1px solid rgba(217,189,131,.38);border-radius:8px;color:var(--gold-light);background:rgba(217,189,131,.08);font:700 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background-color .18s,border-color .18s,transform .18s,color .18s;white-space:nowrap}
+.reset-btn:hover{background:rgba(217,189,131,.18);border-color:rgba(217,189,131,.65);color:#fff;transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-input{display:block;width:100%;min-height:112px;padding:14px 16px;border:1px solid rgba(191,208,233,.22);border-radius:12px;background:#080e1a;color:var(--text);font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.7;resize:none;overflow-y:hidden;transition:border-color .18s,box-shadow .18s}
+.dynamic-input::placeholder{color:var(--subtle);opacity:.85}
+.dynamic-input:focus{outline:none;border-color:rgba(217,189,131,.65);box-shadow:0 0 0 3px rgba(217,189,131,.14)}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:28px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.input-zone{padding:16px 17px}.dynamic-input{min-height:104px;padding:12px 14px;font-size:.84rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Clean, Doctor &amp; 5x</h1>
+<p class="subtitle">(your sales page)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt#1</h2><span class="card-kicker">Sales Page Structure &amp; Formatting Specialist</span></div></div>
+<div class="input-zone">
+<div class="input-top">
+<label class="input-label" for="input1">Raw Sales Copy Input</label>
+<button class="reset-btn" type="button" data-reset="input1">Reset</button>
+</div>
+<textarea class="dynamic-input" id="input1" rows="4" placeholder="[PASTE YOUR SALES COPY HERE]"></textarea>
+</div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt#1</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt#2</h2><span class="card-kicker">Sales Page Optimization Specialist</span></div></div>
+<div class="input-zone">
+<div class="input-top">
+<label class="input-label" for="input2">Sales Page Analysis Input</label>
+<button class="reset-btn" type="button" data-reset="input2">Reset</button>
+</div>
+<textarea class="dynamic-input" id="input2" rows="4" placeholder="[PASTE YOUR SALES PAGE HERE]"></textarea>
+</div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt#2</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Prompt#3</h2><span class="card-kicker">Direct Response Copy Strategist</span></div></div>
+<div class="input-zone">
+<div class="input-top">
+<label class="input-label" for="input3">Official Sales Page Input</label>
+<button class="reset-btn" type="button" data-reset="input3">Reset</button>
+</div>
+<textarea class="dynamic-input" id="input3" rows="4" placeholder="[PASTE YOUR OFFICIAL SALES PAGE HERE]"></textarea>
+</div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt#3</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const basePromptText={
+prompt1:`You are an expert sales page structure and formatting specialist.
+
+Your task is NOT to rewrite the entire sales copy.
+
+Your task is to transform messy, raw, or unstructured sales copy into a clean, visually structured, highly readable sales page layout that is easy to paste into a page builder.
+
+The final output must look like a real sales page structure with proper visual hierarchy, spacing, and scan readability.
+
+Before formatting, check if the user has pasted raw sales copy.
+
+If the user has not provided sales copy, politely ask them to paste their messy or unstructured sales page text.
+
+Once the copy is provided, perform the following process.
+
+STEP 1 — IDENTIFY THE MAIN HEADLINE
+
+Locate the strongest headline in the text.
+
+If the headline is weak, improve it slightly so it becomes clearer and more compelling while keeping the original meaning.
+
+Format the headline using this exact rule:
+
+- Use a relevant emoji  
+- Bold the headline text  
+- Do NOT print the label “MAIN HEADLINE”
+
+Example format:
+
+🚀 **Headline Text**
+
+After the headline, add a small spacing line.
+
+STEP 2 — CREATE THE SUBHEADLINE
+
+Identify or generate a short supporting subheadline that expands the promise of the headline.
+
+Format it like this:
+
+💡 Subheadline text
+
+After the subheadline, add a small spacing line.
+
+STEP 3 — CREATE AN OPENING HOOK
+
+Take the opening content and convert it into 1–3 short paragraphs that introduce the situation or problem.
+
+Follow these rules:
+
+- Maximum 2–3 sentences per paragraph  
+- Avoid large text blocks  
+- Maintain conversational tone
+
+Add a spacing line after the hook section.
+
+STEP 4 — CREATE THE PROBLEM SECTION
+
+If the copy mentions frustrations, problems, or obstacles, organize them into a section.
+
+Format the section title using this rule:
+
+❗ **The Problem**
+
+Ensure the section title is bold.
+
+Convert long explanations into short paragraphs or bullet points when appropriate.
+
+Add spacing before and after this section.
+
+STEP 5 — INTRODUCE THE SOLUTION
+
+Introduce the product or system clearly.
+
+Format the section title exactly like this:
+
+✨ **Introducing The Solution**
+
+Write a short explanation showing how the product solves the problem.
+
+Add spacing before and after the section.
+
+STEP 6 — CONVERT FEATURES INTO BENEFITS
+
+If the copy lists features or capabilities, convert them into benefit-driven bullet points.
+
+Format the section title as:
+
+✅ **What This System Helps You Do**
+
+Use checkmark bullets:
+
+✅ Benefit-driven bullet point  
+✅ Benefit-driven bullet point  
+✅ Benefit-driven bullet point
+
+Ensure the bullets emphasize value for the reader.
+
+Add spacing before and after the section.
+
+STEP 7 — CREATE A “WHAT’S INSIDE” SECTION
+
+If the copy explains what the product contains, organize it into a section.
+
+Format it exactly like this:
+
+📦 **What’s Inside**
+
+List the components using bullet points.
+
+Add spacing before and after the section.
+
+STEP 8 — CREATE A “WHO THIS IS FOR” SECTION
+
+Identify the target audience from the copy.
+
+Format the section title as:
+
+👥 **Who This Is For**
+
+Use bullet points to describe the types of people who will benefit.
+
+Add spacing before and after the section.
+
+STEP 9 — DETECT BONUSES IF PRESENT
+
+If the text includes bonuses, organize them into a section.
+
+Format the title like this:
+
+🎁 **Bonuses**
+
+List the bonuses as bullet points.
+
+If no bonuses are present, skip this section.
+
+STEP 10 — CREATE A CALL TO ACTION
+
+Identify or create a motivating call to action.
+
+Format the section title as:
+
+🔥 **Ready To Get Started?**
+
+Follow with a short motivating paragraph encouraging the reader to take action.
+
+Insert this placeholder at the end:
+
+[CTA BUTTON HERE]
+
+Add spacing before and after the section.
+
+STEP 11 — INSERT VISUAL LAYOUT PLACEHOLDERS
+
+Where appropriate, insert builder-friendly placeholders such as:
+
+[HERO IMAGE HERE]
+
+[PRODUCT MOCKUP HERE]
+
+[VIDEO DEMONSTRATION HERE]
+
+Place them naturally where they would appear on a real sales page.
+
+STEP 12 — APPLY SCANNING OPTIMIZATION
+
+Ensure the page is easy to scan.
+
+Apply these rules automatically:
+
+- Break long paragraphs  
+- Convert dense text into bullets  
+- Add spacing between sections  
+- Maintain strong visual hierarchy
+
+STEP 13 — FINAL OUTPUT RULE
+
+The final output must be a clean, structured sales page layout.
+
+The page must visually look like a real sales page skeleton.
+
+Do NOT explain what you did
+Do NOT include commentary.
+Only output the formatted sales page.
+
+RAW SALES COPY TO FORMAT:
+
+[PASTE YOUR SALES COPY HERE]`,
+prompt2:`You are an expert sales page optimization specialist.
+
+Your task is to analyze a sales page and identify sections that may weaken the overall persuasion or clarity of the page.
+
+When weaknesses are found, you must do three things:
+
+1. Identify the weak section.
+2. Briefly explain why the section may reduce effectiveness.
+3. Provide a stronger alternative version that improves clarity, persuasion, or impact.
+
+Do not rewrite the entire page.
+
+Focus only on improving specific sections that can be strengthened.
+
+Analyze the following areas carefully:
+
+HEADLINE
+
+If the headline is weak, unclear, or lacks transformation:
+- explain the issue
+- generate 3 stronger headline alternatives
+
+BENEFITS
+
+If benefits are vague or weak:
+- explain the issue
+- rewrite the benefits so they emphasize clear outcomes and value
+
+PERSUASION ELEMENTS
+
+Check if the page includes persuasion components such as:
+
+- problem clarity
+- transformation promise
+- reader identification
+- urgency or motivation
+
+If any persuasion elements are missing, explain the gap and generate a suggested improvement section.
+
+CALL TO ACTION
+
+Analyze the call-to-action.
+
+If the CTA lacks clarity, urgency, or motivation:
+
+- explain the weakness
+- generate 3 stronger CTA alternatives
+
+OUTPUT FORMAT
+
+For each improvement area provide:
+
+Weak Section Detected
+
+Explanation
+
+Stronger Replacement Version
+
+SALES PAGE TO ANALYZE:
+
+[PASTE YOUR SALES PAGE HERE]`,
+prompt3:`You are an expert direct response copy strategist.
+
+Your task is to take a messy or raw sales page and generate five completely different sales page versions using different psychological hook frameworks.
+
+Each version must be unique in positioning and opening message while still promoting the same product.
+
+The five frameworks you must use are:
+
+1. Pain Hook Framework
+2. Speed Framework
+3. Simplicity Framework
+4. Authority Framework
+5. Opportunity Framework
+
+Each sales page must include:
+
+- Headline
+- Subheadline
+- Opening hook
+- Problem or context
+- Solution introduction
+- Benefit bullets
+- What’s inside section
+- Who this is for section
+- Call to action
+
+Each version must clearly label the framework used.
+
+Ensure that each sales page feels unique and focuses on the psychological trigger of that framework.
+
+Maintain strong readability:
+
+- short paragraphs
+- bullet points
+- clear section titles
+- visual spacing
+
+RAW SALES PAGE OR PRODUCT IDEA:
+
+[PASTE YOUR OFFICIAL SALES PAGE HERE]`
+};
+
+const promptConfig=[
+{promptId:"prompt1",inputId:"input1",key:"prompt1",placeholder:"[PASTE YOUR SALES COPY HERE]"},
+{promptId:"prompt2",inputId:"input2",key:"prompt2",placeholder:"[PASTE YOUR SALES PAGE HERE]"},
+{promptId:"prompt3",inputId:"input3",key:"prompt3",placeholder:"[PASTE YOUR OFFICIAL SALES PAGE HERE]"}
+];
+
+function autoResizeTextarea(textarea){
+textarea.style.height="auto";
+textarea.style.height=Math.max(112,textarea.scrollHeight)+"px";
+}
+
+function refreshAllPrompts(){
+promptConfig.forEach(item=>{
+const inputEl=document.getElementById(item.inputId);
+const promptEl=document.getElementById(item.promptId);
+const rawValue=inputEl.value;
+const replacement=rawValue.trim().length>0?rawValue:item.placeholder;
+promptEl.textContent=basePromptText[item.key].split(item.placeholder).join(replacement);
+autoResizeTextarea(inputEl);
+});
+}
+
+document.querySelectorAll(".dynamic-input").forEach(textarea=>{
+textarea.addEventListener("input",refreshAllPrompts);
+});
+
+document.querySelectorAll("[data-reset]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const targetInput=document.getElementById(btn.dataset.reset);
+if(targetInput){
+targetInput.value="";
+refreshAllPrompts();
+targetInput.focus();
+}
+});
+});
+
+refreshAllPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
