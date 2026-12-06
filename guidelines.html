@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guidelines</title>
+  <link rel="icon" href="spm.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --text-primary: #182032;
+      --text-secondary: #4b5565;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #dce3ee;
+      --row-hover: #f9fbff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Hind Siliguri", "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .responsive-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .responsive-table thead th {
+      background: #eef3fa;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+      text-align: left;
+      padding: 15px 18px;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .responsive-table thead th:last-child {
+      border-right: none;
+    }
+
+    .responsive-table tbody td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      font-size: clamp(0.94rem, 1.55vw, 1.04rem);
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .responsive-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .responsive-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .responsive-table tbody tr:hover {
+      background-color: var(--row-hover);
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .promo-callout {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .promo-callout ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .action-bar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .refer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: clamp(0.92rem, 1.5vw, 1rem);
+      font-weight: 600;
+      border: 1px solid transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .refer-btn:hover,
+    .refer-btn:focus-visible {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+      outline: none;
+    }
+
+    .refer-btn:active {
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 24px;
+      padding: 14px 10px 4px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-family: "Inter", "Hind Siliguri", sans-serif;
+      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 12px;
+      }
+
+      .page-header {
+        padding: 18px 20px;
+        margin-bottom: 16px;
+      }
+
+      .responsive-table thead th,
+      .responsive-table tbody td {
+        padding: 13px 14px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 10px;
+      }
+
+      .page-header {
+        padding: 16px 18px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+      }
+
+      .table-card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .responsive-table,
+      .responsive-table thead,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table th,
+      .responsive-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .responsive-table tbody tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+        overflow: hidden;
+      }
+
+      .responsive-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .responsive-table tbody tr:hover {
+        background-color: var(--bg-card);
+      }
+
+      .responsive-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.96rem;
+      }
+
+      .responsive-table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      .responsive-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        font-size: 0.84rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 4px 8px;
+        border-radius: 6px;
+        align-self: flex-start;
+      }
+
+      .action-bar {
+        margin-top: 16px;
+      }
+
+      .refer-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Guidelines</h1>
+    </header>
+
+    <section class="table-card" aria-label="Essential 6, Product's PDF ও Promotion টেবিল">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">Essential 6</th>
+            <th scope="col">Product’s PDF</th>
+            <th scope="col">Promotion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Essential 6">
+              <ul class="item-list">
+                <li>১, টপিক / আইডিয়া ফাইন্ডার</li>
+                <li>২, প্রোডাক্ট ক্রিয়েটর</li>
+                <li>৩, ডেসক্রিপসন &amp; সেলসলেটার</li>
+                <li>৪, থ্রি-ডি প্রোডাক্ট কাভার</li>
+                <li>৫, রিডার্স কোয়েশ্চেন</li>
+                <li>৬, ক্লিন ডক্টর &amp; ফাইভX</li>
+              </ul>
+            </td>
+            <td data-label="Product’s PDF">
+              <ul class="item-list">
+                <li>S#1: কীওয়ার্ড / টপিক বিল্ডার</li>
+                <li>S#2: দ্য এক্স্যাক্ট কীওয়ার্ড Prompt</li>
+                <li>S#3: বেসিক কনটেন্ট</li>
+                <li>S#4: ইচ পেজ ইন আ নিউ চ্যাট – গুগল ডক</li>
+                <li>S#5: অ্যামপ্লিফায়ার</li>
+                <li>S#6: গুগল ডক – gemini</li>
+              </ul>
+            </td>
+            <td data-label="Promotion">
+              <div class="promo-callout">
+                <ul>
+                  <li>ইমেজ [Facebook / Instagram Image (1080 &times; 1080 square)]+ ক্যাপসন (Link is in the comments) + হ্যাশট্যাগ</li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="action-bar">
+      <a href="https://a.spmukherjee.co.in/giveaway-planner.html" target="_blank" class="refer-btn">Refer</a>
+    </div>
+
+    <footer>
+      Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.
+    </footer>
+  </main>
+</body>
+</html>
