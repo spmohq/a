@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Graphy.com Listing Assets (from sales letter copy)</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 38px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.inputs-panel{margin-bottom:28px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow);display:grid;gap:20px}
+.inputs-heading{margin:0;color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.98rem;font-weight:700;letter-spacing:.02em}
+.field-group{display:flex;flex-direction:column;gap:8px}
+.field-label{font-size:.86rem;font-weight:600;color:var(--text)}
+.field-row{display:flex;align-items:flex-start;gap:10px}
+.multiline-input{flex:1 1 auto;min-width:0;min-height:112px;padding:12px 14px;border:1px solid rgba(217,189,131,.28);border-radius:11px;background:#0b1220;color:var(--text);font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.multiline-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.2)}
+.reset-btn{flex:0 0 auto;min-height:46px;padding:0 16px;border:1px solid rgba(191,208,233,.22);border-radius:11px;background:rgba(255,255,255,.05);color:var(--gold-light);font:700 .84rem "DM Sans",sans-serif;cursor:pointer;transition:background-color .18s,border-color .18s,transform .15s;white-space:nowrap}
+.reset-btn:hover{background:rgba(217,189,131,.14);border-color:rgba(217,189,131,.5);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:28px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-panel{padding:18px 16px;border-radius:16px;gap:15px}.field-row{flex-direction:column;gap:8px}.multiline-input,.reset-btn{width:100%}.reset-btn{min-height:46px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.83rem;line-height:1.76;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Graphy.com Listing Assets</h1>
+<p class="subtitle">(from sales letter copy)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="inputs-panel" aria-label="Dynamic input fields">
+<h2 class="inputs-heading">Dynamic Fields</h2>
+
+<div class="field-group">
+<label class="field-label" for="inputSalesLetterCopy">[Paste Sales Letter Copy Here]</label>
+<div class="field-row">
+<textarea class="multiline-input" id="inputSalesLetterCopy" placeholder="Paste [Paste Sales Letter Copy Here]"></textarea>
+<button class="reset-btn" type="button" data-reset="inputSalesLetterCopy">Reset</button>
+</div>
+</div>
+
+<div class="field-group">
+<label class="field-label" for="inputFinalProductTitle">[Insert Final Product Title]</label>
+<div class="field-row">
+<textarea class="multiline-input" id="inputFinalProductTitle" placeholder="Enter [Insert Final Product Title]"></textarea>
+<button class="reset-btn" type="button" data-reset="inputFinalProductTitle">Reset</button>
+</div>
+</div>
+
+<div class="field-group">
+<label class="field-label" for="inputFinalProductDescription">[Insert Final Product Description]</label>
+<div class="field-row">
+<textarea class="multiline-input" id="inputFinalProductDescription" placeholder="Enter [Insert Final Product Description]"></textarea>
+<button class="reset-btn" type="button" data-reset="inputFinalProductDescription">Reset</button>
+</div>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Graphy.com Product Listing</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Graphy.com Feature Image</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+
+<script>
+const basePrompts={
+prompt1:`TASK
+
+Review the following sales letter copy and adapt its core offer into a professional Graphy.com product listing for the same digital product.
+
+Create an engaging, platform-appropriate Product Title and Product Description that clearly communicate what the product offers, what customers will learn or receive, and the practical value it provides.
+
+Use relevant keywords and terminology commonly found in Graphy.com product listings, wherever they naturally and accurately apply to the product.
+
+If web research is available, examine relevant Graphy.com product listings to identify applicable terminology and keyword usage. Otherwise, rely on your existing knowledge without claiming that the keywords have been verified through research.
+
+RULES (MANDATORY)
+
+1. Preserve the original product's actual offer, features, benefits, intended audience and core value proposition.
+2. Do not invent features, learning outcomes, benefits, guarantees, results or claims that are not supported by the source copy.
+3. Write specifically for a Graphy.com product listing, not as a sales letter, promotional email or landing page.
+4. Use clear, natural, engaging and benefit-oriented language.
+5. Make the Product Description clearly communicate:
+  - What the product is.
+  - What customers will learn, receive or be able to do.
+  - What practical value the product offers.
+6. Incorporate relevant keywords naturally. Avoid keyword stuffing, irrelevant terminology and unnecessary repetition.
+7. Prioritise clarity, relevance and accurate representation of the product over promotional language.
+8. Strictly comply with Graphy's character limits:
+  - Product Title: Maximum 55 characters.
+  - Product Description: Maximum 1,000 characters.
+9. Verify the character count of both outputs before presenting the final answer. Ensure that neither exceeds its respective limit.
+
+PRODUCT TYPE
+
+Digital Product
+
+SOURCE MATERIAL: SALES LETTER COPY
+
+[Paste Sales Letter Copy Here]
+
+OUTPUT FORMAT
+
+Product Title:
+[Final Product Title]
+
+Product Description:
+[Final Product Description]
+
+Provide only the final Product Title and Product Description. Do not include explanations, analysis or alternative versions.`,
+
+prompt2:`TASK
+
+Using the uploaded image strictly as a visual reference, create a professional 16:9 landscape feature image specifically designed as a Graphy.com digital product cover.
+
+Use the uploaded image to guide the visual style, overall aesthetic, colour palette, typography, composition and design direction.
+
+Use the Product Title and Product Description provided below to understand the product, its subject, value proposition and intended audience. Develop a product-specific visual concept based on this information.
+
+DESIGN REQUIREMENTS
+
+1. PRODUCT TITLE
+
+- Reproduce the Product Title exactly as provided.
+- Make it the primary and most prominent textual element.
+- Ensure excellent readability, appropriate typography and strong visual hierarchy.
+
+2. SUPPORTING TEXT
+
+- Use the Product Description to understand the product and its key benefits.
+- Include a short, relevant supporting phrase only when it adds meaningful value to the cover.
+- Do not attempt to reproduce the entire Product Description on the image.
+- Do not invent or introduce unsupported claims, features, benefits, statistics or promotional statements.
+
+3. VISUAL DESIGN
+
+- Use the uploaded image as a visual reference, preserving its relevant visual characteristics and overall design identity.
+- Adapt the composition and visual elements to represent the actual product rather than simply reproducing the reference image.
+- Ensure that the imagery, typography, colours and design elements complement the product's subject and intended audience.
+- Maintain a balanced composition, clear visual hierarchy and excellent readability.
+- Avoid unnecessary decorative elements, visual clutter and imagery unrelated to the product.
+
+4. OVERALL PRESENTATION
+
+- Create a polished, premium-looking and professionally designed product cover.
+- Ensure that the final design looks appropriate for a professional digital product listing on Graphy.com.
+- Prioritise visual appeal, product recognition and clear communication of the product's identity.
+
+PRODUCT DETAILS
+
+Product Title:
+
+[Insert Final Product Title]
+
+Product Description:
+
+[Insert Final Product Description]
+
+OUTPUT REQUIREMENTS
+
+- Aspect Ratio: 16:9
+- Orientation: Landscape
+- Intended Use: Graphy.com Digital Product Cover
+- Product Title: Must be reproduced exactly as provided.
+- Final Image: One complete, professionally designed feature image.`
+};
+
+const salesLetterInput=document.getElementById("inputSalesLetterCopy");
+const productTitleInput=document.getElementById("inputFinalProductTitle");
+const productDescInput=document.getElementById("inputFinalProductDescription");
+const promptBox1=document.getElementById("prompt1");
+const promptBox2=document.getElementById("prompt2");
+
+function refreshAllPrompts(){
+let out1=basePrompts.prompt1;
+let out2=basePrompts.prompt2;
+
+const salesLetterVal=salesLetterInput.value;
+const productTitleVal=productTitleInput.value;
+const productDescVal=productDescInput.value;
+
+if(salesLetterVal.trim()!==""){
+out1=out1.split("[Paste Sales Letter Copy Here]").join(salesLetterVal);
+}
+if(productTitleVal.trim()!==""){
+out2=out2.split("[Insert Final Product Title]").join(productTitleVal);
+}
+if(productDescVal.trim()!==""){
+out2=out2.split("[Insert Final Product Description]").join(productDescVal);
+}
+
+promptBox1.textContent=out1;
+promptBox2.textContent=out2;
+}
+
+[salesLetterInput,productTitleInput,productDescInput].forEach(input=>{
+input.addEventListener("input",refreshAllPrompts);
+});
+
+document.querySelectorAll("[data-reset]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const targetInput=document.getElementById(btn.dataset.reset);
+if(targetInput){
+targetInput.value="";
+refreshAllPrompts();
+}
+});
+});
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+
+refreshAllPrompts();
+</script>
+</body>
+</html>
