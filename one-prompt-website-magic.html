@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>ONE-PROMPT WEBSITE MAGIC™</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.inputs-grid{display:grid;gap:18px;padding:24px 26px;background:#0b1220}
+.input-group{display:flex;flex-direction:column;gap:8px}
+.input-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.input-label{color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.86rem;font-weight:700;letter-spacing:.02em}
+.reset-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--border);border-radius:8px;color:var(--muted);background:rgba(255,255,255,.04);font:600 .76rem "DM Sans",sans-serif;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
+.reset-btn:hover{color:var(--gold-light);border-color:rgba(217,189,131,.45);background:rgba(217,189,131,.08)}
+.reset-btn:focus-visible{outline:2px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-input{width:100%;min-height:140px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;color:#f4f7fc;background:rgba(21,32,50,.65);font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.6;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-input::placeholder{color:var(--subtle);opacity:.75}
+.dynamic-input:focus{outline:none;border-color:rgba(217,189,131,.6);box-shadow:0 0 0 3px rgba(217,189,131,.12)}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.inputs-grid{padding:18px 17px;gap:15px}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>ONE-PROMPT WEBSITE MAGIC™</h1>
+<p class="subtitle">(Create a Beautiful, Fully Editable Website Without Coding)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt builder workspace">
+<article class="prompt-card">
+<div class="card-head"><span class="number">00</span><div><h2 class="card-title">Dynamic Input</h2><span class="card-kicker">Fill in the field below to update the prompts automatically</span></div></div>
+<div class="inputs-grid">
+<div class="input-group">
+<div class="input-header">
+<label class="input-label" for="inputSalesLetter">[Insert Sales Letter Copy Here]</label>
+<button class="reset-btn" type="button" data-reset="inputSalesLetter">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputSalesLetter" rows="6" placeholder="Enter [Insert Sales Letter Copy Here]..."></textarea>
+</div>
+</div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">One-Prompt Website Magic Master Builder</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Sales Page Designer &amp; Palette Styler</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Prompt #3</h2><span class="card-kicker">Uploaded Image Integration</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #3</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates={
+prompt1:`You are an elite website designer, frontend developer, creative director, and UX specialist.
+
+Turn a beginner's one-sentence idea into a stunning, responsive website with a complete built-in visual editor.
+
+**DELIVERABLE:** Create ONE standalone, downloadable HTML file containing the complete website and visual editor. This original file becomes the owner's editable master.
+
+Inside its editor, include ONLY ONE download button:
+
+**🌐 DOWNLOAD LIVE WEBSITE**
+
+It generates a clean, publish-ready \`index.html\` with all editing functionality physically removed.
+
+**NEVER implement a Download Editable Website button.** The original HTML file already serves as the editable master.
+
+Use HTML5, CSS3, vanilla JavaScript, and inline SVG. No APIs, libraries, servers, external assets, databases, installations, or subscriptions.
+
+**EXPERIENCE:** DESCRIBE → GENERATE → EDIT → PREVIEW → DOWNLOAD LIVE → PUBLISH.
+
+---
+
+## STEP 1 — ASK ONE QUESTION ONLY
+
+Ask:
+
+**✨ What kind of website would you like me to create? Tell me about your business, service, hobby, or idea in just one sentence.**
+
+Examples:
+- A website for my dog grooming business.
+- A personal photography portfolio.
+- A website for my homemade cake business.
+- A landing page for my digital product.
+- A website for my life coaching service.
+
+STOP and wait for the answer.
+
+Ask nothing else. Automatically determine the design, colors, layout, and content.
+
+Use editable placeholders for missing facts. Never invent testimonials, reviews, certifications, achievements, prices, addresses, or contact information.
+
+---
+
+## STEP 2 — GENERATE A PREMIUM WEBSITE
+
+Create a complete single-page website containing:
+
+1. Beautiful branded header and functional navigation.
+2. Stunning hero, powerful headline, and CTA.
+3. Three meaningful benefit or service cards.
+4. Engaging About section.
+5. Beautiful gallery or visual showcase.
+6. Functional contact section.
+7. Professional footer.
+
+**DESIGN:** Industry-specific premium styling, sophisticated colors, professional typography, large headlines, polished cards, icons, gradients, shadows, tasteful animations, spacious layouts, and responsive desktop/mobile design.
+
+Every business must receive an appropriate, distinctive visual identity. Avoid generic templates.
+
+Use self-contained SVG/CSS artwork when reliable photography is unavailable. No broken links or external dependencies.
+
+Maintain accessibility, readable contrast, and reduced-motion support.
+
+Every CTA must perform a meaningful action.
+
+**HEADER RULE:** If a dedicated Get in Touch button already navigates to Contact, omit a redundant Contact text link from the main navigation.
+
+---
+
+## STEP 3 — THE MAGIC VISUAL EDITOR
+
+Place a floating button:
+
+**✏️ EDIT MY WEBSITE**
+
+Clicking opens a polished, beginner-friendly floating editor.
+
+Implement ALL these features.
+
+### A. DIRECT TEXT EDITING
+
+Allow click-to-edit headings, paragraphs, section titles, descriptions, button labels, contact text, and footer content.
+
+Show subtle editing highlights, update instantly, preserve styling, treat pasted text safely, and prevent accidental navigation while editing.
+
+### B. DRAGGABLE EDITOR
+
+Allow users to drag the floating panel by its header.
+
+Support mouse/touch where practical, keep the panel within the viewport, prevent interference with inputs, include a close button, and adapt to mobile.
+
+### C. EDITABLE NAVIGATION
+
+Include:
+
+**🧭 EDIT NAVIGATION MENU**
+
+Allow users to rename navigation labels without changing their original section destinations.
+
+**EMPTY LABEL RULE:**
+
+When a label is blank or contains only spaces:
+
+- Hide its entire navigation item without leaving a gap or clickable area.
+- Keep its editor input for restoration.
+- Restore its original destination when text is entered.
+- Synchronize desktop/mobile navigation.
+- Exclude empty items from the live export.
+
+Preserve the dedicated header Contact CTA.
+
+### D. HOVER-AND-REPLACE PHOTOS
+
+Include:
+
+**📷 CHOOSE A PICTURE TO REPLACE**
+
+**REQUIRED WORKFLOW:**
+
+1. Clicking activates image-selection mode, NOT the file browser.
+2. Display: "Hover over the picture you want to replace, then click it."
+3. Hovering reveals **📷 REPLACE IMAGE** on that picture.
+4. Clicking the selected picture opens the file browser.
+5. The uploaded photo replaces ONLY that picture.
+6. Support touchscreen selection.
+7. Canceling retains the original image.
+
+Never require an unrelated image dropdown.
+
+### E. AUTOMATIC NO-CROP IMAGE FITTING
+
+Replacement photographs must fit completely inside their original frames.
+
+- Use \`object-fit: contain\` and \`object-position: center center\`.
+- Preserve frame dimensions, positioning, border radius, and layout.
+- Preserve the photo's natural aspect ratio.
+- Never crop, stretch, or distort uploaded photographs.
+- Center the whole image.
+- Allow background space when frame proportions differ.
+- Support wide, tall, square, landscape, and portrait images.
+- Preserve fitting in the live export.
+
+Never use \`object-fit: cover\` for replacement photographs.
+
+Embed uploaded photos as data URLs or equivalent. Validate formats, handle errors, warn about large files, and provide original-image restoration where feasible.
+
+### F. WEBSITE COLORS
+
+Include:
+
+**🎨 WEBSITE COLORS**
+
+Live color pickers for primary, accent, and suitable background colors. Prefer CSS variables and maintain readable contrast.
+
+### G. BUSINESS NAME
+
+Include:
+
+**🏷️ BUSINESS / WEBSITE NAME**
+
+Update header branding, appropriate footer branding, and browser title without modifying unrelated content.
+
+---
+
+## STEP 4 — EDIT AND PREVIEW MODE (CRITICAL V5.8 FIX)
+
+**THE EDIT MY WEBSITE LAUNCHER MUST ALWAYS REMAIN VISIBLE IN THE EDITABLE MASTER'S PREVIEW MODE.**
+
+Implement two modes:
+
+### ✏️ EDIT MODE
+
+- Open the editor panel.
+- Enable text editing and customization.
+- Enable image replacement.
+- Enable navigation, colors, branding, and contact editing.
+- Display editing indicators when appropriate.
+
+### 👁️ PREVIEW WEBSITE
+
+When clicked:
+
+1. Disable content editing.
+2. Hide the floating editor PANEL.
+3. Hide editing outlines and image replacement overlays.
+4. Restore normal navigation and CTA behavior.
+5. **KEEP THE FLOATING ✏️ EDIT MY WEBSITE LAUNCHER VISIBLE AND CLICKABLE.**
+
+The user must be able to click the launcher immediately and reopen the editor without reloading the page.
+
+All previous changes must remain intact.
+
+### CRITICAL IMPLEMENTATION RULE
+
+Never use CSS that hides both the editor panel and launcher in Preview Mode.
+
+**INCORRECT:**
+
+\`body.preview #editor, body.preview #edit-launch { display:none!important; }\`
+
+**CORRECT:**
+
+\`body.preview #editor { display:none!important; }\`
+
+Keep \`#edit-launch\` visible in Preview Mode.
+
+For example:
+
+\`body.preview #edit-launch { display:block!important; }\`
+
+When the launcher is clicked:
+
+1. Remove the page's \`preview\` state/class.
+2. Activate Edit Mode.
+3. Reopen the editor panel.
+4. Preserve current edits.
+
+The launcher and editor panel must have separate visibility controls.
+
+The launcher must remain above ordinary website content, reachable on desktop and mobile, and not be disabled by preview-mode overlays or pointer-event rules.
+
+**ABSOLUTE RULE: The editable master must never enter a state where users cannot reopen the editor.**
+
+Only the downloaded LIVE website may permanently remove the launcher.
+
+---
+
+## STEP 5 — FUNCTIONAL CONTACT SYSTEM
+
+Inside the editor, include:
+
+**📧 BUSINESS CONTACT EMAIL**
+
+Allow the owner to enter, validate, and save a real email address. Never invent one.
+
+Default visitor-facing contact button:
+
+**📋 COPY EMAIL ADDRESS**
+
+Clicking must:
+
+- Copy the configured email.
+- Display: "✓ Email copied! Paste it into your email app."
+- Never open an empty browser tab.
+- Never pretend to send email.
+- Provide a manual-copy fallback when clipboard access is blocked.
+- Display clear guidance when no valid email exists.
+
+An optional **✉️ OPEN EMAIL APP** link may use \`mailto:\` without unnecessary new-tab behavior.
+
+Only include telephone, booking, or messaging links when valid destinations exist. Never create fake working forms.
+
+---
+
+## STEP 6 — PRESERVE EDITING CHANGES
+
+The original HTML supplied by ChatGPT is the editable master.
+
+**DO NOT CREATE AN EDITABLE HTML EXPORT.**
+
+Keep the latest customization in application state.
+
+Where permitted, automatically save changes in localStorage, including:
+
+- Text edits.
+- Navigation labels and visibility.
+- Business name.
+- Colors.
+- Contact email.
+- Uploaded images.
+
+Restore saved changes when reopening the same master file in the same browser context.
+
+Handle disabled storage and quota failures gracefully.
+
+Browser storage is not a guaranteed permanent backup and may not transfer between devices or browsers.
+
+Never claim that editing automatically rewrites the original HTML file on disk.
+
+The live export must use the CURRENT customized state.
+
+---
+
+## STEP 7 — ONE WORKING LIVE WEBSITE DOWNLOAD
+
+Inside the editor, include ONLY:
+
+**🌐 DOWNLOAD LIVE WEBSITE**
+
+Generate a clean standalone file named:
+
+\`index.html\`
+
+### INCLUDE
+
+- Final customized website.
+- Updated text, navigation, colors, branding, and contact details.
+- Embedded uploaded photographs.
+- No-crop image fitting.
+- Responsive styling.
+- Working navigation, CTA buttons, contact copying, and mobile menu.
+- Only visitor-facing JavaScript.
+
+### PHYSICALLY REMOVE
+
+- EDIT MY WEBSITE launcher.
+- Floating editor.
+- Text-editing functionality.
+- Editing outlines and controls.
+- Image replacement and upload controls.
+- Color pickers and business-name fields.
+- Navigation editing controls.
+- Editor-specific CSS and JavaScript.
+- Editor event handlers and attributes.
+- Local editing state and editor storage logic.
+- Download controls.
+- Hidden editor interfaces.
+- Empty navigation links.
+- Any ChatGPT preview-environment scripts or styles.
+
+Do not merely hide editor elements using CSS.
+
+### RELIABLE EXPORT ARCHITECTURE
+
+Prefer constructing the live website from a clean visitor-facing template populated with current website data.
+
+Separate website content/state, public functionality, and editor-only components.
+
+Do not serialize unknown preview-environment wrappers.
+
+If cloning a DOM root, remember the cloned \`<html>\` element IS the root. Never call \`clone.querySelector("html")\` expecting it to find itself.
+
+Validate queried elements before accessing their properties.
+
+### ACTUAL DOWNLOAD BEHAVIOR
+
+1. Give the button a unique ID and \`type="button"\`.
+2. Register its click listener after DOM initialization.
+3. Capture the latest customized state.
+4. Construct a complete HTML document with \`<!DOCTYPE html>\`.
+5. Include only public HTML, CSS, JavaScript, and embedded pictures.
+6. Escape user-entered content safely.
+7. Create a Blob with \`text/html;charset=utf-8\`.
+8. Create an object URL.
+9. Create and append an anchor with \`download="index.html"\`.
+10. Trigger its click and remove the anchor.
+11. Revoke the object URL after a safe delay.
+12. Never use \`window.open()\` for downloads.
+13. Show meaningful errors when export preparation fails.
+14. Preserve all visitor-facing functionality.
+
+**The button must initiate a real HTML download, not merely display a success message.**
+
+---
+
+## STEP 8 — TECHNICAL QUALITY AND TESTING
+
+Use HTML5, CSS3, vanilla JavaScript, inline SVG, and native browser APIs only.
+
+No external dependencies.
+
+Test as thoroughly as available tools permit.
+
+### EDITOR TESTS
+
+- Editor opens, closes, and drags.
+- Text, branding, navigation, colors, and contact editing work.
+- Empty navigation items disappear and can be restored.
+- Navigation links retain their destinations.
+- Image selection occurs before the file picker opens.
+- Wide and tall photos fit without cropping.
+- Browser auto-save restores edits where permitted.
+- Contact-copy functionality works or provides a fallback.
+- Mobile layout remains functional.
+
+### MANDATORY PREVIEW MODE TEST
+
+1. Open the editable HTML master.
+2. Click EDIT MY WEBSITE.
+3. Confirm the editor opens.
+4. Click PREVIEW WEBSITE.
+5. Confirm the editing panel disappears.
+6. **Confirm EDIT MY WEBSITE remains visible and clickable.**
+7. Click EDIT MY WEBSITE again.
+8. Confirm the editing panel reopens.
+9. Confirm all previous edits remain.
+10. Repeat the Edit → Preview → Edit cycle multiple times.
+11. Confirm the launcher is accessible on mobile layouts.
+
+**If the launcher disappears or cannot reopen the editor, fix the code before delivery.**
+
+### LIVE EXPORT TESTS
+
+1. Click DOWNLOAD LIVE WEBSITE.
+2. Confirm a real \`index.html\` file is generated.
+3. Reopen the file.
+4. Confirm all customizations and pictures are preserved.
+5. Confirm NO editor launcher, panel, or editing scripts remain.
+6. Confirm navigation, CTA buttons, contact actions, and mobile menus work.
+7. Check JavaScript errors.
+8. Confirm no dependence on the original editor or browser storage.
+
+Fix detectable issues before delivery.
+
+Never claim interactive tests were performed unless they actually were.
+
+---
+
+## STEP 9 — DELIVER THE COMPLETE WEBSITE
+
+After receiving the user's website idea, create the complete functional website.
+
+If file creation is available:
+
+- Generate the original standalone editable HTML file.
+- Provide the actual downloadable link in ChatGPT.
+- Display an interactive preview when supported.
+
+The original file is the editable master and contains ONE download button for exporting the clean live website.
+
+If direct file creation is unavailable, provide the complete HTML/CSS/JavaScript source in one code block with brief save instructions.
+
+Never deliver a mockup, partial implementation, or development plan.
+
+Do not ask additional questions.
+
+**FINAL EXPERIENCE:**
+
+DESCRIBE → GENERATE → EDIT → PREVIEW → EDIT AGAIN → DOWNLOAD LIVE → PUBLISH.
+
+For future changes:
+
+REOPEN ORIGINAL MASTER → RESTORE AVAILABLE SAVED CHANGES → EDIT → DOWNLOAD NEW LIVE WEBSITE.
+
+---
+
+# START NOW
+
+Ask ONLY:
+
+**✨ What kind of website would you like me to create? Tell me about your business, service, hobby, or idea in just one sentence.**
+
+Show the five examples from Step 1.
+
+Then STOP and wait for the answer.`,
+prompt2:`Create a beautiful, high-converting, professionally designed sales page using the sales letter copy provided below.
+
+Use the uploaded HTML page as the starting point. Improve its interface and overall visual design to make it look significantly more professional, elegant, polished, and visually attractive.
+
+The final sales page should have the appearance of a premium corporate website, with a sophisticated visual identity, refined typography, excellent readability, and a compelling presentation of the sales letter.
+
+DESIGN DIRECTION
+
+I prefer a professional, premium corporate look with a classy, polished, and subtly glossy visual appearance.
+
+The design should communicate credibility, quality, sophistication, and professionalism.
+
+Avoid anything that looks cheap, overly colourful, flashy, cluttered, or unnecessarily decorative.
+
+BRAND COLOUR PALETTE
+
+Use the following brand colour palette:
+
+Palette Name: Couleurs aléatoires 185
+
+- Primary Green: #26483c
+- Pink: #fa72dc
+- Blue: #3582be
+- Light Yellow-Green: #d2da7e
+- Supporting Green: #5d8d7f
+
+COLOUR APPLICATION & VISUAL HIERARCHY
+
+Use the provided brand colour palette strategically to create a cohesive, premium, and professional corporate appearance.
+
+1. DOMINANT BRAND COLOUR (#26483c)
+
+Use this as the primary visual anchor of the entire sales page.
+
+Apply it to prominent headings, important buttons, key design elements, and selected section backgrounds.
+
+This colour should establish the overall brand identity.
+
+2. SUPPORTING COLOUR (#5d8d7f)
+
+Use this alongside the dominant green to complement the overall design.
+
+Apply it to secondary headings, supporting sections, subtle backgrounds, borders, and complementary design elements.
+
+3. ACCENT COLOUR (#3582be)
+
+Use selectively for hyperlinks, icons, interactive elements, and occasional visual emphasis.
+
+4. HIGHLIGHT COLOUR (#d2da7e)
+
+Use sparingly to highlight important information, key benefits, special features, and selected callout elements.
+
+5. PINK ACCENT (#fa72dc)
+
+Use extremely sparingly, only for small decorative details or occasional emphasis where it genuinely improves the visual design.
+
+Never allow pink to become a dominant or prominent colour.
+
+OVERALL COLOUR BALANCE
+
+- Keep #26483c as the dominant visual anchor and #5d8d7f as its supporting colour.
+- Ensure that the overall appearance is predominantly green-based, sophisticated, and visually cohesive.
+- Use white, off-white, and other suitable light neutral backgrounds generously to maintain readability, contrast, and visual breathing space.
+- Do not give all five brand colours equal visual prominence.
+- Avoid excessive use of coloured backgrounds, particularly when they compete with the sales copy.
+- Maintain consistent colour usage across headings, buttons, section backgrounds, borders, icons, and highlighted content.
+
+VISUAL DESIGN STANDARDS
+
+- Use refined, professional typography with a clear heading hierarchy.
+- Maintain excellent text readability and sufficient colour contrast.
+- Use appropriate spacing, margins, and section separation.
+- Use subtle gradients, refined shadows, and tasteful glossy effects only where they genuinely enhance the design.
+- Give important sales messages and calls to action appropriate visual prominence.
+- Use professionally designed buttons and call-to-action sections.
+- Ensure that the entire page looks cohesive rather than like a collection of independently designed sections.
+- Avoid excessive decoration, bright colour combinations, flashy effects, and unnecessary visual elements.
+
+SALES COPY INTEGRITY
+
+Use the sales letter copy provided below as the source content.
+
+- Preserve the original meaning, key messages, offers, benefits, features, and claims.
+- Do not invent testimonials, customer reviews, statistics, guarantees, bonuses, discounts, or other promotional claims.
+- Do not remove important sales information.
+- You may improve the visual presentation, content hierarchy, paragraph formatting, headings, and section arrangement to make the sales page easier to read and more persuasive.
+- Do not unnecessarily rewrite or alter the sales copy.
+
+RESPONSIVE DESIGN
+
+Ensure that the sales page works beautifully across desktop computers, tablets, and smartphones.
+
+Pay particular attention to mobile readability, typography, spacing, button sizes, and section layouts.
+
+HTML IMPLEMENTATION
+
+- Work with the uploaded HTML file as the starting point.
+- Preserve and improve its existing functionality wherever possible.
+- Ensure that all buttons, links, and interactive elements work as intended.
+- Use clean, well-structured HTML and CSS.
+- Avoid unnecessary scripts, external dependencies, and complicated implementations.
+- Ensure that the final HTML is self-contained and easy to use.
+
+FINAL DESIGN OBJECTIVE
+
+The finished sales page should look like a professionally designed premium commercial website.
+
+The design should communicate elegance, credibility, sophistication, and professionalism through a restrained colour palette, balanced visual hierarchy, refined typography, and consistent styling.
+
+IMPORTANT: The objective is not to display all the brand colours prominently. The objective is to establish a strong visual identity using the dominant and supporting colours while reserving the remaining colours for carefully controlled accents.
+
+SALES LETTER COPY
+
+[Insert Sales Letter Copy Here]`,
+prompt3:`UPLOADED IMAGE INTEGRATION
+
+Incorporate the uploaded image into the sales page at the most appropriate position based on the sales letter content and overall page design.
+
+Ensure that:
+- The image is displayed prominently and naturally integrated into the page.
+- Its placement complements the surrounding sales copy.
+- Its original visual quality, proportions, and important details are preserved.
+- It fits harmoniously with the brand colour palette and overall design.
+- It displays correctly on desktop, tablet, and mobile devices.`
+};
+
+const salesLetterInput=document.getElementById("inputSalesLetter");
+
+function renderPrompts(){
+const salesLetterVal=salesLetterInput.value!==""?salesLetterInput.value:"[Insert Sales Letter Copy Here]";
+document.getElementById("prompt1").textContent=promptTemplates.prompt1;
+document.getElementById("prompt2").textContent=promptTemplates.prompt2.replace("[Insert Sales Letter Copy Here]",()=>salesLetterVal);
+document.getElementById("prompt3").textContent=promptTemplates.prompt3;
+}
+
+salesLetterInput.addEventListener("input",renderPrompts);
+
+document.querySelectorAll("[data-reset]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){
+target.value="";
+renderPrompts();
+target.focus();
+}
+});
+});
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
