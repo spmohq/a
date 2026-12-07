@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Packaging &amp; Promotion</title>
+  <style>
+    :root {
+      --primary: #14495e;
+      --primary-light: #eef5f8;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      color: var(--primary);
+      text-align: center;
+      font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .setup-note {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      font-weight: 500;
+      margin-bottom: 24px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Desktop Table Styles */
+    .table-wrapper {
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: var(--surface);
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    thead th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .status-row td {
+      background-color: #f8fafc;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.92rem;
+    }
+
+    .step-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .empty-cell {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.88rem;
+    }
+
+    /* Tasks Sections */
+    .tasks-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .task-group {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fcfdfe;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-list li {
+      font-size: clamp(0.92rem, 2vw, 1rem);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    /* 100% Mobile Responsive Stacked Table Layout */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .container {
+        padding: 14px;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 14px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      td {
+        border: none;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 12px;
+      }
+
+      td:last-child {
+        border-bottom: none;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--primary);
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Product Packaging &amp; Promotion</h1>
+
+    <p class="setup-note">Create A Desktop Folder in the name of the product</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Master prompt</th>
+            <th scope="col">User Guide</th>
+            <th scope="col">3-D Cover Image</th>
+            <th scope="col">Product Description</th>
+            <th scope="col">Sales Letter Copy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="status-row">
+            <td data-label="Master prompt &mdash; Step 1">Preserve</td>
+            <td data-label="User Guide &mdash; Step 1">Preserve</td>
+            <td data-label="3-D Cover Image &mdash; Step 1">Preserve</td>
+            <td data-label="Product Description &mdash; Step 1">Preserve</td>
+            <td data-label="Sales Letter Copy &mdash; Step 1">Preserve</td>
+          </tr>
+          <tr>
+            <td data-label="Master prompt &mdash; Actions">
+              <ul class="step-list">
+                <li>Create .txt file</li>
+                <li>Upload on Google Drive</li>
+                <li>Generate Share Link</li>
+                <li>Copy and record Link</li>
+              </ul>
+            </td>
+            <td data-label="User Guide &mdash; Actions">
+              <ul class="step-list">
+                <li>Create .docx file</li>
+                <li>Upload on Google Drive</li>
+                <li>Generate Share Link</li>
+                <li>Copy and record Link</li>
+              </ul>
+            </td>
+            <td data-label="3-D Cover Image &mdash; Actions">
+              <span class="empty-cell">&mdash;</span>
+            </td>
+            <td data-label="Product Description &mdash; Actions">
+              <span class="empty-cell">&mdash;</span>
+            </td>
+            <td data-label="Sales Letter Copy &mdash; Actions">
+              <ul class="step-list">
+                <li>Doctor it</li>
+                <li>Fix it</li>
+                <li>Preserve Final Sales</li>
+                <li>Letter Copy</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="tasks-section" aria-label="Follow-up Tasks">
+      <div class="task-group">
+        <ul class="task-list">
+          <li>Task#1: Generate Graphy.com Listing Assets</li>
+          <li>Task#2: Create Buy Now Button</li>
+          <li>Task#3: Generate Sales letter’s html file</li>
+          <li>Task#4: Create Sales Site</li>
+        </ul>
+      </div>
+
+      <div class="task-group">
+        <ul class="task-list">
+          <li>Task#1: Generate 30 Ad Campaigns</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
