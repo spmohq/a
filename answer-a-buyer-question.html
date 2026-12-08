@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Answer A Buyer Question</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.inputs-panel{display:grid;gap:20px;margin-bottom:32px;padding:26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-group{display:flex;flex-direction:column;gap:10px}
+.input-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.input-label{color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.95rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 14px;border:1px solid rgba(217,189,131,.42);border-radius:9px;color:var(--gold-light);background:rgba(217,189,131,.09);font:600 .8rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.reset-btn:hover{background:rgba(217,189,131,.18);border-color:rgba(217,189,131,.7);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-textarea{width:100%;min-height:110px;padding:15px 17px;border:1px solid var(--border);border-radius:12px;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:var(--subtle)}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.55);box-shadow:0 0 0 3px rgba(217,189,131,.14)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-panel{padding:17px;border-radius:16px;gap:16px;margin-bottom:24px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Answer A Buyer Question</h1>
+<p class="subtitle">(for my own product)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="inputs-panel" aria-label="Dynamic inputs">
+<div class="input-group">
+<div class="input-head">
+<label class="input-label" for="inputQuestion">Buyer's Question</label>
+<button class="reset-btn" type="button" data-reset="inputQuestion">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputQuestion" placeholder="Enter [Insert Question] here..."></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-head">
+<label class="input-label" for="inputAiPrompt">AI Prompt</label>
+<button class="reset-btn" type="button" data-reset="inputAiPrompt">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputAiPrompt" placeholder="Enter [Insert AI Prompt] here..."></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-head">
+<label class="input-label" for="inputSalesLetter">Sales Letter Copy</label>
+<button class="reset-btn" type="button" data-reset="inputSalesLetter">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputSalesLetter" placeholder="Enter [Insert sales letter copy] here..."></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Answer A Buyer Question</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`TASK: Answer a Potential Buyer's Question and Demonstrate the Value of the Digital Product
+
+Please carefully review the AI Prompt and its corresponding sales letter copy provided below. Both relate to the same digital product.
+
+I will provide a question that a potential buyer may naturally ask when encountering the problem, situation, or concept addressed by this digital product.
+
+Your task is to answer the buyer's question genuinely and practically, demonstrate how my digital product can help address the underlying need, and conclude with an appropriate recommendation for the product.
+
+Follow the instructions and workflow below.
+
+BUYER'S QUESTION
+
+[Insert Question]
+
+STEP 1: UNDERSTAND THE BUYER'S QUESTION AND UNDERLYING NEED
+
+First, analyse the buyer's question to understand:
+
+- What the buyer is explicitly asking.
+- What underlying problem, difficulty, uncertainty, or information need may have prompted the question.
+- What the buyer may need to understand or accomplish to address that problem.
+- Whether the buyer is likely to be unfamiliar with the concepts, methods, tools, or processes involved.
+
+Do not overcomplicate the interpretation or assume needs that are not reasonably connected to the question.
+
+STEP 2: ANSWER THE QUESTION USING THE USUAL APPROACH
+
+Answer the buyer's question independently of my digital product.
+
+Explain the usual, conventional, or generally accepted approach to addressing the problem or situation.
+
+Requirements:
+
+- Provide a genuinely useful and informative answer.
+- Explain the relevant concepts and processes in simple, natural language.
+- Include practical steps or guidance wherever appropriate.
+- Make the explanation understandable to someone who may be completely new to the subject.
+- Address the underlying need as well as the explicit question, where relevant.
+- Do not introduce or recommend my digital product at this stage.
+
+The objective is to provide immediate value to the reader, even before introducing the product.
+
+STEP 3: EXPLAIN HOW THE DIGITAL PRODUCT HELPS ADDRESS THE QUESTION
+
+Now examine the supplied AI Prompt and sales letter copy to understand what my digital product actually provides, teaches, or enables the buyer to do.
+
+Explain how the buyer can use this particular product to address the question or underlying need.
+
+Establish a clear connection between:
+
+1. The Buyer's Need: What the buyer needs to understand, solve, or accomplish.
+2. The Product's Resources or Capabilities: Which specific instructions, methods, processes, features, or resources in the product are relevant.
+3. Practical Application: How the buyer can use those resources or follow those instructions.
+4. Expected Benefit: What the buyer may be able to understand, perform, improve, or accomplish as a result.
+
+Do not merely repeat the product's advertised benefits. Demonstrate the practical relationship between what the product provides and what the buyer needs.
+
+Important requirements:
+
+- Use the AI Prompt as the primary source for understanding the product's actual functionality, instructions, and capabilities.
+- Use the sales letter copy to understand its intended audience, promised benefits, positioning, and scope.
+- Do not assume that every benefit mentioned in the sales letter is fully explained or supported by the AI Prompt.
+- Do not invent features, instructions, resources, or capabilities.
+- If the product addresses only part of the buyer's need, clearly explain what it covers and what additional information, resources, or actions may be necessary.
+
+STEP 4: ASSESS THE PRODUCT'S RELEVANCE
+
+Before making a recommendation, assess how closely the digital product relates to the buyer's question.
+
+Use one of the following classifications:
+
+- Directly Relevant: The product directly addresses the buyer's question or provides the necessary method or instructions.
+- Partially Relevant: The product addresses some important aspects of the question but does not provide a complete solution.
+- Indirectly Relevant: The product provides supporting knowledge, skills, or resources that may help the buyer address the underlying problem.
+- Not Relevant: The product does not meaningfully address the buyer's question or underlying need.
+
+Base this assessment on the actual product content, not on promotional assumptions.
+
+If the product is partially or indirectly relevant, explain its limitations honestly.
+
+If the product is not relevant, do not force a recommendation.
+
+STEP 5: EXPLAIN THE PRODUCT'S VALUE AND MAKE A RECOMMENDATION
+
+Based on the preceding analysis, explain why this digital product may be worth considering for someone asking this particular question.
+
+Where relevant, clarify:
+
+- What difficulty, confusion, or effort the product may help reduce.
+- What the buyer can learn, understand, or accomplish through the product.
+- How the product's approach may make the process easier to understand or implement.
+- Why the product may be a practical resource for addressing the buyer's needs.
+
+Finally, provide a natural, relevant, and appropriately qualified recommendation.
+
+The recommendation must follow logically from the buyer's question and the product's actual capabilities.
+
+Avoid:
+- Generic promotional statements.
+- Exaggerated benefits or guaranteed outcomes.
+- Artificial urgency or pressure.
+- Unsupported claims about what the product can accomplish.
+- Presenting the product as a complete solution when it only provides partial assistance.
+
+WRITING STYLE AND OUTPUT REQUIREMENTS
+
+- Address the buyer directly in simple, natural, conversational language.
+- Use clear, accessible language suitable for someone unfamiliar with the subject.
+- Maintain a helpful, informative, trustworthy, and quietly persuasive tone.
+- Prioritise answering the buyer's question over promoting the product.
+- Keep the general approach and product-specific approach clearly distinguishable.
+- Avoid unnecessary repetition between the different steps.
+- Explain practical concepts rather than relying on vague statements.
+- Do not expose the internal analysis or evaluation process. Present the final answer as a coherent, reader-facing response.
+- Use descriptive headings and a logical flow wherever they improve readability.
+
+FINAL OBJECTIVE
+
+The purpose is to turn a potential buyer's question into an opportunity to provide genuine help while demonstrating the relevance and practical value of my digital product.
+
+The reader should:
+
+1. Understand the answer to their question.
+2. Learn how the problem can generally be approached.
+3. Understand how my digital product can help them address the problem.
+4. Recognise whether the product is relevant to their particular needs.
+5. Have a clear, reasonable basis for deciding whether to purchase the product.
+
+The final response should feel like helpful guidance with a relevant product recommendation, not a sales pitch disguised as an answer.
+
+---
+
+INPUT 1: AI PROMPT
+
+[Insert AI Prompt]
+
+INPUT 2: SALES LETTER COPY
+
+[Insert sales letter copy]`
+};
+
+const inputQuestion=document.getElementById("inputQuestion");
+const inputAiPrompt=document.getElementById("inputAiPrompt");
+const inputSalesLetter=document.getElementById("inputSalesLetter");
+const prompt1El=document.getElementById("prompt1");
+
+function renderPrompts(){
+let updated=promptText.prompt1;
+const qVal=inputQuestion.value.trim();
+const aiVal=inputAiPrompt.value.trim();
+const slVal=inputSalesLetter.value.trim();
+updated=updated.replace("[Insert Question]",()=>qVal?qVal:"[Insert Question]");
+updated=updated.replace("[Insert AI Prompt]",()=>aiVal?aiVal:"[Insert AI Prompt]");
+updated=updated.replace("[Insert sales letter copy]",()=>slVal?slVal:"[Insert sales letter copy]");
+prompt1El.textContent=updated;
+}
+
+[inputQuestion,inputAiPrompt,inputSalesLetter].forEach(el=>el.addEventListener("input",renderPrompts));
+
+document.querySelectorAll("[data-reset]").forEach(btn=>btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){target.value="";renderPrompts();target.focus();}
+}));
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
