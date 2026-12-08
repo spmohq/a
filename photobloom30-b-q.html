@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhotoBloom 30™ — Complete Buyer Question Discovery Analysis</title>
+<link rel="icon" type="image/x-icon" href="spm.ico">
+<style>
+  :root {
+    --primary: #26483c;
+    --secondary: #5d8d7f;
+    --accent: #3582be;
+    --highlight: #d2da7e;
+    --pink: #fa72dc;
+    --bg: #f8faf9;
+    --surface: #ffffff;
+    --text: #1c2824;
+    --muted: #4b5d57;
+    --border: #dce5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(38, 72, 60, 0.06);
+    overflow: hidden;
+  }
+
+  header {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 28px 24px;
+    border-bottom: 4px solid var(--highlight);
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  header .subtitle {
+    font-size: 1rem;
+    color: #e6f0ec;
+  }
+
+  .section-box {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-box p {
+    margin-bottom: 14px;
+  }
+
+  .section-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .highlight-box {
+    background: #f1f6f4;
+    border-left: 4px solid var(--secondary);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 6px;
+    color: var(--primary);
+  }
+
+  .ref-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #f4f7f6;
+    border: 1px solid var(--border);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    margin-right: 6px;
+  }
+
+  .part-banner {
+    background: var(--secondary);
+    color: #ffffff;
+    padding: 16px 24px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-top: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .part-intro {
+    padding: 18px 24px;
+    background: #fcfefd;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .table-wrapper {
+    width: 100%;
+    padding: 20px 24px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--primary);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #fafcfb;
+  }
+
+  td {
+    padding: 20px 18px;
+    vertical-align: top;
+    border: 1px solid var(--border);
+  }
+
+  .main-table thead th:first-child {
+    width: 32%;
+  }
+
+  .main-table thead th:last-child {
+    width: 68%;
+  }
+
+  .inner-table {
+    margin-top: 12px;
+  }
+
+  .inner-table thead th:first-child {
+    width: 28%;
+  }
+
+  .inner-table thead th:last-child {
+    width: 72%;
+  }
+
+  .sec-heading {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .sec-context {
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  ol, ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+  }
+
+  ol:last-child, ul:last-child {
+    margin-bottom: 0;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  .priority-card {
+    background: #f6faf8;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .priority-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .priority-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    background: #fde8f7;
+    color: #7d1b63;
+    border: 1px solid var(--pink);
+  }
+
+  .priority-tag.high {
+    background: #fff3e0;
+    color: #8a4b08;
+    border-color: #f5b041;
+  }
+
+  .priority-tag.important {
+    background: #e6f1fa;
+    color: #1d4f78;
+    border-color: var(--accent);
+  }
+
+  .priority-tag.supporting {
+    background: #edf5f1;
+    color: var(--primary);
+    border-color: var(--secondary);
+  }
+
+  .workflow-card {
+    background: #f1f6f4;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+
+  .workflow-card p {
+    margin-bottom: 10px;
+  }
+
+  .journey-banner {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-weight: 700;
+    border-left: 4px solid var(--highlight);
+  }
+
+  footer {
+    text-align: center;
+    padding: 18px 24px;
+    background: #f1f6f4;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* 100% Mobile Responsive Table Layout */
+  @media screen and (max-width: 768px) {
+    body {
+      padding: 10px;
+    }
+
+    header {
+      padding: 20px 16px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+    }
+
+    .section-box,
+    .table-wrapper,
+    .part-intro {
+      padding: 16px;
+    }
+
+    .part-banner {
+      padding: 14px 16px;
+      font-size: 1.12rem;
+    }
+
+    table, thead, tbody, th, td, tr {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface) !important;
+      box-shadow: 0 2px 8px rgba(38, 72, 60, 0.05);
+    }
+
+    tbody tr:last-child {
+      margin-bottom: 0;
+    }
+
+    td {
+      border: none;
+      padding: 14px 16px;
+    }
+
+    .main-table > tbody > tr > td:first-child {
+      background: #f1f6f4;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inner-table tbody tr {
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+
+    .inner-table tbody td:first-child {
+      background: #f4f8f6;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1><strong>PhotoBloom 30™ — Complete Buyer Question Discovery Analysis</strong></h1>
+    <div class="subtitle">Based on Master Prompt Version 2.1 and the corresponding sales letter</div>
+  </header>
+
+  <!-- Section 1: Scope -->
+  <section class="section-box">
+    <h2 class="sec-heading"><strong>1. Scope of this analysis</strong></h2>
+    <p>This analysis considers the experience of someone who has already purchased PhotoBloom 30™, accessed the product, and is now trying to use it.</p>
+    <p>The Master Prompt is treated as the authoritative source for what the product actually does. The sales letter is used to identify the expectations created before purchase.</p>
+    <p>An important distinction emerges from comparing the two documents:</p>
+    <div class="highlight-box">
+      <strong>PhotoBloom 30™ is not simply a collection of 30 photo ideas. Its Master Prompt is an instruction system that generates 30 complete content packages, including 30 image-generation prompts, 30 Facebook captions, 30 hashtag sets, and optional text-overlay suggestions.</strong>
+    </div>
+    <p>The buyer must then use a compatible image-generation tool to create the actual photographs.</p>
+    <p>The Master Prompt also introduces several processes that may be unfamiliar to beginners: reference-image analysis, identity preservation, image-to-image transformation, creative variation, negative instructions, text overlays, batch generation, and quality verification.</p>
+    <div>
+      <span class="ref-note">Pasted text(20261208-100326).txt</span>
+      <span class="ref-note">Pasted text(20261208-100326).txt</span>
+    </div>
+    <p>The following questions are organised around the buyer's actual journey rather than a conventional FAQ structure.</p>
+  </section>
+
+  <!-- PART A -->
+  <div class="part-banner"><strong>Part A — Understanding and Getting Started</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>2. Understanding what the buyer has purchased</strong></div>
+            <div class="sec-context">These questions arise when buyers first access the product and try to understand its nature and deliverables.</div>
+          </td>
+          <td>
+            <ol>
+              <li>What exactly is this Master Prompt, and how is it different from an ordinary AI prompt?</li>
+              <li>Is PhotoBloom 30™ a standalone application, or is it an instruction that I must use inside another AI application?</li>
+              <li>Where exactly should I paste the Master Prompt?</li>
+              <li>Do I need to paste the entire Master Prompt Version 2.1 into the AI tool?</li>
+              <li>Do I need to save the Master Prompt somewhere before using it?</li>
+              <li>Can I use the Master Prompt directly from a PDF or document, if that is how it is delivered?</li>
+              <li>What exactly will the AI produce after I provide the required inputs?</li>
+              <li>What is the difference between a content idea, an image-generation prompt, and a finished photograph?</li>
+              <li>Why does each content package contain a separate image-generation prompt?</li>
+              <li>What is an image text-overlay suggestion, and why is it optional?</li>
+              <li>Does the system create actual photographs, or does it only prepare instructions for creating them?</li>
+              <li>Which parts of the content packages can I use directly, and which parts require additional work?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>3. Preparing the required inputs</strong></div>
+            <div class="sec-context">The Master Prompt identifies three inputs: an uploaded photograph, optional special instructions, and a preferred language.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What exactly counts as a suitable photograph for this system?</li>
+              <li>Can I use a selfie, portrait, or full-body photograph?</li>
+              <li>Do I need to upload a photograph showing my face clearly?</li>
+              <li>What happens if my photograph shows only part of my face?</li>
+              <li>Can I use a photograph containing more than one person?</li>
+              <li>Can I use a photograph downloaded from my Facebook profile?</li>
+              <li>Can I use a screenshot containing my photograph?</li>
+              <li>What should I do if my photograph has a watermark, border, or other interface elements?</li>
+              <li>What happens if the photograph is blurry or has poor lighting?</li>
+              <li>Can I use an old photograph?</li>
+              <li>Should I upload the highest-quality photograph available to me?</li>
+              <li>Can I change my original photograph after the process has started?</li>
+              <li>Can I use the same photograph for multiple PhotoBloom 30™ sessions?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>4. Understanding optional special instructions</strong></div>
+            <div class="sec-context">The Master Prompt allows users to specify clothing, poses, expressions, locations, photography styles, moods, colours, and themes.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What exactly should I write in the special instructions section?</li>
+              <li>Where should I provide these instructions?</li>
+              <li>How detailed should my preferences be?</li>
+              <li>Can I simply write something like "I prefer traditional saree photographs"?</li>
+              <li>Should I specify several preferences together or one at a time?</li>
+              <li>Can I combine traditional fashion, modern styling, and lifestyle photography?</li>
+              <li>Can I specify things I do not want the AI to generate?</li>
+              <li>Can I ask for only saree-based concepts?</li>
+              <li>Can I request a particular age-appropriate fashion style?</li>
+              <li>Can I specify preferred locations, colours, and occasions together?</li>
+              <li>What happens if I provide no special instructions?</li>
+              <li>Can I change my preferences when generating another collection?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART B -->
+  <div class="part-banner"><strong>Part B — Understanding How the AI System Works</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>5. Language selection and language behaviour</strong></div>
+            <div class="sec-context">The Master Prompt contains a Universal Language Adaptation Engine, which applies the selected language to the entire interaction and output.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>How do I select my preferred language?</li>
+              <li>What happens if I forget to specify a language?</li>
+              <li>Will the AI ask me to select a language before proceeding?</li>
+              <li>Can I use Bengali even if the AI tool's interface is in English?</li>
+              <li>Does the system support Indian Bengali writing conventions?</li>
+              <li>Can I request conversational Bengali rather than formal literary Bengali?</li>
+              <li>Can I write my special instructions in a different language from the selected output language?</li>
+              <li>Can I generate Bengali captions but English image-generation prompts?</li>
+              <li>What happens if the AI unexpectedly switches to English midway through the process?</li>
+              <li>Will the language remain consistent when I request the next batch?</li>
+              <li>Can I change the language after generating the first batch?</li>
+              <li>Will the AI understand culturally specific fashion expressions and regional references?</li>
+              <li>What happens if the selected AI model does not adequately support my chosen language?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>6. Understanding reference-image analysis</strong></div>
+            <div class="sec-context">The system first examines the uploaded photograph and identifies visually observable characteristics to guide subsequent image prompts.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What does reference-image analysis mean?</li>
+              <li>Why does the AI need to analyse my photograph before generating content ideas?</li>
+              <li>What facial and visual characteristics does it examine?</li>
+              <li>How does the AI distinguish my actual facial features from lighting, makeup, and photographic effects?</li>
+              <li>Does it analyse only my face, or also my clothing, hairstyle, accessories, and pose?</li>
+              <li>What happens if the AI misunderstands an important facial characteristic?</li>
+              <li>Can I correct the AI if its description of my appearance is inaccurate?</li>
+              <li>Should I check the image analysis before allowing it to generate the 30 content packages?</li>
+              <li>What happens if the AI makes assumptions about my appearance that are not visible in the photograph?</li>
+              <li>Can the AI correctly identify the actual photograph inside a screenshot?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>7. Understanding facial identity preservation</strong></div>
+            <div class="sec-context">Identity preservation is the highest-priority requirement of the Master Prompt.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What does facial identity preservation actually mean?</li>
+              <li>How is preserving my identity different from simply generating someone who looks similar to me?</li>
+              <li>Why is the original photograph required every time a new image is generated?</li>
+              <li>Why is a written description of my face not sufficient?</li>
+              <li>What is the difference between an identity reference and an ordinary reference photograph?</li>
+              <li>What does image-to-image transformation mean?</li>
+              <li>What is reference-image generation?</li>
+              <li>What is subject preservation?</li>
+              <li>What does controlled image editing mean?</li>
+              <li>How can an AI tool change my outfit and background without changing my face?</li>
+              <li>Why can facial identity change even when the prompt explicitly instructs the AI to preserve it?</li>
+              <li>What does it mean when an image-generation model does not support facial identity consistency?</li>
+              <li>How can I determine whether my chosen AI tool supports the required reference-image capabilities?</li>
+              <li>What should I do if my AI tool generates a similar-looking person rather than the same person?</li>
+              <li>Why should I not use a previously generated photograph as the only reference for the next photograph?</li>
+              <li>What is meant by preventing facial changes from accumulating across successive generations?</li>
+              <li>How should I compare a generated image with my original photograph?</li>
+              <li>Which facial characteristics should I examine when checking identity consistency?</li>
+              <li>What should I do if the generated image looks attractive but no longer resembles me?</li>
+              <li>How should I handle a situation where identity preservation and a requested creative transformation conflict?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>8. Understanding the Creative Diversity Engine</strong></div>
+            <div class="sec-context">The Master Prompt uses a Creative Variation Matrix to plan different visual combinations across 30 concepts.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What is a Creative Variation Matrix?</li>
+              <li>Why does the AI need to plan the 30 concepts before writing the prompts?</li>
+              <li>How does it decide which outfits, poses, backgrounds, and photography styles to combine?</li>
+              <li>What does meaningful visual diversity mean?</li>
+              <li>How is a genuinely different photograph concept distinguished from a minor variation?</li>
+              <li>How does the AI avoid repeating the same photoshoot style?</li>
+              <li>Does the system follow a fixed distribution of traditional, western, and lifestyle concepts?</li>
+              <li>What happens if I request only one particular fashion category?</li>
+              <li>How does the AI maintain diversity when I provide very specific preferences?</li>
+              <li>Can I ask the AI to regenerate the Creative Variation Matrix?</li>
+              <li>Can I see the matrix if I want to understand how the 30 ideas were planned?</li>
+              <li>What should I do if several concepts appear visually similar?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART C -->
+  <div class="part-banner"><strong>Part C — Creating the 30 Content Packages</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>9. Understanding image-generation prompts</strong></div>
+            <div class="sec-context">The Master Prompt requires every content idea to have a detailed, ready-to-use image-generation prompt containing the reference image instructions, identity requirements, scene description, styling, composition, lighting, photography style, and negative instructions.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What exactly is an image-generation prompt?</li>
+              <li>Why are the prompts so detailed?</li>
+              <li>Which parts of the prompt are essential and which are descriptive?</li>
+              <li>Do I need to understand the technical photography terminology used in the prompts?</li>
+              <li>Can I copy and paste the complete prompt without changing anything?</li>
+              <li>Should I copy the prompt together with its title or only the prompt itself?</li>
+              <li>Where exactly should I attach my original photograph?</li>
+              <li>Should I attach the photograph before or after pasting the prompt?</li>
+              <li>What does the instruction to use the original photograph as the actual visual reference mean?</li>
+              <li>Why does every image-generation prompt repeat the identity preservation instructions?</li>
+              <li>What are negative instructions in an image-generation prompt?</li>
+              <li>Why does the prompt tell the AI what not to generate?</li>
+              <li>Can I remove negative instructions if my image-generation tool does not support them?</li>
+              <li>Can I simplify a prompt without affecting the intended result?</li>
+              <li>Can I translate or modify an image-generation prompt?</li>
+              <li>What should I do if my image-generation tool misunderstands a particular instruction?</li>
+              <li>Can I use the same prompt with different image-generation tools?</li>
+              <li>What happens if a particular tool does not understand some of the photographic instructions?</li>
+              <li>Can I generate multiple variations from one image-generation prompt?</li>
+              <li>How do I know whether the prompt has produced the intended visual result?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>10. Understanding image-generation tools and model compatibility</strong></div>
+            <div class="sec-context">The Master Prompt deliberately avoids assuming that every AI image-generation model supports reference-image input, identity consistency, or controlled editing.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>Which image-generation tools are suitable for using PhotoBloom 30™?</li>
+              <li>How can I identify whether a tool supports image-to-image generation?</li>
+              <li>How can I determine whether a tool supports facial identity preservation?</li>
+              <li>Is uploading a reference photograph the same as using an image-generation reference feature?</li>
+              <li>Can I use a tool that only accepts text prompts?</li>
+              <li>What happens if a tool accepts photographs but cannot preserve facial identity?</li>
+              <li>Are all image-generation models equally suitable for fashion photography?</li>
+              <li>Does the same prompt produce different results in different AI tools?</li>
+              <li>Can I use one AI tool for some concepts and another tool for the remaining concepts?</li>
+              <li>Should I use the same AI model for all 30 photographs?</li>
+              <li>What should I do when an AI tool has different reference-image settings or controls?</li>
+              <li>Are there any model-specific settings I need to understand?</li>
+              <li>How should I proceed if the tool I already use does not support the required image transformation capabilities?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>11. Understanding image text overlays</strong></div>
+            <div class="sec-context">The Master Prompt defaults to text-free images and provides separate instructions for adding text afterward using a design or editing tool.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What is an image text overlay?</li>
+              <li>Why should text normally be added after generating the photograph?</li>
+              <li>How do I decide whether a photograph needs a text overlay?</li>
+              <li>Will all 30 content ideas include text-overlay suggestions?</li>
+              <li>What does "No text overlay recommended" mean?</li>
+              <li>How do I add the suggested text to the generated photograph?</li>
+              <li>Which design or editing tools can I use?</li>
+              <li>How do I position the text without covering my face or important parts of the photograph?</li>
+              <li>How do I choose a suitable font and text colour?</li>
+              <li>How can I ensure that Bengali or Hindi text displays correctly?</li>
+              <li>What should I do if the text is difficult to read against the photograph?</li>
+              <li>Can I publish the photograph without adding the suggested text?</li>
+              <li>Can I use my own wording instead of the suggested overlay?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>12. Understanding the Facebook caption system</strong></div>
+            <div class="sec-context">The system generates captions using different approaches, including personal expressions, fashion statements, playful expressions, lifestyle observations, questions, and inspirational thoughts.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>How does the AI decide which caption style matches each photograph?</li>
+              <li>What makes a caption suitable for a particular visual concept?</li>
+              <li>Why are different caption approaches used across the 30 posts?</li>
+              <li>Will all captions be written in the first person?</li>
+              <li>How does the system avoid inventing personal experiences?</li>
+              <li>What should I do if a caption suggests that I visited a place where I have never been?</li>
+              <li>Can I change a caption without changing its corresponding image concept?</li>
+              <li>Can I ask the AI to rewrite a caption in a more natural or personal style?</li>
+              <li>Can I request shorter or longer captions?</li>
+              <li>Can I request captions that are more elegant, humorous, friendly, or expressive?</li>
+              <li>Can I add my own personality or writing style to the captions?</li>
+              <li>How do I identify captions that sound artificial or repetitive?</li>
+              <li>Can I use the same caption on a different photograph?</li>
+              <li>Should I always publish the captions exactly as generated?</li>
+              <li>Can I request alternative captions for concepts I particularly like?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>13. Understanding the hashtag strategy</strong></div>
+            <div class="sec-context">The Master Prompt specifies approximately 5–10 relevant hashtags per content idea, using a combination of broad, niche, image-specific, regional, language-specific, and occasion-related categories.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What are hashtags, and why are they included in the content packages?</li>
+              <li>What is the difference between a broad hashtag and a niche hashtag?</li>
+              <li>What are regional and language-specific hashtags?</li>
+              <li>How does the AI decide which hashtags match a particular photograph?</li>
+              <li>Why does each content idea need a separate hashtag set?</li>
+              <li>Does every hashtag set need to contain 5–10 hashtags?</li>
+              <li>Why should I avoid using unrelated popular hashtags?</li>
+              <li>How do I know whether a hashtag is relevant to my intended audience?</li>
+              <li>Are the generated hashtags based on current Facebook trends?</li>
+              <li>What is the difference between a relevant hashtag and a currently trending hashtag?</li>
+              <li>How can I verify whether a hashtag is still useful?</li>
+              <li>Can I replace hashtags that are unfamiliar or unsuitable?</li>
+              <li>Can I combine English hashtags with Bengali or Hindi hashtags?</li>
+              <li>What should I do if two hashtag sets contain similar hashtags?</li>
+              <li>Can I use the same hashtag set on Instagram?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART D -->
+  <div class="part-banner"><strong>Part D — Executing and Managing the Workflow</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>14. Generating the 30 content packages in batches</strong></div>
+            <div class="sec-context">The Master Prompt divides the output into three batches of 10 content packages each, with continuation controlled by the user's request.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>Why does the system generate 30 content packages in three batches?</li>
+              <li>Do I need to request each batch separately?</li>
+              <li>What should I type after receiving the first 10 content packages?</li>
+              <li>Will the AI automatically generate the next batch?</li>
+              <li>Why does the system wait for me to request the next batch?</li>
+              <li>What happens if I accidentally close the conversation after the first batch?</li>
+              <li>Can I continue generating the remaining packages in a new conversation?</li>
+              <li>How will the AI know which content ideas have already been generated?</li>
+              <li>What should I do if the AI starts again from Content Idea 01?</li>
+              <li>What happens if the AI stops halfway through a batch?</li>
+              <li>How do I resume from the last completed content idea?</li>
+              <li>Can I request all 30 content packages in one response?</li>
+              <li>What should I do if the AI cannot fit all 30 packages into one response?</li>
+              <li>Can I request only 5 or 10 content packages at a time?</li>
+              <li>Can I regenerate one particular batch without regenerating the others?</li>
+              <li>Will the original language and special instructions remain consistent across all three batches?</li>
+              <li>How should I save and organise the three batches?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>15. Understanding the relationship between the content components</strong></div>
+            <div class="sec-context">The Master Prompt defines one content idea as one image-generation prompt, one Facebook caption, and one hashtag set, with an optional overlay suggestion.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>How do I identify which image-generation prompt belongs to which caption?</li>
+              <li>How do I make sure that I do not accidentally mix captions and hashtags from different concepts?</li>
+              <li>Should I save each content package separately?</li>
+              <li>How should I organise all 30 content packages?</li>
+              <li>Can I copy an individual content package without copying the others?</li>
+              <li>What happens if one content package is missing its image-generation prompt?</li>
+              <li>What should I do if the AI generates a caption that does not match its photograph concept?</li>
+              <li>Can I replace one component without changing the entire content package?</li>
+              <li>Can I rearrange the order of the 30 content ideas?</li>
+              <li>How can I identify the concepts that are most suitable for immediate use?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>16. Managing and storing the generated content</strong></div>
+            <div class="sec-context">These are practical questions that arise after the buyer receives a potentially lengthy collection of AI-generated content.</div>
+          </td>
+          <td>
+            <ol>
+              <li>Where should I save the 30 content packages?</li>
+              <li>Can I copy them into a Word document or Google Docs?</li>
+              <li>Can I save them in a PDF?</li>
+              <li>Can I organise the prompts, captions, and hashtags in a spreadsheet?</li>
+              <li>How should I name the generated photographs so that they match their corresponding content packages?</li>
+              <li>How can I keep the original photograph and generated photographs organised?</li>
+              <li>How can I avoid losing the prompts or captions?</li>
+              <li>Should I save the original conversation containing the generated content?</li>
+              <li>Can I access my generated content later?</li>
+              <li>How can I maintain a reusable collection of content packages for future publication?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART E -->
+  <div class="part-banner"><strong>Part E — Problems, Mistakes and Troubleshooting</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>17. Problems during prompt execution</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>What should I do if the AI does not recognise the uploaded photograph?</li>
+              <li>What if the AI asks me for information that the Master Prompt already provides?</li>
+              <li>What if the AI starts generating content before I select a language?</li>
+              <li>What if the AI ignores my special instructions?</li>
+              <li>What if the AI generates fewer than 30 content ideas?</li>
+              <li>What if the AI repeats the same concepts?</li>
+              <li>What if the AI forgets the original photograph during a continuation?</li>
+              <li>What if the AI changes the selected language?</li>
+              <li>What if the AI produces incomplete image-generation prompts?</li>
+              <li>What if the AI omits captions or hashtags?</li>
+              <li>What should I do if the output becomes too long or gets interrupted?</li>
+              <li>How can I correct an incomplete output without starting the entire process again?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>18. Problems with generated photographs</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>What should I do if the generated photograph does not look like me?</li>
+              <li>What if the AI changes my facial structure?</li>
+              <li>What if the generated photograph makes me look significantly younger or older?</li>
+              <li>What if the skin tone changes unexpectedly?</li>
+              <li>What if the hairstyle changes in a way I did not request?</li>
+              <li>What if the outfit does not match the prompt?</li>
+              <li>What if the AI produces unrealistic hands or fingers?</li>
+              <li>What if the body proportions look unnatural?</li>
+              <li>What if the generated background looks artificial?</li>
+              <li>What if the photograph has unwanted objects or visual distortions?</li>
+              <li>What if the image is too heavily beautified?</li>
+              <li>What if the AI produces a photograph that looks like an illustration instead of a realistic photograph?</li>
+              <li>What if the generated image is attractive but does not match the original concept?</li>
+              <li>How many times should I retry an unsuccessful generation?</li>
+              <li>When should I simplify the transformation rather than repeatedly regenerate the image?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>19. Problems with captions, language, and hashtags</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>What if the captions are grammatically incorrect?</li>
+              <li>What if the language sounds unnatural?</li>
+              <li>What if the Bengali output uses unfamiliar or inappropriate expressions?</li>
+              <li>What if the AI mixes two languages unexpectedly?</li>
+              <li>What if the captions are too generic?</li>
+              <li>What if several captions have similar meanings?</li>
+              <li>What if a caption makes an inaccurate statement about my personal experience?</li>
+              <li>What if hashtags are irrelevant to the photograph?</li>
+              <li>What if the same hashtags are repeated across multiple concepts?</li>
+              <li>What if the text-overlay suggestion contains spelling errors?</li>
+              <li>How can I correct these problems without regenerating all 30 content packages?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>20. Understanding quality control and verification</strong></div>
+            <div class="sec-context">The Master Prompt includes several internal quality checks, but buyers may not understand what they should personally inspect before using the output.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>What is the Final Quality Control System?</li>
+              <li>Does the AI perform quality checks automatically?</li>
+              <li>What does it mean to verify identity consistency?</li>
+              <li>How can I check whether all 30 concepts are genuinely different?</li>
+              <li>How can I verify that every image-generation prompt is complete?</li>
+              <li>How do I check whether each caption matches its corresponding concept?</li>
+              <li>How do I verify the relevance of hashtags?</li>
+              <li>Does the AI quality-check the actual generated photographs?</li>
+              <li>Is checking the written prompt sufficient to establish that the final photograph preserves my identity?</li>
+              <li>How can I decide whether a generated photograph is good enough to publish?</li>
+              <li>Which problems should make me reject a generated photograph?</li>
+              <li>Should I review every photograph individually before publishing?</li>
+              <li>What should I do when a quality check fails?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART F -->
+  <div class="part-banner"><strong>Part F — Practical Application and Different Situations</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>21. Adapting PhotoBloom 30™ to different fashion preferences</strong></div>
+            <div class="sec-context">The Creative Diversity Engine covers traditional Indian fashion, sarees, ethnic wear, western fashion, Indo-Western clothing, casual fashion, party wear, festive fashion, and seasonal outfits.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>Can I use PhotoBloom 30™ exclusively for saree photography?</li>
+              <li>Can I generate 30 concepts exclusively for traditional Indian fashion?</li>
+              <li>Can I use it for western fashion and contemporary outfits?</li>
+              <li>Can I create concepts for Indo-Western fashion?</li>
+              <li>Can I request only casual everyday fashion?</li>
+              <li>Can I create a collection specifically for festive occasions?</li>
+              <li>Can I generate concepts for weddings, parties, or family celebrations?</li>
+              <li>Can I request modest fashion concepts?</li>
+              <li>Can I request concepts suitable for women of different age groups?</li>
+              <li>Can I create a collection around a particular colour or fashion theme?</li>
+              <li>Can I use the system to create seasonal fashion collections?</li>
+              <li>Can I combine different fashion categories while maintaining a consistent personal style?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>22. Adapting the system to different photography situations</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>Can I create professional-looking studio portraits?</li>
+              <li>Can I create natural outdoor photographs?</li>
+              <li>Can I create lifestyle photographs in cafés and restaurants?</li>
+              <li>Can I create travel-style photographs in locations I have never visited?</li>
+              <li>Can I generate photographs with different lighting conditions?</li>
+              <li>Can I create close-up portraits and full-body photographs from the same reference?</li>
+              <li>Can I request cinematic or editorial photography?</li>
+              <li>Can I create photographs that look like professional fashion magazine images?</li>
+              <li>Can I create casual photographs that do not look overly staged?</li>
+              <li>Can I create photographs suitable for different seasons?</li>
+              <li>Can I create photographs with different backgrounds while keeping my appearance consistent?</li>
+              <li>Can I use the system for profile photographs and cover photographs as well as ordinary posts?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>23. Adapting the product to different Facebook users</strong></div>
+            <div class="sec-context">The sales letter primarily addresses Indian women using Facebook Professional Mode, while the Master Prompt itself is not restricted to that audience.</div>
+            <span class="ref-note">Pasted text(20261208-100326).txt</span>
+          </td>
+          <td>
+            <ol>
+              <li>Can someone who does not use Facebook Professional Mode still use the product?</li>
+              <li>Can I use it for a normal Facebook personal profile?</li>
+              <li>Can I use the content on a Facebook Page?</li>
+              <li>Can a fashion creator use it for an established creator profile?</li>
+              <li>Can someone who has only recently started posting photographs use it?</li>
+              <li>Can I use it if I have very few Facebook followers?</li>
+              <li>Can I use it if I am not a professional model or fashion photographer?</li>
+              <li>Can I use it for personal photographs rather than building a creator profile?</li>
+              <li>Can boutique owners use the system for their personal fashion content?</li>
+              <li>Can men use the Master Prompt even though the sales letter targets women?</li>
+              <li>Can the system be adapted for non-fashion portrait content?</li>
+              <li>Which types of users might find the system less suitable for their needs?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>24. Using the generated content on other platforms</strong></div>
+            <div class="sec-context">The product is positioned around Facebook, but the actual content packages may have uses beyond that platform.</div>
+          </td>
+          <td>
+            <ol>
+              <li>Can I publish the generated photographs on Instagram?</li>
+              <li>Can I use the same captions on Instagram?</li>
+              <li>Can I share the photographs on WhatsApp?</li>
+              <li>Can I use the generated images as Pinterest content?</li>
+              <li>Can I use the photographs on other social media platforms?</li>
+              <li>Will I need to change the captions or hashtags for different platforms?</li>
+              <li>Can I use the same photograph across multiple social media platforms?</li>
+              <li>Are there platform-specific restrictions I should consider?</li>
+              <li>Can I adapt a Facebook content package into a different format without regenerating the photograph?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART G -->
+  <div class="part-banner"><strong>Part G — Costs, Privacy, Rights and Limitations</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>25. Additional tools, expenses and technical requirements</strong></div>
+            <div class="sec-context">The sales letter explicitly states that compatible image-generation access may be required separately and that finished photographs are not included.</div>
+            <div>
+              <span class="ref-note">Pasted text(20261208-100326).txt</span>
+              <span class="ref-note">Pasted text(20261208-100326).txt</span>
+            </div>
+          </td>
+          <td>
+            <ol>
+              <li>Do I need to purchase a separate AI subscription to generate photographs?</li>
+              <li>Can I use free image-generation services?</li>
+              <li>Which AI tools offer reference-image generation without requiring a paid subscription?</li>
+              <li>Will I need to pay separately for each generated photograph?</li>
+              <li>Are there daily or monthly image-generation limits?</li>
+              <li>Will generating 30 photographs require 30 separate image-generation operations?</li>
+              <li>Could I need additional credits when regenerating unsuccessful images?</li>
+              <li>Can I use the Master Prompt if I only have access to a mobile phone?</li>
+              <li>Do I need to install additional applications?</li>
+              <li>Can I complete the process using a browser?</li>
+              <li>How much internet data might the image-generation process consume?</li>
+              <li>What should I consider before choosing a free or paid image-generation service?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>26. Photograph privacy and data handling</strong></div>
+            <div class="sec-context">The Master Prompt requires the original photograph to be uploaded to an external image-generation tool whenever an image is generated. This creates additional questions about privacy and data handling.</div>
+          </td>
+          <td>
+            <ol>
+              <li>Is it safe to upload my personal photograph to an external AI service?</li>
+              <li>Does the AI service retain uploaded reference photographs?</li>
+              <li>Can the service use my photographs for training?</li>
+              <li>Can other users access my uploaded photographs?</li>
+              <li>How can I find out how a particular AI service handles personal photographs?</li>
+              <li>Can I delete my uploaded photograph from the service?</li>
+              <li>Should I avoid uploading photographs containing other people?</li>
+              <li>Does PhotoBloom 30™ itself store my original photograph?</li>
+              <li>Does the Master Prompt require me to provide any other personal information?</li>
+              <li>What precautions should I take before uploading photographs to an AI service?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>27. Ownership and permitted use</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>Who owns the photographs generated using these image-generation prompts?</li>
+              <li>Can I publish the generated photographs on Facebook?</li>
+              <li>Can I use the generated photographs for commercial purposes?</li>
+              <li>Can I use them in sponsored content?</li>
+              <li>Can I use them to promote my boutique or fashion-related business?</li>
+              <li>Are there any restrictions imposed by the image-generation service?</li>
+              <li>Do different AI tools have different commercial-use conditions?</li>
+              <li>Do I need to disclose that a photograph is AI-generated?</li>
+              <li>Are there any Facebook rules I should consider before publishing AI-generated photographs?</li>
+              <li>Can I use the generated captions and hashtags for commercial social media posts?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>28. Understanding the product's actual limitations</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>Does PhotoBloom 30™ guarantee 30 usable photographs?</li>
+              <li>Does it guarantee that every generated photograph will preserve my identity?</li>
+              <li>Does it guarantee photorealistic results?</li>
+              <li>Can every AI image-generation model follow the identity preservation instructions?</li>
+              <li>Can a complex fashion transformation reduce facial similarity?</li>
+              <li>Can some original photographs be unsuitable for particular transformations?</li>
+              <li>Does the Master Prompt guarantee that all 30 concepts will be equally creative?</li>
+              <li>Does it guarantee that every caption will be suitable for immediate publication?</li>
+              <li>Does it guarantee that the hashtags will increase Facebook reach?</li>
+              <li>Can the system guarantee more followers, engagement, or monetisation?</li>
+              <li>What is the difference between generating an attractive content package and achieving a successful Facebook post?</li>
+              <li>Which parts of the process depend on the capabilities of external AI services?</li>
+              <li>What should I realistically expect if my chosen image-generation tool has limited reference-image capabilities?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART H -->
+  <div class="part-banner"><strong>Part H — Reuse, Improvement and Next Steps</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Stage &amp; Context</th>
+          <th>Buyer Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>29. Reusing the Master Prompt</strong></div>
+            <div class="sec-context">The Master Prompt describes a 30-content generation process but does not explicitly establish usage limits or a reuse policy.</div>
+          </td>
+          <td>
+            <ol>
+              <li>Can I use the same Master Prompt again after completing the first 30 content packages?</li>
+              <li>Can I use it with a different photograph?</li>
+              <li>Can I generate another 30 concepts using the same photograph?</li>
+              <li>Will using the same photograph and preferences produce different concepts?</li>
+              <li>Can I change the special instructions when starting a new session?</li>
+              <li>Can I generate a separate collection for each fashion category?</li>
+              <li>Can I use the system to create occasion-specific collections throughout the year?</li>
+              <li>Can I use the Master Prompt for multiple people?</li>
+              <li>Can I use it repeatedly without changing the original Master Prompt?</li>
+              <li>What should I do if I want to generate more than 30 concepts?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>30. Improving results after the first attempt</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>What should I do if the first 30 concepts are not sufficiently varied?</li>
+              <li>Can I ask the AI to replace only the concepts I dislike?</li>
+              <li>Can I regenerate only the image-generation prompts without changing the captions?</li>
+              <li>Can I request alternative captions for selected concepts?</li>
+              <li>Can I improve facial identity preservation by using a different original photograph?</li>
+              <li>Can I simplify difficult image concepts to improve generation quality?</li>
+              <li>Can I modify an image-generation prompt after seeing the first result?</li>
+              <li>How can I learn which types of instructions produce better results?</li>
+              <li>Can I maintain a record of prompts that produce particularly good photographs?</li>
+              <li>Can I use successful photographs as inspiration for future creative directions while continuing to use the original photograph as the identity reference?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>31. Planning and publishing the content</strong></div>
+          </td>
+          <td>
+            <ol>
+              <li>Once I have 30 content packages, how should I decide which ones to use first?</li>
+              <li>Should I generate all 30 photographs before publishing anything?</li>
+              <li>Can I publish only selected photographs?</li>
+              <li>How should I organise the 30 posts into a weekly or monthly schedule?</li>
+              <li>Should I publish similar fashion concepts close together or distribute them over time?</li>
+              <li>How can I combine real photographs with AI-generated photographs?</li>
+              <li>How can I keep my Facebook profile visually interesting?</li>
+              <li>How can I identify which concepts appeal most to my audience?</li>
+              <li>Should I modify future content ideas based on audience responses?</li>
+              <li>What should I do when I have published all 30 content packages?</li>
+              <li>How can I use the experience from the first 30 posts to plan the next collection?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PART I -->
+  <div class="part-banner"><strong>Part I — Questions Arising from Sales Promises and Product Gaps</strong></div>
+  <div class="part-intro">
+    This section is particularly important because it compares what buyers are led to expect with what the Master Prompt actually specifies.
+  </div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Section &amp; Purpose</th>
+          <th>Comparison &amp; Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>32. Questions arising from differences between the sales letter and Master Prompt</strong></div>
+          </td>
+          <td>
+            <table class="inner-table">
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Potential buyer question</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Product deliverables</td>
+                  <td>The sales page mentions 30 photo concepts, captions, and hashtags. Does the product also provide 30 complete image-generation prompts?</td>
+                </tr>
+                <tr>
+                  <td>Image generation</td>
+                  <td>Does PhotoBloom 30™ generate photographs, or do I have to use another AI tool?</td>
+                </tr>
+                <tr>
+                  <td>Text overlays</td>
+                  <td>The Master Prompt includes optional text-overlay suggestions. How do I use them?</td>
+                </tr>
+                <tr>
+                  <td>Identity preservation</td>
+                  <td>The sales page says preserving my identity is a priority. What practical steps help achieve this?</td>
+                </tr>
+                <tr>
+                  <td>Language</td>
+                  <td>Which languages have been tested and confirmed to work properly?</td>
+                </tr>
+                <tr>
+                  <td>Supported tools</td>
+                  <td>Which specific AI image-generation tools should I use?</td>
+                </tr>
+                <tr>
+                  <td>Beginner experience</td>
+                  <td>The sales page describes a simple process. Where are the detailed instructions for someone who has never generated an AI photograph?</td>
+                </tr>
+                <tr>
+                  <td>Reusability</td>
+                  <td>Can I use the product repeatedly, or is it intended for one 30-content generation session?</td>
+                </tr>
+                <tr>
+                  <td>Delivery</td>
+                  <td>What file or access format will I receive after purchasing?</td>
+                </tr>
+                <tr>
+                  <td>Content quality</td>
+                  <td>How do I know whether the generated concepts and captions are sufficiently different and suitable for publication?</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>33. Questions arising from promises that need additional clarification</strong></div>
+            <div class="sec-context">These are not necessarily product defects. They are expectations that may reasonably arise from the sales presentation.</div>
+          </td>
+          <td>
+            <ol>
+              <li>When the product says it requires no technical knowledge, does that also apply to using external image-generation tools?</li>
+              <li>When it says the user does not need to start from scratch, does that mean the image-generation prompts are completely ready to use?</li>
+              <li>When it says 30 complete content idea packages, does complete mean that all the instructions, captions, and hashtags are included?</li>
+              <li>When it says the user's face will be preserved, what should the buyer do when an external image-generation tool changes facial identity?</li>
+              <li>When it says content can be created in the preferred language, does this include all instructions needed to operate the external image-generation tool?</li>
+              <li>When it says the buyer can add creative preferences, can the buyer control the overall distribution of the 30 concepts?</li>
+              <li>When it says the product is suitable for Facebook Professional Mode, are there any additional steps needed to prepare the content for that environment?</li>
+              <li>When it says the buyer can explore different outfits and locations, how much control does the buyer have over the accuracy of the resulting photograph?</li>
+              <li>When it describes the packages as ready to publish, which components still need personal review or editing?</li>
+              <li>Does the ₹99 purchase include any additional usage rights, technical support, or future updates?</li>
+            </ol>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Sections 34, 35, 36 -->
+  <div class="part-banner"><strong>Prioritisation, Supplementary Resources &amp; Final Assessment</strong></div>
+  <div class="table-wrapper">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Section &amp; Overview</th>
+          <th>Details &amp; Recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Section 34 -->
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>34. Most important information gaps to address</strong></div>
+            <div class="sec-context">After reviewing the entire Master Prompt and sales letter together, I would prioritise the following areas for supplementary material.</div>
+          </td>
+          <td>
+            <div class="priority-card">
+              <div class="priority-title"><strong>Priority 1 — Essential before first use</strong></div>
+              <div class="priority-tag">Critical</div>
+              <p style="margin-bottom:10px;">These gaps are most likely to prevent beginners from successfully starting.</p>
+              <ol>
+                <li>How to access and execute the Master Prompt.</li>
+                <li>How to select and upload the original photograph.</li>
+                <li>How to select the preferred language.</li>
+                <li>How to provide special creative instructions.</li>
+                <li>Which image-generation tools to use.</li>
+                <li>How to determine whether a tool supports reference-image generation and identity preservation.</li>
+                <li>How to use each generated image-generation prompt.</li>
+                <li>How to attach the original photograph when generating each image.</li>
+              </ol>
+            </div>
+
+            <div class="priority-card">
+              <div class="priority-title"><strong>Priority 2 — Essential during execution</strong></div>
+              <div class="priority-tag high">High</div>
+              <p style="margin-bottom:10px;">These gaps could lead to unsuccessful results or unnecessary frustration.</p>
+              <ol start="9">
+                <li>How to preserve facial identity.</li>
+                <li>How to understand and use negative instructions.</li>
+                <li>How to handle image-generation errors.</li>
+                <li>How to correct distorted or inaccurate photographs.</li>
+                <li>How to continue the three batches.</li>
+                <li>How to correct incomplete or repetitive outputs.</li>
+                <li>How to add text overlays.</li>
+                <li>How to verify the quality of the generated photographs.</li>
+              </ol>
+            </div>
+
+            <div class="priority-card">
+              <div class="priority-title"><strong>Priority 3 — Essential for effective use</strong></div>
+              <div class="priority-tag important">Important</div>
+              <p style="margin-bottom:10px;">These gaps affect how successfully buyers can use the finished content.</p>
+              <ol start="17">
+                <li>How to personalise captions.</li>
+                <li>How to evaluate and adapt hashtags.</li>
+                <li>How to organise the 30 content packages.</li>
+                <li>How to select photographs for publishing.</li>
+                <li>How to plan a Facebook publishing schedule.</li>
+                <li>How to combine AI-generated photographs with original photographs.</li>
+                <li>How to evaluate audience responses.</li>
+              </ol>
+            </div>
+
+            <div class="priority-card">
+              <div class="priority-title"><strong>Priority 4 — Confidence and long-term use</strong></div>
+              <div class="priority-tag supporting">Supporting</div>
+              <p style="margin-bottom:10px;">These questions help buyers understand the product's boundaries and future possibilities.</p>
+              <ol start="24">
+                <li>Additional AI tool costs.</li>
+                <li>Photograph privacy and security.</li>
+                <li>Ownership and commercial-use conditions.</li>
+                <li>Reuse and repeat-generation possibilities.</li>
+                <li>Supported languages and their practical limitations.</li>
+                <li>Facebook platform considerations.</li>
+                <li>Realistic expectations concerning identity preservation and image quality.</li>
+              </ol>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Section 35 -->
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>35. Recommended supplementary resource structure</strong></div>
+            <div class="sec-context">The questions identified above suggest that PhotoBloom 30™ could benefit from a small collection of practical resources.</div>
+          </td>
+          <td>
+            <table class="inner-table">
+              <thead>
+                <tr>
+                  <th>Resource</th>
+                  <th>Main purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Getting Started Guide</td>
+                  <td>Help buyers understand and launch the Master Prompt</td>
+                </tr>
+                <tr>
+                  <td>2. AI Image Generation Beginner's Guide</td>
+                  <td>Explain how to create photographs using the generated prompts</td>
+                </tr>
+                <tr>
+                  <td>3. Reference Photo Preparation Guide</td>
+                  <td>Help buyers choose suitable original photographs</td>
+                </tr>
+                <tr>
+                  <td>4. Facial Identity Preservation Guide</td>
+                  <td>Explain reference-image usage and common identity problems</td>
+                </tr>
+                <tr>
+                  <td>5. Special Instructions Examples</td>
+                  <td>Show buyers how to communicate their creative preferences</td>
+                </tr>
+                <tr>
+                  <td>6. Batch Management Guide</td>
+                  <td>Explain how to generate and manage all 30 content packages</td>
+                </tr>
+                <tr>
+                  <td>7. Troubleshooting Guide</td>
+                  <td>Help buyers resolve common problems</td>
+                </tr>
+                <tr>
+                  <td>8. Content Usage Guide</td>
+                  <td>Explain captions, hashtags, text overlays, and Facebook publishing</td>
+                </tr>
+                <tr>
+                  <td>9. Tools and Cost Guide</td>
+                  <td>Explain external tool requirements and associated costs</td>
+                </tr>
+                <tr>
+                  <td>10. Privacy and Usage Guide</td>
+                  <td>Address image privacy, ownership, and usage considerations</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin-top:14px;">These are suggested resources, not additional product features. Their actual contents should be developed only after the relevant product decisions and technical requirements are verified.</p>
+          </td>
+        </tr>
+
+        <!-- Section 36 -->
+        <tr>
+          <td>
+            <div class="sec-heading"><strong>36. Final assessment</strong></div>
+            <div class="sec-context">There are three particularly important findings from this analysis.</div>
+          </td>
+          <td>
+            <p style="margin-bottom:10px;"><strong>Finding 1 — The Master Prompt is considerably more sophisticated than the sales letter suggests.</strong></p>
+            <p style="margin-bottom:14px;">It contains a structured creative-generation system, identity-preservation requirements, a diversity engine, caption and hashtag strategies, quality controls, and batch management. Buyers may need help understanding these components even though they do not need to understand the underlying technical concepts to use the system.</p>
+
+            <p style="margin-bottom:10px;"><strong>Finding 2 — Generating the content packages and generating the photographs are two separate workflows.</strong></p>
+            <p style="margin-bottom:10px;">This is probably the most important execution-related distinction.</p>
+
+            <div class="workflow-card">
+              <p><strong>Workflow A — PhotoBloom 30™</strong></p>
+              <p>Original photograph + language + optional preferences</p>
+              <p>Master Prompt execution</p>
+              <p><strong>30 complete content packages</strong></p>
+              <ul>
+                <li>30 image-generation prompts</li>
+                <li>30 Facebook captions</li>
+                <li>30 hashtag sets</li>
+                <li>Optional text-overlay suggestions</li>
+              </ul>
+            </div>
+
+            <div class="workflow-card">
+              <p><strong>Workflow B — Actual photograph creation</strong></p>
+              <p>Select an image-generation tool</p>
+              <p>Attach original photograph + corresponding image-generation prompt</p>
+              <p>Generate, inspect and refine photograph</p>
+              <p><strong>Select photograph + matching caption and hashtags + publish</strong></p>
+            </div>
+
+            <p style="margin-bottom:10px;"><strong>Finding 3 — The biggest opportunity is not adding more features. It is reducing the buyer's uncertainty while using the existing product.</strong></p>
+            <p style="margin-bottom:14px;">The Master Prompt already contains extensive instructions. The challenge is helping a beginner translate those instructions into successful practical actions.</p>
+
+            <p style="margin-bottom:10px;">My recommendation is to use this analysis as the foundation for developing a <strong>PhotoBloom 30™ Buyer Success &amp; Implementation Guide</strong>.</p>
+            <p style="margin-bottom:10px;">Its purpose should be to help a buyer move through the entire journey:</p>
+
+            <div class="journey-banner">
+              <strong>Purchase → Access → Understand → Execute → Generate → Verify → Publish → Reuse.</strong>
+            </div>
+
+            <p>That would address the most important information gaps without unnecessarily complicating the original product.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    &copy; Siva Prasad Mukherjee. All Rights Reserved.
+  </footer>
+</div>
+
+</body>
+</html>
