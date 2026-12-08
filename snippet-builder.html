@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Snippet Builder (for google site)</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 34px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+
+/* Instruction Note Box */
+.guide-box{margin:0 auto 28px;padding:22px 26px;border:1px solid rgba(217,189,131,.28);border-radius:18px;background:linear-gradient(145deg,rgba(24,35,54,.92),rgba(13,21,35,.96));box-shadow:0 14px 40px rgba(0,0,0,.22)}
+.guide-title{margin:0 0 10px;color:var(--gold-light);font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:1.05rem;font-weight:700}
+.guide-text{margin:0;color:#dce4f0;font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.94rem;line-height:1.82;white-space:pre-line}
+
+/* Dynamic Input Fields */
+.inputs-panel{display:grid;gap:20px;margin-bottom:32px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.95),rgba(13,21,35,.98));box-shadow:var(--shadow)}
+.input-group{display:flex;flex-direction:column;gap:10px}
+.input-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.input-label{color:var(--gold-light);font-family:"Noto Sans Bengali","Hind Siliguri","DM Sans",sans-serif;font-size:.95rem;font-weight:700}
+.input-badge{color:var(--subtle);font-family:"Source Code Pro",monospace;font-size:.76rem}
+.dynamic-textarea{width:100%;min-height:125px;padding:15px 18px;border:1px solid rgba(191,208,233,.22);border-radius:13px;background:#0b1220;color:var(--text);font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.7;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:#69788e}
+.dynamic-textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.16)}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 15px;border:1px solid rgba(217,189,131,.38);border-radius:9px;background:rgba(217,189,131,.08);color:var(--gold-light);font:600 .8rem "DM Sans","Noto Sans Bengali",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .15s}
+.reset-btn:hover{background:rgba(217,189,131,.18);border-color:var(--gold);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+
+/* Prompt Cards */
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,"Noto Sans Bengali",sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-family:"Noto Sans Bengali","DM Sans",sans-serif;font-size:.8rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+
+@media(max-width:640px){
+body{padding:35px 13px 20px}
+header{margin-bottom:26px}
+.topline{margin-bottom:20px;font-size:.65rem}
+.guide-box{padding:18px 17px;border-radius:15px}
+.inputs-panel{padding:18px 17px;border-radius:16px}
+.prompt-stack{gap:17px}
+.prompt-card{border-radius:16px}
+.card-head{padding:17px}
+.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}
+.card-title{font-size:.95rem}
+.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}
+.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}
+.foot-note{text-align:center}
+.copy-btn{width:100%;min-height:48px}
+footer{margin-top:35px;font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Snippet Builder</h1>
+<p class="subtitle">(for google site)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="guide-box" aria-label="Google Sites Usage Instructions">
+<h2 class="guide-title">গুগল সাইটে ব্যবহারের নিয়ম</h2>
+<p class="guide-text">1, Google Sites-এ আপনার পেজ খুলে ডানদিকের Insert প্যানেল থেকে Embed সিলেক্ট করুন।
+2, Embed code ট্যাবে গিয়ে পুরো স্নিপেটটি পেস্ট করে Next → Insert চাপুন।
+3, এরপর বক্সটি টেনে পেজের প্রস্থ অনুযায়ী ঠিক করে নিন এবং Publish করুন।</p>
+</section>
+
+<section class="inputs-panel" aria-label="Dynamic Prompt Inputs">
+<div class="input-group">
+<div class="input-header">
+<label class="input-label" for="inputHtmlCode">[এখানে আপনার HTML কোড পেস্ট করুন]</label>
+<button class="reset-btn" type="button" data-reset="inputHtmlCode">Reset</button>
+</div>
+<textarea id="inputHtmlCode" class="dynamic-textarea" placeholder="এখানে আপনার HTML কোড পেস্ট করুন... (Prompt #1 থেকে Prompt #4 পর্যন্ত স্বয়ংক্রিয়ভাবে যুক্ত হবে)"></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-header">
+<label class="input-label" for="inputContent">[এখানে আপনার কনটেন্ট পেস্ট করুন]</label>
+<button class="reset-btn" type="button" data-reset="inputContent">Reset</button>
+</div>
+<textarea id="inputContent" class="dynamic-textarea" placeholder="এখানে আপনার কনটেন্ট পেস্ট করুন... (Prompt #5 এবং Prompt #6-এ স্বয়ংক্রিয়ভাবে যুক্ত হবে)"></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Clean Google Sites Embed Snippet</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Bengali Typography &amp; Couleurs aléatoires 185 Snippet</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Prompt #3</h2><span class="card-kicker">Floating WhatsApp Button + 115px Padding + Dynamic Title Message</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #3</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">04</span><div><h2 class="card-title">Prompt #4</h2><span class="card-kicker">Visible WhatsApp Button &amp; 100% Responsive Cards</span></div></div>
+<pre class="prompt-content" id="prompt4"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt4"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #4</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">05</span><div><h2 class="card-title">Prompt #5</h2><span class="card-kicker">Prompt Box + Copy &amp; Reset Buttons + Floating WhatsApp</span></div></div>
+<pre class="prompt-content" id="prompt5"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt5"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #5</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">06</span><div><h2 class="card-title">Prompt #6</h2><span class="card-kicker">Multi-Prompt Jump Links + Copy/Reset + Floating WhatsApp</span></div></div>
+<pre class="prompt-content" id="prompt6"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt6"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #6</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+
+<script>
+const promptTemplates = {
+prompt1: `নিচের HTML পেজ বা লেআউটটিকে Google Sites-এর Embed code বক্সে ব্যবহারের উপযোগী একটি পরিচ্ছন্ন স্নিপেটে রূপান্তর করে দিন।
+
+নিয়মাবলি:
+১. কোনো <!DOCTYPE html>, <html>, <head>, বা <body> ট্যাগ রাখবেন না; শুধু প্রয়োজনীয় ফন্ট/স্টাইল এবং মূল কনটেন্ট রাখুন।
+২. সব CSS নিয়ম একটি আলাদা র‍্যাপার ক্লাস (যেমন .gsite-embed-wrap)-এর ভেতরে রাখুন, যাতে ভেতরের স্টাইলগুলো বাইরের পেজের সাথে না মেশে।
+৩. পেজটি যেন ১০০% মোবাইল রেসপন্সিভ থাকে এবং ভেতরের ছবি/লিংকগুলো ঠিকভাবে কাজ করে।
+৪. কনটেন্ট, হেডিং ও টেক্সট অপরিবর্তিত রাখুন।
+
+[এখানে আপনার HTML কোড পেস্ট করুন]`,
+
+prompt2: `নিচের HTML পেজটিকে Google Sites-এর Embed code বক্সে নির্বিঘ্নে বসানোর উপযোগী একটি সিঙ্গেল-ব্লক HTML স্নিপেটে তৈরি করে দিন।
+
+নিয়মাবলি:
+১. আলাদা <!DOCTYPE html>, <html>, <head>, এবং <body> ট্যাগ বাদ দিন।
+২. একটি সিঙ্গেল কোড বক্সে প্রয়োজনীয় <link> ফন্ট, <style> এবং HTML মার্কআপ রাখুন।
+৩. সব CSS একটি স্বতন্ত্র র‍্যাপার ক্লাসের ভেতরে রাখুন এবং ১০০% মোবাইল রেসপন্সিভ লেআউট বজায় রাখুন।
+৪. বাংলা লেখার ক্ষেত্রে Noto Sans Bengali ফন্ট এবং সহজপাঠ্য line-height রাখুন।
+৫. রঙের প্যালেট হিসেবে Couleurs aléatoires 185 (#26483c, #fa72dc, #3582be, #d2da7e, #5d8d7f) ব্যবহার করুন।
+৬. মূল লেখা, শিরোনাম বা প্রম্পট টেক্সট (যদি থাকে) কোনোভাবেই পরিবর্তন বা সংক্ষেপ করবেন না।
+
+[এখানে আপনার HTML কোড পেস্ট করুন]`,
+
+prompt3: `নিচের HTML পেজ বা লেআউটটিকে Google Sites-এর Embed code বক্সে ব্যবহারের উপযোগী একটি সিঙ্গেল-ব্লক HTML স্নিপেটে রূপান্তর করে দিন, যেখানে নিচে একটি ফ্লোটিং হোয়াটসঅ্যাপ বাটন, 115px বটম প্যাডিং এবং পেজের শিরোনাম অনুযায়ী স্বয়ংক্রিয়ভাবে বাংলা বার্তা যুক্ত করার কোড থাকবে।
+
+নিয়মাবলি:
+১. কোনো <!DOCTYPE html>, <html>, <head>, বা <body> ট্যাগ রাখবেন না; একটি সিঙ্গেল কোড ব্লকের ভেতরে প্রয়োজনীয় ফন্ট লিংক, <style>, HTML মার্কআপ এবং <script> রাখুন।
+২. সব CSS একটি স্বতন্ত্র র‍্যাপার ক্লাস (যেমন .gsite-wa-wrap)-এর ভেতরে স্কোপ করুন এবং মূল র‍্যাপারে নিচে কমপক্ষে 115px বটম প্যাডিং (padding-bottom: 115px) রাখুন, যাতে ফ্লোটিং বাটন কোনো কনটেন্ট বা ফুটার ঢেকে না ফেলে।
+৩. নিচের ডানদিকে একটি ফ্লোটিং হোয়াটসঅ্যাপ বাটন যুক্ত করুন এবং ছোট একটি <script> দিয়ে পেজের শিরোনাম (h1 বা document.title) সংগ্রহ করে encodeURIComponent() ব্যবহার করে স্বয়ংক্রিয়ভাবে বাংলা বার্তাসহ https://wa.me/919339126139?text=... লিংক আপডেট করুন (যেমন: "নমস্কার, আমি '[[TITLE]]' পেজটি দেখছি এবং এ বিষয়ে জানতে চাই।"), সাথে target="_blank" ও rel="noopener noreferrer" রাখুন।
+৪. লেআউটটি ১০০% মোবাইল রেসপন্সিভ রাখুন (৩২০px থেকে বড় সব স্ক্রিনে যেন অনুভূমিক স্ক্রল না আসে এবং ছোট স্ক্রিনেও বাটনটি পরিষ্কারভাবে দেখা যায়)।
+৫. বাংলা লেখার ক্ষেত্রে Noto Sans Bengali ফন্ট ও সহজপাঠ্য line-height বজায় রাখুন, এবং রঙের প্যালেট হিসেবে Couleurs aléatoires 185 (#26483c, #fa72dc, #3582be, #d2da7e, #5d8d7f) ব্যবহার করুন।
+৬. প্রদত্ত মূল টেক্সট, শিরোনাম বা প্রম্পট বক্সের লেখা (যদি থাকে) কোনোভাবেই পরিবর্তন, সংক্ষেপ বা বাদ দেবেন না।
+
+[এখানে আপনার HTML কোড পেস্ট করুন]`,
+
+prompt4: `নিচের HTML পেজ বা লেআউটটিকে Google Sites-এর Embed code বক্সে ব্যবহারের উপযোগী একটি সিঙ্গেল-ব্লক HTML স্নিপেটে রূপান্তর করে দিন, যেখানে একটি স্পষ্ট হোয়াটসঅ্যাপ বাটন এবং ১০০% মোবাইল রেসপন্সিভ কার্ড থাকবে।
+
+নিয়মাবলি:
+১. কোনো <!DOCTYPE html>, <html>, <head>, বা <body> ট্যাগ রাখবেন না; একটি সিঙ্গেল কোড ব্লকের ভেতরে প্রয়োজনীয় ফন্ট লিংক, <style> এবং HTML মার্কআপ রাখুন।
+২. সব CSS একটি স্বতন্ত্র র‍্যাপার ক্লাস (যেমন .gsite-card-wrap)-এর ভেতরে স্কোপ করে রাখুন, যাতে ভেতরের স্টাইলগুলো বাইরের পেজের সাথে না মেশে।
+৩. কার্ডগুলো যেন ডেস্কটপ ও মোবাইলে (৩২০px থেকে বড় সব স্ক্রিনে) ভেঙে না গিয়ে বা অনুভূমিক স্ক্রল তৈরি না করে ১০০% মোবাইল রেসপন্সিভ থাকে।
+৪. একটি দৃশ্যমান হোয়াটসঅ্যাপ বাটন যুক্ত করুন, যার href লিংক হবে https://wa.me/919339126139 (প্রয়োজনে URL-encoded বাংলা/ইংরেজি বার্তা ও target="_blank" rel="noopener noreferrer" রাখুন)।
+৫. বাংলা লেখার ক্ষেত্রে Noto Sans Bengali ফন্ট ও সহজপাঠ্য line-height বজায় রাখুন, এবং রঙের প্যালেট হিসেবে Couleurs aléatoires 185 (#26483c, #fa72dc, #3582be, #d2da7e, #5d8d7f) ব্যবহার করুন।
+৬. প্রদত্ত মূল টেক্সট, শিরোনাম বা প্রম্পট বক্সের লেখা (যদি থাকে) কোনোভাবেই পরিবর্তন, সংক্ষেপ বা বাদ দেবেন না।
+
+[এখানে আপনার HTML কোড পেস্ট করুন]`,
+
+prompt5: `নিচের HTML পেজ বা লেআউটটিকে Google Sites-এর Embed code বক্সে ব্যবহারের উপযোগী একটি সিঙ্গেল-ব্লক HTML স্নিপেটে রূপান্তর করে দিন, যেখানে প্রম্পট বক্স, কপি বাটন, রিসেট বাটন, 115px বটম প্যাডিং এবং পেজের শিরোনাম অনুযায়ী স্বয়ংক্রিয় বাংলা বার্তাসহ ফ্লোটিং হোয়াটসঅ্যাপ বাটন থাকবে।
+
+নিয়মাবলি:
+১. কোনো <!DOCTYPE html>, <html>, <head>, বা <body> ট্যাগ রাখবেন না; একটি সিঙ্গেল কোড ব্লকের ভেতরে প্রয়োজনীয় ফন্ট লিংক, <style>, HTML মার্কআপ এবং <script> রাখুন।
+২. সব CSS একটি স্বতন্ত্র র‍্যাপার ক্লাস (যেমন .gsite-prompt-reset-wrap)-এর ভেতরে স্কোপ করুন এবং মূল র‍্যাপারে নিচে কমপক্ষে 115px বটম প্যাডিং (padding-bottom: 115px) দিন, যাতে ফ্লোটিং হোয়াটসঅ্যাপ বাটন কোনো প্রম্পট বক্স, বাটন, কনটেন্ট বা ফুটার ঢেকে না ফেলে।
+৩. প্রতিটি প্রম্পট বক্সে আলাদা কপি বাটন ("Copy Prompt" / "কপি প্রম্পট") এবং রিসেট বাটন ("Reset" / "রিসেট") যুক্ত করুন:
+- কপি বাটনে ক্লিক করলে ওই বক্সের প্রম্পট টেক্সট ক্লিপবোর্ডে কপি হবে (navigator.clipboard ব্যর্থ হলে fallback মেকানিজমসহ) এবং সাময়িক নিশ্চিতকরণ বার্তা দেখাব
+- রিসেট বাটনে ক্লিক করলে সংশ্লিষ্ট ইনপুট/সম্পাদিত অংশ রিসেট হবে, কিন্তু মূল প্রম্পট টেক্সট ও কাঠামো সুরক্ষিত থাকবে।
+৪. নিচের ডানদিকে একটি ফ্লোটিং হোয়াটসঅ্যাপ বাটন যুক্ত করুন এবং <script> দিয়ে পেজের শিরোনাম (h1 বা document.title) সংগ্রহ করে encodeURIComponent() ব্যবহার করে স্বয়ংক্রিয়ভাবে বাংলা বার্তাসহ https://wa.me/919339126139?text=... লিংক আপডেট করুন (যেমন: "নমস্কার, আমি '[[TITLE]]' পেজটি দেখছি এবং এ বিষয়ে জানতে চাই।"), সাথে target="_blank" ও rel="noopener noreferrer" রাখুন।
+৫. লেআউটটি ১০০% মোবাইল রেসপন্সিভ রাখুন (৩২০px থেকে বড় সব স্ক্রিনে যেন অনুভূমিক স্ক্রল না আসে এবং কপি বাটন, রিসেট বাটন ও ফ্লোটিং হোয়াটসঅ্যাপ বাটন ছোট স্ক্রিনেও সহজে ট্যাপ করা যায়)।
+৬. বাংলা লেখার ক্ষেত্রে Noto Sans Bengali ফন্ট ও সহজপাঠ্য line-height বজায় রাখুন, এবং রঙের প্যালেট হিসেবে Couleurs aléatoires 185 (#26483c, #fa72dc, #3582be, #d2da7e, #5d8d7f) ব্যবহার করুন।
+৭. প্রদত্ত মূল টেক্সট, শিরোনাম বা প্রম্পট বক্সের লেখা কোনোভাবেই পরিবর্তন, সংক্ষেপ বা বাদ দেবেন না।
+
+[এখানে আপনার কনটেন্ট পেস্ট করুন]`,
+
+prompt6: `নিচের HTML পেজ বা লেআউটটিকে Google Sites-এর Embed code বক্সে ব্যবহারের উপযোগী একটি সিঙ্গেল-ব্লক HTML স্নিপেটে রূপান্তর করে দিন, যেখানে একাধিক প্রম্পট বক্স থাকলে প্রম্পটের নাম অনুযায়ী দ্রুত যাওয়ার লিংক, কপি বাটন, রিসেট বাটন, 115px বটম প্যাডিং এবং পেজের শিরোনাম অনুযায়ী স্বয়ংক্রিয় বাংলা বার্তাসহ ফ্লোটিং হোয়াটসঅ্যাপ বাটন থাকবে।
+
+নিয়মাবলি:
+১. কোনো <!DOCTYPE html>, <html>, <head>, বা <body> ট্যাগ রাখবেন না; একটি সিঙ্গেল কোড ব্লকের ভেতরে প্রয়োজনীয় ফন্ট লিংক, <style>, HTML মার্কআপ এবং <script> রাখুন।
+২. সব CSS একটি স্বতন্ত্র র‍্যাপার ক্লাস (যেমন .gsite-multi-prompt-wrap)-এর ভেতরে স্কোপ করুন এবং মূল র‍্যাপারে নিচে কমপক্ষে 115px বটম প্যাডিং (padding-bottom: 115px) রাখুন, যাতে ফ্লোটিং হোয়াটসঅ্যাপ বাটন কোনো প্রম্পট বক্স, নেভিগেশন লিংক, বাটন বা ফুটার ঢেকে না ফেলে।
+৩. একাধিক প্রম্পট বক্স থাকলে উপরে প্রতিটি প্রম্পটের নাম অনুযায়ী দ্রুত যাওয়ার লিংক (anchor jump links) তৈরি করুন, যাতে ক্লিক করলে সংশ্লিষ্ট প্রম্পট বক্সে দ্রুত স্ক্রল করে যাওয়া যায়।
+৪. প্রতিটি প্রম্পট বক্সে আলাদা কপি বাটন ("Copy Prompt" / "কপি প্রম্পট") এবং রিসেট বাটন ("Reset" / "রিসেট") যুক্ত করুন:
+- কপি বাটনে ক্লিক করলে ওই বক্সের প্রম্পট টেক্সট (ডায়নামিক ইনপুট থাকলে তা আপডেটসহ, নইলে মূল প্রম্পট টেক্সট) ক্লিপবোর্ডে কপি হবে (navigator.clipboard ব্যর্থ হলে fallback মেকানিজমসহ) এবং সাময়িক নিশ্চিতকরণ বার্তা দেখাবে
+- রিসেট বাটনে ক্লিক করলে সংশ্লিষ্ট ডায়নামিক ইনপুট/সম্পাদিত অংশ রিসেট হবে, কিন্তু মূল প্রম্পট টেক্সট ও কাঠামো অপরিবর্তিত থাকবে।
+৫. নিচের ডানদিকে একটি ফ্লোটিং হোয়াটসঅ্যাপ বাটন যুক্ত করুন এবং <script> দিয়ে পেজের শিরোনাম (h1 বা document.title) সংগ্রহ করে encodeURIComponent() ব্যবহার করে স্বয়ংক্রিয়ভাবে বাংলা বার্তাসহ https://wa.me/919339126139?text=... লিংক আপডেট করুন (যেমন: "নমস্কার, আমি '[[TITLE]]' পেজটি দেখছি এবং এ বিষয়ে জানতে চাই।"), সাথে target="_blank" ও rel="noopener noreferrer" রাখুন।
+৬. লেআউটটি ১০০% মোবাইল রেসপন্সিভ রাখুন (৩২০px থেকে বড় সব স্ক্রিনে যেন অনুভূমিক স্ক্রল না আসে এবং দ্রুত যাওয়ার লিংকগুলো ছোট স্ক্রিনে সুন্দরভাবে wrap হয় ও সব বাটন সহজে ট্যাপ করা যায়)।
+৭. বাংলা লেখার ক্ষেত্রে Noto Sans Bengali ফন্ট ও সহজপাঠ্য line-height বজায় রাখুন, এবং রঙের প্যালেট হিসেবে Couleurs aléatoires 185 (#26483c, #fa72dc, #3582be, #d2da7e, #5d8d7f) ব্যবহার করুন।
+৮. প্রদত্ত মূল টেক্সট, শিরোনাম বা প্রম্পট বক্সের লেখা কোনোভাবেই পরিবর্তন, সংক্ষেপ বা বাদ দেবেন না।
+
+[এখানে আপনার কনটেন্ট পেস্ট করুন]।ে।`
+};
+
+const inputHtmlCode = document.getElementById("inputHtmlCode");
+const inputContent = document.getElementById("inputContent");
+
+function refreshPrompts() {
+  const htmlVal = inputHtmlCode.value.trim() ? inputHtmlCode.value : "[এখানে আপনার HTML কোড পেস্ট করুন]";
+  const contentVal = inputContent.value.trim() ? inputContent.value : "[এখানে আপনার কনটেন্ট পেস্ট করুন]";
+
+  ["prompt1", "prompt2", "prompt3", "prompt4"].forEach(id => {
+    document.getElementById(id).textContent = promptTemplates[id].replace("[এখানে আপনার HTML কোড পেস্ট করুন]", htmlVal);
+  });
+
+  ["prompt5", "prompt6"].forEach(id => {
+    document.getElementById(id).textContent = promptTemplates[id].replace("[এখানে আপনার কনটেন্ট পেস্ট করুন]", contentVal);
+  });
+}
+
+inputHtmlCode.addEventListener("input", refreshPrompts);
+inputContent.addEventListener("input", refreshPrompts);
+
+document.querySelectorAll("[data-reset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const targetInput = document.getElementById(btn.dataset.reset);
+    if (targetInput) {
+      targetInput.value = "";
+      refreshPrompts();
+    }
+  });
+});
+
+refreshPrompts();
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+  const original = button.innerHTML;
+  try {
+    await copyText(document.getElementById(button.dataset.copy).textContent);
+    button.classList.add("copied");
+    button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+    setTimeout(() => {
+      button.innerHTML = original;
+      button.classList.remove("copied");
+    }, 2000);
+  } catch (error) {
+    button.innerHTML = "<span>Copy unavailable</span>";
+    setTimeout(() => button.innerHTML = original, 2200);
+  }
+}));
+</script>
+</body>
+</html>
