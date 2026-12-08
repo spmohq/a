@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #26483c;
+      --orchid: #fa72dc;
+      --sky: #3582be;
+      --lime: #d2da7e;
+      --sage: #5d8d7f;
+      --surface: #ffffff;
+      --tint: #f4f8f6;
+      --ink: #1b2a25;
+      --muted: #4b5e58;
+      --line: rgba(38, 72, 60, 0.18);
+      --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      --font-bn: 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-bn);
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eaf2ee 0%, var(--surface) 240px, var(--surface) 100%);
+      overflow-x: hidden;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(53, 130, 190, 0.1);
+      color: var(--forest);
+      padding: 2px 6px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+
+    .page-header {
+      padding: 40px 16px 36px;
+      background:
+        radial-gradient(circle at 90% 18%, rgba(250, 114, 220, 0.24), transparent 38%),
+        radial-gradient(circle at 10% 20%, rgba(53, 130, 190, 0.26), transparent 42%),
+        linear-gradient(135deg, #1a3229 0%, var(--forest) 58%, var(--sage) 100%);
+      color: var(--surface);
+      border-bottom: 4px solid var(--lime);
+      box-shadow: 0 10px 28px rgba(38, 72, 60, 0.18);
+    }
+
+    .page-header__inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--surface);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .page-main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .guide-card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--tint) 100%);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--sage);
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(38, 72, 60, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .guide-card h2 {
+      margin: 28px 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--forest);
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(93, 141, 127, 0.28);
+    }
+
+    .guide-card p {
+      margin: 0 0 16px;
+    }
+
+    .guide-card ol,
+    .guide-card ul {
+      margin: 0 0 18px;
+      padding-left: 20px;
+    }
+
+    .guide-card li {
+      margin-bottom: 10px;
+    }
+
+    .guide-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 100% Mobile Responsive Table */
+    .table-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--sky);
+      border-radius: 14px;
+      padding: 20px 16px;
+      box-shadow: 0 8px 24px rgba(38, 72, 60, 0.08);
+    }
+
+    .table-section h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .responsive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .responsive-table th,
+    .responsive-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .responsive-table thead th {
+      background: linear-gradient(135deg, var(--forest), var(--sage));
+      color: var(--surface);
+      font-weight: 700;
+    }
+
+    .responsive-table tbody tr:nth-child(even) td {
+      background: var(--tint);
+    }
+
+    @media (max-width: 639px) {
+      .responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      .responsive-table,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .responsive-table tr {
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--sky);
+        border-radius: 10px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .responsive-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .responsive-table td {
+        border: 0;
+        border-bottom: 1px solid rgba(38, 72, 60, 0.1);
+        padding: 10px 12px;
+      }
+
+      .responsive-table td:last-child {
+        border-bottom: 0;
+      }
+
+      .responsive-table td::before {
+        content: attr(data-label) ": ";
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--sky);
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      body {
+        font-size: 16px;
+      }
+
+      .page-header {
+        padding: 52px 24px 44px;
+      }
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+
+      .page-main {
+        padding: 32px 24px 52px;
+      }
+
+      .guide-card,
+      .table-section {
+        padding: 28px 28px;
+      }
+
+      .guide-card h2 {
+        font-size: 21px;
+      }
+    }
+
+    .site-footer {
+      background:
+        radial-gradient(circle at 85% 0%, rgba(250, 114, 220, 0.16), transparent 45%),
+        linear-gradient(180deg, var(--forest) 0%, #162922 100%);
+      color: var(--surface);
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 13px;
+      border-top: 3px solid var(--orchid);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header__inner">
+      <h1>User Guide</h1>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="guide-card" aria-label="User Guide Content">
+      <p>আপনি যে প্ল্যাটফর্ম বা এডিটরে প্রবন্ধ প্রকাশ করছেন, তার ওপর ভিত্তি করে এই স্নিপেটটি খুব সহজেই ব্যবহার করতে পারবেন। যেহেতু এটি কোনো আলাদা <code>&lt;!DOCTYPE&gt;</code> বা <code>&lt;html&gt;</code>/<code>&lt;body&gt;</code> ট্যাগ ছাড়াই তৈরি করা হয়েছে এবং স্টাইলগুলো <code>.bn-article-wrap</code> এর ভেতরে রাখা আছে, তাই এটি বিভিন্ন জায়গায় নিরাপদে বসানো যায়।</p>
+
+      <h2>১. ব্লগার (Blogger)-এ ব্যবহারের নিয়ম</h2>
+      <ol>
+        <li>ব্লগার ড্যাশবোর্ডে গিয়ে <strong>New Post</strong> (অথবা পুরনো পোস্ট এডিট করতে চাইলে সেটি) খুলুন।</li>
+        <li>উপরের বাম দিকের ভিউ সুইচার থেকে <strong>HTML view</strong> সিলেক্ট করুন।</li>
+        <li>সম্পূর্ণ স্নিপেটটি কপি করে পেস্ট করুন।</li>
+        <li>এবার ভেতরের বাংলা শিরোনাম, অনুচ্ছেদ, তালিকা, উক্তি, FAQ এবং লেখক পরিচিতি নিজের মতো বদলে নিন।</li>
+        <li>লেখক পরিচিতির <code>author-photo.jpg</code> লিংকের জায়গায় আপনার ছবির লিংক এবং <code>.wa-btn</code> বাটনের <code>href</code> লিংকে আপনার আসল হোয়াটসঅ্যাপ লিংক (<code>[https://wa.me/](https://wa.me/)...</code>) বসিয়ে দিন।</li>
+        <li>শেষে <strong>Publish</strong> বা <strong>Update</strong> করুন।</li>
+      </ol>
+
+      <h2>২. পেজ বিল্ডার বা কাস্টম HTML ব্লকে ব্যবহারের নিয়ম</h2>
+      <ul>
+        <li>আপনি যদি কোনো ল্যান্ডিং পেজ বিল্ডার বা কাস্টম HTML সেকশনের ভেতরে এটি বসান, তবে একটি <strong>Custom HTML</strong> এলিমেন্ট নিয়ে তার ভেতরে পুরো স্নিপেটটি পেস্ট করুন।</li>
+        <li><code>.bn-article-wrap</code> র‍্যাপার ক্লাস থাকায় ভেতরের <code>h1</code>, <code>h2</code>, <code>p</code>, <code>blockquote</code>, বা <code>footer</code> স্টাইলগুলো বাইরের পেজের অন্যান্য অংশের সাথে জড়িয়ে যাবে না।</li>
+        <li>সেভ করার আগে <strong>Preview</strong> মোডে দেখে নিন যে <code>Noto Sans Bengali</code> ফন্ট সঠিকভাবে লোড হয়েছে এবং হোয়াটসঅ্যাপ বাটনটি ঠিক লিংকে যাচ্ছে।</li>
+      </ul>
+
+      <h2>৩. আলাদা <code>.html</code> ফাইল হিসেবে পরীক্ষা করার নিয়ম</h2>
+      <ul>
+        <li>কোডটি কপি করে <code>Notepad</code> বা যেকোনো টেক্সট এডিটরে পেস্ট করুন।</li>
+        <li><strong>Save As</strong> করে ফাইলের নাম দিন <code>article.html</code> এবং <strong>Encoding</strong> অবশ্যই <strong>UTF-8</strong> রাখুন।</li>
+        <li>ফাইলটি ডাবল-ক্লিক করে <strong>Google Chrome</strong> ব্রাউজারে খুললেই সরাসরি লেআউট ও ফন্ট দেখতে পাবেন।</li>
+      </ul>
+
+      <h2>৪. বসানোর সময় যা মনে রাখবেন</h2>
+      <ul>
+        <li><strong>দীর্ঘ প্রবন্ধের জন্য:</strong> ২,০০০+ শব্দের প্রবন্ধে প্রতিটি বড় অংশের জন্য <code>&lt;section class="section"&gt;...&lt;/section&gt;</code> ব্লকটি কপি করে নিচে বসিয়ে যাবেন।</li>
+        <li><strong>ছবি ও লিংক:</strong> <code>author-photo.jpg</code> যেন একটি সচল পাবলিক ইমেজ URL হয়, তা নিশ্চিত করুন; নাহলে ব্রাউজারে ভাঙা ছবির আইকন দেখাবে।</li>
+      </ul>
+    </section>
+
+    <section class="table-section" aria-label="Quick Reference">
+      <h2>ব্যবহারের সংক্ষিপ্ত সারসংক্ষেপ</h2>
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">বিভাগ</th>
+            <th scope="col">মূল কাজ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="বিভাগ">১. ব্লগার (Blogger)-এ ব্যবহারের নিয়ম</td>
+            <td data-label="মূল কাজ">HTML view খুলে স্নিপেট পেস্ট করা, কনটেন্ট ও ছবি/হোয়াটসঅ্যাপ লিংক বদলে Publish/Update করা।</td>
+          </tr>
+          <tr>
+            <td data-label="বিভাগ">২. পেজ বিল্ডার বা কাস্টম HTML ব্লকে ব্যবহারের নিয়ম</td>
+            <td data-label="মূল কাজ">Custom HTML এলিমেন্টে পেস্ট করা এবং Preview মোডে ফন্ট ও বাটন লিংক যাচাই করা।</td>
+          </tr>
+          <tr>
+            <td data-label="বিভাগ">৩. আলাদা .html ফাইল হিসেবে পরীক্ষা করার নিয়ম</td>
+            <td data-label="মূল কাজ">UTF-8 এনকোডিংয়ে article.html সেভ করে Google Chrome-এ খোলা।</td>
+          </tr>
+          <tr>
+            <td data-label="বিভাগ">৪. বসানোর সময় যা মনে রাখবেন</td>
+            <td data-label="মূল কাজ">বড় প্রবন্ধে section ব্লক কপি করে বাড়ানো এবং author-photo.jpg-এর সচল URL নিশ্চিত করা।</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Siva Prasad Mukherjee</p>
+  </footer>
+</body>
+</html>
