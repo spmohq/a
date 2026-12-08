@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoBloom 30™ — 30 Ad Campaigns &amp; Prompts</title>
+  <link rel="icon" href="spm.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --primary: #26483c;
+      --supporting: #5d8d7f;
+      --blue: #3582be;
+      --lime: #d2da7e;
+      --pink: #fa72dc;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #1c2824;
+      --muted: #4b5d57;
+      --border: #d5e0dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 10px rgba(38, 72, 60, 0.06);
+    }
+
+    .section-badge {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--supporting);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      color: var(--primary);
+      margin: 18px 0 12px;
+      line-height: 1.3;
+      border-bottom: 2px solid var(--lime);
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      color: var(--primary);
+      background: #eef4f1;
+      border-left: 4px solid var(--blue);
+      padding: 8px 12px;
+      margin: 24px 0 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    h3 {
+      font-size: clamp(1.05rem, 2.1vw, 1.22rem);
+      color: var(--blue);
+      margin: 20px 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    /* 100% Mobile Responsive Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f4f8f6;
+    }
+
+    tbody tr:hover {
+      background-color: #ebf3ef;
+    }
+
+    /* Ad Card & Prompt Box Styling */
+    .ad-card {
+      background: #fbfdfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ad-card h3 {
+      margin-top: 0;
+    }
+
+    .prompt-card {
+      background: #fbfdfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .prompt-title {
+      font-size: 1.06rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .prompt-label {
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .prompt-box {
+      background: #f1f6f4;
+      border: 1px solid var(--supporting);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 10px 0 12px;
+    }
+
+    .prompt-box-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--blue);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn.copied {
+      background-color: var(--supporting);
+    }
+
+    .prompt-text p {
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .prompt-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    ol {
+      padding-left: 22px;
+      margin: 12px 0 18px;
+    }
+
+    ol li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 12px 30px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 10px;
+      }
+
+      .section-block {
+        padding: 14px;
+      }
+
+      th, td {
+        padding: 9px 10px;
+        font-size: 0.88rem;
+      }
+
+      .ad-card, .prompt-card {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- SECTION #1 -->
+    <div class="section-block">
+      <div class="section-badge">Section#1:</div>
+      <div class="section-subtitle">30 Ad Campaigns:</div>
+
+      <h1><strong>PhotoBloom 30™ — Buyer Personas, Pain Points &amp; 30 Facebook/Meta Ads</strong></h1>
+
+      <h2><strong>Part 1. Buyer Personas</strong></h2>
+      <p>Based on the language, problems, desires and product benefits expressed in the sales page, these are the eight most relevant potential buyer personas.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Persona</th>
+              <th>Age range</th>
+              <th>Core fear</th>
+              <th>Core desire</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>The Beginner Fashion Creator</td>
+              <td>25–40</td>
+              <td>Not knowing how to start creating attractive content</td>
+              <td>An easy, beginner-friendly way to create fashion posts</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>The Content-Struggling Creator</td>
+              <td>25–45</td>
+              <td>Running out of fresh photo ideas</td>
+              <td>Having 30 different creative directions ready</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>The Caption Confused Creator</td>
+              <td>22–40</td>
+              <td>Not knowing what to write beneath a beautiful photograph</td>
+              <td>Ready-to-use matching Facebook captions</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>The Traditional Fashion Lover</td>
+              <td>30–50</td>
+              <td>Repeating the same saree and traditional fashion photographs</td>
+              <td>Exploring different elegant traditional looks</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>The Modern Style Explorer</td>
+              <td>22–38</td>
+              <td>Having limited variety in fashion photography</td>
+              <td>Experimenting with contemporary outfits and photography styles</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>The Facebook Profile Builder</td>
+              <td>25–45</td>
+              <td>Having a profile that feels repetitive and uninteresting</td>
+              <td>Making the Facebook profile fresh, attractive and interesting</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>The Time-Conscious Creator</td>
+              <td>28–50</td>
+              <td>Spending more time planning than creating</td>
+              <td>Simplifying content planning and saving creative effort</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>The Language-Comfortable Creator</td>
+              <td>25–50</td>
+              <td>Finding content creation difficult in English</td>
+              <td>Creating concepts, captions and hashtags in a preferred language</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><strong>Part 2. Top 10 Pain Points Ranked by Intensity</strong></h2>
+      <p>The ranking reflects the likely commercial importance of each problem, based on the sales-page positioning.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Pain point</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Running out of fresh photo ideas</td>
+              <td>Makes creating the next post a recurring challenge</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Repeatedly posting similar-looking photographs</td>
+              <td>Reduces the visual variety of a Facebook profile</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Not knowing what photograph to create next</td>
+              <td>Makes content creation feel complicated</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Spending too much time deciding what to post</td>
+              <td>Takes time away from actual content creation</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Not knowing what caption to write</td>
+              <td>Makes publishing a photograph more difficult</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Not knowing which hashtags to use</td>
+              <td>Adds another decision to the publishing process</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Difficulty imagining different outfits, poses and backgrounds</td>
+              <td>Limits creative experimentation</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Lack of confidence as a beginner</td>
+              <td>Makes starting or continuing content creation intimidating</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Difficulty creating content in a comfortable language</td>
+              <td>Creates an unnecessary language barrier</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Concern about preserving personal facial identity in AI-generated photographs</td>
+              <td>Makes experimenting with new visual styles less comfortable</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h1><strong>Part 3. Thirty Facebook/Meta Ad Variants</strong></h1>
+      <p>Five advertising angles, six distinct ads per angle.</p>
+      <p>All ads emphasize beginner-friendly simplicity, the one-photo-to-30-concepts mechanism and the affordable ₹99 offer.</p>
+
+      <h2><strong>Angle 1: Curiosity</strong></h2>
+      <p>The objective is to make people curious about how one photograph can become 30 different fashion content ideas.</p>
+
+      <div class="ad-card">
+        <h3><strong>Ad 01 — One Photo, Thirty Possibilities</strong></h3>
+        <p><strong>Headline:</strong> What If One Photo Could Give You 30 New Post Ideas?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>One photograph. Thirty different fashion and lifestyle photo concepts! PhotoBloom 30™ makes content planning easier for beginners with matching captions and hashtag sets, all for just ₹99.</p>
+        <p><strong>Image Text Overlay:</strong> 1 Photo = 30 Content Ideas!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 02 — The 30-Post Secret</strong></h3>
+        <p><strong>Headline:</strong> There's a Simpler Way to Plan Your Facebook Fashion Posts!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Stop starting from zero every time you want to publish something new. Upload one photograph and get 30 distinct photo concepts, each with its own Facebook caption and hashtags.</p>
+        <p><strong>Image Text Overlay:</strong> Your Next 30 Posts Start Here!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 03 — The Unexpected Transformation</strong></h3>
+        <p><strong>Headline:</strong> Your Ordinary Photograph Could Inspire 30 Different Looks!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>A simple photograph of yourself could inspire traditional saree looks, modern fashion, café portraits and beautiful outdoor photography concepts. Even if you're a complete beginner, PhotoBloom 30™ makes exploring these ideas simple.</p>
+        <p><strong>Image Text Overlay:</strong> One Photo. So Many New Looks!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 04 — What's Your Next Post?</strong></h3>
+        <p><strong>Headline:</strong> Running Out of Ideas? Try This!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Imagine never having to begin your next fashion post with a blank mind. Just upload one photograph and get 30 creative directions with matching captions and hashtags for ₹99.</p>
+        <p><strong>Image Text Overlay:</strong> Never Start With a Blank Page!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 05 — A Different Way to Create</strong></h3>
+        <p><strong>Headline:</strong> Don't Just Take Another Photo. Explore a New Look!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>What if your next Facebook photograph had a completely different creative direction? PhotoBloom 30™ helps beginners explore new outfits, poses, backgrounds and photography styles using one original photograph.</p>
+        <p><strong>Image Text Overlay:</strong> Discover 30 New Creative Directions!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 06 — The Simple Content Formula</strong></h3>
+        <p><strong>Headline:</strong> One Upload. Three Content Essentials. Thirty Packages!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>You don't need to figure out photo concepts, captions and hashtags separately. PhotoBloom 30™ brings all three together in 30 ready-to-use content idea packages, starting with one photograph of yourself.</p>
+        <p><strong>Image Text Overlay:</strong> 30 Concepts + 30 Captions + 30 Hashtag Sets</p>
+      </div>
+
+      <h2><strong>Angle 2: Fear</strong></h2>
+      <p>The objective is to address the fear of running out of ideas, feeling inexperienced and struggling to create fresh content. These ads use problem awareness without shaming or intimidating beginners.</p>
+
+      <div class="ad-card">
+        <h3><strong>Ad 07 — The Next-Post Problem</strong></h3>
+        <p><strong>Headline:</strong> Don't Let Your Next Facebook Post Become Another Headache!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>What if you could stop worrying about what photograph, caption and hashtags to create next? PhotoBloom 30™ gives you 30 different content directions from one photo, even if you're just beginning.</p>
+        <p><strong>Image Text Overlay:</strong> Worried About Your Next Post?</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 08 — The Repetition Trap</strong></h3>
+        <p><strong>Headline:</strong> Another Post That Looks Just Like the Last One?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Repeating similar-looking photographs can make content creation feel boring and predictable. Explore 30 different fashion and lifestyle photo concepts from one original photograph with PhotoBloom 30™.</p>
+        <p><strong>Image Text Overlay:</strong> Break the Same-Look Cycle!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 09 — Too Many Decisions</strong></h3>
+        <p><strong>Headline:</strong> Outfit? Pose? Background? Caption? Where Do You Start?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Content creation shouldn't feel like solving four different problems every time you want to publish. Get 30 creative photo concepts with matching captions and hashtags, without having to plan everything yourself.</p>
+        <p><strong>Image Text Overlay:</strong> Too Many Content Decisions?</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 10 — The Beginner's Fear</strong></h3>
+        <p><strong>Headline:</strong> Think Creating Fashion Content Is Too Difficult?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>You don't need to be an experienced content creator to start exploring fresh fashion photography ideas. PhotoBloom 30™ gives beginners a simple starting point: upload one photograph and receive 30 content packages for ₹99.</p>
+        <p><strong>Image Text Overlay:</strong> Beginners Can Start Here!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 11 — The Caption Struggle</strong></h3>
+        <p><strong>Headline:</strong> A Beautiful Photo. But Nothing to Write?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Don't let caption-writing become the reason your next photograph stays unpublished. Every PhotoBloom 30™ concept comes with its own matching Facebook caption and relevant hashtag set.</p>
+        <p><strong>Image Text Overlay:</strong> No More Caption Confusion!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 12 — The Language Barrier</strong></h3>
+        <p><strong>Headline:</strong> Why Should English Stop You From Creating Content?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>You should be able to plan your Facebook fashion posts in a language you're comfortable with. Choose a supported language and get your photo concepts, captions and hashtags prepared accordingly.</p>
+        <p><strong>Image Text Overlay:</strong> Create in Your Preferred Language!</p>
+      </div>
+
+      <h2><strong>Angle 3: Aspiration</strong></h2>
+      <p>The objective is to sell the desired outcome: a more varied, attractive and creatively expressive Facebook profile.</p>
+
+      <div class="ad-card">
+        <h3><strong>Ad 13 — A Fresh Facebook Profile</strong></h3>
+        <p><strong>Headline:</strong> Give Your Facebook Fashion Profile a Fresh New Look!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Imagine exploring different fashion styles, beautiful locations and creative photography concepts instead of repeatedly posting similar photographs. Start with one picture and discover 30 new directions with PhotoBloom 30™.</p>
+        <p><strong>Image Text Overlay:</strong> Make Every Post Feel Different!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 14 — Explore Your Fashion Side</strong></h3>
+        <p><strong>Headline:</strong> 30 New Ways to Explore Your Fashion Style!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Traditional sarees, contemporary ethnic wear, western outfits, café portraits and outdoor photography—the creative possibilities start with one photograph. PhotoBloom 30™ makes exploring these ideas easier, even for beginners.</p>
+        <p><strong>Image Text Overlay:</strong> Explore Your Style. Your Way.</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 15 — Your Own Creative Collection</strong></h3>
+        <p><strong>Headline:</strong> Build Your Next 30 Fashion Content Ideas!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Imagine having a collection of 30 different photo concepts ready to explore whenever you need inspiration. Each comes with a matching caption and hashtag set, so you can focus on bringing your favourite ideas to life.</p>
+        <p><strong>Image Text Overlay:</strong> Your Personal Collection of 30 Ideas!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 16 — Traditional Elegance</strong></h3>
+        <p><strong>Headline:</strong> Love Sarees? Explore More Beautiful Fashion Ideas!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>From graceful traditional styling to elegant modern ethnic looks, there's so much you can explore through fashion photography. Start with one photograph and get 30 creative concepts with PhotoBloom 30™.</p>
+        <p><strong>Image Text Overlay:</strong> 30 Ideas. Endless Fashion Inspiration.</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 17 — Confidence to Create</strong></h3>
+        <p><strong>Headline:</strong> You Don't Have to Be an Expert to Create Beautiful Content!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Start with what you already have: one photograph of yourself. PhotoBloom 30™ helps you discover new visual ideas, matching captions and hashtags without requiring advanced content-planning skills.</p>
+        <p><strong>Image Text Overlay:</strong> Start Simple. Create More.</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 18 — More Creative Freedom</strong></h3>
+        <p><strong>Headline:</strong> Your Style Deserves More Than Repeated Photo Ideas!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Explore different outfits, poses, expressions, backgrounds and photography moods while keeping your own photograph as the identity reference. With 30 creative directions at your fingertips, planning your next post becomes much simpler.</p>
+        <p><strong>Image Text Overlay:</strong> More Ideas. More Creative Freedom.</p>
+      </div>
+
+      <h2><strong>Angle 4: Problem-Agitate</strong></h2>
+      <p>The objective is to make the recurring content-creation problem recognizable and present PhotoBloom 30™ as a practical solution.</p>
+
+      <div class="ad-card">
+        <h3><strong>Ad 19 — The Blank-Screen Problem</strong></h3>
+        <p><strong>Headline:</strong> Staring at Your Phone, Wondering What to Post?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>You open Facebook, think about uploading something new, and then spend time wondering what photograph or caption to create. Instead of starting from scratch, get 30 photo concepts with matching captions and hashtags from one photograph.</p>
+        <p><strong>Image Text Overlay:</strong> Stop Staring. Start Creating!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 20 — The Repeated Photograph Problem</strong></h3>
+        <p><strong>Headline:</strong> Same Outfit. Same Pose. Same Background. Again?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>When fresh ideas don't come easily, it's tempting to keep creating photographs that look almost identical. PhotoBloom 30™ helps you explore 30 different creative directions so you have more variety to work with.</p>
+        <p><strong>Image Text Overlay:</strong> Ready for Something Different?</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 21 — The Caption-and-Hashtag Problem</strong></h3>
+        <p><strong>Headline:</strong> Creating the Photo Is Only Half the Work!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>First you think about the photograph, then the caption, and finally the hashtags—it can become a tiring routine. PhotoBloom 30™ puts all three together in one practical package for every content idea.</p>
+        <p><strong>Image Text Overlay:</strong> Photo Idea + Caption + Hashtags</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 22 — The Time-Wasting Problem</strong></h3>
+        <p><strong>Headline:</strong> Why Spend So Much Time Planning One Facebook Post?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Choosing a look, imagining a background, thinking of a caption and searching for hashtags can take more effort than expected. Get 30 different content idea packages from one photograph and simplify your planning.</p>
+        <p><strong>Image Text Overlay:</strong> Spend Less Time Deciding!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 23 — The Creativity Bottleneck</strong></h3>
+        <p><strong>Headline:</strong> You Have the Photograph. Where Are the New Ideas?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Sometimes the difficult part isn't taking a photograph—it's imagining what else you could create from it. PhotoBloom 30™ gives you 30 different fashion and lifestyle concepts to explore, even if you're new to content creation.</p>
+        <p><strong>Image Text Overlay:</strong> Turn One Photo Into New Possibilities!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 24 — The Complicated Tools Problem</strong></h3>
+        <p><strong>Headline:</strong> You Don't Need to Be a Content Expert!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Learning complicated content-planning methods just to decide your next Facebook post can feel overwhelming. Start with one photograph, choose your language, add optional preferences and get 30 content packages with PhotoBloom 30™.</p>
+        <p><strong>Image Text Overlay:</strong> Content Planning Made Simple!</p>
+      </div>
+
+      <h2><strong>Angle 5: Social Proof</strong></h2>
+      <p>The objective is to demonstrate the product's tangible value through concrete examples, visible deliverables and relatable beginner scenarios.</p>
+      <p><em>These ads use demonstrable product features rather than invented customer testimonials, review counts or unverified popularity claims.</em></p>
+
+      <div class="ad-card">
+        <h3><strong>Ad 25 — See the Complete Package</strong></h3>
+        <p><strong>Headline:</strong> See Exactly What You Get for ₹99!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>30 different photo concepts, 30 matching Facebook captions and 30 relevant hashtag sets—all generated from one photograph of yourself. PhotoBloom 30™ gives you a practical content-planning package without complicated steps.</p>
+        <p><strong>Image Text Overlay:</strong> 90 Content Deliverables. Just ₹99!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 26 — From One Photograph to Variety</strong></h3>
+        <p><strong>Headline:</strong> One Photograph. Five Different Fashion Directions. And More!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Imagine starting with a simple photograph and exploring traditional elegance, contemporary ethnic fashion, café lifestyle and outdoor portraits. That's the kind of creative variety PhotoBloom 30™ is designed to help you discover through 30 distinct concepts.</p>
+        <p><strong>Image Text Overlay:</strong> See the Difference One Photo Can Make!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 27 — Made for Beginners</strong></h3>
+        <p><strong>Headline:</strong> New to AI Content Creation? Start Here!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>No complicated content-planning process is required: upload your photograph, select your language, optionally add your preferences and receive your 30 content packages. PhotoBloom 30™ makes the starting process simple and approachable.</p>
+        <p><strong>Image Text Overlay:</strong> 5 Simple Steps. 30 Content Packages.</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 28 — Three Things in One</strong></h3>
+        <p><strong>Headline:</strong> Why Manage Three Separate Content Tasks?</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>A photo concept, its matching caption and a relevant hashtag set—PhotoBloom 30™ brings them together for every one of your 30 content ideas. One photograph gives you a practical starting point for your next fashion content collection.</p>
+        <p><strong>Image Text Overlay:</strong> Everything Your Next Post Needs!</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 29 — Language-Friendly Creation</strong></h3>
+        <p><strong>Headline:</strong> Your Ideas. Your Language. Your Fashion Content!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>You don't have to depend on English to plan your Facebook fashion posts. PhotoBloom 30™ supports language selection so beginners can receive their photo concepts, captions and hashtags in a supported language they're comfortable using.</p>
+        <p><strong>Image Text Overlay:</strong> Your Language. Your Creative Style.</p>
+      </div>
+
+      <div class="ad-card">
+        <h3><strong>Ad 30 — The ₹99 Value Demonstration</strong></h3>
+        <p><strong>Headline:</strong> 30 Complete Content Idea Packages for Just ₹99!</p>
+        <p><strong>Primary Text:</strong></p>
+        <p>Think about everything involved in planning 30 Facebook fashion posts: visual ideas, captions and hashtags. PhotoBloom 30™ brings those three elements together in one beginner-friendly package, starting with a single photograph of yourself.</p>
+        <p><strong>Image Text Overlay:</strong> Your Next 30 Posts. Just ₹99!</p>
+      </div>
+    </div>
+
+    <!-- SECTION #2 -->
+    <div class="section-block">
+      <div class="section-badge">Section#2:</div>
+      <div class="section-subtitle">All Prompts:</div>
+
+      <h1><strong>PhotoBloom 30™ — 30 Premium AI Image Generation Prompts</strong></h1>
+      <p>Each prompt below corresponds exactly to its numbered Facebook/Meta ad.</p>
+      <p><strong>Creative direction:</strong> Premium direct-response advertising, cinematic photorealism, strong visual storytelling, high contrast, sophisticated colour grading and mobile-first composition.</p>
+      <p><strong>Important production rule:</strong> AI must not render any text inside the image. Add the supplied overlay separately in Canva or another design tool.</p>
+
+      <h1>PHOTOBLOOM 30™</h1>
+      <h2>30 Premium Facebook Ad Image Generation Prompts</h2>
+
+      <h3>ANGLE 1 — CURIOSITY</h3>
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 01 — One Photo, Thirty Possibilities</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium, photorealistic Facebook advertising visual featuring an elegant Indian woman in her late twenties, wearing a beautiful contemporary outfit. Show a dramatic central portrait of her with multiple smaller photographic variations surrounding it in a sophisticated 3×3 editorial collage. Each variation explores a different fashion direction, pose, background and photography mood while maintaining visual consistency. Use a luxurious dark charcoal background with electric purple, cyan and champagne-gold accent lighting. Strong central subject, crisp photographic details, premium commercial photography, dramatic lighting, polished advertising composition, designed for mobile Facebook feed viewing. Leave clear negative space in the upper portion for an advertising headline.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> 1 Photo = 30 Content Ideas!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 02 — The 30-Post Secret</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a cinematic, photorealistic advertising scene showing an Indian woman sitting comfortably with her smartphone, looking pleasantly surprised as a beautiful collection of fashion photographs appears visually around her. Arrange multiple floating photographic frames showing different fashion concepts, elegant poses and lifestyle locations. The scene should communicate effortless content planning and creative discovery. Use a premium midnight-blue environment with luminous cyan and violet light accents, subtle gold highlights and sophisticated reflections. Make the woman the emotional focal point. High-end commercial advertising photography, visually striking, clean composition, generous space for a text overlay.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Your Next 30 Posts Start Here!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 03 — The Unexpected Transformation</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a striking before-and-after inspired fashion photography collage. On the left, show an Indian woman wearing a simple black top and jeans in a basic indoor setting. On the right, show multiple sophisticated photographic interpretations of the same woman in traditional saree styling, contemporary ethnic fashion, café lifestyle photography and elegant outdoor portraits. The contrast should feel visually surprising yet believable. Use a dark luxury background with dramatic purple and electric-blue illumination, champagne-gold highlights and cinematic depth. Premium editorial fashion photography, realistic skin texture, sophisticated commercial art direction.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> One Photo. So Many New Looks!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 04 — What's Your Next Post?</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a relatable yet premium advertising photograph of an Indian woman sitting at a stylish dressing table, holding her smartphone and thoughtfully looking at her previous fashion photographs. Behind her, introduce a visually beautiful transition from a collection of repetitive similar-looking photographs into a vibrant gallery of diverse fashion and lifestyle concepts. Use cinematic lighting with a sophisticated dark background, deep purple and cyan accents, and subtle warm gold highlights. Express the emotional transition from uncertainty to creative excitement. Photorealistic, polished, high-end commercial advertising composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Never Start With a Blank Page!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 05 — A Different Way to Create</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium split-scene fashion advertising visual featuring the same Indian woman in two contrasting creative worlds. One side shows a conventional, repetitive portrait against an ordinary background. The other side reveals an imaginative editorial fashion photograph with elegant styling, beautiful natural architecture, dramatic lighting and sophisticated composition. The contrast should communicate the difference between repeating old ideas and exploring fresh creative directions. Use midnight black, electric violet, cyan and champagne-gold colour accents. Photorealistic luxury fashion campaign aesthetic, cinematic depth and balanced mobile-first composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Discover 30 New Creative Directions!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 06 — The Simple Content Formula</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium advertising composition featuring a central elegant Indian woman's fashion portrait surrounded by three visually distinct creative elements: a collection of fashion photography concepts, beautifully styled caption-writing notes represented by abstract blank cards, and elegant social media hashtag-inspired visual symbols without readable characters. Arrange everything in a clean, sophisticated three-part composition connected by subtle luminous pathways. Dark modern studio background, electric blue and violet illumination, refined gold accents, cinematic product-advertising lighting, high-end photorealistic execution. Leave clear space for headline placement.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> 30 Concepts + 30 Captions + 30 Hashtag Sets</p>
+      </div>
+
+      <hr />
+
+      <h3>ANGLE 2 — FEAR</h3>
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 07 — The Next-Post Problem</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an emotionally engaging photorealistic advertising scene showing an Indian woman looking uncertain while holding her smartphone in front of a dressing mirror. Her phone displays a visually repetitive gallery of fashion portraits, represented without readable interface text. In the background, a dramatic transition reveals a beautiful collection of fresh fashion photography possibilities waiting to be explored. Use moody charcoal shadows with dramatic purple and electric-blue lighting and subtle gold illumination on her face. Premium cinematic commercial photography, relatable emotion, sophisticated visual storytelling.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Worried About Your Next Post?</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 08 — The Repetition Trap</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a powerful visual metaphor using a sophisticated photographic collage. Show multiple nearly identical portraits of an Indian woman wearing the same outfit, pose and background arranged in repetitive rows on one side. On the opposite side, reveal an exciting collection of diverse fashion portraits with different outfits, locations, expressions and photography styles. Create a dramatic visual separation between monotony and creative variety. Dark premium background, electric purple and cyan accent lighting, cinematic contrast, subtle gold highlights. High-end fashion advertising, extremely clear visual storytelling.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Break the Same-Look Cycle!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 09 — Too Many Decisions</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a cinematic advertising visual featuring an Indian woman standing in front of a large dressing mirror, surrounded by multiple floating photographic possibilities: different outfits, poses, backgrounds and locations. Her expression should communicate mild confusion rather than distress. Gradually transform the surrounding visual clutter into a neat, elegant collection of organised fashion inspiration cards. Dark modern environment, luminous electric-blue and purple accents, champagne-gold highlights, realistic reflections and premium commercial photography. Strong visual hierarchy, uncluttered central subject.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Too Many Content Decisions?</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 10 — The Beginner's Fear</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an inspiring, approachable advertising photograph of an Indian woman beginner fashion creator sitting at home with a smartphone and one original portrait photograph. Show a subtle visual transition from her initially hesitant expression to a confident, happy expression as beautiful fashion photography ideas appear around her. Make the setting welcoming, realistic and aspirational rather than overly luxurious. Use soft cinematic lighting with rich violet, cyan and warm champagne-gold highlights. Premium lifestyle commercial photography, natural skin texture, approachable visual storytelling and clean mobile advertising composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Beginners Can Start Here!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 11 — The Caption Struggle</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium photorealistic advertising scene showing a stunning Indian fashion portrait displayed prominently on a smartphone, while its owner sits nearby looking thoughtfully at the screen with a blank notebook. Visually contrast the beautiful photograph with the difficulty of finding accompanying words. Introduce several elegant blank caption cards and abstract hashtag-inspired symbols floating nearby, suggesting an organised solution. Deep navy and charcoal environment, dramatic cyan and violet lighting, subtle gold reflections, premium cinematic commercial photography.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> No More Caption Confusion!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 12 — The Language Barrier</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an emotionally engaging premium advertising visual featuring an Indian woman confidently using her smartphone. Around her, show elegant visual representations of different language choices through abstract multilingual communication symbols and distinct blank content cards, without displaying readable writing. The atmosphere should communicate comfort, accessibility and creative freedom rather than language difficulty. Use a sophisticated dark background with electric-blue, violet and warm gold illumination. Photorealistic Indian lifestyle photography, refined commercial art direction, balanced composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Create in Your Preferred Language!</p>
+      </div>
+
+      <hr />
+
+      <h3>ANGLE 3 — ASPIRATION</h3>
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 13 — A Fresh Facebook Profile</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an aspirational luxury fashion advertising collage featuring an elegant Indian woman represented through a beautifully curated collection of diverse fashion portraits. Include graceful traditional styling, contemporary ethnic fashion, outdoor portraits and sophisticated lifestyle photography. Each photograph should feel like a different professional editorial shoot. Arrange the images as a premium social media-inspired gallery without readable interface elements. Rich charcoal background, elegant champagne-gold lighting, deep purple accents and sophisticated cinematic contrast. High-end fashion magazine aesthetic, photorealistic.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Make Every Post Feel Different!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 14 — Explore Your Fashion Side</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a visually spectacular four-panel luxury Indian fashion editorial collage featuring the same elegant Indian woman in four distinct styles: traditional silk saree elegance, contemporary ethnic kurti fashion, sophisticated western casual styling and glamorous lifestyle portraiture. Give every panel a different beautiful location and lighting atmosphere while maintaining a cohesive premium visual identity. Use deep jewel tones, rich purple shadows, cyan accents and champagne-gold highlights. Ultra-realistic fabric textures, natural facial details, professional fashion photography, cinematic commercial quality.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Explore Your Style. Your Way.</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 15 — Your Own Creative Collection</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium advertising visual showing an elegant Indian woman at the centre of an expansive, beautifully arranged photographic gallery containing multiple fashion and lifestyle concepts. Use a visually sophisticated perspective, with photographic frames extending into the background to suggest an abundant collection of creative possibilities. Every image should feature different fashion styling, poses and environments. Deep midnight-blue background, luminous purple and cyan accents, subtle champagne-gold highlights. Luxury commercial advertising, cinematic depth, immaculate photographic detail.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Your Personal Collection of 30 Ideas!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 16 — Traditional Elegance</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a breathtaking luxury Indian fashion advertising visual featuring an elegant Indian woman wearing a beautifully draped traditional silk saree with tasteful jewellery. Surround her main portrait with smaller editorial-style photographic interpretations featuring different saree colours, graceful poses, traditional architecture and sophisticated cultural settings. The visual should celebrate traditional fashion and feminine elegance without becoming overly ornate. Use rich burgundy, deep emerald, champagne gold and dramatic warm cinematic lighting. Premium Indian fashion magazine photography, realistic silk texture, elegant composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> 30 Ideas. Endless Fashion Inspiration.</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 17 — Confidence to Create</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a warm, inspiring premium commercial photograph of an Indian woman looking confidently into a camera while holding her smartphone. Behind her, show a beautiful progression of fashion photography concepts, beginning with a simple original portrait and expanding into more sophisticated editorial images. Her expression should communicate confidence, independence and creative excitement. Use a refined modern environment with soft cinematic key lighting, electric violet and cyan background accents and elegant champagne-gold illumination. Photorealistic lifestyle advertising, authentic emotion, sophisticated art direction.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Start Simple. Create More.</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 18 — More Creative Freedom</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an extraordinary premium fashion campaign visual featuring an Indian woman in the centre of a dynamic multi-scene photographic composition. Surround her with different creative interpretations: elegant saree styling, contemporary outfits, outdoor portraits, café photography, dramatic studio lighting and relaxed lifestyle scenes. The central woman should appear confident and expressive, while the surrounding photographs communicate limitless creative exploration. Dark luxurious studio atmosphere, cinematic purple and cyan lighting, sophisticated champagne-gold rim lights, high-end editorial photography.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> More Ideas. More Creative Freedom.</p>
+      </div>
+
+      <hr />
+
+      <h3>ANGLE 4 — PROBLEM-AGITATE</h3>
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 19 — The Blank-Screen Problem</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a cinematic split-scene advertising photograph. On the left, show an Indian woman sitting with her smartphone, looking at an empty content-planning screen with visible uncertainty. On the right, show the same woman surrounded by a beautiful collection of completed fashion photography concepts and visual inspiration cards. The transition should be dramatic and instantly understandable. Use deep charcoal shadows, intense electric-blue and violet illumination, champagne-gold highlights and premium commercial photography. Strong emotional contrast, uncluttered advertising composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Stop Staring. Start Creating!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 20 — The Repeated Photograph Problem</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a visually dramatic two-sided fashion advertising composition. The left side contains a monotonous grid of nearly identical portraits of an Indian woman in the same outfit and pose, with muted grey lighting. The right side explodes into a colourful collection of diverse fashion portraits showing different outfits, locations, expressions and camera angles. Use an unmistakable contrast between repetitive content and fresh creative variety. Dark modern background, electric purple, cyan and gold accents, premium editorial photography, cinematic depth.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Ready for Something Different?</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 21 — The Caption-and-Hashtag Problem</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium conceptual advertising visual showing an elegant fashion photograph of an Indian woman in the centre, surrounded by three separate floating visual elements: a professional fashion photograph gallery, elegant blank caption cards and abstract hashtag-inspired graphic symbols. Initially make these elements appear disconnected and scattered, then visually bring them together into one organised, harmonious content package. Dark charcoal environment, dramatic electric-blue and purple lighting, refined gold accents, cinematic commercial art direction, photorealistic details.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Photo Idea + Caption + Hashtags</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 22 — The Time-Wasting Problem</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a dramatic premium advertising scene showing an Indian woman at a desk, surrounded by multiple fashion magazines, photographs, an open notebook and a smartphone, suggesting the time-consuming process of planning one social media post. In the opposite visual zone, show a clean, beautifully organised collection of 30 fashion photography inspiration cards. Use a strong contrast between visual clutter and simplicity. Sophisticated dark background, electric cyan and purple illumination, champagne-gold highlights, cinematic commercial photography and clear visual hierarchy.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Spend Less Time Deciding!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 23 — The Creativity Bottleneck</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an emotionally compelling advertising visual featuring a single beautiful original portrait photograph of an Indian woman displayed prominently on one side. On the other side, show that same woman's portrait creatively expanding into a large collection of different fashion and lifestyle photography possibilities. Use a dynamic visual transformation effect made of elegant photographic frames, glowing pathways and subtle particles. Premium dark studio atmosphere, electric purple, cyan and gold accent lighting, cinematic photorealism and high-end commercial quality.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Turn One Photo Into New Possibilities!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 24 — The Complicated Tools Problem</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a visually striking before-and-after advertising scene. On the left, show an overwhelmed beginner fashion creator facing a complicated wall of scattered planning notes, disconnected photography ideas and confusing visual elements. On the right, show the same woman relaxed and confident with one smartphone and a clean organised collection of fashion content concepts. Make the right side feel dramatically simpler and more inviting. Use deep navy and charcoal tones with luminous cyan, violet and subtle gold lighting. Photorealistic premium commercial advertising.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Content Planning Made Simple!</p>
+      </div>
+
+      <hr />
+
+      <h3>ANGLE 5 — SOCIAL PROOF / PRODUCT VALUE DEMONSTRATION</h3>
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 25 — See the Complete Package</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium product-value advertising composition for a digital content creation product. Place a beautiful Indian fashion portrait in the centre, surrounded by three clearly separated visual collections: fashion photo concept thumbnails, elegant blank caption cards and abstract hashtag-inspired cards. Show multiple individual items in each collection to communicate abundance and practical value. Use a sophisticated dark luxury background with electric-blue, purple and champagne-gold lighting. Clean, structured layout, cinematic depth, high-end SaaS advertising aesthetic, professional commercial photography.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> 90 Content Deliverables. Just ₹99!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 26 — From One Photograph to Variety</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a premium multi-panel photographic transformation collage. Begin with one central portrait of an Indian woman wearing a simple black top and jeans, then visually branch into five distinct editorial fashion directions: traditional saree, contemporary ethnic fashion, stylish café lifestyle, elegant outdoor photography and modern western fashion. Keep her facial identity and overall appearance recognisably consistent across the scenes. Use dramatic dark-background art direction, rich purple and cyan lighting with champagne-gold accents. Photorealistic high-end fashion campaign quality.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> See the Difference One Photo Can Make!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 27 — Made for Beginners</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a clean, premium five-stage visual storytelling composition showing an Indian woman beginner fashion creator going through a simple content creation journey. Visually represent five stages through elegant photographic panels: selecting one portrait, choosing a language through abstract language symbols, adding fashion preferences through visual inspiration cards, receiving an organised collection of fashion concepts, and confidently choosing a favourite concept. Use a modern dark studio background with cyan, purple and gold illumination. Sophisticated commercial advertising, clear visual hierarchy, photorealistic imagery.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> 5 Simple Steps. 30 Content Packages.</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 28 — Three Things in One</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a striking premium advertising visual using a central elegant Indian woman's fashion portrait as the anchor. Around it, arrange three visually distinct yet interconnected panels: a collection of fashion photography concepts, beautiful blank caption cards and a curated collection of abstract hashtag-inspired symbols. The three panels should merge into one cohesive content package with subtle glowing connections. Dark luxury background, electric-blue and purple accent lighting, champagne-gold highlights, premium cinematic commercial photography, clean geometric composition.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Everything Your Next Post Needs!</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 29 — Language-Friendly Creation</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create an aspirational photorealistic commercial advertising image of a confident Indian woman using her smartphone in a beautifully styled contemporary home. Surround her with elegant floating content cards representing fashion photographs, captions and creative ideas, with subtle abstract multilingual symbols suggesting different language choices. Show a welcoming and inclusive creative experience. Use sophisticated midnight-blue tones, electric cyan and violet light accents and warm champagne-gold highlights. Premium lifestyle photography, natural expressions, polished visual storytelling.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Your Language. Your Creative Style.</p>
+      </div>
+
+      <hr />
+
+      <div class="prompt-card">
+        <p class="prompt-title"><strong>AD 30 — The ₹99 Value Demonstration</strong></p>
+        <p class="prompt-label"><strong>Image Generation Prompt:</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-box-header">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-text">
+            <p>Create a visually powerful premium direct-response advertising composition showcasing the value of a digital fashion content creation package. Feature one elegant Indian woman's portrait prominently in the centre, with an expansive organised gallery of fashion photography concepts surrounding it. Add two additional visual collections representing matching captions and hashtag sets through sophisticated blank cards and abstract symbols. The composition should communicate exceptional practical value and simplicity without looking like a cheap discount advertisement. Use luxurious charcoal black, deep purple, electric cyan and champagne-gold accent lighting. Cinematic commercial photography, premium product-advertising aesthetic, high contrast and strong mobile-first visual hierarchy.</p>
+            <p>no logos, no watermark, no text rendered in the image</p>
+          </div>
+        </div>
+        <p><strong>Overlay:</strong> Your Next 30 Posts. Just ₹99!</p>
+      </div>
+
+      <hr />
+
+      <h2>PRODUCTION GUIDELINES</h2>
+      <ol>
+        <li><strong>Image format:</strong> Generate in 4:5 portrait ratio (1080 × 1350 pixels) for Facebook and Instagram feed advertisements.</li>
+        <li><strong>Text placement:</strong> Add the exact overlay separately after image generation. Never ask the image model to render the text.</li>
+        <li><strong>Visual consistency:</strong> Maintain a premium commercial advertising aesthetic throughout the campaign.</li>
+        <li><strong>Facial consistency:</strong> Where multiple photographs represent the same woman, maintain recognisable facial identity and natural proportions.</li>
+        <li><strong>Product accuracy:</strong> These are promotional illustrations of the PhotoBloom 30™ concept, not claims of actual customer results.</li>
+        <li><strong>Mobile readability:</strong> Keep the primary subject large and the composition immediately understandable on a mobile screen.</li>
+        <li><strong>Brand identity:</strong> Use deep charcoal, midnight blue, electric violet, cyan and restrained champagne-gold accents.</li>
+        <li><strong>Creative diversity:</strong> Avoid generating all 30 advertisements with the same collage layout. Follow the individual scene descriptions and vary the visual storytelling.</li>
+      </ol>
+
+      <p><strong>Final creative principle:</strong> Every advertisement should communicate one clear idea within the first two seconds of viewing. The viewer should immediately understand that creating fresh Facebook fashion content can be much simpler with PhotoBloom 30™.</p>
+      <p><strong>My recommendation:</strong> Generate these 30 creatives in batches of five. First test different visual concepts, then identify which creative direction attracts the strongest response before producing more variations.</p>
+    </div>
+
+    <footer>
+      &copy; 2026 Siva Prasad Mukherjee. All Rights Reserved.
+    </footer>
+  </div>
+
+  <script>
+    function copyPrompt(button) {
+      const promptBox = button.closest('.prompt-box');
+      const promptTextEl = promptBox.querySelector('.prompt-text');
+      const paragraphs = Array.from(promptTextEl.querySelectorAll('p'));
+      const textToCopy = paragraphs.map(p => p.innerText.trim()).join('\n\n');
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = button.innerText;
+        button.innerText = 'Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.classList.remove('copied');
+        }, 1800);
+      }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        const originalText = button.innerText;
+        button.innerText = 'Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
