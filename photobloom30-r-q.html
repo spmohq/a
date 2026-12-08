@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhotoBloom 30™ — Reader Questions & Information Gap Analysis</title>
+<link rel="icon" type="image/x-icon" href="spm.ico">
+<style>
+  :root {
+    --primary: #26483c;
+    --secondary: #5d8d7f;
+    --accent: #3582be;
+    --highlight: #d2da7e;
+    --pink: #fa72dc;
+    --bg: #f8faf9;
+    --surface: #ffffff;
+    --text: #1c2824;
+    --muted: #4b5d57;
+    --border: #dce5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(38, 72, 60, 0.06);
+    overflow: hidden;
+  }
+
+  header {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 28px 24px;
+    border-bottom: 4px solid var(--highlight);
+  }
+
+  header h1 {
+    font-size: 1.55rem;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  .intro-section {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    background: #fcfefd;
+  }
+
+  .intro-section p {
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+
+  .intro-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .flow-highlight {
+    background: #f1f6f4;
+    border-left: 4px solid var(--secondary);
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .table-wrapper {
+    width: 100%;
+    padding: 24px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--primary);
+  }
+
+  thead th:first-child {
+    width: 30%;
+  }
+
+  thead th:last-child {
+    width: 70%;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.15s ease;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #fafcfb;
+  }
+
+  tbody tr:hover {
+    background-color: #f2f7f5;
+  }
+
+  td {
+    padding: 20px 18px;
+    vertical-align: top;
+    border: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .section-context {
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .content-block p {
+    margin-bottom: 12px;
+  }
+
+  .content-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  ol, ul {
+    padding-left: 22px;
+    margin-bottom: 14px;
+  }
+
+  ol:last-child, ul:last-child {
+    margin-bottom: 0;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  .sub-group-label {
+    font-weight: 700;
+    color: var(--primary);
+    margin: 14px 0 8px 0;
+    font-size: 1.02rem;
+  }
+
+  .sub-group-label:first-child {
+    margin-top: 0;
+  }
+
+  .priority-badge {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+
+  .priority-high {
+    background: #fde8f7;
+    color: #7d1b63;
+    border: 1px solid var(--pink);
+  }
+
+  .priority-med-high {
+    background: #e6f1fa;
+    color: #1d4f78;
+    border: 1px solid var(--accent);
+  }
+
+  .gap-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .layer-card {
+    background: #f4f8f6;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+
+  .layer-title {
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .layer-status {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 4px 0;
+  }
+
+  .rec-heading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 18px 0 10px 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 18px 24px;
+    background: #f1f6f4;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* 100% Mobile Responsive Table Transformation */
+  @media screen and (max-width: 768px) {
+    body {
+      padding: 10px;
+    }
+
+    header {
+      padding: 20px 16px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+    }
+
+    .intro-section,
+    .table-wrapper {
+      padding: 16px;
+    }
+
+    table, thead, tbody, th, td, tr {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface) !important;
+      box-shadow: 0 2px 8px rgba(38, 72, 60, 0.05);
+    }
+
+    tbody tr:last-child {
+      margin-bottom: 0;
+    }
+
+    td {
+      border: none;
+      padding: 16px;
+    }
+
+    td:first-child {
+      background: #f1f6f4;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td:last-child {
+      padding-top: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1><strong>PhotoBloom 30™ — Reader Questions &amp; Information Gap Analysis</strong></h1>
+  </header>
+
+  <section class="intro-section">
+    <p>I have reviewed the complete sales content, including its product promise, target audience, explanation of the solution, workflow, limitations, pricing, and purchase section.</p>
+    <p>The content communicates the basic proposition quite clearly:</p>
+    <div class="flow-highlight">
+      <strong>One original photograph → 30 different photo concepts → 30 matching captions → 30 hashtag sets.</strong>
+    </div>
+    <p>However, a reader who is unfamiliar with AI image generation, reference photographs, or this type of content-creation system may naturally have several questions before feeling confident enough to purchase and use the product.</p>
+    <p>Below, I have organised those questions according to their underlying purpose.</p>
+    <p>The objective is not to produce a conventional FAQ. It is to identify the information needs that the current content creates but does not fully satisfy.</p>
+  </section>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Category &amp; Purpose</th>
+          <th>Reader Questions &amp; Analysis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Section 1 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>1. Understanding the Product</strong></div>
+            <div class="section-context">These questions arise because readers need a clearer understanding of what they are actually purchasing.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>What exactly is PhotoBloom 30™? Is it an AI tool, a software application, a collection of prompts, or a step-by-step guide?</li>
+              <li>What will I actually receive immediately after purchasing it?</li>
+              <li>Where will I access PhotoBloom 30™?</li>
+              <li>Is it something I can use directly, or do I need to copy and paste instructions into another AI tool?</li>
+              <li>Does PhotoBloom 30™ work automatically, or do I need to perform several tasks myself?</li>
+              <li>What is meant by a photo concept? Is it an idea, a written description, or a complete AI image-generation prompt?</li>
+              <li>What is the difference between a photo concept and a finished photograph?</li>
+              <li>Does each of the 30 content packages contain everything needed to create one complete Facebook post?</li>
+              <li>Are the 30 concepts genuinely different from one another, or are they variations of a few basic ideas?</li>
+              <li>Can I use the same PhotoBloom 30™ package more than once?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 2 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>2. Understanding the Technology and AI Requirements</strong></div>
+            <div class="section-context">The content introduces AI-generated photography but does not explain the technology sufficiently for someone using it for the first time.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>What is an AI image-generation tool?</li>
+              <li>Do I need to know how to use AI before purchasing PhotoBloom 30™?</li>
+              <li>Which AI image-generation tools can I use with PhotoBloom 30™?</li>
+              <li>Does it work with ChatGPT, Google Gemini, or other popular AI tools?</li>
+              <li>Do I need a paid subscription to use an image-generation tool?</li>
+              <li>Can I use free AI image-generation tools?</li>
+              <li>Is PhotoBloom 30™ itself an AI-powered application, or does it provide instructions for other AI applications?</li>
+              <li>Do I need to install any software or application?</li>
+              <li>Can I use everything from my mobile phone?</li>
+              <li>Do I need a computer?</li>
+              <li>Do I need an internet connection every time I create a photograph?</li>
+              <li>Will I need separate AI tools for generating photographs and writing captions?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 3 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>3. Photograph Requirements and Preparation</strong></div>
+            <div class="section-context">The reader is asked to upload an original photograph, but may not know what kind of photograph will produce good results.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>What kind of original photograph should I upload?</li>
+              <li>Can I upload an ordinary selfie?</li>
+              <li>Does my photograph need to show my entire body?</li>
+              <li>Can I use a photograph taken indoors?</li>
+              <li>Can I use an old photograph?</li>
+              <li>Does the photograph need to be professionally taken?</li>
+              <li>What is the ideal photograph resolution?</li>
+              <li>Does the photograph need to have a plain background?</li>
+              <li>Can I use a photograph in which I am wearing traditional Indian clothing?</li>
+              <li>Can I upload a photograph wearing western outfits?</li>
+              <li>Can I use a photograph with glasses?</li>
+              <li>Can I use a photograph with makeup?</li>
+              <li>Can I use a photograph in which my face is partially covered?</li>
+              <li>Can I use a photograph taken from a particular angle?</li>
+              <li>Can I upload more than one reference photograph?</li>
+              <li>What happens if my original photograph is blurry, poorly lit, or low quality?</li>
+              <li>Should I prepare or edit my photograph before uploading it?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 4 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>4. Understanding Facial Identity Preservation</strong></div>
+            <div class="section-context">This is particularly important because the product's central attraction is creating different fashion photographs of oneself.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>How does AI recognise my face from the uploaded photograph?</li>
+              <li>How does the system use my original photograph as an identity reference?</li>
+              <li>Will the generated photographs actually look like me?</li>
+              <li>Will my facial features, skin tone, and general appearance remain consistent?</li>
+              <li>Can AI accidentally change my face while changing my outfit or background?</li>
+              <li>Why might my face look different in some generated photographs?</li>
+              <li>What should I do if the generated photograph does not resemble me?</li>
+              <li>Can I regenerate an image if the facial identity is not preserved properly?</li>
+              <li>Can I improve facial similarity by uploading a better reference photograph?</li>
+              <li>Will AI preserve my age and natural appearance?</li>
+              <li>Can I request that AI avoid changing my facial structure?</li>
+              <li>Can I create photographs in which my appearance remains natural rather than overly beautified?</li>
+              <li>Can I use the same original photograph repeatedly to create different looks?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 5 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>5. Understanding the 30 Photo Concepts</strong></div>
+            <div class="section-context">The content promises 30 distinct creative directions, but readers may wonder how much variety they will actually receive.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>What types of fashion and lifestyle concepts are included?</li>
+              <li>Will all 30 concepts be different?</li>
+              <li>Will the concepts include traditional Indian sarees and ethnic wear?</li>
+              <li>Will there be western fashion concepts?</li>
+              <li>Can I explore both traditional and contemporary fashion?</li>
+              <li>Will the concepts include different poses and facial expressions?</li>
+              <li>Will they include indoor and outdoor photography?</li>
+              <li>Can I get concepts involving cafés, gardens, streets, hotels, or other locations?</li>
+              <li>Will the concepts include different seasons, occasions, or celebrations?</li>
+              <li>Can I create festive photographs for Durga Puja, Diwali, or other occasions?</li>
+              <li>Will all 30 concepts be based on my original photograph?</li>
+              <li>Will the concepts be suitable for my age and personal style?</li>
+              <li>Can I avoid fashion styles that I don't feel comfortable wearing?</li>
+              <li>Can I request a particular aesthetic, such as elegant, sophisticated, traditional, or glamorous?</li>
+              <li>Can I generate more than one photograph from a single concept?</li>
+              <li>Can I modify a concept before generating its photograph?</li>
+              <li>What happens if two or more concepts seem too similar?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 6 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>6. Customisation and Personal Preferences</strong></div>
+            <div class="section-context">The content mentions optional creative instructions, but readers may need examples of what they can customise.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>How do I communicate my personal preferences to PhotoBloom 30™?</li>
+              <li>Where do I enter my special instructions?</li>
+              <li>Can I specify my preferred clothing styles?</li>
+              <li>Can I specify particular colours?</li>
+              <li>Can I request only saree-based concepts?</li>
+              <li>Can I request only western fashion concepts?</li>
+              <li>Can I specify locations or backgrounds?</li>
+              <li>Can I request a particular photography style?</li>
+              <li>Can I specify the kind of poses I prefer?</li>
+              <li>Can I ask for modest or conservative fashion concepts?</li>
+              <li>Can I exclude certain clothing styles, colours, or settings?</li>
+              <li>Can I combine multiple preferences in one request?</li>
+              <li>What happens if my preferences conflict with one another?</li>
+              <li>Will adding more preferences improve the results, or could it limit creative variety?</li>
+              <li>Can I change my preferences when using PhotoBloom 30™ again?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 7 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>7. Language and Localisation</strong></div>
+            <div class="section-context">The product makes an important promise about language flexibility, but the practical details remain unclear.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Which languages are officially supported?</li>
+              <li>Does PhotoBloom 30™ support Bengali?</li>
+              <li>Can I receive captions in natural, conversational Bengali?</li>
+              <li>Does it support Indian Bengali rather than Bangladeshi Bengali?</li>
+              <li>Can I generate content in Hindi and English?</li>
+              <li>Can I use different languages for photo concepts, captions, and hashtags?</li>
+              <li>Can I write my preferences in Bengali even if I select English as the output language?</li>
+              <li>Will the hashtags also be generated in the selected language?</li>
+              <li>Can I mix Bengali and English in the captions?</li>
+              <li>Can I request captions using a particular writing style?</li>
+              <li>Will the captions sound natural to Indian Facebook audiences?</li>
+              <li>Can I create content in more than one language from the same photograph?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 8 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>8. Creating the Actual Photographs</strong></div>
+            <div class="section-context">This is one of the most important information gaps because the reader needs to understand the practical execution process.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>After receiving the 30 concepts, what exactly should I do first?</li>
+              <li>Where do I find the image-generation instructions?</li>
+              <li>How do I use a photo concept to generate an actual photograph?</li>
+              <li>Do I need to copy and paste each concept separately?</li>
+              <li>Should I upload my original photograph every time I generate a new image?</li>
+              <li>Do I need to upload the reference photograph and the written prompt together?</li>
+              <li>How do I tell the AI tool to preserve my facial identity?</li>
+              <li>Can I generate all 30 photographs in one operation?</li>
+              <li>Do I need to generate them individually?</li>
+              <li>How long does it usually take to generate one photograph?</li>
+              <li>How much time might I need to create all 30 photographs?</li>
+              <li>Can I save the generated photographs to my mobile phone?</li>
+              <li>What image format will I receive?</li>
+              <li>Will the generated photographs be suitable for Facebook posts?</li>
+              <li>Do I need to resize or edit the photographs before publishing?</li>
+              <li>Can I use the generated photographs directly without additional editing?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 9 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>9. Captions and Hashtags</strong></div>
+            <div class="section-context">The product promises complete accompanying Facebook content, but readers may have questions about its actual usefulness.</div>
+          </td>
+          <td class="content-block">
+            <div class="sub-group-label"><strong>Captions</strong></div>
+            <ol>
+              <li>What information will each caption contain?</li>
+              <li>Are the captions ready to publish?</li>
+              <li>Are they written specifically for the corresponding photo concept?</li>
+              <li>Will the captions be different from one another?</li>
+              <li>Will the captions sound natural rather than AI-generated?</li>
+              <li>Can I personalise a caption before publishing?</li>
+              <li>Can I request short captions?</li>
+              <li>Can I request longer, more expressive captions?</li>
+              <li>Will the captions include emojis?</li>
+              <li>Can I request captions that encourage comments and interaction?</li>
+              <li>Can I use the captions for Facebook Professional Mode posts?</li>
+            </ol>
+
+            <div class="sub-group-label"><strong>Hashtags</strong></div>
+            <ol start="12">
+              <li>What exactly is included in a hashtag set?</li>
+              <li>How many hashtags will each set contain?</li>
+              <li>Are the hashtags relevant to Indian fashion audiences?</li>
+              <li>Are they selected according to the photograph and caption?</li>
+              <li>Will the same hashtags appear repeatedly?</li>
+              <li>Are the hashtags based on popular or currently trending searches?</li>
+              <li>Do I need to research hashtags separately before publishing?</li>
+              <li>Can I modify the hashtags according to my audience?</li>
+              <li>Do hashtags guarantee better reach or engagement?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 10 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>10. Practical Facebook Usage</strong></div>
+            <div class="section-context">Readers may understand the product but still be uncertain about how to incorporate its output into their regular Facebook activity.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Are these content packages specifically designed for Facebook?</li>
+              <li>Can I use the photographs on my Facebook personal profile?</li>
+              <li>Can I use them on Facebook Professional Mode?</li>
+              <li>Can I use them on a Facebook Page?</li>
+              <li>Are the captions suitable for both personal profiles and creator profiles?</li>
+              <li>Can I use the same photographs on Instagram?</li>
+              <li>Can I share the generated photographs on WhatsApp?</li>
+              <li>Should I publish all 30 posts or select only the ones I like?</li>
+              <li>How frequently should I publish these posts?</li>
+              <li>Should I publish one photograph every day?</li>
+              <li>Can I schedule the posts in advance?</li>
+              <li>Can I save the 30 content packages and use them over several weeks?</li>
+              <li>Should I publish the captions exactly as provided?</li>
+              <li>Can I combine these fashion posts with my other Facebook content?</li>
+              <li>How can I maintain a consistent visual identity across my Facebook profile?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 11 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>11. Common Problems, Mistakes and Troubleshooting</strong></div>
+            <div class="section-context">A first-time user needs to know what might go wrong and how to respond.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>What should I do if the AI tool does not understand my photo concept?</li>
+              <li>What if the generated photograph looks completely different from the concept?</li>
+              <li>What if the AI changes my face?</li>
+              <li>What if the generated clothing looks unnatural?</li>
+              <li>What if the hands, fingers, or body proportions look distorted?</li>
+              <li>What if the background contains strange or unrealistic objects?</li>
+              <li>What if the generated photograph looks artificial?</li>
+              <li>What if the AI refuses to generate a particular concept?</li>
+              <li>What if the image-generation tool produces an error?</li>
+              <li>What if I receive fewer than 30 usable concepts?</li>
+              <li>What if the captions are repetitive?</li>
+              <li>What if the hashtags are irrelevant?</li>
+              <li>How many times can I regenerate an unsuccessful photograph?</li>
+              <li>What should I change when a prompt produces unsatisfactory results?</li>
+              <li>How can I improve the output without completely rewriting the original instructions?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 12 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>12. Costs, Access and Practical Requirements</strong></div>
+            <div class="section-context">The ₹99 price is clearly stated, but the total cost of using the product is not yet completely clear.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Is ₹99 the complete cost of PhotoBloom 30™?</li>
+              <li>Are there any recurring subscription charges?</li>
+              <li>Do I need to pay separately for an AI image-generation tool?</li>
+              <li>Can I complete the entire process without spending additional money?</li>
+              <li>Which free AI tools are suitable?</li>
+              <li>Are there any usage limits imposed by free AI tools?</li>
+              <li>Will generating 30 photographs consume paid AI credits?</li>
+              <li>How much additional money might I need to spend if I want all 30 photographs?</li>
+              <li>Is PhotoBloom 30™ a one-time purchase?</li>
+              <li>Can I access it whenever I need it?</li>
+              <li>Is there an expiry date?</li>
+              <li>Can I reuse the product for future content creation?</li>
+              <li>Can I use it for multiple photographs of myself?</li>
+              <li>Is there any limit on the number of times I can use it?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 13 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>13. Privacy, Security and Ownership</strong></div>
+            <div class="section-context">Uploading personal photographs to AI tools creates legitimate concerns that the sales content does not address.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Is it safe to upload my personal photograph to an AI image-generation tool?</li>
+              <li>Where does my uploaded photograph go after I submit it?</li>
+              <li>Can the AI service store my photograph?</li>
+              <li>Can other people access my uploaded photograph?</li>
+              <li>Does the AI service use uploaded photographs for model training?</li>
+              <li>Can I delete my uploaded photograph from the AI service?</li>
+              <li>Should I avoid uploading photographs containing other people?</li>
+              <li>Who owns the photographs generated using PhotoBloom 30™?</li>
+              <li>Can I publish the generated photographs on Facebook?</li>
+              <li>Can I use the photographs for commercial purposes?</li>
+              <li>Are there any restrictions on using AI-generated photographs on Facebook?</li>
+              <li>Should I disclose that a photograph was AI-generated?</li>
+              <li>Could publishing AI-generated fashion photographs create any problems with Facebook?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 14 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>14. Limitations and Realistic Expectations</strong></div>
+            <div class="section-context">These questions arise when readers try to understand what the product can and cannot accomplish.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Does PhotoBloom 30™ guarantee 30 finished photographs?</li>
+              <li>Does it guarantee that all 30 generated photographs will look realistic?</li>
+              <li>Does it guarantee that my face will remain exactly the same?</li>
+              <li>Can the AI reproduce every outfit and styling detail accurately?</li>
+              <li>Can it create photographs of me wearing clothing that I do not own?</li>
+              <li>Can it realistically place me in locations I have never visited?</li>
+              <li>Will the generated photographs always look professionally photographed?</li>
+              <li>Can it guarantee that the captions will generate engagement?</li>
+              <li>Can it guarantee increased Facebook reach?</li>
+              <li>Can it help me gain followers?</li>
+              <li>Does having 30 content ideas mean I will have 30 successful posts?</li>
+              <li>What parts of the final result depend on the quality and capabilities of the external AI tool?</li>
+              <li>What should I realistically expect from a ₹99 product?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 15 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>15. Suitability and Different User Situations</strong></div>
+            <div class="section-context">Readers may want to determine whether the product is appropriate for their particular circumstances.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Is PhotoBloom 30™ suitable for complete beginners?</li>
+              <li>Is it suitable for someone who has never used an AI image-generation tool?</li>
+              <li>Can someone with limited English knowledge use it?</li>
+              <li>Is it suitable for women who are not professional fashion creators?</li>
+              <li>Can homemakers use it for personal Facebook profiles?</li>
+              <li>Can women above 40 or 50 use it?</li>
+              <li>Is it suitable for someone who prefers traditional Indian clothing?</li>
+              <li>Can boutique owners use it to create fashion-related content?</li>
+              <li>Can fashion influencers use it?</li>
+              <li>Is it suitable for people who post only occasionally?</li>
+              <li>Can I use it if I have very few Facebook followers?</li>
+              <li>Can I use it if my Facebook profile is not in Professional Mode?</li>
+              <li>Is it useful for someone who wants to experiment with AI photography just for fun?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 16 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>16. Reusability and Future Content Creation</strong></div>
+            <div class="section-context">The content focuses on producing 30 content packages, but readers may wonder what happens after using them.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Can I use PhotoBloom 30™ again with a different original photograph?</li>
+              <li>Can I create another collection of 30 concepts using the same photograph?</li>
+              <li>Will repeated use produce different concepts?</li>
+              <li>Can I use it for different fashion seasons?</li>
+              <li>Can I create occasion-specific collections?</li>
+              <li>Can I create a collection for traditional fashion and another for western fashion?</li>
+              <li>Can I generate fresh captions and hashtags for the same photograph?</li>
+              <li>Can I build a long-term Facebook content library using PhotoBloom 30™?</li>
+              <li>Can I use the same system to plan content for the next month?</li>
+              <li>Is the product useful beyond the initial 30 content ideas?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 17 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>17. Next Steps and Further Possibilities</strong></div>
+            <div class="section-context">After understanding and applying the product, readers may naturally think about what else they can do.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>Once I have generated my 30 photographs, how should I organise them?</li>
+              <li>How should I select the best photographs for publishing?</li>
+              <li>How can I create a weekly or monthly Facebook posting plan?</li>
+              <li>How can I identify which types of photographs my audience likes most?</li>
+              <li>How can I use audience responses to decide what to create next?</li>
+              <li>Can I create a recognisable personal fashion style on Facebook?</li>
+              <li>Can I use this content to develop my identity as a fashion creator?</li>
+              <li>Can I combine AI-generated photographs with my real photographs?</li>
+              <li>How can I create a consistent Facebook content strategy using this collection?</li>
+              <li>What should I do when I have exhausted all 30 concepts?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 18 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>18. Purchase Confidence and Transaction Questions</strong></div>
+            <div class="section-context">These are questions that may arise immediately before purchasing.</div>
+          </td>
+          <td class="content-block">
+            <ol>
+              <li>How will I receive PhotoBloom 30™ after paying ₹99?</li>
+              <li>Will I receive an instant download?</li>
+              <li>Will the product be delivered through WhatsApp, email, or another platform?</li>
+              <li>Will I receive a PDF, a document, or access to an online application?</li>
+              <li>Are there instructions explaining how to use the product?</li>
+              <li>Is there a demonstration showing the complete process?</li>
+              <li>Can I see an actual example of the output before purchasing?</li>
+              <li>Can I see a sample of the 30 photo concepts?</li>
+              <li>Can I see examples of the matching captions and hashtags?</li>
+              <li>Is there a refund policy?</li>
+              <li>What should I do if I encounter problems accessing the product?</li>
+              <li>Is customer support available if I cannot use the product?</li>
+              <li>Will I receive future updates, if any?</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- Section 19 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>19. Critical Information Gaps — Priority Assessment</strong></div>
+            <div class="section-context">The questions above are not equally important. Some are merely useful, while others could prevent a reader from purchasing because the product's actual nature or usage requirements remain unclear.</div>
+          </td>
+          <td class="content-block">
+            <p>Here is my assessment of the most important gaps in the present sales content.</p>
+
+            <div class="priority-badge priority-high">High priority</div>
+            <div class="gap-heading"><strong>A. What exactly am I buying?</strong></div>
+            <p>The sales page repeatedly describes PhotoBloom 30™ as a content-creation package, but does not explicitly identify its delivery format.</p>
+            <p>The reader needs to know:</p>
+            <ul>
+              <li>Is it a master prompt?</li>
+              <li>Is it a collection of 30 prompts?</li>
+              <li>Is it an interactive application?</li>
+              <li>Is it a downloadable guide?</li>
+              <li>What exactly arrives after payment?</li>
+            </ul>
+            <p>This is probably the most fundamental unanswered question.</p>
+
+            <div class="priority-badge priority-high">High priority</div>
+            <div class="gap-heading"><strong>B. Which AI tools do I need?</strong></div>
+            <p>The content says that a compatible image-generation tool is required but does not identify any compatible tools.</p>
+            <p>The reader needs to know:</p>
+            <ul>
+              <li>Which tools are recommended?</li>
+              <li>Are free tools sufficient?</li>
+              <li>Is a paid subscription necessary?</li>
+              <li>Can a beginner use them?</li>
+            </ul>
+            <p>Without this information, the reader cannot accurately estimate the total cost or effort.</p>
+
+            <div class="priority-badge priority-high">High priority</div>
+            <div class="gap-heading"><strong>C. How do I actually generate the photographs?</strong></div>
+            <p>The six-step process explains the overall workflow but does not explain the practical interaction with an image-generation tool.</p>
+            <p>The reader needs to understand:</p>
+            <ul>
+              <li>How to use the photo concept.</li>
+              <li>How to attach the reference photograph.</li>
+              <li>How to submit the instructions.</li>
+              <li>How to regenerate unsatisfactory results.</li>
+            </ul>
+            <p>This is especially important for first-time AI users.</p>
+
+            <div class="priority-badge priority-high">High priority</div>
+            <div class="gap-heading"><strong>D. What happens to my facial identity?</strong></div>
+            <p>Facial identity preservation is a central selling proposition.</p>
+            <p>The content appropriately acknowledges that exact reproduction cannot be guaranteed. However, it does not explain how readers should handle inconsistent results.</p>
+            <p>The reader needs practical guidance about:</p>
+            <ul>
+              <li>Reference photograph selection.</li>
+              <li>Identity preservation instructions.</li>
+              <li>Common facial inconsistencies.</li>
+              <li>Correcting unsuccessful generations.</li>
+            </ul>
+
+            <div class="priority-badge priority-high">High priority</div>
+            <div class="gap-heading"><strong>E. What is the actual total cost?</strong></div>
+            <p>The ₹99 price is attractive, but the external AI tool requirement creates an additional cost question.</p>
+            <p>The reader needs to know whether they can use the product without purchasing another subscription.</p>
+
+            <div class="priority-badge priority-high">High priority</div>
+            <div class="gap-heading"><strong>F. What happens after payment?</strong></div>
+            <p>The delivery method, product format, access instructions, and support arrangements are missing.</p>
+            <p>These are basic purchase-confidence requirements.</p>
+
+            <div class="priority-badge priority-med-high">Medium-high priority</div>
+            <div class="gap-heading"><strong>G. Can I trust the generated content?</strong></div>
+            <p>The page could provide more clarity about:</p>
+            <ul>
+              <li>The actual variety of the 30 concepts.</li>
+              <li>The quality and naturalness of captions.</li>
+              <li>The relevance of hashtags.</li>
+              <li>The practical limitations of AI-generated photographs.</li>
+              <li>The distinction between content planning and guaranteed social media results.</li>
+            </ul>
+
+            <div class="priority-badge priority-med-high">Medium-high priority</div>
+            <div class="gap-heading"><strong>H. Is my personal photograph safe?</strong></div>
+            <p>The product requires uploading personal photographs to external AI services.</p>
+            <p>Readers may reasonably want privacy and ownership information before using it.</p>
+          </td>
+        </tr>
+
+        <!-- Section 20 -->
+        <tr>
+          <td>
+            <div class="section-title"><strong>20. Overall Review</strong></div>
+            <div class="section-context">My assessment is that the sales content does a good job of communicating the problem, presenting the solution, demonstrating creative possibilities, and explaining the basic workflow.</div>
+          </td>
+          <td class="content-block">
+            <p>However, it is stronger at explaining <strong>why someone might want PhotoBloom 30™</strong> than at explaining <strong>exactly what happens after someone purchases it</strong>.</p>
+            <p>There are three distinct layers of information:</p>
+
+            <div class="layer-card">
+              <div class="layer-title"><strong>Layer 1 — Purchase understanding</strong></div>
+              <div class="layer-status">Mostly covered</div>
+              <div>What is the product? Why might I need it? What do I receive? Why is it useful?</div>
+            </div>
+
+            <div class="layer-card">
+              <div class="layer-title"><strong>Layer 2 — Execution understanding</strong></div>
+              <div class="layer-status">Partially covered</div>
+              <div>What tools do I need? How do I use them? How do I generate photographs? How do I solve problems?</div>
+            </div>
+
+            <div class="layer-card">
+              <div class="layer-title"><strong>Layer 3 — Confidence and practical concerns</strong></div>
+              <div class="layer-status">Significant gaps</div>
+              <div>What are the limitations? What will it cost? Is my photograph safe? What happens after payment?</div>
+            </div>
+
+            <div class="rec-heading"><strong>My recommendation</strong></div>
+            <p>I would not recommend adding all these questions to the sales page. That would make the page unnecessarily long and potentially overwhelm the intended audience.</p>
+            <p>Instead, I would use this analysis to develop three complementary information resources:</p>
+            <ol>
+              <li><strong>Product Understanding Guide</strong> — Explains what PhotoBloom 30™ is, what the customer receives, and what the product can and cannot do.</li>
+              <li><strong>Beginner's Getting Started Guide</strong> — Explains the complete process of using the product, from choosing the original photograph to generating and publishing the final content.</li>
+              <li><strong>Frequently Asked Questions &amp; Troubleshooting Guide</strong> — Addresses costs, compatible AI tools, privacy, limitations, common problems, and practical questions.</li>
+            </ol>
+            <p><strong>One important distinction:</strong> Some questions are not merely missing explanations. They require actual product decisions or verified technical information. For example, compatible AI tools, supported languages, reuse limits, delivery format, and refund arrangements should be confirmed by the product creator rather than answered through assumptions.</p>
+            <p>That distinction matters because the objective should be to eliminate genuine customer uncertainty, not fill the information gaps with invented promises.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    &copy; Siva Prasad Mukherjee. All Rights Reserved.
+  </footer>
+</div>
+
+</body>
+</html>
