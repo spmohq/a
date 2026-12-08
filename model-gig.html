@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি — শাড়ি অ্যাড ক্রিয়েটিভ সার্ভিস</title>
+  <link rel="icon" type="image/x-icon" href="spm.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Couleurs aléatoires 185 Color Palette */
+      --deep-pine: #26483c;         /* RGB(38, 72, 60) */
+      --orchid-gloss: #fa72dc;      /* RGB(250, 114, 220) */
+      --cerulean-corporate: #3582be;/* RGB(53, 130, 190) */
+      --chartreuse-gold: #d2da7e;   /* RGB(210, 218, 126) */
+      --sage-emerald: #5d8d7f;      /* RGB(93, 141, 127) */
+
+      --bg-canvas: #eef4f1;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f9f7;
+      --text-primary: #172621;
+      --text-secondary: #435750;
+      --border-hairline: rgba(38, 72, 60, 0.14);
+      --gloss-shine: linear-gradient(125deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0) 60%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(53, 130, 190, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(250, 114, 220, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(210, 218, 126, 0.14), transparent 42%),
+        var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.75;
+      font-size: 17px;
+      padding: 16px;
+    }
+
+    .page-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      box-shadow:
+        0 20px 45px rgba(38, 72, 60, 0.12),
+        0 2px 6px rgba(38, 72, 60, 0.06);
+      overflow: hidden;
+    }
+
+    /* Glossy Top Offer Bar */
+    .top-banner {
+      position: relative;
+      background: linear-gradient(90deg, var(--deep-pine) 0%, #2f5c4c 45%, var(--cerulean-corporate) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      overflow: hidden;
+    }
+
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gloss-shine);
+      pointer-events: none;
+    }
+
+    .top-banner strong {
+      color: var(--chartreuse-gold);
+    }
+
+    /* Glossy Corporate Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(250, 114, 220, 0.20), transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(53, 130, 190, 0.24), transparent 48%),
+        linear-gradient(135deg, var(--deep-pine) 0%, #193229 65%, #1d3c47 100%);
+      color: #ffffff;
+      padding: 40px 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: center;
+      border-bottom: 4px solid var(--chartreuse-gold);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -15%;
+      width: 130%;
+      height: 95%;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(210, 218, 126, 0.16);
+      color: var(--chartreuse-gold);
+      border: 1px solid rgba(210, 218, 126, 0.65);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 14px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero p.subheadline {
+      font-size: 1.08rem;
+      color: #e7f1ed;
+      margin-bottom: 20px;
+    }
+
+    .hero-proof-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .proof-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 9px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(180deg, #e1e894 0%, var(--chartreuse-gold) 100%);
+      color: var(--deep-pine);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.04rem;
+      padding: 13px 22px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+      box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 18px;
+      border-radius: 11px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: var(--chartreuse-gold);
+    }
+
+    /* Glossy Hero Showcase Card */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9f7 100%);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(210, 218, 126, 0.45);
+      border: 2px solid var(--chartreuse-gold);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero-visual-caption {
+      text-align: center;
+      color: var(--deep-pine);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding-top: 9px;
+    }
+
+    /* Main Content */
+    main {
+      padding: 36px 30px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cerulean-corporate);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    h2.section-title {
+      font-size: clamp(1.38rem, 2.8vw, 1.72rem);
+      font-weight: 700;
+      color: var(--deep-pine);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-hairline);
+      position: relative;
+    }
+
+    h2.section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 72px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cerulean-corporate), var(--orchid-gloss));
+      border-radius: 2px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      font-size: 1.03rem;
+    }
+
+    strong {
+      color: var(--deep-pine);
+      font-weight: 700;
+    }
+
+    /* Glossy 3-Step Workflow */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .step-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f8f6 100%);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--sage-emerald);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(38, 72, 60, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(38, 72, 60, 0.11);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--deep-pine) 0%, var(--cerulean-corporate) 100%);
+      color: var(--chartreuse-gold);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(38, 72, 60, 0.2);
+    }
+
+    .step-card h3 {
+      font-size: 1.12rem;
+      color: var(--deep-pine);
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Value Callout */
+    .value-callout {
+      margin-top: 20px;
+      background:
+        linear-gradient(120deg, rgba(210, 218, 126, 0.26) 0%, rgba(53, 130, 190, 0.09) 55%, rgba(250, 114, 220, 0.08) 100%);
+      border: 1px solid rgba(93, 141, 127, 0.45);
+      border-left: 5px solid var(--deep-pine);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px rgba(38, 72, 60, 0.05);
+      font-size: 1.02rem;
+    }
+
+    /* 6 Glossy Sample Cards */
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .sample-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(38, 72, 60, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sample-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(38, 72, 60, 0.14);
+    }
+
+    .sample-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      background-color: #eef4f1;
+    }
+
+    .sample-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .sample-img-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sample-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: linear-gradient(135deg, var(--deep-pine) 0%, #193229 100%);
+      color: var(--chartreuse-gold);
+      border: 1px solid rgba(210, 218, 126, 0.6);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .sample-body {
+      padding: 15px 17px;
+      flex: 1;
+    }
+
+    .sample-concept-tag {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--cerulean-corporate);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .sample-body h3 {
+      font-size: 1.08rem;
+      color: var(--deep-pine);
+      margin-bottom: 6px;
+      line-height: 1.38;
+    }
+
+    .sample-body p {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .sample-note {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      background: linear-gradient(90deg, rgba(93, 141, 127, 0.11), rgba(53, 130, 190, 0.07));
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px dashed var(--sage-emerald);
+    }
+
+    /* 100% Mobile Responsive Glossy Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      margin: 18px 0 20px 0;
+      background-color: var(--bg-surface);
+      box-shadow: 0 6px 18px rgba(38, 72, 60, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 280px;
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--deep-pine) 0%, #2c5748 65%, var(--cerulean-corporate) 100%);
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      word-break: break-word;
+      vertical-align: top;
+      font-size: 0.99rem;
+    }
+
+    th {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg-subtle);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.highlight-row {
+      background: linear-gradient(90deg, rgba(210, 218, 126, 0.28) 0%, rgba(250, 114, 220, 0.08) 100%);
+    }
+
+    .price-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--deep-pine) 0%, #2e5a4b 100%);
+      color: var(--chartreuse-gold);
+      border: 1px solid rgba(210, 218, 126, 0.5);
+      padding: 3px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(38, 72, 60, 0.16);
+    }
+
+    .strike-price {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    /* Comparison Pricing Cards (Decision Clarity) */
+    .pricing-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+      margin-bottom: 22px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9f7 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(38, 72, 60, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(38, 72, 60, 0.13);
+    }
+
+    .pricing-card.recommended {
+      border: 2px solid var(--deep-pine);
+      background: linear-gradient(180deg, #ffffff 0%, rgba(210, 218, 126, 0.16) 100%);
+      box-shadow: 0 12px 28px rgba(38, 72, 60, 0.14);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background-color: rgba(53, 130, 190, 0.14);
+      color: var(--cerulean-corporate);
+    }
+
+    .pricing-card.recommended .tier-badge {
+      background: linear-gradient(135deg, var(--deep-pine) 0%, #2d594a 100%);
+      color: var(--chartreuse-gold);
+    }
+
+    .pricing-card.premium-tier .tier-badge {
+      background: rgba(250, 114, 220, 0.16);
+      color: #8f2379;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.15rem;
+      color: var(--deep-pine);
+      margin-bottom: 6px;
+    }
+
+    .card-price-line {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--deep-pine);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .best-for-box {
+      background-color: #eef4f1;
+      border-left: 3px solid var(--cerulean-corporate);
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .pricing-card li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 7px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .pricing-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--sage-emerald);
+      font-weight: 700;
+    }
+
+    .select-tier-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1.5px solid var(--deep-pine);
+      background: #ffffff;
+      color: var(--deep-pine);
+      transition: all 0.18s ease;
+    }
+
+    .select-tier-btn:hover,
+    .pricing-card.recommended .select-tier-btn {
+      background: linear-gradient(180deg, #e1e894 0%, var(--chartreuse-gold) 100%);
+      color: var(--deep-pine);
+      border-color: var(--deep-pine);
+    }
+
+    /* Scope & Terms Split */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .scope-box {
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9f7 100%);
+      box-shadow: 0 6px 16px rgba(38, 72, 60, 0.05);
+    }
+
+    .scope-box.included {
+      border-top: 3px solid var(--sage-emerald);
+    }
+
+    .scope-box.excluded {
+      border-top: 3px solid var(--orchid-gloss);
+    }
+
+    .scope-box h3 {
+      font-size: 1.08rem;
+      color: var(--deep-pine);
+      margin-bottom: 10px;
+    }
+
+    .scope-box ul {
+      list-style: none;
+    }
+
+    .scope-box li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .scope-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .scope-box.included li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--sage-emerald);
+      font-weight: 700;
+    }
+
+    .scope-box.excluded li::before {
+      content: "•";
+      position: absolute;
+      left: 5px;
+      color: var(--cerulean-corporate);
+      font-weight: 700;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(38, 72, 60, 0.04);
+    }
+
+    .faq-item summary {
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--deep-pine);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cerulean-corporate);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--orchid-gloss);
+    }
+
+    .faq-answer {
+      padding: 13px 18px 16px 18px;
+      color: var(--text-primary);
+      border-top: 1px solid var(--border-hairline);
+      background-color: #ffffff;
+      font-size: 0.99rem;
+    }
+
+    /* Glossy Corporate Booking & Contact Hub */
+    .booking-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(250, 114, 220, 0.20), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(53, 130, 190, 0.25), transparent 48%),
+        linear-gradient(135deg, var(--deep-pine) 0%, #193229 65%, #1d3c47 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px 26px;
+      border-bottom: 4px solid var(--orchid-gloss);
+      box-shadow: 0 16px 34px rgba(38, 72, 60, 0.18);
+      overflow: hidden;
+    }
+
+    .booking-header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 24px auto;
+    }
+
+    .booking-header h2 {
+      color: #ffffff;
+      font-size: clamp(1.42rem, 3vw, 1.82rem);
+      margin-bottom: 8px;
+    }
+
+    .booking-header p {
+      color: #e6f0ec;
+      margin-bottom: 0;
+      font-size: 1.02rem;
+    }
+
+    .booking-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .booking-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f6faf8 100%);
+      color: var(--text-primary);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .booking-card h3 {
+      font-size: 1.14rem;
+      color: var(--deep-pine);
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--deep-pine);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      background-color: #f9fbfa;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: var(--cerulean-corporate);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.16);
+    }
+
+    .selected-package-summary {
+      background-color: rgba(210, 218, 126, 0.25);
+      border: 1px solid var(--sage-emerald);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      color: var(--deep-pine);
+      margin-bottom: 10px;
+    }
+
+    .preview-box {
+      background: linear-gradient(180deg, #f3f8f6 0%, #ebf3ef 100%);
+      border: 1px solid var(--sage-emerald);
+      border-left: 4px solid var(--cerulean-corporate);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.96rem;
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #2d7a5d 0%, var(--deep-pine) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(38, 72, 60, 0.24);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-email {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #4393d1 0%, var(--cerulean-corporate) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(53, 130, 190, 0.25);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-email:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-copy-outline {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #eaf2ee 100%);
+      color: var(--deep-pine);
+      border: 1px solid var(--sage-emerald);
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-copy-outline:hover {
+      background: var(--chartreuse-gold);
+    }
+
+    .helper-hint {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    footer {
+      background: linear-gradient(90deg, #eef4f1 0%, #e6efeb 100%);
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+      padding: 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+      }
+
+      .steps-grid,
+      .samples-grid,
+      .pricing-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .booking-grid,
+      .scope-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 8px;
+        font-size: 16.5px;
+      }
+
+      main {
+        padding: 24px 16px;
+      }
+
+      .steps-grid,
+      .samples-grid,
+      .pricing-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      th, td {
+        padding: 11px 12px;
+        font-size: 0.95rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-banner">
+      প্রথম কয়েকজন ক্রেতার জন্য বিশেষ প্রাথমিক মূল্য: <strong>মাত্র ₹১,৪৯৯</strong> • একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">শাড়ির ব্যবসার জন্য অ্যাড ক্রিয়েটিভ সার্ভিস</span>
+        <h1>একটি শাড়ির ছবি দিন, পান ৬টি আলাদা বিজ্ঞাপনের ছবি — আলাদা ধারণা, শিরোনাম ও ছোট বক্তব্যসহ</h1>
+        <p class="subheadline">আপনার দোকানের শাড়ির সৌন্দর্য, ফুলের নকশা ও পাড়ের কারুকাজ ছয়টি ভিন্ন আঙ্গিকে ক্রেতাদের সামনে তুলে ধরুন। সামাজিক মাধ্যমে ব্যবহারের উপযোগী বর্গাকার ছবি।</p>
+        <div class="hero-proof-pills">
+          <span class="proof-pill">১টি ছবি → ৬টি ভিন্ন অ্যাড</span>
+          <span class="proof-pill">বর্গাকার ডিজিটাল ফাইল</span>
+          <span class="proof-pill">প্রাথমিক মূল্য ₹১,৪৯৯</span>
+        </div>
+        <div class="hero-cta-group">
+          <a href="#booking" class="btn-primary" onclick="selectPackageAndScroll('primary')">শাড়ির ছবি পাঠিয়ে ₹১,৪৯৯ প্যাকেজ বুক করুন</a>
+          <a href="#samples" class="btn-secondary">৬টি স্যাম্পল অ্যাড দেখুন</a>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Glossy Ad Layout Preview -->
+      <div class="hero-visual" aria-label="একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবির লেআউট প্রিভিউ">
+        <svg viewBox="0 0 440 350" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="sareeFabric" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b1d3d"/>
+              <stop offset="100%" stop-color="#5b1026"/>
+            </linearGradient>
+            <linearGradient id="glossOverlay" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="440" height="350" rx="10" fill="#f4f8f6"/>
+          <!-- Input Saree Frame -->
+          <rect x="16" y="34" width="138" height="248" rx="10" fill="#ffffff" stroke="#5d8d7f" stroke-width="2"/>
+          <rect x="26" y="44" width="118" height="176" rx="8" fill="url(#sareeFabric)"/>
+          <line x1="56" y1="44" x2="48" y2="190" stroke="#6c132d" stroke-width="3"/>
+          <line x1="84" y1="44" x2="78" y2="190" stroke="#6c132d" stroke-width="3"/>
+          <line x1="112" y1="44" x2="108" y2="190" stroke="#6c132d" stroke-width="3"/>
+          <rect x="26" y="186" width="118" height="34" rx="4" fill="#d2da7e"/>
+          <path d="M32 203 L44 193 L56 203 L68 193 L80 203 L92 193 L104 203 L116 193 L128 203 L138 195" stroke="#26483c" stroke-width="2.5" fill="none"/>
+          <circle cx="66" cy="96" r="13" fill="#fa72dc" opacity="0.92"/>
+          <circle cx="66" cy="96" r="4.5" fill="#d2da7e"/>
+          <circle cx="104" cy="136" r="15" fill="#fa72dc" opacity="0.88"/>
+          <circle cx="104" cy="136" r="5" fill="#d2da7e"/>
+          <text x="85" y="242" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700" fill="#26483c">১টি শাড়ির ছবি</text>
+          <text x="85" y="261" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="11" fill="#435750">আপনার পাঠানো মূল ছবি</text>
+
+          <!-- Arrow -->
+          <path d="M162 158 L194 158" stroke="#3582be" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="192,149 208,158 192,167" fill="#3582be"/>
+          <rect x="157" y="122" width="52" height="22" rx="11" fill="#26483c"/>
+          <text x="183" y="137" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="11" font-weight="700" fill="#d2da7e">৬টি অ্যাড</text>
+
+          <!-- 6 Output Ad Mockups -->
+          <g font-family="Hind Siliguri, sans-serif">
+            <!-- Card 1 -->
+            <rect x="216" y="26" width="98" height="94" rx="8" fill="#26483c"/>
+            <circle cx="265" cy="56" r="15" fill="#fa72dc"/>
+            <circle cx="265" cy="56" r="5" fill="#d2da7e"/>
+            <rect x="224" y="80" width="82" height="32" rx="5" fill="#ffffff"/>
+            <text x="265" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">১. ফুলের নকশা</text>
+            <text x="265" y="106" text-anchor="middle" font-size="8" fill="#435750">শিরোনাম ও বক্তব্য</text>
+
+            <!-- Card 2 -->
+            <rect x="324" y="26" width="98" height="94" rx="8" fill="#3582be"/>
+            <rect x="336" y="42" width="74" height="26" rx="4" fill="#d2da7e"/>
+            <path d="M342 55 L354 47 L366 55 L378 47 L390 55 L402 47" stroke="#26483c" stroke-width="2" fill="none"/>
+            <rect x="332" y="80" width="82" height="32" rx="5" fill="#ffffff"/>
+            <text x="373" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">২. পাড়ের কারুকাজ</text>
+            <text x="373" y="106" text-anchor="middle" font-size="8" fill="#435750">শিরোনাম ও বক্তব্য</text>
+
+            <!-- Card 3 -->
+            <rect x="216" y="128" width="98" height="94" rx="8" fill="#5d8d7f"/>
+            <polygon points="265,138 270,150 283,150 273,158 276,170 265,163 254,170 257,158 247,150 260,150" fill="#d2da7e"/>
+            <rect x="224" y="182" width="82" height="32" rx="5" fill="#ffffff"/>
+            <text x="265" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">৩. উৎসবের সাজ</text>
+            <text x="265" y="208" text-anchor="middle" font-size="8" fill="#435750">শিরোনাম ও বক্তব্য</text>
+
+            <!-- Card 4 -->
+            <rect x="324" y="128" width="98" height="94" rx="8" fill="#26483c"/>
+            <path d="M346 170 Q373 136 400 170" stroke="#fa72dc" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="332" y="182" width="82" height="32" rx="5" fill="#ffffff"/>
+            <text x="373" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">৪. আঁচল ও ড্রেপিং</text>
+            <text x="373" y="208" text-anchor="middle" font-size="8" fill="#435750">শিরোনাম ও বক্তব্য</text>
+
+            <!-- Card 5 -->
+            <rect x="216" y="230" width="98" height="94" rx="8" fill="#3582be"/>
+            <rect x="250" y="242" width="30" height="24" rx="4" fill="#fa72dc"/>
+            <line x1="265" y1="242" x2="265" y2="266" stroke="#ffffff" stroke-width="2"/>
+            <rect x="224" y="284" width="82" height="32" rx="5" fill="#ffffff"/>
+            <text x="265" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">৫. উপহারের ভাবনা</text>
+            <text x="265" y="310" text-anchor="middle" font-size="8" fill="#435750">শিরোনাম ও বক্তব্য</text>
+
+            <!-- Card 6 -->
+            <rect x="324" y="230" width="98" height="94" rx="8" fill="#5d8d7f"/>
+            <rect x="345" y="244" width="56" height="22" rx="11" fill="#d2da7e"/>
+            <text x="373" y="259" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">নতুন সংগ্রহ</text>
+            <rect x="332" y="284" width="82" height="32" rx="5" fill="#ffffff"/>
+            <text x="373" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="#26483c">৬. নতুন কালেকশন</text>
+            <text x="373" y="310" text-anchor="middle" font-size="8" fill="#435750">শিরোনাম ও বক্তব্য</text>
+          </g>
+          <rect x="216" y="26" width="206" height="298" rx="8" fill="url(#glossOverlay)" pointer-events:none"/>
+        </svg>
+        <div class="hero-visual-caption">একই শাড়ির ৬টি ভিন্ন বিজ্ঞাপনী উপস্থাপনা • বর্গাকার সোশ্যাল মিডিয়া ফরম্যাট</div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOW IT WORKS -->
+      <section>
+        <span class="section-kicker">কাজের পদ্ধতি</span>
+        <h2 class="section-title">কীভাবে কাজটি সম্পন্ন হয়?</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">১</span>
+            <h3>একটি শাড়ির ছবি পাঠান</h3>
+            <p>আপনার দোকানের যেকোনো একটি পরিষ্কার শাড়ির ছবি পাঠিয়ে প্যাকেজটি শুরু করুন।</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">২</span>
+            <h3>৬টি আলাদা অ্যাড ক্রিয়েটিভ তৈরি</h3>
+            <p>শাড়িটির নকশা, পাড় ও ব্যবহারের দিক ধরে ৬টি ভিন্ন ধারণায় বর্গাকার ছবি তৈরি করা হয়—প্রতিটিতে আলাদা শিরোনাম ও ছোট বক্তব্যসহ।</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">৩</span>
+            <h3>ডিজিটাল ফাইল ডেলিভারি</h3>
+            <p>চূড়ান্ত ৬টি ছবি ডিজিটাল মাধ্যমে আপনাকে পাঠানো হয়, যা আপনি দোকানের প্রচারে সরাসরি ব্যবহার করতে পারবেন।</p>
+          </div>
+        </div>
+
+        <div class="value-callout">
+          <strong>কেন এটি আপনার দোকানের জন্য কার্যকর?</strong> শুধু কম দামে ছবি তৈরি করাই এই পরিষেবার মূল শক্তি নয়—<strong>ছয়টি আলাদা বিজ্ঞাপনের ধারণার মাধ্যমে একটি শাড়িকে ছয়ভাবে ক্রেতাদের সামনে তুলে ধরার সুযোগ</strong> তৈরি করাই আসল সুবিধা। এতে একই শাড়ির আলাদা দিকগুলো ক্রেতাদের চোখে পড়ে এবং আগ্রহ বাড়ে।
+        </div>
+      </section>
+
+      <!-- 6 SAMPLE CONCEPTS -->
+      <section id="samples">
+        <span class="section-kicker">স্যাম্পল কনসেপ্ট</span>
+        <h2 class="section-title">একটি শাড়ির ছবি থেকেই কীভাবে ৬টি ভিন্ন বিজ্ঞাপন তৈরি হয়?</h2>
+        <p>নিচে একটি শাড়ির ছবির ভিত্তিতে তৈরি <strong>৬টি আলাদা বিজ্ঞাপনের স্যাম্পল কনসেপ্ট</strong> দেখানো হলো। প্রতিটি ছবিতে শাড়ির সৌন্দর্য, নকশা বা ব্যবহারের দিকটি আলাদাভাবে ফুটিয়ে তোলা হয়েছে।</p>
+
+        <div class="samples-grid">
+          <!-- Sample 1 -->
+          <article class="sample-card">
+            <div class="sample-img-wrap">
+              <span class="sample-badge">স্যাম্পল ১ • 1:1 অ্যাড</span>
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ফুলের নকশার ফোকাস কনসেপ্ট">
+                <rect width="300" height="300" fill="#26483c"/>
+                <rect x="22" y="22" width="256" height="176" rx="10" fill="#6f1732" stroke="#d2da7e" stroke-width="2"/>
+                <circle cx="150" cy="108" r="22" fill="#fa72dc"/>
+                <circle cx="122" cy="94" r="17" fill="#fa72dc" opacity="0.9"/>
+                <circle cx="178" cy="94" r="17" fill="#fa72dc" opacity="0.9"/>
+                <circle cx="130" cy="126" r="17" fill="#fa72dc" opacity="0.9"/>
+                <circle cx="170" cy="126" r="17" fill="#fa72dc" opacity="0.9"/>
+                <circle cx="150" cy="108" r="11" fill="#d2da7e"/>
+                <path d="M96 146 Q118 130 135 144" stroke="#d2da7e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M204 146 Q182 130 165 144" stroke="#d2da7e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="18" y="208" width="264" height="74" rx="10" fill="#ffffff"/>
+                <text x="150" y="234" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700" fill="#26483c">শাড়ির ফুলের নকশায় সূক্ষ্ম সৌন্দর্য</text>
+                <text x="150" y="255" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">প্রতিটি ফুলে যত্ন আর আভিজাত্যের ছোঁয়া—</text>
+                <text x="150" y="270" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">আপনার বিশেষ দিনের সাজের জন্য তৈরি।</text>
+              </svg>
+            </div>
+            <div class="sample-body">
+              <span class="sample-concept-tag">ফুলের নকশার ফোকাস কনসেপ্ট</span>
+              <h3>শাড়ির ফুলের নকশায় সূক্ষ্ম সৌন্দর্য</h3>
+              <p>প্রতিটি ফুলে যত্ন আর আভিজাত্যের ছোঁয়া—আপনার বিশেষ দিনের সাজের জন্য তৈরি।</p>
+            </div>
+          </article>
+
+          <!-- Sample 2 -->
+          <article class="sample-card">
+            <div class="sample-img-wrap">
+              <span class="sample-badge">স্যাম্পল ২ • 1:1 অ্যাড</span>
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="পাড়ের কারুকাজ স্পটলাইট কনসেপ্ট">
+                <rect width="300" height="300" fill="#1e3d33"/>
+                <rect x="22" y="22" width="256" height="176" rx="10" fill="#7c1d3b" stroke="#d2da7e" stroke-width="2"/>
+                <rect x="22" y="132" width="256" height="66" rx="6" fill="#d2da7e"/>
+                <path d="M36 164 L54 146 L72 164 L90 146 L108 164 L126 146 L144 164 L162 146 L180 164 L198 146 L216 164 L234 146 L252 164 L266 150" stroke="#26483c" stroke-width="3.5" fill="none"/>
+                <circle cx="72" cy="180" r="4" fill="#26483c"/>
+                <circle cx="144" cy="180" r="4" fill="#26483c"/>
+                <circle cx="216" cy="180" r="4" fill="#26483c"/>
+                <rect x="18" y="208" width="264" height="74" rx="10" fill="#ffffff"/>
+                <text x="150" y="234" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700" fill="#26483c">শাড়ির পাড়ে নিখুঁত কারুকাজের ছাপ</text>
+                <text x="150" y="255" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">পাড়ের প্রতিটি রেখায় লুকিয়ে আছে ঐতিহ্যের গল্প—</text>
+                <text x="150" y="270" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">সাধারণ মুহূর্তকেও করে তুলবে অনন্য।</text>
+              </svg>
+            </div>
+            <div class="sample-body">
+              <span class="sample-concept-tag">পাড়ের কারুকাজ স্পটলাইট কনসেপ্ট</span>
+              <h3>শাড়ির পাড়ে নিখুঁত কারুকাজের ছাপ</h3>
+              <p>পাড়ের প্রতিটি রেখায় লুকিয়ে আছে ঐতিহ্যের গল্প—সাধারণ মুহূর্তকেও করে তুলবে অনন্য।</p>
+            </div>
+          </article>
+
+          <!-- Sample 3 -->
+          <article class="sample-card">
+            <div class="sample-img-wrap">
+              <span class="sample-badge">স্যাম্পল ৩ • 1:1 অ্যাড</span>
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="উৎসব ও অনুষ্ঠানের সাজ কনসেপ্ট">
+                <rect width="300" height="300" fill="#3582be"/>
+                <rect x="22" y="22" width="256" height="176" rx="10" fill="#245c88" stroke="#d2da7e" stroke-width="2"/>
+                <path d="M26 52 Q150 92 274 52" stroke="#d2da7e" stroke-width="3" fill="none"/>
+                <circle cx="72" cy="65" r="7" fill="#d2da7e"/>
+                <circle cx="150" cy="73" r="8" fill="#fa72dc"/>
+                <circle cx="228" cy="65" r="7" fill="#d2da7e"/>
+                <path d="M112 152 Q150 184 188 152 Z" fill="#d2da7e"/>
+                <path d="M150 112 Q165 132 150 148 Q135 132 150 112 Z" fill="#fa72dc"/>
+                <circle cx="150" cy="134" r="5" fill="#ffffff"/>
+                <rect x="18" y="208" width="264" height="74" rx="10" fill="#ffffff"/>
+                <text x="150" y="234" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700" fill="#26483c">উৎসবের আলোয় আপনার নতুন সাজ</text>
+                <text x="150" y="255" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">বিশেষ দিনের প্রতিটি মুহূর্তে আলাদা করে</text>
+                <text x="150" y="270" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">নজর কাড়তে বেছে নিন এই শাড়িটি।</text>
+              </svg>
+            </div>
+            <div class="sample-body">
+              <span class="sample-concept-tag">উৎসব ও অনুষ্ঠানের সাজ কনসেপ্ট</span>
+              <h3>উৎসবের আলোয় আপনার নতুন সাজ</h3>
+              <p>বিশেষ দিনের প্রতিটি মুহূর্তে আলাদা করে নজর কাড়তে বেছে নিন এই শাড়িটি।</p>
+            </div>
+          </article>
+
+          <!-- Sample 4 -->
+          <article class="sample-card">
+            <div class="sample-img-wrap">
+              <span class="sample-badge">স্যাম্পল ৪ • 1:1 অ্যাড</span>
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="আঁচল ও ড্রেপিং-এর আভিজাত্য কনসেপ্ট">
+                <rect width="300" height="300" fill="#5d8d7f"/>
+                <rect x="22" y="22" width="256" height="176" rx="10" fill="#3b6357" stroke="#d2da7e" stroke-width="2"/>
+                <path d="M55 176 C95 75, 195 65, 245 166" stroke="#d2da7e" stroke-width="18" fill="none" stroke-linecap="round"/>
+                <path d="M68 184 C108 92, 195 86, 235 176" stroke="#26483c" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M84 188 C120 112, 192 108, 224 184" stroke="#fa72dc" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <rect x="18" y="208" width="264" height="74" rx="10" fill="#ffffff"/>
+                <text x="150" y="234" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700" fill="#26483c">আঁচলের ভাঁজে মার্জিত উপস্থিতি</text>
+                <text x="150" y="255" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">সহজ ও স্বাচ্ছন্দ্যময় ড্রেপিংয়েই ফুটে উঠবে</text>
+                <text x="150" y="270" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">আপনার নিজস্ব স্টাইল ও আত্মবিশ্বাস।</text>
+              </svg>
+            </div>
+            <div class="sample-body">
+              <span class="sample-concept-tag">আঁচল ও ড্রেপিং-এর আভিজাত্য কনসেপ্ট</span>
+              <h3>আঁচলের ভাঁজে মার্জিত উপস্থিতি</h3>
+              <p>সহজ ও স্বাচ্ছন্দ্যময় ড্রেপিংয়েই ফুটে উঠবে আপনার নিজস্ব স্টাইল ও আত্মবিশ্বাস।</p>
+            </div>
+          </article>
+
+          <!-- Sample 5 -->
+          <article class="sample-card">
+            <div class="sample-img-wrap">
+              <span class="sample-badge">স্যাম্পল ৫ • 1:1 অ্যাড</span>
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="উপহার দেওয়ার উপযোগী কনসেপ্ট">
+                <rect width="300" height="300" fill="#26483c"/>
+                <rect x="22" y="22" width="256" height="176" rx="10" fill="#1b362d" stroke="#d2da7e" stroke-width="2"/>
+                <rect x="96" y="88" width="108" height="82" rx="10" fill="#d2da7e"/>
+                <rect x="90" y="74" width="120" height="22" rx="6" fill="#fa72dc"/>
+                <rect x="143" y="74" width="14" height="96" fill="#ffffff"/>
+                <path d="M150 74 C130 48, 114 66, 146 74" stroke="#fa72dc" stroke-width="5" fill="none"/>
+                <path d="M150 74 C170 48, 186 66, 154 74" stroke="#fa72dc" stroke-width="5" fill="none"/>
+                <rect x="18" y="208" width="264" height="74" rx="10" fill="#ffffff"/>
+                <text x="150" y="234" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700" fill="#26483c">প্রিয়জনের জন্য চমৎকার উপহার</text>
+                <text x="150" y="255" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">ভালোবাসা আর সম্মান জানানোর সবচেয়ে সুন্দর</text>
+                <text x="150" y="270" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">মাধ্যম হতে পারে একটি মানানসই শাড়ি।</text>
+              </svg>
+            </div>
+            <div class="sample-body">
+              <span class="sample-concept-tag">উপহার দেওয়ার উপযোগী কনসেপ্ট</span>
+              <h3>প্রিয়জনের জন্য চমৎকার উপহার</h3>
+              <p>ভালোবাসা আর সম্মান জানানোর সবচেয়ে সুন্দর মাধ্যম হতে পারে একটি মানানসই শাড়ি।</p>
+            </div>
+          </article>
+
+          <!-- Sample 6 -->
+          <article class="sample-card">
+            <div class="sample-img-wrap">
+              <span class="sample-badge">স্যাম্পল ৬ • 1:1 অ্যাড</span>
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দোকানের নতুন কালেকশন ঘোষণা কনসেপ্ট">
+                <rect width="300" height="300" fill="#3582be"/>
+                <rect x="22" y="22" width="256" height="176" rx="10" fill="#245c88" stroke="#d2da7e" stroke-width="2"/>
+                <circle cx="150" cy="110" r="58" fill="#26483c" stroke="#d2da7e" stroke-width="4"/>
+                <rect x="96" y="91" width="108" height="38" rx="19" fill="#d2da7e"/>
+                <text x="150" y="116" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="15" font-weight="700" fill="#26483c">নতুন সংগ্রহ</text>
+                <rect x="18" y="208" width="264" height="74" rx="10" fill="#ffffff"/>
+                <text x="150" y="234" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700" fill="#26483c">দোকানের নতুন সংগ্রহে বিশেষ শাড়ি</text>
+                <text x="150" y="255" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">সীমিত সংগ্রহে আসা এই শাড়িটি দেখতে বা</text>
+                <text x="150" y="270" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="10.5" fill="#435750">বুক করতে আজই যোগাযোগ করুন।</text>
+              </svg>
+            </div>
+            <div class="sample-body">
+              <span class="sample-concept-tag">দোকানের নতুন কালেকশন ঘোষণা কনসেপ্ট</span>
+              <h3>দোকানের নতুন সংগ্রহে বিশেষ শাড়ি</h3>
+              <p>সীমিত সংগ্রহে আসা এই শাড়িটি দেখতে বা বুক করতে আজই যোগাযোগ করুন।</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="sample-note"><strong>নোট:</strong> উপরের কার্ডগুলো বিজ্ঞাপনের গঠন ও লেআউট ধারণা দেখানোর নমুনা; প্রকৃত অর্ডারে আপনার পাঠানো আসল শাড়ির ছবি ব্যবহার করে চূড়ান্ত ৬টি বিজ্ঞাপন তৈরি করা হয়।</p>
+
+        <!-- 100% Mobile Responsive Sample Summary Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ক্রম</th>
+                <th>কনসেপ্ট</th>
+                <th>শিরোনাম</th>
+                <th>ছোট বক্তব্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>১</strong></td>
+                <td>ফুলের নকশার ফোকাস কনসেপ্ট</td>
+                <td>শাড়ির ফুলের নকশায় সূক্ষ্ম সৌন্দর্য</td>
+                <td>প্রতিটি ফুলে যত্ন আর আভিজাত্যের ছোঁয়া—আপনার বিশেষ দিনের সাজের জন্য তৈরি।</td>
+              </tr>
+              <tr>
+                <td><strong>২</strong></td>
+                <td>পাড়ের কারুকাজ স্পটলাইট কনসেপ্ট</td>
+                <td>শাড়ির পাড়ে নিখুঁত কারুকাজের ছাপ</td>
+                <td>পাড়ের প্রতিটি রেখায় লুকিয়ে আছে ঐতিহ্যের গল্প—সাধারণ মুহূর্তকেও করে তুলবে অনন্য।</td>
+              </tr>
+              <tr>
+                <td><strong>৩</strong></td>
+                <td>উৎসব ও অনুষ্ঠানের সাজ কনসেপ্ট</td>
+                <td>উৎসবের আলোয় আপনার নতুন সাজ</td>
+                <td>বিশেষ দিনের প্রতিটি মুহূর্তে আলাদা করে নজর কাড়তে বেছে নিন এই শাড়িটি।</td>
+              </tr>
+              <tr>
+                <td><strong>৪</strong></td>
+                <td>আঁচল ও ড্রেপিং-এর আভিজাত্য কনসেপ্ট</td>
+                <td>আঁচলের ভাঁজে মার্জিত উপস্থিতি</td>
+                <td>সহজ ও স্বাচ্ছন্দ্যময় ড্রেপিংয়েই ফুটে উঠবে আপনার নিজস্ব স্টাইল ও আত্মবিশ্বাস।</td>
+              </tr>
+              <tr>
+                <td><strong>৫</strong></td>
+                <td>উপহার দেওয়ার উপযোগী কনসেপ্ট</td>
+                <td>প্রিয়জনের জন্য চমৎকার উপহার</td>
+                <td>ভালোবাসা আর সম্মান জানানোর সবচেয়ে সুন্দর মাধ্যম হতে পারে একটি মানানসই শাড়ি।</td>
+              </tr>
+              <tr>
+                <td><strong>৬</strong></td>
+                <td>দোকানের নতুন কালেকশন ঘোষণা কনসেপ্ট</td>
+                <td>দোকানের নতুন সংগ্রহে বিশেষ শাড়ি</td>
+                <td>সীমিত সংগ্রহে আসা এই শাড়িটি দেখতে বা বুক করতে আজই যোগাযোগ করুন।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DECISION-CLEAR PRICING CARDS + RESPONSIVE COMPARISON TABLE -->
+      <section id="pricing">
+        <span class="section-kicker">মূল্য ও প্যাকেজ নির্বাচন</span>
+        <h2 class="section-title">কোন দামটি আপনার দোকানের জন্য সঠিক?</h2>
+        <p>নিচের তুলনামূলক কার্ড ও টেবিল থেকে দেখুন কোন প্যাকেজে কী বাড়তি সুবিধা পাচ্ছেন এবং আপনার প্রয়োজন অনুযায়ী কোনটি বেছে নেওয়া উচিত।</p>
+
+        <div class="pricing-cards-grid">
+          <!-- Tier 1: Primary -->
+          <article class="pricing-card recommended">
+            <div>
+              <span class="tier-badge">সবচেয়ে লাভজনক শুরু • প্রথম কয়েকজন ক্রেতার জন্য</span>
+              <h3>প্রাথমিক মূল্য</h3>
+              <div class="card-price-line"><span class="strike-price">₹১,৯৯৯</span>₹১,৪৯৯</div>
+              <div class="best-for-box"><strong>কার জন্য উপযুক্ত:</strong> যাঁরা প্রথমবার এই পরিষেবা নিয়ে সাশ্রয়ী মূল্যে ৬টি বিজ্ঞাপনের ছবি পরখ করে দেখতে চান।</div>
+              <ul>
+                <li>একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি</li>
+                <li>প্রতিটিতে আলাদা ধারণা, শিরোনাম ও ছোট বক্তব্য</li>
+                <li>বর্গাকার ডিজিটাল ফাইল + সর্বোচ্চ ১ বার সংশোধন</li>
+              </ul>
+            </div>
+            <button type="button" class="select-tier-btn" onclick="selectPackageAndScroll('primary')">₹১,৪৯৯ প্রাথমিক প্যাকেজ বেছে নিন</button>
+          </article>
+
+          <!-- Tier 2: Regular -->
+          <article class="pricing-card">
+            <div>
+              <span class="tier-badge">স্ট্যান্ডার্ড রেট</span>
+              <h3>নিয়মিত মূল্য</h3>
+              <div class="card-price-line">₹১,৯৯৯</div>
+              <div class="best-for-box"><strong>কার জন্য উপযুক্ত:</strong> প্রাথমিক অফার শেষ হলে নিয়মিত হারে একটি শাড়ির ৬টি বিজ্ঞাপন তৈরি করার জন্য।</div>
+              <ul>
+                <li>একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি</li>
+                <li>প্রতিটিতে আলাদা ধারণা, শিরোনাম ও ছোট বক্তব্য</li>
+                <li>বর্গাকার ডিজিটাল ফাইল + সর্বোচ্চ ১ বার সংশোধন</li>
+              </ul>
+            </div>
+            <button type="button" class="select-tier-btn" onclick="selectPackageAndScroll('regular')">₹১,৯৯৯ নিয়মিত প্যাকেজ বেছে নিন</button>
+          </article>
+
+          <!-- Tier 3: Premium -->
+          <article class="pricing-card premium-tier">
+            <div>
+              <span class="tier-badge">বাতিল/সংশোধন ও ফিনিশিং-এ বাড়তি সুবিধা</span>
+              <h3>উন্নত মানের পরিষেবা</h3>
+              <div class="card-price-line">₹২,৪৯৯</div>
+              <div class="best-for-box"><strong>কার জন্য উপযুক্ত:</strong> যাঁরা উৎসব বা বিশেষ কালেকশনের জন্য প্রিমিয়াম উপস্থাপনা ও অতিরিক্ত সংশোধন চান।</div>
+              <ul>
+                <li>একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি</li>
+                <li>আরও বেশি সৃজনশীল কাজ ও উন্নত পণ্য উপস্থাপনা</li>
+                <li>বর্গাকার ডিজিটাল ফাইল + <strong>অতিরিক্ত সংশোধনের সুযোগ</strong></li>
+              </ul>
+            </div>
+            <button type="button" class="select-tier-btn" onclick="selectPackageAndScroll('premium')">₹২,৪৯৯ উন্নত প্যাকেজ বেছে নিন</button>
+          </article>
+        </div>
+
+        <!-- 100% Mobile Responsive Pricing Comparison Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>পর্যায়</th>
+                <th>প্যাকেজের মূল্য</th>
+                <th>কার জন্য উপযুক্ত</th>
+                <th>মূল সুবিধা ও বিবরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>প্রাথমিক মূল্য</strong></td>
+                <td><span class="price-pill">₹১,৪৯৯</span></td>
+                <td>প্রথম কয়েকজন ক্রেতা যাঁরা সাশ্রয়ী শুরুর সুযোগ নিতে চান</td>
+                <td>প্রথম কয়েকজন ক্রেতার জন্য বিশেষ শুরু মূল্য (৬টি ছবি + ১ বার সংশোধন)</td>
+              </tr>
+              <tr>
+                <td><strong>নিয়মিত মূল্য</strong></td>
+                <td><span class="price-pill">₹১,৯৯৯</span></td>
+                <td>প্রাথমিক অফারের পর নিয়মিত অর্ডারের জন্য</td>
+                <td>নিয়মিত প্যাকেজ মূল্য (৬টি ছবি + ১ বার সংশোধন)</td>
+              </tr>
+              <tr>
+                <td><strong>উন্নত মানের পরিষেবা</strong></td>
+                <td><span class="price-pill">₹২,৪৯৯</span></td>
+                <td>বিশেষ কালেকশন ও বাড়তি ফিনিশিং/সংশোধনপ্রত্যাশী ক্রেতা</td>
+                <td>আরও বেশি সৃজনশীল কাজ, উন্নত পণ্য উপস্থাপনা এবং অতিরিক্ত সংশোধনের সুযোগ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scope-grid">
+          <div class="scope-box included">
+            <h3>প্যাকেজে যা অন্তর্ভুক্ত</h3>
+            <ul>
+              <li>একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি</li>
+              <li>প্রতিটি ছবিতে আলাদা বিজ্ঞাপনের ধারণা, শিরোনাম ও ছোট বক্তব্য</li>
+              <li>সামাজিক মাধ্যমে ব্যবহারের উপযোগী বর্গাকার ছবি</li>
+              <li>সর্বোচ্চ একবার সংশোধনের সুযোগ (উন্নত প্যাকেজে অতিরিক্ত সুযোগ)</li>
+              <li>চূড়ান্ত ছবিগুলি ডিজিটাল মাধ্যমে সরবরাহ</li>
+            </ul>
+          </div>
+          <div class="scope-box excluded">
+            <h3>আগে থেকে জেনে রাখুন</h3>
+            <ul>
+              <li>ফেসবুকে পোস্ট করা বা বিজ্ঞাপন চালানোর কাজ এই প্যাকেজের অন্তর্ভুক্ত নয়</li>
+              <li>কাজ শুরু করার জন্য দোকানের একটি পরিষ্কার শাড়ির ছবি প্রয়োজন</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCISE OBJECTION-HANDLING FAQ -->
+      <section id="faq">
+        <span class="section-kicker">সাধারণ প্রশ্ন</span>
+        <h2 class="section-title">অর্ডার করার আগে সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+
+        <details class="faq-item" open>
+          <summary>১. ₹১,৪৯৯ আর ₹১,৯৯৯-এর মধ্যে পার্থক্য কী, এবং কোনটি নেব?</summary>
+          <div class="faq-answer">
+            কাজের মূল কাঠামো একই (১টি ছবি থেকে ৬টি বর্গাকার বিজ্ঞাপন ছবি ও ১ বার সংশোধন), কিন্তু <strong>₹১,৪৯৯</strong> হলো প্রথম কয়েকজন ক্রেতার জন্য বিশেষ প্রাথমিক মূল্য। প্রথমবার শুরু করতে চাইলে প্রাথমিক মূল্য বেছে নেওয়া সবচেয়ে সুবিধাজনক।
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>২. কখন ₹২,৪৯৯-এর উন্নত মানের পরিষেবা নেওয়া উচিত?</summary>
+          <div class="faq-answer">
+            আপনার শাড়িটি যদি উৎসব বা বিশেষ কালেকশনের হয় এবং আপনি <strong>আরও বেশি সৃজনশীল কাজ, উন্নত পণ্য উপস্থাপনা এবং অতিরিক্ত সংশোধনের সুযোগ</strong> চান, তবে <strong>₹২,৪৯৯</strong> প্যাকেজটি উপযুক্ত।
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>৩. কাজ শুরু করার জন্য আমাকে কী দিতে হবে ও কীভাবে পাব?</summary>
+          <div class="faq-answer">
+            আপনার দোকানের যেকোনো একটি পরিষ্কার শাড়ির ছবি দিলেই কাজ শুরু করা যাবে। চূড়ান্ত <strong>বর্গাকার</strong> ছবিগুলো <strong>ডিজিটাল মাধ্যমে</strong> সরবরাহ করা হবে।
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>৪. এই প্যাকেজে কি ফেসবুকে পোস্ট করা বা বিজ্ঞাপন চালানো অন্তর্ভুক্ত?</summary>
+          <div class="faq-answer">
+            না, ফেসবুকে পোস্ট করা বা বিজ্ঞাপন চালানোর কাজ এই প্যাকেজের অন্তর্ভুক্ত নয়। আপনি তৈরি ডিজিটাল ছবিগুলো নিয়ে নিজের দোকানের পেজ বা প্রচারে ব্যবহার করতে পারবেন।
+          </div>
+        </details>
+      </section>
+
+      <!-- DIRECT BOOKING & CONTACT HUB WITH CLEAR PACKAGE SELECTION -->
+      <section id="booking" class="booking-section">
+        <div class="booking-header">
+          <h2>সরাসরি প্যাকেজ বুক করুন ও শাড়ির ছবি পাঠান</h2>
+          <p>আপনার জন্য উপযুক্ত প্যাকেজ নির্বাচন করুন—বার্তাটি স্বয়ংক্রিয়ভাবে আপডেট হবে। এক ক্লিকেই WhatsApp বা ইমেইলে পাঠিয়ে দিন অথবা কপি করে মেসেজ করুন।</p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Left: Interactive Booking Details -->
+          <div class="booking-card">
+            <div>
+              <h3>১. প্যাকেজ ও বুকিং তথ্য নির্বাচন করুন</h3>
+
+              <div class="field-group">
+                <label for="packageTier">প্যাকেজ বেছে নিন</label>
+                <select id="packageTier" onchange="updateBookingMessage()">
+                  <option value="primary" data-label="প্রাথমিক মূল্য — ₹১,৪৯৯ (প্রথম কয়েকজন ক্রেতার জন্য • ১ বার সংশোধন)" data-hint="প্রথম কয়েকজন ক্রেতার জন্য সাশ্রয়ী শুরু মূল্য (৬টি ছবি + ১ বার সংশোধন)।">প্রাথমিক মূল্য — ₹১,৪৯৯ (প্রথম কয়েকজন ক্রেতার জন্য • ১ বার সংশোধন)</option>
+                  <option value="regular" data-label="নিয়মিত মূল্য — ₹১,৯৯৯ (৬টি ছবি + ১ বার সংশোধন)" data-hint="নিয়মিত হারে ৬টি বর্গাকার বিজ্ঞাপনের ছবি ও ১ বার সংশোধন।">নিয়মিত মূল্য — ₹১,৯৯৯ (৬টি ছবি + ১ বার সংশোধন)</option>
+                  <option value="premium" data-label="উন্নত মানের পরিষেবা — ₹২,৪৯৯ (উন্নত উপস্থাপনা + অতিরিক্ত সংশোধন)" data-hint="আরও বেশি সৃজনশীল কাজ, উন্নত পণ্য উপস্থাপনা ও অতিরিক্ত সংশোধনের সুযোগ।">উন্নত মানের পরিষেবা — ₹২,৪৯৯ (উন্নত উপস্থাপনা + অতিরিক্ত সংশোধন)</option>
+                </select>
+              </div>
+
+              <div class="selected-package-summary" id="packageSummaryBox">
+                <strong>নির্বাচিত প্যাকেজের সুবিধা:</strong> প্রথম কয়েকজন ক্রেতার জন্য সাশ্রয়ী শুরু মূল্য (৬টি ছবি + ১ বার সংশোধন)।
+              </div>
+
+              <div class="field-group">
+                <label for="shopName">দোকান বা আপনার নাম (ঐচ্ছিক)</label>
+                <input type="text" id="shopName" placeholder="যেমন: আপনার দোকানের নাম" oninput="updateBookingMessage()" />
+              </div>
+
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="sareeNote">শাড়ি সম্পর্কে ছোট তথ্য (ঐচ্ছিক)</label>
+                <input type="text" id="sareeNote" placeholder="যেমন: তসর / জামদানি / বেনারসি, রঙ বা উৎসবের উদ্দেশ্য" oninput="updateBookingMessage()" />
+              </div>
+            </div>
+            <p class="helper-hint">* বার্তা পাঠানোর পর চ্যাটে বা ইমেইলে আপনার একটি শাড়ির ছবি সংযুক্ত করে দিন।</p>
+          </div>
+
+          <!-- Right: Live Message + One-Click Actions -->
+          <div class="booking-card">
+            <div>
+              <h3>২. সরাসরি বুকিং বার্তা পাঠান</h3>
+              <div class="preview-box" id="bookingPreview">নমস্কার, আমি আমার দোকানের একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি তৈরি করতে চাই।
+
+প্যাকেজ: প্রাথমিক মূল্য — ₹১,৪৯৯ (প্রথম কয়েকজন ক্রেতার জন্য • ১ বার সংশোধন)
+আমি শাড়ির ছবিটি পাঠাচ্ছি।</div>
+            </div>
+
+            <div class="action-stack">
+              <a id="whatsappLink" class="btn-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp-এ বুকিং বার্তা পাঠান</a>
+              <a id="emailLink" class="btn-email" href="#">ইমেইলে বুকিং বার্তা পাঠান</a>
+              <button type="button" class="btn-copy-outline" onclick="copyCustomBooking(this)">বুকিং বার্তা কপি করুন</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; Siva Prasad Mukherjee. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function selectPackageAndScroll(tierValue) {
+      const selectEl = document.getElementById("packageTier");
+      selectEl.value = tierValue;
+      updateBookingMessage();
+      const bookingEl = document.getElementById("booking");
+      if (bookingEl) {
+        bookingEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function buildBookingText() {
+      const shopName = document.getElementById("shopName").value.trim();
+      const selectEl = document.getElementById("packageTier");
+      const selectedOption = selectEl.options[selectEl.selectedIndex];
+      const packageLabel = selectedOption.getAttribute("data-label");
+      const packageHint = selectedOption.getAttribute("data-hint");
+      const sareeNote = document.getElementById("sareeNote").value.trim();
+
+      document.getElementById("packageSummaryBox").innerHTML =
+        "<strong>নির্বাচিত প্যাকেজের সুবিধা:</strong> " + packageHint;
+
+      let lines = [
+        "নমস্কার, আমি আমার দোকানের একটি শাড়ির ছবি থেকে ৬টি আলাদা বিজ্ঞাপনের ছবি তৈরি করতে চাই।"
+      ];
+
+      if (shopName) {
+        lines.push("দোকান/নাম: " + shopName);
+      }
+
+      lines.push("প্যাকেজ: " + packageLabel);
+
+      if (sareeNote) {
+        lines.push("শাড়ির বিবরণ: " + sareeNote);
+      }
+
+      lines.push("আমি শাড়ির ছবিটি পাঠাচ্ছি।");
+      return lines.join("\n");
+    }
+
+    function updateBookingMessage() {
+      const message = buildBookingText();
+      document.getElementById("bookingPreview").textContent = message;
+
+      const encodedText = encodeURIComponent(message);
+      const encodedSubject = encodeURIComponent("শাড়ির ৬টি বিজ্ঞাপনের ছবি প্যাকেজ বুকিং");
+
+      document.getElementById("whatsappLink").href = "https://wa.me/?text=" + encodedText;
+      document.getElementById("emailLink").href = "mailto:?subject=" + encodedSubject + "&body=" + encodedText;
+    }
+
+    function copyCustomBooking(button) {
+      const textToCopy = buildBookingText();
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = button.textContent;
+        button.textContent = "বুকিং বার্তা কপি হয়েছে!";
+        setTimeout(() => {
+          button.textContent = originalText;
+        }, 2200);
+      }).catch(() => {
+        const textarea = document.createElement("textarea");
+        textarea.value = textToCopy;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        const originalText = button.textContent;
+        button.textContent = "বুকিং বার্তা কপি হয়েছে!";
+        setTimeout(() => {
+          button.textContent = originalText;
+        }, 2200);
+      });
+    }
+
+    updateBookingMessage();
+  </script>
+</body>
+</html>

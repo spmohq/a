@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Sales Page Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-body: #f4f6f8;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --border-color: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-header: #1e293b;
+      --code-text: #f8fafc;
+      --inline-code-bg: #f1f5f9;
+      --inline-code-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-color);
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 32px 24px;
+      }
+      .container {
+        padding: 40px 44px;
+      }
+    }
+
+    p {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: 28px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: var(--border-color);
+      margin: 28px 0;
+    }
+
+    strong {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    code:not(pre code) {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88em;
+      background-color: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      word-break: break-word;
+    }
+
+    /* Code Block & Copy Button */
+    .code-block-wrapper {
+      margin: 18px 0 22px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--code-bg);
+      border: 1px solid #334155;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      width: 100%;
+    }
+
+    .code-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--code-header);
+      padding: 8px 14px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .code-lang {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background-color: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .copy-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    pre code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--code-text);
+      white-space: pre;
+      display: block;
+    }
+
+    /* Bullet List */
+    ul {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 100% Mobile Responsive Table Support (Ready for any table content) */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 100%;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.96rem;
+      word-wrap: break-word;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .responsive-stack-table thead {
+        display: none;
+      }
+      .responsive-stack-table,
+      .responsive-stack-table tbody,
+      .responsive-stack-table tr,
+      .responsive-stack-table td {
+        display: block;
+        width: 100%;
+      }
+      .responsive-stack-table tr {
+        margin-bottom: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .responsive-stack-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+      }
+      .responsive-stack-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 14px;
+        width: 45%;
+        text-align: left;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p>আপনার HTML সেলস পেজের প্রতিটি স্যাম্পল কার্ডে (<code>.sample-img-wrap</code>) থাকা <code>&lt;svg&gt;...&lt;/svg&gt;</code> অংশটি সরিয়ে সেখানে <strong>বাস্তব শাড়ির ছবি (<code>&lt;img&gt;</code>)</strong> এবং তার ওপর <strong>শিরোনাম ও ছোট বক্তব্যের টেক্সট লেআউট</strong> বসানো খুবই সহজ।</p>
+
+    <h3>১. CSS-এ ছবি ও টেক্সট ওভারলে লেআউট যোগ করুন</h3>
+
+    <p>আপনার <code>&lt;style&gt;</code> অংশে <code>.sample-img-wrap</code> নিয়মটি আপডেট করুন এবং নিচের নতুন ক্লাসগুলো যোগ করুন। এতে ছবিটি বর্গাকার (<code>1 / 1</code>) ফ্রেমে সুন্দরভাবে ফিট হবে এবং নিচে পঠনযোগ্য টেক্সট লেআউট থাকবে:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-block-header">
+        <span class="code-lang">css</span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+      <pre><code>.sample-img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background-color: #172621;
+}
+
+.sample-img-wrap img.saree-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.sample-overlay-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border-left: 4px solid var(--deep-pine);
+  border-radius: 9px;
+  padding: 9px 11px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.sample-overlay-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--deep-pine);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+.sample-overlay-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  margin: 0;
+}</code></pre>
+    </div>
+
+    <hr />
+
+    <h3>২. প্রতিটি <code>.sample-card</code>-এর ভেতরে বাস্তব ছবি বসানোর কাঠামো</h3>
+
+    <p>একটি স্যাম্পল কার্ডে (যেমন <strong>স্যাম্পল ১: ফুলের নকশার ফোকাস কনসেপ্ট</strong>) <code>&lt;svg&gt;</code> বাদ দিয়ে নিচের মতো করে <code>&lt;img&gt;</code> ও <code>.sample-overlay-caption</code> বসান:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-block-header">
+        <span class="code-lang">html</span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+      <pre><code>&lt;article class="sample-card"&gt;
+  &lt;div class="sample-img-wrap"&gt;
+    &lt;span class="sample-badge"&gt;স্যাম্পল ১ • 1:1 অ্যাড&lt;/span&gt;
+    &lt;img
+      src="images/saree-sample-1.jpg"
+      alt="শাড়ির ফুলের নকশায় সূক্ষ্ম সৌন্দর্য"
+      class="saree-photo"
+      loading="lazy"
+    /&gt;
+    &lt;div class="sample-overlay-caption"&gt;
+      &lt;div class="sample-overlay-title"&gt;শাড়ির ফুলের নকশায় সূক্ষ্ম সৌন্দর্য&lt;/div&gt;
+      &lt;p class="sample-overlay-sub"&gt;প্রতিটি ফুলে যত্ন আর আভিজাত্যের ছোঁয়া—আপনার বিশেষ দিনের সাজের জন্য তৈরি।&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="sample-body"&gt;
+    &lt;span class="sample-concept-tag"&gt;ফুলের নকশার ফোকাস কনসেপ্ট&lt;/span&gt;
+    &lt;h3&gt;শাড়ির ফুলের নকশায় সূক্ষ্ম সৌন্দর্য&lt;/h3&gt;
+    &lt;p&gt;প্রতিটি ফুলে যত্ন আর আভিজাত্যের ছোঁয়া—আপনার বিশেষ দিনের সাজের জন্য তৈরি।&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+    </div>
+
+    <hr />
+
+    <h3>৩. বাস্তব শাড়ির ছবি ব্যবহারের ব্যবহারিক নিয়মাবলী</h3>
+
+    <ul>
+      <li><strong>একই সাইজের বা বর্গাকার ছবি রাখুন:</strong> প্রতিটি ছবির রেজোলিউশন অন্তত <code>800x800px</code> বা <code>1080x1080px</code> রাখলে মোবাইলে ও ডেস্কটপে ঝাপসা দেখাবে না।</li>
+      <li><strong>সঠিক ফাইল পাথ দিন:</strong> HTML ফাইল যেখানে আছে, তার পাশে <code>images/</code> ফোল্ডারে ছবিগুলো রেখে <code>src="images/saree-sample-1.jpg"</code> থেকে <code>saree-sample-6.jpg</code> পর্যন্ত নাম দিন (অথবা GitHub Pages / হোস্টিংয়ের সরাসরি লিংক দিন)।</li>
+      <li><strong>কনট্রাস্ট বজায় রাখুন:</strong> শাড়ির ছবি খুব উজ্জ্বল বা গাঢ় হলেও সাদা ব্যাকগ্রাউন্ডের <code>.sample-overlay-caption</code> লেখাগুলো পরিষ্কার দেখা যাবে। ছবির মূল নকশা (পাড় বা ফুল) ঢেকে না যায় সেজন্য বক্সটি নিচের দিকে রাখা হয়েছে।</li>
+    </ul>
+  </main>
+
+  <script>
+    function copyCode(button) {
+      const wrapper = button.closest('.code-block-wrapper');
+      const codeText = wrapper.querySelector('pre code').innerText;
+      const label = button.querySelector('span');
+
+      const showCopied = () => {
+        button.classList.add('copied');
+        label.textContent = 'Copied!';
+        setTimeout(() => {
+          button.classList.remove('copied');
+          label.textContent = 'Copy';
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(showCopied);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = codeText;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showCopied();
+      }
+    }
+  </script>
+</body>
+</html>
