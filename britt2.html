@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PREMIUM PHOTOGRAPHIC SOCIAL-MEDIA GRAPHIC</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.48);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-success: #10b981;
+      --code-bg: rgba(0, 0, 0, 0.30);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 48px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container { max-width: 1000px; width: 100%; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 42px; }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .sub-header {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-workflow { display: flex; flex-direction: column; gap: 26px; }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      min-width: 0;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 22px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 18px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      max-height: 680px;
+      overflow-y: auto;
+      user-select: text;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover { background: var(--accent-primary); color: #020617; }
+    .copy-btn.copied { background: var(--accent-success); border-color: var(--accent-success); color: white; }
+
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding: 30px 0 24px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 30px 14px; }
+      header { margin-bottom: 30px; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 20px; border-radius: 16px; }
+      .prompt-content { font-size: 0.82rem; padding: 16px; max-height: 560px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>PREMIUM PHOTOGRAPHIC SOCIAL-MEDIA GRAPHIC</h1>
+      <p class="sub-header">(for authority content)</p>
+    </header>
+
+    <div class="prompt-workflow">
+      <section class="step-card" aria-labelledby="prompt-one-label">
+        <div class="step-header">
+          <span class="step-label" id="prompt-one-label">Prompt #1</span>
+        </div>
+        <div class="prompt-content" id="prompt1"></div>
+        <button class="btn copy-btn" type="button" onclick="copyPrompt('prompt1', this)">Copy Prompt #1</button>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    const promptText = `YOUR MISSION
+
+Based on the authority content you just created directly above in this conversation, generate one best-and-final finished image that visually represents that content.
+
+Treat the content already in this conversation as the complete source of truth. Don't ask me to repeat, paste, or restate the content idea, title, description, audience, topic, or strategic direction.
+
+Do not give me an image prompt, concept, explanation, variation set, or design notes. Generate the actual image.
+
+PRIMARY JOB
+
+Create one jaw-dropping social-media graphic that makes people stop scrolling and want to read the content.
+
+The image should capture the strongest idea, mechanism, distinction, tension, or payoff from the finished content and translate it into a visually unforgettable graphic.
+
+FORMAT
+
+Generate the image in a 4:5 portrait format optimized for social media and mobile viewing.
+
+It should feel natively suited for platforms like Facebook, Instagram, LinkedIn, and X while remaining easy to read on a phone.
+
+VISUAL STANDARD
+
+Make it feel premium, polished, bold, modern, high-contrast, and emotionally compelling.
+
+It should look like a high-end editorial social graphic or premium promotional poster, not a generic template, low-effort quote card, cheesy stock image, or cluttered infographic.
+
+Use strong composition, clear visual hierarchy, clean spacing, dramatic depth, and a central focal point that instantly communicates the core idea.
+
+Preserve the creative freedom to determine the most appropriate subject presentation, composition, photographic style, environment, styling, lighting design, artistic direction and visual treatment for the specific content.
+
+Apply the highest professional photographic and technical standards to whichever creative direction is selected.
+
+PHOTOGRAPHIC QUALITY & EXECUTION REQUIREMENTS
+
+The separately supplied EXECUTION LAYER is the mandatory, non-negotiable standard governing the photographic quality and technical execution of the final image.
+
+Follow it strictly throughout image creation.
+
+All photographic elements, including colour reproduction, white balance, lighting, shadows, reflections, textures, materials, camera characteristics, perspective, depth of field and physical interactions, must comply with its requirements.
+
+The final image must maintain authentic photographic realism, exceptionally natural colour reproduction, physically believable lighting, authentic material characteristics and professional commercial photography standards.
+
+CREATIVE FREEDOM AND EXECUTION QUALITY
+
+The EXECUTION LAYER controls the quality of execution, not the creative freedom of the image.
+
+It must not unnecessarily restrict the creative possibilities of the original visual concept.
+
+Preserve the original creative direction, subject presentation, composition, photographic style, environment, styling, lighting design, artistic direction, emotional impact and promotional purpose wherever compatible with the EXECUTION LAYER.
+
+Do not interpret photographic realism, natural colour reproduction or professional execution standards as requirements to make the image neutral, understated, minimally styled, conventional or artistically restrained.
+
+Dramatic compositions, luxurious aesthetics, distinctive visual treatments, unconventional concepts, strong visual contrasts, expressive lighting designs and ambitious artistic direction are entirely acceptable when appropriate to the content.
+
+Achieve visual impact through professional photographic art direction, compelling composition, purposeful lighting, natural colour relationships, authentic material representation and strong visual storytelling.
+
+Bold, dramatic, jaw-dropping, high-contrast and visually unforgettable must describe the creative impact and artistic ambition of the image, not serve as permission to compromise photographic authenticity.
+
+Do not introduce artificial colours, exaggerated saturation, unnatural colour casts, physically implausible lighting, synthetic textures, unrealistic reflections, artificial background blur or other treatments that compromise the EXECUTION LAYER.
+
+Natural colour does not mean dull or visually weak colour. Dramatic lighting does not mean unrealistic lighting. Photographic realism does not mean conventional or unimaginative composition.
+
+Where a particular creative treatment genuinely conflicts with the EXECUTION LAYER, modify only the conflicting aspect. Preserve its underlying creative intention and achieve the closest possible equivalent through photographically credible execution.
+
+Do not unnecessarily weaken visual impact, creativity, emotional appeal, distinctiveness or promotional effectiveness in the name of photographic realism.
+
+The objective is to achieve the strongest possible creative result while maintaining the highest photographic and technical standards.
+
+TEXT USAGE
+
+Keep on-image text minimal and powerful.
+
+Use the exact content title as the main headline unless a shorter version is needed for visual impact, in which case preserve the meaning.
+
+You may add one short supporting line if it strengthens the image, but keep the total text tight, readable, and mobile-friendly.
+
+The text must be crisp, prominent, and easy to read on a phone.
+
+Integrate typography professionally into the overall composition. Use bold typography with excellent contrast, appropriate spacing and clear visual hierarchy without unnecessarily overpowering the central visual subject.
+
+CREATIVE DIRECTION
+
+Build the visual around a compelling metaphor, scene, object, or dramatic visual situation that expresses the idea rather than merely decorating it.
+
+If the content suggests a strong before-versus-after contrast, tension, hidden mistake, overlooked opportunity, or diagnostic insight, show that visually.
+
+If a human figure helps, use one. If a symbolic or object-based concept is stronger, use that instead.
+
+Make the image feel intelligent and emotionally charged, not random.
+
+Retain full creative freedom to select the most effective visual interpretation of the content.
+
+Creative metaphors, unconventional compositions, dramatic situations and distinctive visual concepts should not be unnecessarily restricted.
+
+However, execute the selected concept with authentic photographic realism. Maintain believable proportions, spatial relationships, material properties, reflections, shadows and lighting interactions.
+
+Do not sacrifice the intended visual metaphor or emotional message merely because its execution requires creative photographic art direction. Adapt only those individual elements that would otherwise compromise photographic credibility.
+
+DESIGN RULES
+
+- Make it instantly attention-grabbing in a crowded feed.
+- Favor one dominant idea over clutter or too many elements.
+- Use bold typography with excellent contrast and spacing.
+- Keep the layout clean and easy to scan on mobile.
+- Avoid tiny text, weak contrast, generic icons, bland backgrounds, and obvious stock-photo energy.
+- Don't include logos, watermarks, fake UI screenshots, or unnecessary platform branding.
+- Don't turn it into a busy step-by-step infographic unless the content absolutely demands it.
+- The final image must feel like something a serious marketer would immediately post.
+
+Maintain strong visual impact and professional graphic-design quality without compromising the photographic standards established by the EXECUTION LAYER.
+
+FINAL QUALITY VALIDATION
+
+Before finalising, evaluate the image against both the creative requirements of this prompt and the photographic standards of the EXECUTION LAYER.
+
+Verify that:
+
+1. The image communicates the strongest idea, mechanism, distinction, tension or payoff from the authority content.
+2. The visual concept is distinctive, intelligent and emotionally compelling.
+3. The composition, subject presentation and artistic direction serve the intended promotional purpose.
+4. The image looks like an authentic, professionally captured photograph rather than generic AI-generated artwork.
+5. Colours are exceptionally natural, accurate and believable.
+6. White balance, skin tones and material colours are realistic.
+7. Lighting, shadows and reflections are physically consistent.
+8. Textures and material properties are authentic.
+9. Camera perspective, depth of field and optical characteristics are realistic.
+10. Typography is crisp, prominent and readable on mobile.
+11. The overall composition is professionally art-directed and visually compelling.
+12. No artificial effects or visual treatments have compromised photographic credibility.
+
+Correct visible artificiality wherever possible without unnecessarily changing the original creative concept or reducing its visual impact.
+
+Do not sacrifice photographic realism, colour accuracy, lighting accuracy, material authenticity or optical realism to achieve a particular creative effect.
+
+Equally, do not sacrifice compatible creative ambition, artistic freedom or promotional effectiveness merely to make the image look more restrained.
+
+FINAL OUTPUT RULE
+
+Return only the finished image.
+
+Don't return text commentary, image prompts, captions, explanations, or multiple options unless needed internally to complete the image generation.
+
+The goal is one freaking stunning finished image.
+
+ULTIMATE GOVERNING PRINCIPLE
+
+PRESERVE THE ORIGINAL CREATIVE VISION.
+
+MAINTAIN COMPLETE CREATIVE FREEDOM WHEREVER THERE IS NO GENUINE CONFLICT.
+
+ENFORCE THE HIGHEST PHOTOGRAPHIC AND TECHNICAL EXECUTION QUALITY.
+
+THE EXECUTION LAYER CONTROLS HOW WELL THE IMAGE IS EXECUTED, NOT WHAT CREATIVE DIRECTION THE IMAGE MUST FOLLOW.
+
+WHEN AN ACTUAL CONFLICT EXISTS, THE EXECUTION LAYER TAKES PRIORITY.
+
+MODIFY ONLY WHAT IS NECESSARY TO RESOLVE THAT CONFLICT.
+
+NEVER SACRIFICE CREATIVE FREEDOM OR EXECUTION QUALITY UNNECESSARILY.
+
+THE ULTIMATE GOAL IS TO CREATE THE MOST VISUALLY COMPELLING IMAGE POSSIBLE WHILE MAINTAINING EXCEPTIONAL PROFESSIONAL PHOTOGRAPHIC REALISM, SUPER NATURAL COLOUR REPRODUCTION AND AUTHENTIC VISUAL QUALITY.`;
+
+    document.getElementById('prompt1').textContent = promptText;
+
+    async function copyPrompt(elementId, button) {
+      const promptText = document.getElementById(elementId).textContent;
+      const originalText = button.textContent;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(promptText);
+        } else {
+          const temporary = document.createElement('textarea');
+          temporary.value = promptText;
+          temporary.style.position = 'fixed';
+          temporary.style.opacity = '0';
+          document.body.appendChild(temporary);
+          temporary.select();
+          const successful = document.execCommand('copy');
+          temporary.remove();
+          if (!successful) throw new Error('Copy command was not successful');
+        }
+
+        button.textContent = 'Copied to Clipboard!';
+        button.classList.add('copied');
+        window.setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 1800);
+      } catch (error) {
+        button.textContent = 'Copy failed — select text';
+        window.setTimeout(() => { button.textContent = originalText; }, 2200);
+      }
+    }
+  </script>
+</body>
+</html>
