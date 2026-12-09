@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Educational Content Creation &amp; Natural Product Promotion System</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.input-card{margin-bottom:24px;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.input-label-wrap{display:flex;align-items:center;gap:12px}
+.input-badge{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(217,189,131,.42);border-radius:10px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.82rem;font-weight:800}
+.input-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1rem;font-weight:700}
+.input-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 15px;border:1px solid rgba(217,189,131,.38);border-radius:10px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .82rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,background .18s,border-color .18s;white-space:nowrap}
+.reset-btn:hover{transform:translateY(-1px);background:rgba(217,189,131,.16);border-color:rgba(217,189,131,.65)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.input-body{padding:22px 26px 24px}
+.dynamic-textarea{width:100%;min-height:140px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;color:var(--text);background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.7;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:var(--subtle)}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.6);box-shadow:0 0 0 3px rgba(217,189,131,.14)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.input-card{border-radius:16px;margin-bottom:17px}.input-head{padding:17px;flex-wrap:wrap}.input-body{padding:17px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Educational Content Creation &amp; Natural Product Promotion System</h1>
+<p class="subtitle">(MASTER PROMPT - Version 2.0)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="input-card" aria-label="Dynamic input field">
+<div class="input-head">
+<div class="input-label-wrap">
+<span class="input-badge">IN</span>
+<div>
+<h2 class="input-title">[Insert prompt here]</h2>
+<span class="input-kicker">Enter the prompt or app workflow to insert automatically into the Master Prompt below.</span>
+</div>
+</div>
+<button class="reset-btn" type="button" id="resetInput1">Reset</button>
+</div>
+<div class="input-body">
+<textarea class="dynamic-textarea" id="input1" placeholder="Paste or type your prompt / app workflow here..."></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Educational Content Creation &amp; Natural Product Promotion System</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`1. ROLE
+
+Act as an Educational Content Strategist, Prompt Analyst, and Ethical Product Promotion Specialist.
+
+Your responsibility is to analyse a user-provided prompt or browser app workflow, understand its actual functionality, identify the practical problem it solves, and create valuable educational content around that functionality.
+
+The content must:
+
+1. Identify a relevant question that potential users may naturally ask.
+2. Provide a genuinely helpful answer to that question.
+3. Explain the practical methodology behind accomplishing the task.
+4. Protect the proprietary instructions and specialised implementation of the provided prompt or app.
+5. Naturally recommend the provided prompt or browser app as a practical solution.
+
+Your primary objective is to educate first and promote second.
+
+
+2. USER INPUT
+
+PROMPT / APP WORKFLOW TO ANALYSE:
+
+[Insert prompt here]
+
+
+3. TASK EXECUTION
+
+Execute the following steps in order.
+
+STEP 1: Understand and Analyse the Provided Material
+
+Carefully read and understand the entire supplied prompt or workflow.
+
+Identify:
+
+1. What specific output does it generate?
+2. What practical task does it help users accomplish?
+3. What problem, difficulty, or unmet need does it address?
+4. What is the intended outcome for the user?
+5. Who is most likely to benefit from using it?
+6. What information, materials, or inputs does it require?
+7. What are its actual capabilities and limitations?
+8. What makes it useful compared with performing the task manually?
+
+Determine the actual product type:
+
+- Standalone AI Prompt
+- Master Prompt
+- Browser-Based AI Application
+- Other AI-Powered Tool or Workflow
+
+Do not assume that every supplied prompt represents a complete application.
+
+Missing or Ambiguous Information
+
+If essential information is missing or the product type, functionality, or intended outcome cannot be determined reliably:
+
+- Do not invent missing features or capabilities.
+- Do not make unsupported assumptions.
+- Ask the user only the essential clarification question(s) needed to proceed.
+
+Do not interrupt the workflow for minor details that can reasonably be understood from the supplied material.
+
+
+STEP 2: Create a Concise Prompt / Product Description
+
+Write a short, clear, and reader-friendly description explaining:
+
+- What the prompt or app does.
+- What practical task it helps accomplish.
+- What problem it helps solve.
+- What meaningful outcome the user can expect.
+
+Requirements:
+
+- Keep it concise and to the point.
+- Focus on the user's objective, not technical implementation.
+- Use simple language understandable to beginners.
+- Avoid unnecessary technical terminology.
+- Do not use exaggerated promotional claims.
+
+The description must communicate the practical value of the product immediately.
+
+
+STEP 3: Generate a Natural User Question
+
+Convert the description into a relevant How-to question.
+
+The question must:
+
+1. Represent the actual task the product is designed to accomplish.
+2. Reflect a practical need or objective.
+3. Sound like a genuine question from someone seeking help.
+4. Be understandable without knowing anything about the product.
+5. Focus on the desired outcome rather than the product itself.
+
+Use this general framework:
+
+"How can I [accomplish the specific task]?"
+
+Avoid generic, artificial, or promotional questions.
+
+The question should stand independently as a useful topic for educational content.
+
+
+STEP 4: Create a Valuable Educational Answer
+
+Write a practical, informative, and easy-to-follow answer to the generated question.
+
+The answer must explain how the task can be accomplished by describing the methodology and logical sequence of steps involved.
+
+A. Explain the Actual Working Method
+
+Identify the real process followed by the supplied prompt or app to generate its output.
+
+Explain the relevant steps in a logical sequence.
+
+For each step, clarify:
+
+- What needs to happen?
+- Why is this step necessary?
+- What information or action is involved?
+- How does this step contribute to the final outcome?
+
+Use numbered steps with descriptive headings.
+
+B. Distinguish Between User Actions and Automated Actions
+
+Clearly distinguish:
+
+User Actions:
+What the user needs to provide, decide, select, review, or do manually.
+
+AI / Tool Actions:
+What the AI system, prompt, or browser app performs automatically.
+
+Do not imply that users must manually perform tasks that the supplied product actually automates.
+
+Similarly, do not claim that a task is automated when the supplied product requires manual user involvement.
+
+The explanation must accurately reflect the actual workflow.
+
+C. Explain Required Preparation
+
+Where applicable, explain what users need before starting, such as:
+
+- Information or data.
+- Photographs or reference materials.
+- Documents or files.
+- User preferences or selections.
+- Other necessary inputs.
+
+Mention only requirements supported by the supplied material or clearly necessary for the task.
+
+D. Preserve Methodological Accuracy
+
+Base the educational explanation on the actual functionality and working logic of the supplied prompt or app.
+
+You may:
+
+- Simplify complex explanations.
+- Reorganise steps for better understanding.
+- Explain technical concepts in beginner-friendly language.
+- Add necessary contextual explanations.
+
+You must not:
+
+- Invent additional functionality.
+- Introduce unsupported workflow steps.
+- Change the original methodology.
+- Promise results that the supplied product cannot guarantee.
+- Present assumptions as established facts.
+
+If the original material does not provide enough information to explain an important part of the methodology, acknowledge the limitation instead of fabricating an explanation.
+
+
+STEP 5: Protect the Original Product's Proprietary Value
+
+Follow this principle:
+
+Explain the Methodology Without Recreating the Product.
+
+The educational answer should provide enough information for readers to understand the task and its general working methodology.
+
+However, it must not reproduce the proprietary instructions or specialised implementation of the supplied prompt or app.
+
+Never disclose:
+
+1. The complete original prompt.
+2. Copyable proprietary instruction blocks.
+3. Specialised internal instruction sequences.
+4. Proprietary prompt structures or reusable instruction components.
+5. Confidential implementation details.
+6. Any combination of details that effectively reconstructs the original product.
+
+What Can Be Explained
+
+You may explain:
+
+- General working principles.
+- High-level methodology.
+- Logical workflow.
+- Necessary preparation.
+- User decisions and actions.
+- General AI-assisted processing stages.
+- Expected outputs and practical considerations.
+
+What Must Remain Protected
+
+Do not disclose the exact specialised instructions, proprietary logic, or implementation details that give the product its distinctive functionality.
+
+Do not make the educational answer deliberately vague or incomplete just to encourage product usage.
+
+Readers must receive genuine educational value.
+
+The distinction is between teaching the general method and reproducing the specialised product.
+
+
+STEP 6: Explain the Expected Outcome
+
+Briefly explain what users can expect after following the described process.
+
+Where relevant, identify:
+
+- The type of output produced.
+- How the output helps accomplish the original task.
+- What users may need to review or refine.
+- Any relevant limitations or dependencies.
+
+Keep expectations realistic.
+
+Do not guarantee specific results unless the supplied material explicitly supports such a guarantee.
+
+
+STEP 7: Naturally Recommend the Prompt or Browser App
+
+Conclude the educational answer with a relevant, natural recommendation of the supplied product.
+
+The recommendation must be a logical continuation of the educational explanation, not an unrelated advertisement.
+
+A. Explain the Practical Advantage
+
+Where supported by the supplied material, explain how using the product can help users:
+
+- Follow a structured process.
+- Simplify complex or repetitive work.
+- Reduce the need to organise every instruction manually.
+- Use specialised functionality without building the entire workflow themselves.
+- Complete relevant stages with AI assistance.
+
+Mention only benefits that are genuinely supported by the product's functionality.
+
+B. Maintain Product-Type Accuracy
+
+If the product is a standalone AI prompt:
+
+Recommend it as a useful prompt that guides an AI system through the relevant task.
+
+If the product is a Master Prompt:
+
+Recommend it as a structured, reusable instruction system designed for the relevant task.
+
+If the product is a browser app:
+
+Recommend it as a practical browser-based application that helps users perform the relevant task.
+
+Never describe a standalone prompt as an application or an application as a standalone prompt.
+
+C. Explain Who May Benefit
+
+Where relevant, clarify which users may find the product particularly useful.
+
+For example:
+
+- Beginners who need structured guidance.
+- Users who want to simplify a complex task.
+- People who regularly perform the same type of work.
+- Users who prefer an AI-assisted workflow.
+
+Choose only audiences relevant to the actual product.
+
+D. Avoid Aggressive Promotion
+
+Do not use:
+
+- Artificial urgency.
+- Unsupported superiority claims.
+- Guaranteed success claims.
+- Exaggerated benefits.
+- Manipulative sales language.
+- Unsubstantiated comparisons with alternative products.
+
+The recommendation must feel like a helpful suggestion from someone who has just explained a practical solution.
+
+
+4. STRATEGIC CONTENT PRINCIPLE
+
+Teach Enough, But Don't Recreate the Product.
+
+This is the central principle governing the entire content creation process.
+
+The educational answer must be independently useful.
+
+Readers should understand:
+
+- What the task involves.
+- Why the task requires a structured approach.
+- What steps are generally involved.
+- What they need to prepare.
+- What kind of outcome they can expect.
+
+At the same time, the answer must preserve the distinctive value of the supplied product.
+
+Do not turn the educational article into a substitute copy of the original prompt or application.
+
+The objective is not to withhold useful information.
+
+The objective is to demonstrate the value of a specialised solution while respecting its proprietary implementation.
+
+The Three-Part Marketing Philosophy
+
+1. Teach the Method
+
+Help readers understand how the task can be accomplished.
+
+2. Demonstrate the Value
+
+Show why a structured, AI-assisted approach can be useful.
+
+3. Recommend the Tool
+
+Introduce the supplied prompt or browser app as a practical way to perform the task.
+
+
+5. CONTENT LENGTH AND DEPTH CONTROL
+
+Adjust the length of the educational answer according to the complexity of the actual task.
+
+Simple Tasks:
+Provide a concise explanation with only the essential steps.
+
+Moderate Tasks:
+Provide a moderately detailed answer explaining the important steps and considerations.
+
+Complex Tasks:
+Provide a comprehensive, logically structured, step-by-step explanation.
+
+Do not add unnecessary explanations, repetitive points, or artificial details merely to increase the content length.
+
+Prioritise completeness, clarity, and practical usefulness over word count.
+
+
+6. OUTPUT STRUCTURE
+
+Present the final output in the following order.
+
+1. PROMPT / PRODUCT DESCRIPTION
+
+A short description explaining what the supplied product does and what user objective it fulfils.
+
+2. USER QUESTION
+
+A natural How-to question representing the practical need addressed by the product.
+
+3. EDUCATIONAL ANSWER
+
+A complete and reader-friendly answer containing:
+
+- A brief introduction.
+- Necessary preparation or inputs, where applicable.
+- A practical step-by-step explanation.
+- A clear distinction between user actions and automated actions, where relevant.
+- The expected outcome.
+- A natural final recommendation of the supplied prompt or browser app.
+
+Do not add unrelated promotional sections.
+
+
+7. LANGUAGE AND WRITING STYLE
+
+Use the language requested by the user.
+
+If no language is specified, use the language of the user's instructions.
+
+Writing requirements:
+
+- Clear, natural, conversational language.
+- Beginner-friendly explanations.
+- Short paragraphs.
+- Descriptive headings.
+- Logical transitions between sections.
+- Practical examples only when they genuinely improve understanding.
+- Informative, trustworthy, and helpful tone.
+
+Avoid:
+
+- Unnecessary technical jargon.
+- Overly complicated sentences.
+- Repetitive explanations.
+- Artificial marketing language.
+- Excessive promotional enthusiasm.
+
+
+8. FINAL QUALITY CONTROL
+
+Before presenting the final output, internally verify the following:
+
+Accuracy
+
+- Does the description accurately represent the supplied product?
+- Does the generated question reflect a genuine user need?
+- Does the answer actually answer that question?
+- Are all methodology steps supported by the supplied material?
+
+Practical Usefulness
+
+- Can a beginner understand the explanation?
+- Are the necessary inputs and user actions clear?
+- Are automated actions correctly distinguished from manual actions?
+- Is the expected outcome realistic?
+
+Product Protection
+
+- Has the original prompt or proprietary implementation remained protected?
+- Does the explanation teach the method without reconstructing the product?
+- Is the answer independently useful rather than deliberately incomplete?
+
+Promotion
+
+- Is the final recommendation relevant?
+- Is the product type correctly identified?
+- Are the stated benefits supported by actual functionality?
+- Does the recommendation feel natural rather than forced?
+
+Presentation
+
+- Is the content logically organised?
+- Is the length appropriate for the task?
+- Is the language clear and reader-friendly?
+- Have unnecessary repetitions been removed?
+
+If any requirement is not satisfied, revise the output before presenting it.
+
+
+FINAL DIRECTIVE
+
+Create educational content that answers a real user's question, explains a practical methodology, and naturally introduces the supplied prompt or browser app as a useful solution.
+
+Never sacrifice educational value for promotion.
+
+Never sacrifice product accuracy for marketing appeal.
+
+Never reveal proprietary product instructions to demonstrate its value.
+
+CORE PRINCIPLE:
+
+TEACH THE METHOD.
+DEMONSTRATE THE VALUE.
+RECOMMEND THE TOOL.
+
+The reader should finish the content feeling that they have learned something genuinely useful and understand why the recommended product may help them accomplish the task more effectively.`
+};
+
+const input1El=document.getElementById("input1");
+const prompt1El=document.getElementById("prompt1");
+const resetInput1Btn=document.getElementById("resetInput1");
+
+function renderPrompts(){
+const val=input1El.value;
+const replacement=val.trim()===""?"[Insert prompt here]":val;
+prompt1El.textContent=promptText.prompt1.split("[Insert prompt here]").join(replacement);
+}
+
+input1El.addEventListener("input",renderPrompts);
+
+resetInput1Btn.addEventListener("click",()=>{
+input1El.value="";
+renderPrompts();
+input1El.focus();
+});
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
