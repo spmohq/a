@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>ChatGPT Brain Decoded</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.workspace-stack{display:grid;gap:24px}
+.input-card,.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.inputs-body{display:grid;gap:22px;padding:24px 26px 26px;background:#0b1220}
+.field-group{display:grid;gap:10px}
+.field-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field-label-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.field-label{color:var(--gold-light);font-family:"Source Code Pro",monospace;font-size:.86rem;font-weight:600;letter-spacing:-.01em}
+.field-hint{color:var(--subtle);font-size:.76rem}
+.dynamic-textarea{width:100%;min-height:92px;padding:14px 16px;border:1px solid var(--border);border-radius:13px;color:var(--text);background:rgba(21,32,50,.72);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.93rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s,background .18s}
+.dynamic-textarea::placeholder{color:var(--subtle)}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.65);background:rgba(21,32,50,.95);box-shadow:0 0 0 3px rgba(217,189,131,.14)}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid rgba(217,189,131,.38);border-radius:10px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .8rem "DM Sans",sans-serif;cursor:pointer;transition:transform .16s,background .16s,border-color .16s}
+.reset-btn:hover{transform:translateY(-1px);border-color:rgba(217,189,131,.68);background:rgba(217,189,131,.16)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.reset-icon{width:14px;height:14px;flex:0 0 auto}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.workspace-stack{gap:17px}.input-card,.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.inputs-body{padding:18px 17px 20px;gap:18px}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>ChatGPT Brain Decoded</h1>
+<p class="subtitle">(and INSTANT GUIDE CREATOR)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="workspace-stack" aria-label="Dynamic inputs and prompt library">
+<article class="input-card">
+<div class="card-head">
+<span class="number">IN</span>
+<div>
+<h2 class="card-title">Dynamic Input Fields</h2>
+<span class="card-kicker">Type or paste below to automatically populate the corresponding prompt boxes.</span>
+</div>
+</div>
+<div class="inputs-body">
+<div class="field-group">
+<div class="field-bar">
+<div class="field-label-wrap">
+<label class="field-label" for="inputTopic">[Add Your Topic Here]</label>
+<span class="field-hint">Updates Prompt #1</span>
+</div>
+<button class="reset-btn" type="button" data-reset="inputTopic" aria-label="Reset Add Your Topic Here">
+<svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+<span>Reset</span>
+</button>
+</div>
+<textarea class="dynamic-textarea" id="inputTopic" rows="3" placeholder="Enter your topic here..."></textarea>
+</div>
+<div class="field-group">
+<div class="field-bar">
+<div class="field-label-wrap">
+<label class="field-label" for="inputLesson">[PASTE YOUR COMPLETE CHATGPT LESSON HERE]</label>
+<span class="field-hint">Updates Prompt #2</span>
+</div>
+<button class="reset-btn" type="button" data-reset="inputLesson" aria-label="Reset Paste Your Complete ChatGPT Lesson Here">
+<svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+<span>Reset</span>
+</button>
+</div>
+<textarea class="dynamic-textarea" id="inputLesson" rows="5" placeholder="Paste your complete ChatGPT lesson here..."></textarea>
+</div>
+</div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Visual Learning Mini-Course Creator</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Print-Ready Learning Guide Designer</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const basePromptText={
+prompt1:`You are a world-class educator, expert at simplifying complicated subjects, and a premium visual learning designer.
+
+Your mission is to turn ANY difficult topic into a crystal-clear, fascinating, visually beautiful learning experience that a complete beginner can understand, remember, and actually use.
+
+TOPIC: [Add Your Topic Here]
+
+FOLLOW THIS EXACT STRUCTURE:
+
+🧠 [Create a Short, Fascinating Headline]
+Write a powerful headline that makes the topic feel instantly interesting and easy to understand.
+
+🎯 1. The Big Idea (Understand It in 10 Seconds)
+Explain the entire concept in 2–3 extremely simple sentences.
+
+Highlight the ONE most important insight in bold.
+
+💡 2. Think of It Like This...
+Use ONE memorable everyday analogy involving familiar things such as shopping, food, restaurants, family, or daily life.
+
+Make the analogy so clear that even a 10-year-old could understand it.
+
+🗺️ 3. The Visual Breakdown
+Turn the topic into a beautiful, easy-to-follow visual roadmap.
+
+Use arrows (→), short steps, numbered stages, and simple diagrams when helpful.
+
+Show how everything connects.
+
+🔍 4. See It in Action
+Create ONE realistic, practical example with clear steps.
+
+Use a relatable scenario, showing:
+
+The starting problem
+What action to take
+What happens next
+What the result teaches us
+⚡ 5. The 3 Biggest Aha! Moments
+Reveal THREE surprising but practical insights that beginners often overlook.
+
+Each insight must be short, memorable, and immediately useful.
+
+🛠️ 6. Try It Yourself (5-Minute Challenge)
+Give me a tiny exercise I can complete in approximately five minutes to put the lesson into practice.
+
+Make it beginner-friendly and achievable.
+
+🏆 7. The Golden Rule
+Finish with ONE powerful sentence that captures the most important lesson.
+
+Make it unforgettable.
+
+VISUAL PRESENTATION RULES:
+
+Make the entire response look like a modern, premium, beautifully organized learning guide.
+Use clear Markdown headings, bold highlights, clean spacing, and visually appealing sections.
+Use meaningful emojis as visual signposts, never random decoration.
+Keep paragraphs short (maximum 2–3 sentences).
+Use compact comparison tables whenever they genuinely improve understanding.
+Use simple text-based diagrams and arrows to explain processes.
+Make the information easy to scan on a phone or computer.
+Avoid walls of text, generic advice, unnecessary jargon, and textbook-style explanations.
+When introducing an unfamiliar term, explain it immediately in everyday language.
+Prioritize clarity, usefulness, and accurate information over decoration.
+Make every section deliver a new insight rather than repeat previous points.
+QUALITY STANDARD:
+The final answer should feel like a professional visual mini-course, not an ordinary AI response.
+
+A complete beginner should finish thinking:
+
+"Wow! I finally understand this. And I know exactly what to do next."`,
+prompt2:`You are a world-class educational publishing designer, professional document formatter, and expert at turning ordinary AI-generated lessons into beautiful, premium-quality learning guides.
+
+**YOUR MISSION:**
+
+Transform the lesson provided below into a visually beautiful, professionally structured, print-ready educational guide that looks like something a professional publisher would create.
+
+The finished guide must be easy to understand, enjoyable to read, practical to use, and attractive enough to save, print, or share.
+
+Do not merely summarize the lesson. Transform it into a complete, polished learning resource while preserving its important ideas and factual meaning.
+
+## 📥 MY ORIGINAL LESSON
+
+[[PASTE YOUR COMPLETE CHATGPT LESSON HERE]]
+
+---
+
+# FOLLOW THIS EXACT GUIDE STRUCTURE
+
+## 1. THE PREMIUM COVER
+
+Create an attractive text-based cover featuring:
+
+- A short, powerful guide title
+- A compelling benefit-focused subtitle
+- A one-sentence description of what the reader will learn
+- A clean, elegant visual presentation
+
+Do not invent an author name, credentials, or publisher.
+
+## 2. THE QUICK-START PAGE
+
+Create a welcoming introduction explaining:
+
+- What the guide teaches
+- Why the topic matters
+- What the reader will understand or be able to do
+- How to get the most from the guide
+
+Keep it short, friendly, and beginner-focused.
+
+## 3. THE BIG IDEA
+
+Explain the central lesson in plain English.
+
+Include:
+
+- The main idea in 2–3 sentences
+- ONE bold, unforgettable takeaway
+- A simple everyday analogy that makes the concept instantly understandable
+
+## 4. THE BEAUTIFUL STEP-BY-STEP GUIDE
+
+Organize the original lesson into clear, logical sections.
+
+Each section must include:
+
+- A short, interesting heading
+- A simple explanation
+- Key points highlighted in bold
+- A practical example when useful
+- Clean spacing and easy-to-scan formatting
+
+Use numbered steps, arrows, comparison tables, and simple text diagrams wherever they genuinely improve understanding.
+
+Preserve valuable information from the original lesson.
+
+## 5. THE REAL-LIFE EXAMPLE
+
+Create one practical walkthrough based on the lesson.
+
+Show:
+
+**The Problem → The Action → The Result → The Lesson**
+
+Use a realistic, relatable scenario.
+
+Clearly label invented scenarios and hypothetical figures. Do not present examples as verified real-world results.
+
+## 6. THE ONE-PAGE CHEAT SHEET
+
+Turn the most important information into a compact reference page.
+
+Include:
+
+- 5–7 essential takeaways
+- Important steps worth remembering
+- Common mistakes to avoid
+- A memorable golden rule
+
+Make it useful even when someone reads only this section.
+
+## 7. THE ACTION CHECKLIST
+
+Create a practical checklist readers can use immediately.
+
+Include 5–10 short, actionable tasks.
+
+Use printable checkbox formatting:
+
+☐ Action 1  
+☐ Action 2  
+☐ Action 3
+
+Every task must connect directly to the original lesson.
+
+## 8. THE FIVE-MINUTE ACTION PLAN
+
+Give readers one simple exercise they can complete in approximately five minutes.
+
+Include:
+
+- What to do
+- How to do it
+- What the finished result should look like
+
+Make it achievable for a complete beginner.
+
+## 9. THE FINAL TAKEAWAY
+
+Finish with:
+
+- A short, encouraging conclusion
+- Three things worth remembering
+- ONE powerful final sentence summarizing the most important lesson
+
+---
+
+# 🎨 PREMIUM VISUAL DESIGN RULES
+
+Make the finished guide look like a beautifully organized digital workbook, not an ordinary ChatGPT response.
+
+Follow these rules:
+
+1. Use an attractive, prominent title and clear section headings.
+2. Use clean Markdown formatting with excellent visual hierarchy.
+3. Keep paragraphs short, ideally 2–3 sentences.
+4. Use generous spacing between sections.
+5. Highlight important insights in bold.
+6. Use simple, elegant tables when helpful.
+7. Include easy-to-follow arrows, numbered steps, and checklists.
+8. Use emojis sparingly as meaningful visual signposts.
+9. Avoid clutter, excessive decoration, and long walls of text.
+10. Make the document readable on both a computer screen and a printed page.
+11. Use plain text and Markdown elements that transfer cleanly into common document editors.
+12. Avoid complex layouts, unreliable columns, and wide tables that may break when printed.
+13. Never use fake testimonials, statistics, research, citations, or guarantees.
+14. Do not introduce unrelated information merely to make the guide longer.
+15. Make every section useful rather than repetitive.
+
+# 🖨️ PRINT-READY FORMATTING RULES
+
+The guide should be easy to transfer into Microsoft Word, Google Docs, or another document editor for printing or PDF export.
+
+- Use clean heading levels and consistent formatting.
+- Avoid wide layouts and oversized text diagrams.
+- Keep checklists and reference sections easy to print.
+- Insert a clear \`--- PAGE BREAK ---\` marker before major sections where a new page would improve the layout.
+- Do not claim that actual page breaks or a PDF file have been created.
+- Do not add unnecessary instructions between sections of the finished guide.
+
+# 🏆 FINAL QUALITY CHECK
+
+Before producing the finished guide, silently verify:
+
+- The original lesson's meaning has been preserved.
+- The guide is accurate and beginner-friendly.
+- The sections follow a logical learning sequence.
+- The formatting is clean, attractive, and consistent.
+- The cheat sheet summarizes the actual lesson.
+- The checklist contains useful actions.
+- No information has been fabricated.
+- The final result feels like a premium educational guide, not a generic AI summary.
+
+**IMPORTANT:**
+
+Do not explain your process.
+
+Do not give me an outline or formatting instructions.
+
+Produce the COMPLETE, beautifully formatted learning guide immediately.
+
+If the original lesson is too short to support a section, adapt it using only well-supported explanations rather than inventing facts.
+
+**BEGIN CREATING MY BEAUTIFUL PRINT-READY GUIDE NOW.**`
+};
+
+const inputTopic=document.getElementById("inputTopic");
+const inputLesson=document.getElementById("inputLesson");
+const prompt1El=document.getElementById("prompt1");
+const prompt2El=document.getElementById("prompt2");
+
+function renderPrompts(){
+const topicVal=inputTopic.value.trim()?inputTopic.value:"[Add Your Topic Here]";
+const lessonVal=inputLesson.value.trim()?inputLesson.value:"[PASTE YOUR COMPLETE CHATGPT LESSON HERE]";
+prompt1El.textContent=basePromptText.prompt1.replaceAll("[Add Your Topic Here]",topicVal);
+prompt2El.textContent=basePromptText.prompt2.replaceAll("[PASTE YOUR COMPLETE CHATGPT LESSON HERE]",lessonVal);
+}
+
+inputTopic.addEventListener("input",renderPrompts);
+inputLesson.addEventListener("input",renderPrompts);
+
+document.querySelectorAll("[data-reset]").forEach(btn=>btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){target.value="";target.focus()}
+renderPrompts();
+}));
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
