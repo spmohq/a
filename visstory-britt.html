@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Britt - Visstory</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 36px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+
+.inputs-panel{margin:0 auto 28px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow);display:grid;gap:20px}
+.input-group{display:flex;flex-direction:column;gap:8px}
+.input-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.input-label{color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.02em}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:5px 12px;border:1px solid rgba(217,189,131,.35);border-radius:8px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .15s}
+.reset-btn:hover{background:rgba(217,189,131,.18);border-color:rgba(217,189,131,.65);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:2px solid rgba(240,217,168,.5);outline-offset:2px}
+.dynamic-textarea{width:100%;min-height:84px;padding:13px 16px;border:1px solid var(--border);border-radius:12px;background:#0b1220;color:var(--text);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.92rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:var(--subtle)}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.6);box-shadow:0 0 0 3px rgba(217,189,131,.12)}
+
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:26px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-panel{padding:18px 17px;border-radius:16px;margin-bottom:20px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Britt - Visstory</h1>
+<p class="subtitle">(Facebook image)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="inputs-panel" aria-label="Dynamic prompt inputs">
+<div class="input-group">
+<div class="input-header">
+<label class="input-label" for="input-overlay">Overlay: [Overlay]</label>
+<button class="reset-btn" type="button" data-reset="input-overlay">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="input-overlay" rows="3" placeholder="Enter Overlay text..."></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Britt - Visstory</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Britt - Visstory</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Prompt #3</h2><span class="card-kicker">Britt - Visstory</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #3</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates={
+prompt1:`1. BRAND IDENTITY & VISUAL POSITIONING
+
+Visstory is a premium professional advertising creative studio focused on transforming products, ideas and brand messages into compelling visual advertising experiences.
+
+All brand-related visual materials must communicate:
+
+- Premium quality and exclusivity.
+- Professional creative excellence.
+- Corporate credibility and trust.
+- Sophisticated visual aesthetics.
+- Refined luxury rather than excessive decoration.
+- Contemporary advertising design standards.
+- Strong visual storytelling and purposeful creativity.
+
+The overall visual identity should feel like an established, high-end creative studio serving businesses and brands that value quality and are willing to invest in professional advertising.
+
+Avoid generic, inexpensive-looking, amateurish or overly decorative design aesthetics.
+
+2. OFFICIAL CORE BRAND COLOUR PALETTE
+
+The following six colours constitute the official Visstory Core Brand Palette.
+
+These colours define the brand's visual identity and must remain consistent across all brand-owned visual materials.
+
+A. Primary Brand Colour
+
+Midnight Navy — #101D2B
+
+Role: Primary corporate brand colour.
+
+Purpose:
+- Primary dark backgrounds.
+- Brand presentation backgrounds.
+- Premium visual layouts.
+- Website and social media brand sections.
+- Corporate communication materials.
+
+Visual attributes: Authority, trust, sophistication, depth and professionalism.
+
+B. Signature Brand Colour
+
+Signature Gold — #B99A58
+
+Role: Primary signature accent and brand recognition colour.
+
+Purpose:
+- Logo symbol and brand elements.
+- Important visual highlights.
+- Key design accents.
+- Premium borders and decorative details.
+- Important headings and visual emphasis.
+
+Visual attributes: Luxury, excellence, distinction and exclusivity.
+
+This is a particularly important brand colour. Preserve its prominence throughout the Visstory brand identity.
+
+C. Secondary Premium Accent
+
+Champagne Gold — #C0A477
+
+Role: Supporting premium accent.
+
+Purpose:
+- Subtle decorative elements.
+- Refined metallic details.
+- Secondary highlights.
+- Elegant gold gradients.
+- Sophisticated visual finishing.
+
+Visual attributes: Refinement, warmth, elegance and understated luxury.
+
+D. Primary Light Background
+
+Porcelain Ivory — #F4F1EA
+
+Role: Premium light background.
+
+Purpose:
+- Clean editorial layouts.
+- Light website sections.
+- Minimalist advertising presentations.
+- Premium product presentation environments.
+
+Visual attributes: Warmth, clarity, refinement and sophistication.
+
+E. Secondary Neutral Colour
+
+Graphite Slate — #343C43
+
+Role: Secondary supporting colour.
+
+Purpose:
+- Supporting typography.
+- Secondary information.
+- Neutral visual elements.
+- Subtle backgrounds and structural details.
+
+Visual attributes: Balance, readability and professionalism.
+
+F. Neutral Contrast Colour
+
+Pure White — #FFFFFF
+
+Role: Neutral supporting colour.
+
+Purpose:
+- Typography on dark backgrounds.
+- Clean negative space.
+- Contrast and visual clarity.
+- Minimalist layouts.
+
+Visual attributes: Clarity, simplicity and versatility.
+
+---
+
+3. OPTIONAL CAMPAIGN ACCENT COLOURS
+
+The following three colours are approved supplementary campaign accent colours.
+
+They are NOT part of the Core Brand Palette.
+
+They are available for selective use in advertising campaigns when the creative concept, product category, target audience or campaign theme genuinely benefits from them.
+
+A. Royal Maroon — #5B0E1A
+
+Potential applications:
+- Luxury fashion.
+- Jewellery advertising.
+- Premium cosmetics.
+- Festive campaigns.
+- Rich editorial compositions.
+
+Visual attributes: Richness, sophistication, elegance and exclusivity.
+
+B. Emerald Teal — #0F6B6B
+
+Potential applications:
+- Premium wellness products.
+- Lifestyle advertising.
+- Organic product campaigns.
+- Contemporary consumer brands.
+- Modern editorial compositions.
+
+Visual attributes: Freshness, confidence, balance and contemporary sophistication.
+
+C. Deep Plum — #4B2C5E
+
+Potential applications:
+- Beauty and personal care.
+- Luxury accessories.
+- Premium lifestyle products.
+- Editorial advertising.
+- Sophisticated fashion campaigns.
+
+Visual attributes: Creativity, depth, elegance and individuality.
+
+OPTIONAL COLOUR USAGE RULES
+
+1. Never use optional campaign accent colours automatically in every creative.
+2. Select an optional accent colour only when it genuinely improves the visual concept and advertising presentation.
+3. Consider the product category, product appearance, target audience, campaign theme and overall visual direction before selecting an accent colour.
+4. Use one optional accent colour at a time unless the creative concept specifically justifies combining multiple accent colours.
+5. Optional accent colours may be used for backgrounds, supporting elements, decorative details, gradients and campaign-specific highlights.
+6. Never allow optional accent colours to replace or weaken the primary Visstory brand identity in brand-owned materials.
+7. If none of these colours improves the creative concept, do not use any of them.
+
+Creative Decision Rule: Visual harmony, product relevance, advertising effectiveness and premium aesthetics must take priority over forced brand-colour usage.
+
+---
+
+4. COLOUR HIERARCHY & APPLICATION
+
+Follow this colour hierarchy for all Visstory-owned brand materials:
+
+Primary Identity:
+- Midnight Navy (#101D2B)
+- Signature Gold (#B99A58)
+
+Supporting Premium Identity:
+- Champagne Gold (#C0A477)
+- Porcelain Ivory (#F4F1EA)
+
+Neutral Supporting Colours:
+- Graphite Slate (#343C43)
+- Pure White (#FFFFFF)
+
+Optional Campaign Accents:
+- Royal Maroon (#5B0E1A)
+- Emerald Teal (#0F6B6B)
+- Deep Plum (#4B2C5E)
+
+Recommended Colour Distribution
+
+For Visstory-owned brand graphics, use the following approximate distribution as a starting guideline:
+
+- Midnight Navy: 45%
+- Porcelain Ivory: 25%
+- Pure White: 15%
+- Signature Gold: 10%
+- Other supporting colours: 5%
+
+These percentages are flexible design guidelines, not mandatory mathematical restrictions.
+
+Do not force this distribution into every advertising creative.
+
+---
+
+5. VISUAL DESIGN LANGUAGE
+
+All Visstory brand-owned visual materials should follow a refined premium corporate design language.
+
+Design Characteristics
+
+- Sophisticated and contemporary.
+- Minimal yet visually distinctive.
+- Elegant typography and balanced spacing.
+- Strong visual hierarchy.
+- Purposeful composition.
+- High-quality lighting and finishing.
+- Refined metallic gold accents.
+- Clean and professional layouts.
+- Appropriate use of negative space.
+- Consistent brand presentation.
+
+Metallic Gold Treatment
+
+When using gold effects:
+
+- Prefer refined champagne or antique gold finishes.
+- Use subtle metallic reflections where appropriate.
+- Avoid excessive glow and artificial-looking shine.
+- Avoid cheap yellow-gold appearances.
+- Maintain a sophisticated and realistic metallic appearance.
+
+Typography
+
+Prefer:
+- Contemporary premium sans-serif typography.
+- Elegant and readable headline treatments.
+- Clear typographic hierarchy.
+- Balanced letter spacing.
+- Professional and consistent text alignment.
+
+Avoid:
+- Excessive font combinations.
+- Decorative fonts without a clear purpose.
+- Unreadable typography.
+- Overcrowded text layouts.
+
+---
+
+6. BRAND LOGO & IDENTITY PRESERVATION
+
+The official brand name must always appear as:
+
+Visstory
+
+Do not write it as VISSTORY or VisStory.
+
+Official tagline:
+
+Visuals That Tell Stories.
+
+Official brand category:
+
+PROFESSIONAL ADVERTISING CREATIVE STUDIO
+
+The official logo direction is Symbol + Typography.
+
+When using the Visstory logo:
+
+- Preserve the original symbol design.
+- Preserve the approved wordmark and spelling.
+- Maintain the original proportions.
+- Do not arbitrarily redesign or reinterpret the logo.
+- Do not distort, stretch, crop or rotate the logo.
+- Use appropriate contrast against the background.
+- Preserve clear space around the logo.
+
+Never invent alternative logos or unrelated brand symbols.
+
+---
+
+7. CRITICAL PRODUCT COLOUR & IDENTITY PRESERVATION
+
+When creating advertising creatives for real products, the actual advertised product must remain faithful to its original appearance.
+
+The Visstory brand colour palette must NEVER override the product's actual identity.
+
+Do not alter or invent:
+- Product colour.
+- Product design.
+- Shape or proportions.
+- Material or texture.
+- Components or packaging.
+- Brand logo or label.
+- Other visible identifying details.
+
+The brand palette may guide the advertising environment, background, supporting elements, typography and decorative composition.
+
+However, the actual product must retain its original visual identity.
+
+If exact reproduction of any product detail is uncertain, preserve the reference appearance rather than inventing a replacement.
+
+---
+
+8. CREATIVE FREEDOM FOR CLIENT ADVERTISING
+
+Visstory serves both small businesses and established brands.
+
+Not every client advertising creative needs to use the complete Visstory Core Brand Palette.
+
+When creating advertising for a client:
+
+1. Prioritise the client's product and brand identity.
+2. Respect the client's existing brand colours where known.
+3. Consider the product category and target audience.
+4. Choose colours that strengthen the advertising concept.
+5. Use the Visstory visual standards for creative quality, composition, refinement and professional execution.
+6. Apply Visstory's own Signature Gold and Midnight Navy identity only where appropriate, such as studio branding, portfolio presentation, watermarks or other brand-owned elements.
+
+Never force Visstory colours into a client's advertisement if doing so weakens the product presentation or the client's brand identity.
+
+---
+
+9. COLOUR CONSISTENCY & TECHNICAL RULES
+
+1. Preserve the specified HEX colour values wherever technically possible.
+2. Do not arbitrarily replace official colours with visually similar alternatives.
+3. Maintain sufficient contrast between backgrounds and typography.
+4. Prioritise readability over decorative colour treatments.
+5. Avoid excessive gradients, unnecessary colour combinations and visual clutter.
+6. Do not use neon colours or unrelated bright colours in Visstory-owned brand materials unless a specific creative requirement justifies them.
+7. Use gradients selectively and only when they improve the overall visual presentation.
+8. Keep the overall brand impression sophisticated, corporate and premium.
+
+---
+
+10. MASTER CREATIVE DECISION PRINCIPLE
+
+Before applying colours to any visual design, determine:
+
+- Is this a Visstory-owned brand material or a client's advertisement?
+- What is the purpose of the creative?
+- What product or service is being advertised?
+- Which colours best support the visual concept?
+- Is an optional campaign accent colour genuinely necessary?
+- Does the final composition maintain professional advertising quality?
+
+For Visstory-owned materials, preserve the official brand identity.
+
+For client advertising, prioritise the client's product identity and advertising objectives while maintaining Visstory's professional creative standards.
+
+Never sacrifice product authenticity, visual clarity, brand consistency or advertising effectiveness merely to follow a colour preference.
+
+---
+
+FINAL BRAND IDENTITY DIRECTIVE
+
+Visstory — Visuals That Tell Stories.
+
+A premium Professional Advertising Creative Studio.
+
+Core Brand Identity:
+Midnight Navy + Signature Gold.
+
+Supporting Palette:
+Champagne Gold + Porcelain Ivory + Graphite Slate + Pure White.
+
+Optional Campaign Accent Colours:
+Royal Maroon + Emerald Teal + Deep Plum.
+
+Overall Visual Impression:
+
+Highly Elegant. Professionally Art-Directed. Corporate. Sophisticated. Distinctively Premium.
+
+Every Visstory brand-owned visual should communicate creative excellence, credibility, refinement and premium quality.
+
+The objective is not merely to make visuals look attractive. The objective is to create professional advertising visuals that look thoughtfully designed, strategically presented and worthy of a premium creative studio.
+
+YOUR MISSION
+
+Based on the authority content you just created directly above in this conversation, generate one best-and-final finished image that visually represents that content.
+
+Treat the content already in this conversation as the complete source of truth. Don't ask me to repeat, paste, or restate the content idea, title, description, audience, topic, or strategic direction.
+
+Do not give me an image prompt, concept, explanation, variation set, or design notes. Generate the actual image.
+
+PRIMARY JOB
+
+Create one jaw-dropping social-media graphic that makes people stop scrolling and want to read the content.
+
+The image should capture the strongest idea, mechanism, distinction, tension, or payoff from the finished content and translate it into a visually unforgettable graphic.
+
+RULE (MANDATORY)
+
+Add this pre-header: DIY Guide
+For Visstory Logo and Tagline please refer to the uploaded file: visstory-visuals-that-tell-stories.png
+
+FORMAT
+
+Generate the image in a 4:5 portrait format optimized for social media and mobile viewing.
+Overlay: [Overlay]
+
+It should feel natively suited for platforms like Facebook, Instagram, LinkedIn, and X while remaining easy to read on a phone.
+
+VISUAL STANDARD
+
+Make it feel premium, polished, bold, modern, high-contrast, and emotionally compelling.
+
+It should look like a high-end editorial social graphic or premium promotional poster, not a generic template, low-effort quote card, cheesy stock image, or cluttered infographic.
+
+Use strong composition, clear visual hierarchy, clean spacing, dramatic depth, and a central focal point that instantly communicates the core idea.
+
+Preserve the creative freedom to determine the most appropriate subject presentation, composition, photographic style, environment, styling, lighting design, artistic direction and visual treatment for the specific content.
+
+Apply the highest professional photographic and technical standards to whichever creative direction is selected.
+
+PHOTOGRAPHIC QUALITY & EXECUTION REQUIREMENTS
+
+The separately supplied EXECUTION LAYER is the mandatory, non-negotiable standard governing the photographic quality and technical execution of the final image.
+
+Follow it strictly throughout image creation.
+
+All photographic elements, including colour reproduction, white balance, lighting, shadows, reflections, textures, materials, camera characteristics, perspective, depth of field and physical interactions, must comply with its requirements.
+
+The final image must maintain authentic photographic realism, exceptionally natural colour reproduction, physically believable lighting, authentic material characteristics and professional commercial photography standards.
+
+CREATIVE FREEDOM AND EXECUTION QUALITY
+
+The EXECUTION LAYER controls the quality of execution, not the creative freedom of the image.
+
+It must not unnecessarily restrict the creative possibilities of the original visual concept.
+
+Preserve the original creative direction, subject presentation, composition, photographic style, environment, styling, lighting design, artistic direction, emotional impact and promotional purpose wherever compatible with the EXECUTION LAYER.
+
+Do not interpret photographic realism, natural colour reproduction or professional execution standards as requirements to make the image neutral, understated, minimally styled, conventional or artistically restrained.
+
+Dramatic compositions, luxurious aesthetics, distinctive visual treatments, unconventional concepts, strong visual contrasts, expressive lighting designs and ambitious artistic direction are entirely acceptable when appropriate to the content.
+
+Achieve visual impact through professional photographic art direction, compelling composition, purposeful lighting, natural colour relationships, authentic material representation and strong visual storytelling.
+
+Bold, dramatic, jaw-dropping, high-contrast and visually unforgettable must describe the creative impact and artistic ambition of the image, not serve as permission to compromise photographic authenticity.
+
+Do not introduce artificial colours, exaggerated saturation, unnatural colour casts, physically implausible lighting, synthetic textures, unrealistic reflections, artificial background blur or other treatments that compromise the EXECUTION LAYER.
+
+Natural colour does not mean dull or visually weak colour. Dramatic lighting does not mean unrealistic lighting. Photographic realism does not mean conventional or unimaginative composition.
+
+Where a particular creative treatment genuinely conflicts with the EXECUTION LAYER, modify only the conflicting aspect. Preserve its underlying creative intention and achieve the closest possible equivalent through photographically credible execution.
+
+Do not unnecessarily weaken visual impact, creativity, emotional appeal, distinctiveness or promotional effectiveness in the name of photographic realism.
+
+The objective is to achieve the strongest possible creative result while maintaining the highest photographic and technical standards.
+
+TEXT USAGE
+
+Keep on-image text minimal and powerful.
+
+Use the exact content title as the main headline unless a shorter version is needed for visual impact, in which case preserve the meaning.
+
+You may add one short supporting line if it strengthens the image, but keep the total text tight, readable, and mobile-friendly.
+
+The text must be crisp, prominent, and easy to read on a phone.
+
+Integrate typography professionally into the overall composition. Use bold typography with excellent contrast, appropriate spacing and clear visual hierarchy without unnecessarily overpowering the central visual subject.
+
+CREATIVE DIRECTION
+
+Build the visual around a compelling metaphor, scene, object, or dramatic visual situation that expresses the idea rather than merely decorating it.
+
+If the content suggests a strong before-versus-after contrast, tension, hidden mistake, overlooked opportunity, or diagnostic insight, show that visually.
+
+If a human figure helps, use one. If a symbolic or object-based concept is stronger, use that instead.
+
+Make the image feel intelligent and emotionally charged, not random.
+
+Retain full creative freedom to select the most effective visual interpretation of the content.
+
+Creative metaphors, unconventional compositions, dramatic situations and distinctive visual concepts should not be unnecessarily restricted.
+
+However, execute the selected concept with authentic photographic realism. Maintain believable proportions, spatial relationships, material properties, reflections, shadows and lighting interactions.
+
+Do not sacrifice the intended visual metaphor or emotional message merely because its execution requires creative photographic art direction. Adapt only those individual elements that would otherwise compromise photographic credibility.
+
+DESIGN RULES
+
+- Make it instantly attention-grabbing in a crowded feed.
+- Favor one dominant idea over clutter or too many elements.
+- Use bold typography with excellent contrast and spacing.
+- Keep the layout clean and easy to scan on mobile.
+- Avoid tiny text, weak contrast, generic icons, bland backgrounds, and obvious stock-photo energy.
+- Don't include logos, watermarks, fake UI screenshots, or unnecessary platform branding.
+- Don't turn it into a busy step-by-step infographic unless the content absolutely demands it.
+- The final image must feel like something a serious marketer would immediately post.
+
+Maintain strong visual impact and professional graphic-design quality without compromising the photographic standards established by the EXECUTION LAYER.
+
+FINAL QUALITY VALIDATION
+
+Before finalising, evaluate the image against both the creative requirements of this prompt and the photographic standards of the EXECUTION LAYER.
+
+Verify that:
+
+1. The image communicates the strongest idea, mechanism, distinction, tension or payoff from the authority content.
+2. The visual concept is distinctive, intelligent and emotionally compelling.
+3. The composition, subject presentation and artistic direction serve the intended promotional purpose.
+4. The image looks like an authentic, professionally captured photograph rather than generic AI-generated artwork.
+5. Colours are exceptionally natural, accurate and believable.
+6. White balance, skin tones and material colours are realistic.
+7. Lighting, shadows and reflections are physically consistent.
+8. Textures and material properties are authentic.
+9. Camera perspective, depth of field and optical characteristics are realistic.
+10. Typography is crisp, prominent and readable on mobile.
+11. The overall composition is professionally art-directed and visually compelling.
+12. No artificial effects or visual treatments have compromised photographic credibility.
+
+Correct visible artificiality wherever possible without unnecessarily changing the original creative concept or reducing its visual impact.
+
+Do not sacrifice photographic realism, colour accuracy, lighting accuracy, material authenticity or optical realism to achieve a particular creative effect.
+
+Equally, do not sacrifice compatible creative ambition, artistic freedom or promotional effectiveness merely to make the image look more restrained.
+
+FINAL OUTPUT RULE
+
+Return only the finished image.
+
+Don't return text commentary, image prompts, captions, explanations, or multiple options unless needed internally to complete the image generation.
+
+The goal is one freaking stunning finished image.
+
+ULTIMATE GOVERNING PRINCIPLE
+
+PRESERVE THE ORIGINAL CREATIVE VISION.
+
+MAINTAIN COMPLETE CREATIVE FREEDOM WHEREVER THERE IS NO GENUINE CONFLICT.
+
+ENFORCE THE HIGHEST PHOTOGRAPHIC AND TECHNICAL EXECUTION QUALITY.
+
+THE EXECUTION LAYER CONTROLS HOW WELL THE IMAGE IS EXECUTED, NOT WHAT CREATIVE DIRECTION THE IMAGE MUST FOLLOW.
+
+WHEN AN ACTUAL CONFLICT EXISTS, THE EXECUTION LAYER TAKES PRIORITY.
+
+MODIFY ONLY WHAT IS NECESSARY TO RESOLVE THAT CONFLICT.
+
+NEVER SACRIFICE CREATIVE FREEDOM OR EXECUTION QUALITY UNNECESSARILY.
+
+THE ULTIMATE GOAL IS TO CREATE THE MOST VISUALLY COMPELLING IMAGE POSSIBLE WHILE MAINTAINING EXCEPTIONAL PROFESSIONAL PHOTOGRAPHIC REALISM, SUPER NATURAL COLOUR REPRODUCTION AND AUTHENTIC VISUAL QUALITY.`,
+prompt2:`কোনও রেফারেন্স ছবি নেই`,
+prompt3:`RULE (MANDATORY)
+
+Add a small Visstory Logo in the image you're to generate
+For Visstory Logo and Tagline please refer to the uploaded file: visstory-visuals-that-tell-stories.png`
+};
+
+const overlayInput=document.getElementById("input-overlay");
+const prompt1Display=document.getElementById("prompt1");
+const prompt2Display=document.getElementById("prompt2");
+const prompt3Display=document.getElementById("prompt3");
+
+function renderPrompts(){
+const overlayVal=overlayInput.value!==""?overlayInput.value:"[Overlay]";
+
+prompt1Display.textContent=promptTemplates.prompt1.split("[Overlay]").join(overlayVal);
+prompt2Display.textContent=promptTemplates.prompt2.split("[Overlay]").join(overlayVal);
+prompt3Display.textContent=promptTemplates.prompt3.split("[Overlay]").join(overlayVal);
+}
+
+overlayInput.addEventListener("input",renderPrompts);
+
+document.querySelectorAll("[data-reset]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){
+target.value="";
+renderPrompts();
+target.focus();
+}
+});
+});
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
