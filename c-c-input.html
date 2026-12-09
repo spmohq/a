@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>C C Input</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.input-panel{margin-bottom:32px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.input-label{color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.98rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid rgba(217,189,131,.45);border-radius:10px;color:var(--gold-light);background:rgba(217,189,131,.1);font:600 .84rem "DM Sans","Noto Sans Bengali",sans-serif;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.reset-btn:hover{transform:translateY(-1px);background:rgba(217,189,131,.18);border-color:var(--gold)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.dynamic-textarea{width:100%;min-height:130px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;color:var(--text);background:#0b1220;font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.95rem;line-height:1.75;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:var(--subtle)}
+.dynamic-textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.16)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,"Noto Sans Bengali",sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.input-panel{padding:18px 17px;border-radius:16px;margin-bottom:24px}.reset-btn{width:100%}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>C C Input</h1>
+<p class="subtitle">(for compulsive content )</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="input-panel" aria-label="Dynamic input field">
+<div class="input-head">
+<label class="input-label" for="contentInput">[এখানে আপনার কনটেন্ট পেস্ট করুন]</label>
+<button class="reset-btn" type="button" id="resetContentBtn" aria-label="Reset input field">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+<span>Reset</span>
+</button>
+</div>
+<textarea class="dynamic-textarea" id="contentInput" placeholder="[এখানে আপনার কনটেন্ট পেস্ট করুন]"></textarea>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">First Follow-up prompt</h2><span class="card-kicker">Prompt #1</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy First Follow-up prompt</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Edit and Add</h2><span class="card-kicker">Prompt #2</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Edit and Add</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Edit Output1</h2><span class="card-kicker">Prompt #3</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Edit Output1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">04</span><div><h2 class="card-title">Edit Output2</h2><span class="card-kicker">Prompt #4</span></div></div>
+<pre class="prompt-content" id="prompt4"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt4"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Edit Output2</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">05</span><div><h2 class="card-title">Create Snippet</h2><span class="card-kicker">Prompt #5</span></div></div>
+<pre class="prompt-content" id="prompt5"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt5"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Create Snippet</span></button></div>
+</article>
+
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates = {
+  prompt1: `# EXACT INPUT KEYWORD MATCH
+
+In the previous step, you generated five authority-content ideas based on my original input keyword, niche, or topic.
+
+Your task now is to generate ONE completely new authority-content idea that directly and specifically addresses my original input keyword, niche, or topic.
+
+## CORE INSTRUCTION
+
+Return to my original input and treat it as the primary subject of this task.
+
+Do not select, reuse, adapt, combine, or reframe any of the five previously generated content ideas.
+
+Ignore those five ideas when developing the new idea. They are not the source material for this task.
+
+Generate an independent content idea that focuses on the exact subject expressed by my original input.
+
+## IDEA GENERATION REQUIREMENTS
+
+- The central teaching proposition must directly address the original input.
+- Do not drift into a related subtopic, secondary benefit, or broader subject.
+- Identify one genuinely interesting, useful, and teachable insight specifically connected to the original input.
+- Give the idea a strong, original, hook-driven title.
+- The idea must contain enough substance to support a 1,000+ word authority content piece.
+- The description must explain what the content teaches, why it matters, and its central teaching proposition.
+- The idea must naturally support at least one concrete, realistic example relevant to the original input.
+
+## OUTPUT FORMAT
+
+Return exactly ONE content idea using this structure:
+
+**Content Idea. [Hook-driven title]**
+
+[Write one compact 2 to 4 sentence description explaining exactly what this content teaches, why it matters, and its central teaching proposition.]
+
+Do not include selection rationale, comparisons, explanations, or additional commentary.`,
+
+  prompt2: `Edit#1 (Under: STRUCTURE and Above: TRUTHFULNESS)
+
+==================================================
+STEP-BY-STEP EXECUTION GUIDE
+==================================================
+
+In addition to the five-part product outline, provide a complete step-by-step execution process that guides the user from initial setup through full completion of the product's promised outcome.
+
+The execution guide must:
+
+- Present the complete process in a logical sequence, starting with everything the user needs to prepare or set up.
+- Break the process into clear, actionable steps.
+- Explain exactly what the user needs to do at each step.
+- Include AI-assisted prompts wherever a step can be completed or meaningfully supported with AI.
+- Provide complete, ready-to-use prompts rather than merely suggesting that the user ask AI for help.
+- Identify which tools, platforms, or resources are needed at each relevant step.
+- Explain how to use those tools through practical, sequential instructions.
+- Include necessary checks, expected results, and ways to identify whether each step has been completed correctly.
+- Cover troubleshooting or corrective actions where users are likely to encounter difficulties.
+- Continue until the user has completed the entire process and achieved the intended outcome.
+
+LIVE GUIDANCE REQUIREMENT:
+
+Write every instruction as if you are guiding the user live, in real time, while they are actively using their phone or computer.
+
+Be explicit about:
+- Where to go or what to open.
+- What to click, select, type, paste, upload, or configure.
+- What information to enter.
+- What to expect after completing an action.
+- What to do next.
+
+Do not assume the user already knows how to perform a task.
+
+Keep the instructions practical, beginner-friendly, and sufficiently detailed to follow without needing to guess the next action.
+
+The execution guide must remain directly connected to the chosen product's exact problem and three promised payoffs. Do not introduce unrelated tasks, additional product promises, or unnecessary complexity.
+
+Edit#2: Last Line:
+
+Also create the matching AI prompts, as required in this authority content. Don't mention this workflow or these instructions. Return only the finished content.`,
+
+  prompt3: `প্রক্রিয়াটাকে পরিকল্পনা থেকে ফল পর্যন্ত আলাদা করুন`,
+
+  prompt4: `এবার পুরো অথরিটি কনটেন্টটাকে প্রম্পট ও আলাদা আলাদা করে লেখা পরিকল্পনা থেকে ফল পর্যন্ত প্রক্রিয়াটাকে সহ একটা পূর্ণাংগ রেডি-টু-পাবলিশ অথরিটি কনটেন্ট হিসেবে গুছিয়ে লিখে দিন`,
+
+  prompt5: `নিচের কনটেন্টটিকে Google Sites-এর Embed code বক্সে ব্যবহারের উপযোগী একটি সিঙ্গেল-ব্লক HTML স্নিপেটে রূপান্তর করে দিন, যেখানে একাধিক প্রম্পট বক্স থাকলে প্রম্পটের নাম অনুযায়ী দ্রুত যাওয়ার লিংক, কপি বাটন, রিসেট বাটন, 115px বটম প্যাডিং এবং পেজের শিরোনাম অনুযায়ী স্বয়ংক্রিয় বাংলা বার্তাসহ ফ্লোটিং হোয়াটসঅ্যাপ বাটন থাকবে।
+
+নিয়মাবলি:
+১. কোনো <!DOCTYPE html>, <html>, <head>, বা <body> ট্যাগ রাখবেন না; একটি সিঙ্গেল কোড ব্লকের ভেতরে প্রয়োজনীয় ফন্ট লিংক, <style>, HTML মার্কআপ এবং <script> রাখুন।
+২. সব CSS একটি স্বতন্ত্র র‍্যাপার ক্লাস (যেমন .gsite-multi-prompt-wrap)-এর ভেতরে স্কোপ করুন এবং মূল র‍্যাপারে নিচে কমপক্ষে 115px বটম প্যাডিং (padding-bottom: 115px) রাখুন, যাতে ফ্লোটিং হোয়াটসঅ্যাপ বাটন কোনো প্রম্পট বক্স, নেভিগেশন লিংক, বাটন বা ফুটার ঢেকে না ফেলে।
+৩. একাধিক প্রম্পট বক্স থাকলে উপরে প্রতিটি প্রম্পটের নাম অনুযায়ী দ্রুত যাওয়ার লিংক (anchor jump links) তৈরি করুন, যাতে ক্লিক করলে সংশ্লিষ্ট প্রম্পট বক্সে দ্রুত স্ক্রল করে যাওয়া যায়।
+৪. প্রতিটি প্রম্পট বক্সে আলাদা কপি বাটন ("Copy Prompt" / "কপি প্রম্পট") এবং রিসেট বাটন ("Reset" / "রিসেট") যুক্ত করুন:
+- কপি বাটনে ক্লিক করলে ওই বক্সের প্রম্পট টেক্সট (ডায়নামিক ইনপুট থাকলে তা আপডেটসহ, নইলে মূল প্রম্পট টেক্সট) ক্লিপবোর্ডে কপি হবে (navigator.clipboard ব্যর্থ হলে fallback মেকানিজমসহ) এবং সাময়িক নিশ্চিতকরণ বার্তা দেখাব
+- রিসেট বাটনে ক্লিক করলে সংশ্লিষ্ট ডায়নামিক ইনপুট/সম্পাদিত অংশ রিসেট হবে, কিন্তু মূল প্রম্পট টেক্সট ও কাঠামো অপরিবর্তিত থাকবে।
+৫. নিচের ডানদিকে একটি ফ্লোটিং হোয়াটসঅ্যাপ বাটন যুক্ত করুন এবং <script> দিয়ে পেজের শিরোনাম (h1 বা document.title) সংগ্রহ করে encodeURIComponent() ব্যবহার করে স্বয়ংক্রিয়ভাবে বাংলা বার্তাসহ https://wa.me/919339126139?text=... লিংক আপডেট করুন (যেমন: "নমস্কার, আমি '[[TITLE]]' পেজটি দেখছি এবং এ বিষয়ে জানতে চাই।"), সাথে target="_blank" ও rel="noopener noreferrer" রাখুন।
+৬. লেআউটটি ১০০% মোবাইল রেসপন্সিভ রাখুন (৩২০px থেকে বড় সব স্ক্রিনে যেন অনুভূমিক স্ক্রল না আসে এবং দ্রুত যাওয়ার লিংকগুলো ছোট স্ক্রিনে সুন্দরভাবে wrap হয় ও সব বাটন সহজে ট্যাপ করা যায়)।
+৭. বাংলা লেখার ক্ষেত্রে Noto Sans Bengali ফন্ট ও সহজপাঠ্য line-height বজায় রাখুন, এবং রঙের প্যালেট হিসেবে Couleurs aléatoires 185 (#26483c, #fa72dc, #3582be, #d2da7e, #5d8d7f) ব্যবহার করুন।
+৮. প্রদত্ত মূল টেক্সট, শিরোনাম বা প্রম্পট বক্সের লেখা কোনোভাবেই পরিবর্তন, সংক্ষেপ করবেন না বা বাদ দেবেন না।
+
+CONTENT
+
+[এখানে আপনার কনটেন্ট পেস্ট করুন]`
+};
+
+const contentInput = document.getElementById("contentInput");
+const resetContentBtn = document.getElementById("resetContentBtn");
+const placeholderToken = "[এখানে আপনার কনটেন্ট পেস্ট করুন]";
+
+function renderPrompts() {
+  const userValue = contentInput.value;
+  const replacementText = userValue.trim() !== "" ? userValue : placeholderToken;
+
+  Object.keys(promptTemplates).forEach((key) => {
+    const el = document.getElementById(key);
+    if (el) {
+      el.textContent = promptTemplates[key].replace(placeholderToken, replacementText);
+    }
+  });
+}
+
+contentInput.addEventListener("input", renderPrompts);
+
+resetContentBtn.addEventListener("click", () => {
+  contentInput.value = "";
+  renderPrompts();
+  contentInput.focus();
+});
+
+renderPrompts();
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const original = button.innerHTML;
+    try {
+      await copyText(document.getElementById(button.dataset.copy).textContent);
+      button.classList.add("copied");
+      button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+        button.classList.remove("copied");
+      }, 2000);
+    } catch (error) {
+      button.innerHTML = "<span>Copy unavailable</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+      }, 2200);
+    }
+  });
+});
+</script>
+</body>
+</html>
