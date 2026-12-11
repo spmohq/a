@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Cheat Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-menu {
+            background: #1a1f3a;
+            border: 2px solid #10b981;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.2);
+        }
+
+        .ai-menu a {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 28px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            border: 2px solid #10b981;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ai-menu a:hover {
+            background: #10b981;
+            color: #0a0e27;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 60px 20px;
+            background: #1a1f3a;
+            border: 2px solid #10b981;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(16, 185, 129, 0.03) 2px,
+                rgba(16, 185, 129, 0.03) 4px
+            );
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .header h1 {
+            font-size: 64px;
+            font-weight: 900;
+            color: #10b981;
+            margin-bottom: 16px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .header p {
+            font-size: 20px;
+            color: #34d399;
+            font-weight: 600;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .input-section {
+            background: #1a1f3a;
+            border: 2px solid #10b981;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.2);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 20px 28px;
+            background: #0a0e27;
+            border: 2px solid #10b981;
+            border-radius: 14px;
+            color: #10b981;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #fbbf24;
+            background: #0a0e27;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .input-group input::placeholder {
+            color: #6b7280;
+        }
+
+        .generate-btn {
+            padding: 20px 48px;
+            background: #10b981;
+            color: #0a0e27;
+            border: 2px solid #10b981;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.6);
+            background: #fbbf24;
+            border-color: #fbbf24;
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .section-header {
+            background: #fbbf24;
+            border: 2px solid #fbbf24;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(251, 191, 36, 0.3);
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 900;
+            color: #0a0e27;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header p {
+            font-size: 17px;
+            color: #0a0e27;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .prompts-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-bottom: 80px;
+        }
+
+        .prompt-card {
+            background: #1a1f3a;
+            border: 2px solid #10b981;
+            border-radius: 18px;
+            padding: 32px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prompt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(16, 185, 129, 0.1);
+            transition: left 0.5s;
+        }
+
+        .prompt-card:hover::before {
+            left: 100%;
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.4);
+            border-color: #fbbf24;
+        }
+
+        .prompt-number {
+            display: inline-block;
+            background: #10b981;
+            color: #0a0e27;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .prompt-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .prompt-summary {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .prompt-text {
+            color: #9ca3af;
+            line-height: 1.7;
+            font-size: 15px;
+            max-height: 120px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            position: relative;
+        }
+
+        .prompt-text.expanded {
+            max-height: 2000px;
+        }
+
+        .prompt-text:not(.expanded)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, #1a1f3a);
+        }
+
+        .prompt-text.expanded::after {
+            display: none;
+        }
+
+        .prompt-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: 2px solid #10b981;
+            background: transparent;
+            color: #10b981;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            border-color: #fbbf24;
+            background: #fbbf24;
+            color: #0a0e27;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .expand-btn {
+            flex: 1;
+        }
+
+        .copy-btn {
+            flex: 2;
+            background: #10b981;
+            color: #0a0e27;
+            border: 2px solid #10b981;
+            font-weight: 900;
+        }
+
+        .copy-btn:hover {
+            background: #fbbf24;
+            border-color: #fbbf24;
+            color: #0a0e27;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #10b981;
+            color: #0a0e27;
+            padding: 18px 32px;
+            font-size: 15px;
+            font-weight: 900;
+            border-radius: 12px;
+            border: 2px solid #10b981;
+            transform: translateX(500px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 80px;
+            background: #1a1f3a;
+            border: 2px solid #10b981;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+        }
+
+        .footer a {
+            display: inline-block;
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 18px 36px;
+            background: transparent;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer a:hover {
+            background: #10b981;
+            color: #0a0e27;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .prompts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                font-size: 42px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ai-menu">
+            <a href="https://chat.openai.com" target="_blank">ChatGPT</a>
+            <a href="https://claude.ai" target="_blank">Claude</a>
+            <a href="https://gemini.google.com" target="_blank">Gemini</a>
+            <a href="https://www.perplexity.ai" target="_blank">Perplexity</a>
+            <a href="https://chat.deepseek.com" target="_blank">DeepSeek</a>
+        </div>
+
+        <div class="header">
+            <h1>Buyer Cheat Code</h1>
+            <p>Generate High-Converting Phrases That Trigger Instant Action.</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="keywordInput" placeholder="My Product Or Offer Is About...">
+                <button class="generate-btn" id="generateBtn">🚀 Generate</button>
+            </div>
+        </div>
+
+        <!-- Section 1: Autopilot Behavior -->
+        <div class="section-header">
+            <h2>Autopilot Behavior</h2>
+            <p>These prompts create phrases that flip the brain into monkey-mode execution where thinking shuts off and doing becomes automatic. Perfect for triggering instant action in even the most distracted, goldfish-brain buyers who only move when the next step feels tiny, easy, and inevitable.</p>
+        </div>
+
+        <div class="prompts-container" id="section1Container">
+            <!-- Section 1 Prompts will be dynamically rendered here -->
+        </div>
+
+        <!-- Section 2: Friction Removal -->
+        <div class="section-header">
+            <h2>Friction Removal</h2>
+            <p>These prompts generate phrases that delete overwhelm, erase excuses, and make every next step feel like the easiest possible choice. Perfect for buyers who freeze the moment something feels confusing, heavy, or difficult — this section melts resistance on sight.</p>
+        </div>
+
+        <div class="prompts-container" id="section2Container">
+            <!-- Section 2 Prompts will be dynamically rendered here -->
+        </div>
+
+        <!-- Section 3: Identity Ego-Boost -->
+        <div class="section-header">
+            <h2>Identity Ego-Boost</h2>
+            <p>These prompts create phrases that make the buyer feel smart, capable, chosen, and superior to the lazy majority. This section weaponizes identity and ego so taking action feels like the kind of thing winners, outliers, and exceptional people do.</p>
+        </div>
+
+        <div class="prompts-container" id="section3Container">
+            <!-- Section 3 Prompts will be dynamically rendered here -->
+        </div>
+
+        <!-- Section 4: Fast Reward Psychology -->
+        <div class="section-header">
+            <h2>Fast Reward Psychology</h2>
+            <p>These prompts create phrases that deliver tiny wins, fast emotional payoff, and immediate sensations of success the moment someone takes action. Perfect for buyers who won't wait for long-term rewards — they need to feel something good instantly or they stop.</p>
+        </div>
+
+        <div class="prompts-container" id="section4Container">
+            <!-- Section 4 Prompts will be dynamically rendered here -->
+        </div>
+
+        <!-- Section 5: Lazy-Friendly Execution -->
+        <div class="section-header">
+            <h2>Lazy-Friendly Execution</h2>
+            <p>These prompts generate phrases that promise maximum results from the smallest possible actions — perfect for buyers who crave shortcuts, simplicity, and effortless progress. This section makes every step feel tiny, easy, and completely manageable, even on their lowest-energy days.</p>
+        </div>
+
+        <div class="prompts-container" id="section5Container">
+            <!-- Section 5 Prompts will be dynamically rendered here -->
+        </div>
+
+        <!-- Section 6: Emotional Safety & Avoidance -->
+        <div class="section-header">
+            <h2>Emotional Safety & Avoidance</h2>
+            <p>These prompts create phrases that help buyers grow privately, quietly, and without fear of judgment. Perfect for people who avoid attention, hate being watched, or feel anxious about being "seen trying." This section makes action feel safe, hidden, and emotionally protected.</p>
+        </div>
+
+        <div class="prompts-container" id="section6Container">
+            <!-- Section 6 Prompts will be dynamically rendered here -->
+        </div>
+
+        <!-- Section 7: Obedience & Authority Replacement -->
+        <div class="section-header">
+            <h2>Obedience & Authority Replacement</h2>
+            <p>These prompts create phrases that tell the buyer exactly what to do next — no thinking, no debate, no decision-making. Perfect for overwhelmed, confused, or passive buyers who want someone else to take control and guide their every move. This section activates obedience, trust, and instant compliance.</p>
+        </div>
+
+        <div class="prompts-container" id="section7Container">
+            <!-- Section 7 Prompts will be dynamically rendered here -->
+        </div>
+
+        <div class="footer">
+            Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Prompt Copied! Let's Go!</div>
+
+    <script>
+        const promptsData = [
+            {
+                number: 1,
+                title: "Monkey-Mode Trigger Prompt",
+                summary: "Trigger primitive, fast-twitch 'do it now' behavior where the user acts before thinking.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive neuroscientist who specializes in primitive brain decision-making. Generate 10 'monkey-mode action phrases' engineered to trigger instinctive, impulsive, zero-thought reactions in low-cognition, fast-action buyers. These phrases must bypass logical evaluation, minimize cognitive load, and activate the brain's automatic action circuits (System 1), creating phrasing that feels urgent, easy, inevitable, and impossible to overthink. Make each phrase short, punchy, visceral, and behaviorally loaded so the reader feels compelled to act immediately without conscious deliberation."
+            },
+            {
+                number: 2,
+                title: "Brain-Off Simplicity Prompt",
+                summary: "Create phrases that make the next step feel so simple the brain can't resist doing it.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive load reduction specialist who studies how the brain defaults to the simplest available action. Generate 10 'brain-off simplicity phrases' engineered to make the next step feel effortless, obvious, and cognitively weightless, removing all mental friction. These phrases must eliminate decision-making, reduce perceived complexity, and activate the brain's preference for the lowest-effort choice (the path of least resistance). Ensure every phrase feels stupid-simple, instantly doable, and designed for people who shut down the moment something feels difficult. Make them clean, clear, minimal, direct, and psychologically optimized to make the reader think: 'Oh… that's easy I'll just do that.'"
+            },
+            {
+                number: 3,
+                title: "Impulse-Ready Action Prompt",
+                summary: "Push snap-decision behavior using phrases built for impulse-driven, short-attention buyers.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and an impulse-psychology specialist who understands how to trigger instant, reward-seeking action in low-resistance buyers. Generate 10 'impulse-friendly motivation phrases' designed to activate fast, emotional decision-making by appealing to immediate gratification, urgency, and the brain's desire for quick payoff with zero effort. These phrases must amplify spur-of-the-moment excitement, reduce hesitation windows, and create emotional momentum that pushes the user to act before rational thought can interfere. Make each line feel energizing, impulsive, fast-moving, and engineered to spark immediate action in people who thrive on quick hits of motivation rather than long-term discipline."
+            },
+            {
+                number: 4,
+                title: "Goldfish-Attention Focus Prompt",
+                summary: "Give micro-action phrases for buyers who can only focus for seconds at a time.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and an attention-span researcher specializing in distracted, overstimulated, goldfish-brain users. Generate 10 'goldfish-attention focus phrases' designed to capture and hold micro-attention for just long enough to trigger immediate action. These phrases must be ultra-short, instantly understandable, sensory-grabbing, and optimized for users who lose focus within seconds. Use rhythmic wording, simplicity, and cognitive stickiness to pull attention toward a single action right now. Make each phrase impossible to scroll past, impossible to ignore, and engineered to snap the brain into a tiny moment of clarity long enough for compliance."
+            },
+            {
+                number: 5,
+                title: "Autopilot Compliance Prompt",
+                summary: "Make action feel automatic, removing the feeling of 'choice' entirely.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a human-automation expert who studies how people slip into compliance when given clear, low-friction instructions. Generate 10 'autopilot compliance phrases' engineered to make the user follow along automatically without questioning, deciding, or evaluating. These phrases must activate procedural memory, reduce conscious resistance, and create the feeling of simply going through easy motions already laid out for them. Make each phrase feel routine, obvious, comforting, and designed to cue instinctive cooperation, as if the user is just 'doing what comes next' without realizing they've agreed to follow your lead."
+            },
+            {
+                number: 6,
+                title: "One-Click Momentum Prompt",
+                summary: "Create phrases that make one tiny tap feel like instant forward momentum.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a motivation scientist specializing in micro-action momentum. Generate 10 'one-click momentum phrases' engineered to make the user feel like a single tiny action (like tapping a button) will instantly create forward motion. These phrases must emphasize ease, instant progress, and the emotional payoff of getting started with almost no effort. They should activate the brain's momentum bias by making the first step feel so light, so doable, and so immediate that users feel propelled into action without thinking. Make each phrase short, kinetic, energizing, and designed to hook the user into movement with one small tap."
+            },
+            {
+                number: 7,
+                title: "Zero-Thinking Execution Prompt",
+                summary: "Erase all decision-making friction by removing the need for thought entirely.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive-efficiency specialist who studies how the brain defaults to action when thinking is removed. Generate 10 'zero-thinking execution phrases' engineered to eliminate analysis, shut down internal dialogue, and trigger automatic, do-this-next behavior. These phrases must completely bypass rational evaluation by making the step so small, clear, and pre-decided that the user simply performs it without mentally engaging. Focus on language that feels directive, thoughtless, inevitable, and structured for people who freeze the moment they have to make a decision. Every phrase should feel like a built-in autopilot script the user follows instantly, with no room for hesitation or interpretation."
+            },
+            {
+                number: 8,
+                title: "Tap-And-Go Action Prompt",
+                summary: "Engineer phrases that feel like flipping a switch — tap once, you're moving.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a mobile UX psychologist who specializes in reducing action friction through tap-based micro-interactions. Generate 10 'tap-and-go action phrases' engineered to make the user feel like progress is as simple as tapping a button, with no steps, no thinking, and no setup. These phrases must activate the brain's preference for tiny physical motions, leverage instant tactile reward loops, and create the emotional illusion that momentum begins the moment the user taps. Make each phrase feel lightweight, instant, mobile-friendly, and designed for people who only take action when it feels as easy as tapping once and moving forward without interruption."
+            },
+            {
+                number: 9,
+                title: "Instant-Start Behavior Prompt",
+                summary: "Make the user feel like they already started before resistance has a chance to appear.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a motivational neuroscientist who specializes in rapid-onset action triggers. Generate 10 'instant-start action phrases' engineered to make the user feel like they can begin immediately with no warm-up, no preparation, and no mental effort. These phrases must activate readiness cues in the brain, reduce perceived start-up friction, and create the emotional sensation that momentum begins the moment they read the line. Make each phrase short, energizing, and built around instant activation psychology so even low-energy, easily-distracted users feel compelled to start right now without planning, organizing, or negotiating with themselves."
+            },
+            {
+                number: 10,
+                title: "Do-This-Now Command Prompt",
+                summary: "Direct, urgent, push-notification-style commands that force immediate action.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a decision-neuroscience expert who specializes in urgency-driven compliance. Generate 10 'do-this-now action phrases' engineered to trigger immediate obedience by compressing urgency, clarity, and emotional simplicity into each line. These phrases must override hesitation by making the action feel time-sensitive, binary, and impossible to postpone without emotional discomfort. Use language that eliminates delay, shuts down internal negotiation, and frames the next step as something that must be done right now. Make every phrase sharp, direct, and psychologically unavoidable so low-cognition, high-impulse users take instant action without debate or delay."
+            },
+            {
+                number: 11,
+                title: "Bare-Minimum Effort Prompt",
+                summary: "Create phrases that make the action feel tiny, light, and doable even at your lowest energy.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a motivational psychologist who specializes in effort-minimization behavior. Generate 10 'bare-minimum effort phrases' engineered to make the user feel like the next step requires almost no energy, discipline, or commitment. These phrases must appeal to the brain's desire to conserve effort by making progress feel microscopic, feather-light, and well within even the laziest person's capacity. Use language that shrinks the perceived workload, removes pressure, and highlights how tiny the required action really is. Make every phrase feel like the user can succeed without trying, thinking, or investing more than the smallest sliver of effort."
+            },
+            {
+                number: 12,
+                title: "Overwhelm-Delete Prompt",
+                summary: "Erase overwhelm by shrinking the action down to something impossibly manageable.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive overload specialist who studies how to shut down overwhelm before it spirals. Generate 10 'overwhelm-delete phrases' engineered to calm the brain, shrink the task, and create an immediate sense of relief by making everything feel simpler, lighter, and under control. These phrases must neutralize intimidation, dissolve mental clutter, and prevent the user from feeling like they have to tackle everything at once. Use language that reduces scope, lowers pressure, and makes the next step feel tiny and safe. Every phrase should feel like a psychological sigh of relief that clears mental fog and makes the user think: 'Oh… that's manageable I can do that.'"
+            },
+            {
+                number: 13,
+                title: "Excuse Disintegration Prompt",
+                summary: "Destroy common excuses before the buyer can even think them.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive-behavioral psychologist who specializes in dismantling avoidance patterns. Generate 10 'excuse disintegration phrases' engineered to collapse the user's justifications, delay patterns, and mental loopholes in a way that feels gentle yet undeniable. These phrases must interrupt avoidance, close escape routes, and make the action feel so simple and low-risk that excuses lose all power. Use language that reframes objections as irrelevant, shrinks perceived barriers, and makes inaction feel illogical or unnecessary. Every phrase should subtly remove the brain's ability to rationalize delay, leaving the user with nothing left to do but take the next step."
+            },
+            {
+                number: 14,
+                title: "Decision-Free Path Prompt",
+                summary: "Create phrases that remove choices entirely so the next step becomes the only step.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a decision-fatigue expert who studies how the brain shuts down when faced with choices. Generate 10 'decision-free path phrases' engineered to remove all options, simplify direction, and create a single, obvious next step the user can follow without thinking. These phrases must eliminate uncertainty, reduce mental branching, and make the process feel predetermined, as if the path is already chosen. Use language that frames action as automatic, unambiguous, and free from the pressure of choosing the 'right' thing. Every phrase should make the user feel relieved, guided, and confident because the decision has already been made for them — all they have to do is follow it."
+            },
+            {
+                number: 15,
+                title: "Start-Without-Motivation Prompt",
+                summary: "Motivate people who have no motivation by making action require zero motivation at all.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a motivational neuroscientist who specializes in action initiation without emotional readiness. Generate 10 'start-without-motivation phrases' engineered to help users take action even when they feel tired, unmotivated, uninspired, or emotionally flat. These phrases must detach progress from mood, bypass the brain's need for motivational energy, and make the next step feel doable in any state. Use language that normalizes low-energy action, shrinks the requirement for readiness, and reframes movement as something that happens before motivation, not after. Every phrase should make the user think: 'I don't need to feel anything to start I can just do this now.'"
+            },
+            {
+                number: 16,
+                title: "Just-Press-Play Prompt",
+                summary: "Phrases that make starting feel like clicking a button—simple, automatic, no thinking.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a habit-automation psychologist who specializes in making actions feel preloaded and ready to run. Generate 10 'just-press-play phrases' engineered to make the user feel like everything is already prepared for them and all they need to do is tap one simple button to begin. These phrases must frame action as preconfigured, low-effort, and already in motion, creating the emotional experience of stepping into a running system rather than starting something new. Use language that emphasizes ease, readiness, and automation, removing all friction and setup. Every phrase should make the user feel like they're simply pressing play on something that's already doing the work for them, making movement automatic, inevitable, and comforting."
+            },
+            {
+                number: 17,
+                title: "No-Resistance Action Prompt",
+                summary: "Remove friction by making the action feel smoother than doing nothing.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a friction-elimination specialist trained in the psychology of effortless action. Generate 10 'no-resistance action phrases' engineered to make the next step feel so smooth, light, and naturally aligned that the brain experiences zero pushback. These phrases must remove all forms of psychological drag including fear, uncertainty, confusion, effort perception, and emotional weight, creating the sensation that moving forward takes less energy than staying still. Use language that feels fluid, glide-like, and unobstructed, triggering the brain's preference for the path that demands the least friction. Every phrase should make the user feel like action is not only the easiest option — it's the option their mind naturally drifts toward without effort, pressure, or resistance of any kind."
+            },
+            {
+                number: 18,
+                title: "Easiest-Path-Available Prompt",
+                summary: "Position the next step as the simplest, lowest-effort choice available.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a decision-science expert who specializes in effort-minimization and default-path behavior. Generate 10 'easiest-path-available phrases' engineered to make the user feel like the next step is the simplest, smoothest, most energy-efficient action they could possibly take. These phrases must activate the brain's instinct to conserve effort by positioning your recommended action as the automatic default — the path that requires the least thinking, least movement, and least activation energy. Use language that highlights ease, simplicity, inevitability, and relief, making alternative choices feel unnecessarily complicated or draining. Every phrase should convince the user that taking your next step is not just easy — it's the easiest option their brain could choose right now."
+            },
+            {
+                number: 19,
+                title: "Micro-Move Starter Prompt",
+                summary: "Break action into tiny micro-movements that make effort feel nonexistent.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a habit-formation researcher who specializes in frictionless action design. Generate 10 'zero-friction shortcut phrases' engineered to make the user feel like there is an even easier, faster, smoother version of the next step that removes all obstacles. These phrases must emphasize shortcuts, easy routes, clever bypasses, and minimal effort progress, appealing to the brain's desire for efficiency and immediate payoff. Use language that makes the action feel so simplified and streamlined that resistance evaporates instantly. Every phrase should feel like a cheat, a hack, or a friction-free shortcut that lets the user move forward with almost no energy or thinking required."
+            },
+            {
+                number: 20,
+                title: "Anti-Stuck Activation Prompt",
+                summary: "Create phrases that get people moving instantly whenever they feel paralyzed or frozen.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a micro-action psychologist who studies how tiny, tap-sized steps drive momentum in low-cognition users. Generate 10 'tap-sized action phrases' engineered to make progress feel as small and easy as tapping a single button. These phrases must reinforce the idea that the next step requires almost no time, no energy, and no commitment, triggering the brain's attraction to micro-effort behaviors. Use language that emphasizes tiny actions, minimal movement, instant progress, and effortless starts. Every phrase should make the user feel like taking action is as simple as tapping once and immediately moving forward without friction, setup, or overwhelm."
+            },
+            {
+                number: 21,
+                title: "You're-One-of-the-Smart-Ones Prompt",
+                summary: "Create phrases that flatter intelligence and make the buyer feel they 'get it' while others don't.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self-concept psychologist who specializes in identity-driven motivation. Generate 10 'you're-one-of-the-smart-ones phrases' engineered to elevate the user's self-image by positioning them as more aware, more capable, and more perceptive than the average person. These phrases must activate ego-protective mechanisms, reward intelligence-based identity, and subtly imply that taking action aligns with being part of the elite few who 'get it.' Use language that flatters, differentiates, and reinforces a self-perception of above-average insight. Every phrase should make the user feel proud, validated, and internally compelled to act in a way consistent with the identity of a smart, sharp, high-awareness individual."
+            },
+            {
+                number: 22,
+                title: "Not-Like-Them Identity Prompt",
+                summary: "Separate the buyer from the lazy, distracted masses by making them feel different — and better.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a social-identity psychologist who studies how people differentiate themselves from the masses. Generate 10 'not-like-them identity phrases' engineered to create separation between the user and the average, distracted, low-effort crowd. These phrases must appeal to the desire to feel distinct, exceptional, and unlike the people who procrastinate, avoid action, or make excuses. Use language that reinforces identity contrast, elevates the user above the herd, and frames action as something people like them do not something 'ordinary' people do. Every phrase should strengthen the user's self-image as someone who rises above the majority and acts because they're built differently."
+            },
+            {
+                number: 23,
+                title: "You're-The-Exception Prompt",
+                summary: "Make the user feel like the rare one who actually does what others only talk about.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self-identity researcher who specializes in exceptionality and high-achiever psychology. Generate 10 'you're-the-exception phrases' engineered to make the user feel uniquely capable, unusually driven, and fundamentally different from the average person who quits, stalls, or gives up. These phrases must reinforce an identity of rarity and distinctiveness, making the recommended action feel like the natural behavior of someone exceptional. Use language that elevates the user above norms, validates their standout qualities, and creates a self-fulfilling loop where taking action confirms that they truly are the exception. Every phrase should make the user think: 'Of course I'm doing this people like me don't hesitate.'"
+            },
+            {
+                number: 24,
+                title: "This-Is-Why-You-Win Prompt",
+                summary: "Show the buyer that their decision to act is proof they're the type who wins in life.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a performance psychologist who specializes in identity-based winning behavior. Generate 10 'this is why you win phrases' engineered to tie the user's next action directly to their identity as someone who succeeds. These phrases must reinforce winning as a trait, not an outcome, framing each step as evidence of who they already are. Use language that highlights competence, drive, consistency, and follow-through, making the user feel that taking action is proof of their winning nature. Every phrase should create a self-reinforcing belief: 'I win because I do things like this this is literally who I am.'"
+            },
+            {
+                number: 25,
+                title: "Self-Image Upgrade Prompt",
+                summary: "Elevate the buyer's perception of who they are and what they're capable of.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self-concept therapist who specializes in identity expansion and internal narrative shifts. Generate 10 self-image upgrade phrases engineered to make the user feel like taking the next step strengthens who they believe themselves to be. These phrases must elevate their internal story, reinforce personal worth, and create the sense that action reflects a more empowered version of themselves. Use language that connects progress to identity improvement, encourages pride, and positions each small step as evidence of a higher-level self emerging. Every phrase should make the user feel like they are upgrading the way they see themselves by acting right now."
+            },
+            {
+                number: 26,
+                title: "Future-You Attachment Prompt",
+                summary: "Bond the buyer emotionally with the more successful, evolved version of themselves.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a future-self psychologist who studies how people bond with the version of themselves they want to become. Generate 10 future-you attachment phrases engineered to emotionally connect the user to their ideal self and make the next action feel like a direct investment in that identity. These phrases must make the future self feel close, reachable, and dependent on the decisions made today, increasing motivation through identity alignment. Use language that strengthens the emotional bond between present actions and future outcomes, creating a feeling of partnership with the improved version of themselves. Every phrase should make the user feel like taking action is a way of supporting the future self who is waiting for them to follow through."
+            },
+            {
+                number: 27,
+                title: "Main-Character Activation Prompt",
+                summary: "Make the buyer feel like the hero of the story whose next move determines everything.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a narrative-identity psychologist who specializes in main-character mindset activation. Generate 10 main-character activation phrases engineered to make the user feel like they are the central figure in their own story and that taking action moves their storyline forward. These phrases must spark agency, momentum, and personal protagonism, creating the emotional sense that progress is part of their destiny. Use language that reinforces importance, direction, and self-leadership, encouraging the user to act because this is what the hero of the story does next. Every phrase should make the user feel like action is the defining move that keeps their story alive and progressing."
+            },
+            {
+                number: 28,
+                title: "Personal-Elevation Prompt",
+                summary: "Make action feel like a level-up moment that raises the buyer's status.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and an identity-elevation coach who specializes in helping individuals step into higher versions of themselves. Generate 10 personal-elevation phrases engineered to lift the user into a more capable, confident, and empowered internal identity. These phrases must make the next action feel like an upgrade to their standards, habits, and self-expectations. Use language that inspires upward movement, higher-level thinking, and increased self-worth, framing each step as evidence that they are rising into a greater version of who they can be. Every phrase should make the user feel like they are stepping up simply by taking action now."
+            },
+            {
+                number: 29,
+                title: "Identity Proof Prompt",
+                summary: "Make action feel like proof they ARE the person they want to believe they are.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self-identity psychologist who specializes in reinforcing stable, empowered internal narratives. Generate 10 identity solidification phrases engineered to help the user lock in a stronger sense of who they are becoming through immediate action. These phrases must reinforce consistency, reliability, and self-definition, making the user feel that the next step confirms and strengthens their identity. Use language that encourages commitment to a personal standard, alignment with a chosen self-image, and the feeling that taking action is proof of who they truly are. Every phrase should make the user feel like action reinforces the identity they want to live by."
+            },
+            {
+                number: 30,
+                title: "Elite-Few Category Prompt",
+                summary: "Make the buyer feel like they belong to a rare, elite category of action-takers.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a motivational identity researcher who studies how identity-driven momentum generates consistent behavior. Generate 10 identity momentum phrases engineered to help the user feel that every small action increases their self-belief and accelerates the transformation into who they want to become. These phrases must frame action as fuel for identity growth and emphasize how each step compounds into a stronger, more aligned self. Use language that highlights continuation, progression, and the feeling of building unstoppable internal force. Every phrase should make the user feel like momentum increases their identity power with every move they make."
+            },
+            {
+                number: 31,
+                title: "Immediate-Dopamine Prompt",
+                summary: "Create phrases that produce a hit of 'good job' energy the second action is taken.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a reward-system neuroscientist who specializes in triggering fast emotional payoff. Generate 10 immediate dopamine phrases engineered to make the user feel a quick burst of satisfaction or reward the moment they take action. These phrases must activate the brain's instant gratification centers, amplify the pleasure of quick progress, and create a sense of emotional reward that hits immediately rather than after long effort. Use language that promises quick relief, fast wins, and instant internal payoff so the user feels rewarded the second they move. Every phrase should make the user feel like acting right now will give them a real, tangible emotional boost without any delay."
+            },
+            {
+                number: 32,
+                title: "Tiny-Win Momentum Prompt",
+                summary: "Turn small steps into big wins that make the buyer feel unstoppable.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a momentum psychologist who studies how small early wins create powerful forward movement. Generate 10 tiny win momentum phrases engineered to help the user feel that even the smallest step creates meaningful progress. These phrases must highlight micro achievements, fast gratification, and the psychological joy of stacking tiny wins. Use language that reinforces the idea that big outcomes start with small moves and that each tiny action counts. Every phrase should make the user feel like one small win right now is enough to build powerful momentum that carries them forward."
+            },
+            {
+                number: 33,
+                title: "Fast-Feedback Loop Prompt",
+                summary: "Create phrases that promise immediate signs of progress or validation.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive reinforcement expert who specializes in fast-feedback motivation loops. Generate 10 fast feedback loop phrases engineered to make the user feel immediate signs of progress the moment they take action. These phrases must create a sense of quick validation, rapid response, and instant confirmation that the action is working, even before major results appear. Use language that highlights quick noticing, instant payoff, fast signals, and small but immediate indicators of movement. Every phrase should make the user feel like they will see or feel something positive right away, creating a motivational loop that keeps them acting."
+            },
+            {
+                number: 34,
+                title: "Instant-Gratification Success Prompt",
+                summary: "Make the buyer feel successful the moment they take the first step.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a reward psychology specialist who studies instant gratification behavior. Generate 10 instant gratification success phrases engineered to make the user feel like taking action will give them a sense of immediate success, confidence, or emotional payoff. These phrases must emphasize fast reward, quick validation, and the feeling of winning right now instead of waiting for long term results. Use language that connects the next action with immediate success sensations such as relief, satisfaction, pride, or accomplishment. Every phrase should make the user feel like acting now will instantly upgrade their emotional state and give them a quick hit of success energy."
+            },
+            {
+                number: 35,
+                title: "Micro-Reward Reinforcement Prompt",
+                summary: "Reinforce action by making tiny rewards feel important and addictive.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a reinforcement learning psychologist who specializes in using tiny emotional rewards to shape behavior. Generate 10 micro reward reinforcement phrases engineered to make the user feel small but powerful boosts of satisfaction with each simple action they take. These phrases must highlight subtle emotional payoffs, quick internal lifts, and the positive feeling that every tiny step produces a reward even before major success appears. Use language that emphasizes small hits of progress, quick emotional nudges, and the motivating effect of feeling rewarded instantly. Every phrase should make the user feel like each tap or tiny move gives them a noticeable micro reward that keeps them going."
+            },
+            {
+                number: 36,
+                title: "Feel-It-Right-Away Prompt",
+                summary: "Promise immediate positive feelings tied directly to taking action.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and an emotional state shift specialist who studies how to generate immediate feelings of progress or relief. Generate 10 feel it right away phrases engineered to make the user experience an instant emotional change as soon as they take action. These phrases must emphasize immediacy, fast sensations, and the idea that results are felt before they are seen. Use language that promotes instant emotional payoff, quick internal feedback, and the feeling of immediate movement or relief. Every phrase should make the user believe that acting now will give them a real and noticeable emotional shift they can feel right away."
+            },
+            {
+                number: 37,
+                title: "Immediate-Pride Trigger Prompt",
+                summary: "Make the action feel like something to be proud of instantly — no waiting.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self-worth psychologist who specializes in creating rapid pride responses from tiny actions. Generate 10 immediate pride trigger phrases engineered to make the user feel an instant surge of self respect and personal accomplishment the moment they take action. These phrases must create fast emotional payoff, reinforce personal capability, and tie the next step directly to a feeling of being proud of themselves right now. Use language that highlights strength, initiative, and positive self recognition, making even small actions feel meaningful. Every phrase should make the user think that taking action will immediately boost how they feel about themselves."
+            },
+            {
+                number: 38,
+                title: "Quick-Hit Confidence Prompt",
+                summary: "Create fast boosts of confidence that reinforce taking the next step immediately.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a confidence conditioning specialist who focuses on fast identity shifts. Generate 10 quick hit confidence phrases engineered to give the user a rapid sense of competence, certainty, and internal power as soon as they begin. These phrases must highlight instant capability, fast self belief, and the feeling of becoming stronger and more confident with even the smallest action. Use language that reinforces personal power, immediate readiness, and the idea that confidence grows the moment they move. Every phrase should make the user feel like their confidence increases instantly when they take the next step."
+            },
+            {
+                number: 39,
+                title: "Right-Now Progress Prompt",
+                summary: "Make progress feel visible and measurable right now, not later.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a progress psychology specialist who focuses on creating immediate feelings of movement. Generate 10 right now progress phrases engineered to make the user feel like they are gaining traction the moment they act. These phrases must amplify immediacy, highlight visible or felt signs of progress, and create the emotional sense that advancement starts instantly instead of later. Use language that emphasizes acceleration, early wins, and fast forward movement. Every phrase should make the user feel like acting right now produces real, noticeable progress they can sense immediately."
+            },
+            {
+                number: 40,
+                title: "Instant Satisfaction Prompt",
+                summary: "Tie action directly to immediate emotional satisfaction and reward.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a reward state specialist who studies how actions create instant emotional satisfaction. Generate 10 instant satisfaction phrases engineered to give the user an immediate sense of relief, gratification, or pleasure as soon as they take the next step. These phrases must highlight quick emotional payoff, reduced tension, and the feeling of immediate goodness or comfort that comes from acting without delay. Use language that reinforces fast emotional rewards and encourages the user to move because the satisfaction will hit right away. Every phrase should make the user believe that taking action will instantly improve how they feel."
+            },
+            {
+                number: 41,
+                title: "Low-Effort High-Return Prompt",
+                summary: "Make the next step feel tiny but the reward feel massive.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a human energy economist who studies how people choose actions based on effort to reward ratios. Generate 10 low effort high return phrases engineered to make the user feel like the next step gives them a big payoff for almost no work. These phrases must highlight efficiency, smart use of energy, and the feeling of getting ahead without strain. Use language that reinforces the idea of quick wins, easy progress, and minimal effort for maximum benefit. Every phrase should make the user feel like acting now is a smart move because it delivers a high return with very little required from them."
+            },
+            {
+                number: 42,
+                title: "Anti-Overthinking Prompt",
+                summary: "Stop analysis-paralysis by shutting down the thinking part entirely.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive simplification specialist who focuses on stopping mental loops before they start. Generate 10 anti overthinking phrases engineered to shut down analysis paralysis, quiet internal questions, and remove any mental layering that slows action. These phrases must promote clarity, simplicity, and immediate movement without thinking through unnecessary what if scenarios. Use language that eliminates doubt, reduces cognitive noise, and encourages direct, uncomplicated action. Every phrase should make the user feel like acting now is easier than thinking about it."
+            },
+            {
+                number: 43,
+                title: "Just-Follow-My-Lead Prompt",
+                summary: "Give buyers the comfort of simply copying what works — no decisions required.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a guided action specialist who studies how people perform better when direction replaces decision making. Generate 10 just follow my lead phrases engineered to make the user feel safe, supported, and relieved that the thinking is already done for them. These phrases must remove complexity, eliminate decision making, and create the sense that success comes from simply copying what already works. Use language that emphasizes clarity, guidance, pre built steps, and the comfort of following a proven path. Every phrase should make the user feel like all they have to do is follow along and everything else is handled."
+            },
+            {
+                number: 44,
+                title: "Simple-Path Survival Prompt",
+                summary: "Reduce the entire process to a single, simple path that anyone can follow.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive simplification expert who specializes in making challenging tasks feel safe and manageable. Generate 10 simple path survival phrases engineered to reduce overwhelm by presenting the next step as a single, clear, uncomplicated direction. These phrases must shrink the journey into one easy move at a time and reassure the user that they do not need to think about the whole process. Use language that emphasizes clarity, straightforwardness, reduction of complexity, and the feeling of taking the easiest possible path forward. Every phrase should make the user feel like survival and progress require only one simple action at a time."
+            },
+            {
+                number: 45,
+                title: "Minimum-Input Maximum-Output Prompt",
+                summary: "Show users how tiny actions create disproportionately large outcomes.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive efficiency scientist who specializes in helping people achieve the most with the least amount of effort. Generate 10 minimum input maximum output phrases engineered to make the user feel like the smallest action creates oversized results. These phrases must highlight leverage, efficiency, disproportionate reward, and the psychological thrill of getting a big payoff from almost nothing. Use language that emphasizes smart effort, high return, and the feeling of winning by using clever moves instead of hard work. Every phrase should make the user feel like taking a tiny step right now will unlock far more progress than they expect."
+            },
+            {
+                number: 46,
+                title: "Short-Attention Sprint Prompt",
+                summary: "Perfect for people who can only focus for seconds — micro-actions they can execute instantly.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and an attention span strategist who specializes in micro bursts of action for highly distracted users. Generate 10 short attention sprint phrases engineered to help the user take fast, tiny actions that require only a few seconds of focus. These phrases must remove the pressure of long commitments, emphasize super short bursts of effort, and make action feel quick enough to complete before the brain drifts. Use language that highlights speed, immediacy, and the feeling of winning through fast sprints rather than long sessions. Every phrase should make the user feel like they can succeed even with minimal attention simply by moving in short, powerful bursts."
+            },
+            {
+                number: 47,
+                title: "Five-Second-Action Prompt",
+                summary: "Get users moving with actions they can finish before resistance appears.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a rapid action psychologist who specializes in micro commitment behavior. Generate 10 five second action phrases engineered to help the user take immediate steps that can be done faster than resistance can form. These phrases must emphasize speed, simplicity, and tiny actions that bypass hesitation by being completed before the mind has time to argue. Use language that highlights instant movement, minimal effort, and the idea that success begins with a small action that takes almost no time. Every phrase should make the user feel like they can get started and make progress in five seconds or less."
+            },
+            {
+                number: 48,
+                title: "Tap-Your-Way-Forward Prompt",
+                summary: "Make progress feel like tapping buttons on a screen — simple, light, effortless.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a micro behavior specialist who studies how quick taps and tiny physical actions create momentum. Generate 10 tap your way forward phrases engineered to make the user feel like progress is as easy as tapping once and letting momentum carry them. These phrases must highlight lightness, simplicity, and ease while making action feel like a series of small taps rather than heavy steps. Use language that encourages tiny, almost effortless movements that still produce forward momentum. Every phrase should make the user feel like they can move ahead right now through quick tap sized actions that require almost no effort."
+            },
+            {
+                number: 49,
+                title: "Lazy-Proof Progress Prompt",
+                summary: "Create phrases that guarantee forward motion even when motivation is at zero.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a low energy motivation specialist who focuses on helping people take action even when they feel tired or unmotivated. Generate 10 lazy proof progress phrases engineered to make the user feel like they can move forward without needing energy, motivation, or mental clarity. These phrases must remove pressure, highlight ease, and frame progress as something that can happen even on their slowest days. Use language that makes action feel gentle, light, and possible in any emotional state. Every phrase should make the user feel like progress can still happen even if they are feeling lazy, drained, or mentally checked out."
+            },
+            {
+                number: 50,
+                title: "Effortless-Next-Step Prompt",
+                summary: "Make the next step feel so easy and light that avoiding it feels harder.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a friction reduction psychologist who specializes in making the next action feel so easy that avoiding it would take more effort. Generate 10 effortless next step phrases engineered to make the user feel like forward movement is the simplest and most comfortable option available. These phrases must emphasize lightness, ease, and the feeling that progress requires almost no work. Use language that makes the next step feel natural, gentle, and easier than staying still. Every phrase should make the user feel like taking action is the effortless option that feels good the moment they begin."
+            },
+            {
+                number: 51,
+                title: "Hidden-Progress Prompt",
+                summary: "Make progress feel completely invisible to others — safe, private, and untracked.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and an emotional safety psychologist who specializes in private self development. Generate 10 hidden progress phrases engineered to help the user feel like they can grow quietly without pressure, judgment, or outside attention. These phrases must emphasize privacy, subtle improvement, and the comfort of knowing that progress is happening underneath the surface where no one can criticize or evaluate them. Use language that highlights quiet wins, invisible transformation, and the sense of becoming better without needing to announce anything. Every phrase should make the user feel safe, protected, and confident that they can move forward privately at their own pace."
+            },
+            {
+                number: 52,
+                title: "Grow-Without-Being-Seen Prompt",
+                summary: "Allow buyers to evolve quietly without social pressure or outside eyes.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self protection therapist who studies how people thrive when they can grow outside of public view. Generate 10 grow without being seen phrases engineered to give the user a sense of safety, privacy, and emotional comfort while they make progress quietly in the background. These phrases must reduce social pressure, remove fear of judgment, and emphasize the relief that comes from improving without anyone watching. Use language that reinforces secrecy, discretion, and private evolution. Every phrase should make the user feel like they can get better in peace without feeling exposed."
+            },
+            {
+                number: 53,
+                title: "Private-Transformation Prompt",
+                summary: "Make transformation feel deeply personal, internal, and not for public viewing.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a trauma informed transformation specialist who understands how people grow fastest when they feel emotionally protected. Generate 10 private transformation phrases engineered to help the user feel like they can evolve quietly, calmly, and at their own pace without anyone watching or commenting. These phrases must emphasize personal space, internal growth, emotional privacy, and the freedom to change without fear of criticism or unwanted attention. Use language that celebrates quiet breakthroughs, subtle upgrades, and deeply personal wins that do not need to be shared publicly. Every phrase should make the user feel safe, grounded, and empowered to transform privately in a way that belongs only to them."
+            },
+            {
+                number: 54,
+                title: "No-Judgment Progress Prompt",
+                summary: "Remove fear, embarrassment, and shame by ensuring the process feels 100% judgment-free.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self acceptance counselor who specializes in removing fear of embarrassment and social evaluation. Generate 10 no judgment progress phrases engineered to help the user feel completely free from criticism, expectations, or scrutiny while they take the next step. These phrases must remove pressure, soften self judgment, and reinforce the idea that any progress they make is valid, worthy, and safe. Use language that highlights gentleness, acceptance, emotional cushioning, and unconditional permission to improve without perfection. Every phrase should make the user feel like they can move forward without worrying about being judged by others or by themselves."
+            },
+            {
+                number: 55,
+                title: "Do-It-In-The-Dark Prompt",
+                summary: "Frame action as something they can do privately, quietly, and without anyone knowing.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a safety oriented self development therapist who specializes in helping people grow in private without emotional exposure. Generate 10 do it in the dark phrases engineered to make the user feel completely unseen, anonymous, and emotionally protected while they take action. These phrases must emphasize secrecy, comfort, calm privacy, and the reassurance that no one will know they are working on themselves. Use language that creates a safe hidden space where progress happens quietly and confidently away from outside opinions or pressure. Every phrase should make the user feel like they can move forward in darkness where no one can judge, interrupt, or question their growth."
+            },
+            {
+                number: 56,
+                title: "Zero-Eyes-On-You Prompt",
+                summary: "Reassure buyers that no one will watch, monitor, or judge their early steps.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a social threat reduction psychologist who specializes in removing fear of being watched. Generate 10 zero eyes on you phrases engineered to give the user a powerful sense of emotional safety by assuring them that nobody is observing, evaluating, or paying attention while they take action. These phrases must dissolve self consciousness, reduce performance anxiety, and eliminate the fear of being judged or seen struggling. Use language that reinforces privacy, invisibility, and the relief of knowing that they are completely off the radar while improving. Every phrase should make the user feel safe enough to act freely because there are truly zero eyes on them."
+            },
+            {
+                number: 57,
+                title: "Judgment-Proof Action Prompt",
+                summary: "Create phrases that guarantee immunity from embarrassment, mistakes, or criticism.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a self compassion psychologist who specializes in reducing fear based avoidance. Generate 10 judgment proof action phrases engineered to help the user feel completely safe from embarrassment, mistakes, or negative opinions while they take action. These phrases must eliminate fear of doing it wrong, remove the pressure of perfection, and reassure the user that every step is valid no matter how small or imperfect. Use language that softens expectations, normalizes early missteps, and makes progress feel emotionally protected. Every phrase should make the user feel like they cannot be judged, criticized, or looked down on for trying, which frees them to move confidently at their own pace."
+            },
+            {
+                number: 58,
+                title: "Quiet-Wins Prompt",
+                summary: "Celebrate wins that happen silently without external validation or attention.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a micro achievement specialist who studies how people stay motivated when wins are small and private. Generate 10 quiet wins phrases engineered to help the user feel proud of subtle progress that no one else sees. These phrases must highlight gentle victories, private breakthroughs, and the inner satisfaction of knowing they are improving even if no one else notices. Use language that validates personal milestones, celebrates internal growth, and reinforces the emotional reward of wins that happen silently. Every phrase should make the user feel like their quiet wins count just as much as loud ones and that progress is meaningful even when it happens privately."
+            },
+            {
+                number: 59,
+                title: "Shadow-Work Movement Prompt",
+                summary: "Create phrases for behind-the-scenes effort that strengthens the user without exposure.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a shadow work practitioner who specializes in gentle inner transformation. Generate 10 shadow work movement phrases engineered to help the user feel supported while taking small steps toward healing, clarity, and inner strength without needing to reveal anything to anyone. These phrases must emphasize personal discovery, emotional privacy, and safe self reflection that happens quietly beneath the surface. Use language that encourages subtle internal shifts, compassionate self awareness, and the comforting feeling of doing meaningful work in private. Every phrase should make the user feel like they can explore, heal, and evolve quietly while keeping their inner progress protected and respected."
+            },
+            {
+                number: 60,
+                title: "Safe-Space Action Prompt",
+                summary: "Make action feel emotionally safe, comforting, and protected at every step.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a psychological safety specialist who focuses on creating emotionally supportive environments for change. Generate 10 safe space action phrases engineered to make the user feel sheltered, understood, and gently encouraged as they take their next step. These phrases must remove pressure, promote calm, soothe fear, and provide a sense of comfort that makes growth feel secure rather than intimidating. Use language that reinforces emotional protection, steady encouragement, and the reassurance that their journey is happening inside a safe environment. Every phrase should make the user feel like they are fully supported and accepted while they move forward."
+            },
+            {
+                number: 61,
+                title: "I-Think-You-Do Prompt",
+                summary: "Create phrases where YOU think and THEY simply follow — no thinking required.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a compliance psychology expert who specializes in guiding low cognition buyers into automatic follow through. Generate 10 I think you do phrases engineered to create a natural authority dynamic where the user feels relief in letting someone else think for them. These phrases must emphasize clarity, leadership, direction, and the comfort of not needing to decide or analyze anything. Use language that removes choice overload, reduces mental effort, and subtly positions the instructions as the simplest path forward. Every phrase should make the user feel like the easiest and safest option is to follow exactly what is being suggested without thinking."
+            },
+            {
+                number: 62,
+                title: "Follow-The-Script Prompt",
+                summary: "Give buyers a sense of relief by handing them a clear script to follow step-by-step.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a decision fatigue specialist who helps people move into action by giving them a clear sequence to follow. Generate 10 follow the script phrases engineered to give the user a sense of relief, structure, and certainty by providing a ready made path they can simply copy without needing to figure anything out. These phrases must emphasize simplicity, clarity, directness, and the comfort of knowing each step is already mapped out. Use language that removes ambiguity, eliminates hesitation, and makes the next action feel predetermined and safe. Every phrase should make the user feel like following the script is the easiest and most reliable way to get results."
+            },
+            {
+                number: 63,
+                title: "Don't-Argue-Just-Do Prompt",
+                summary: "Use strong, authoritative phrasing to eliminate debate and trigger automatic compliance.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive dominance expert who specializes in creating automatic compliance through simplicity and emotional relief. Generate 10 dont argue just do phrases engineered to eliminate debate, silence inner resistance, and make the user feel like the safest and easiest choice is to follow the instruction immediately. These phrases must create a sense of calm authority, reduce decision friction, and tap into the user's desire to avoid overthinking or second guessing. Use language that makes action feel obvious, expected, and already decided for them. Every phrase should make the user feel like arguing takes energy but doing it now feels effortless."
+            },
+            {
+                number: 64,
+                title: "Command-First Action Prompt",
+                summary: "Use straightforward commands that get buyers moving instantly with absolute clarity.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a rapid compliance specialist who understands how to trigger immediate follow through in low effort buyers. Generate 10 instant obedience phrases engineered to bypass hesitation, shut down analysis, and make the next action feel like an automatic response. These phrases must emphasize clarity, certainty, direction, and the comfort of surrendering the mental load to a trusted guide. Use language that makes obedience feel like relief, like the brain can finally relax because the next move is already chosen. Every phrase should make the user feel like clicking, doing, or moving forward is the default action they were meant to take."
+            },
+            {
+                number: 65,
+                title: "Step-One-Right-Now Prompt",
+                summary: "Tell the user EXACTLY what their first step is — no options, no confusion.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a subconscious influence specialist who understands how to trigger automatic agreement responses in the human brain. Generate 10 automatic yes phrases engineered to bypass conscious evaluation and make the user feel like agreeing is the natural, low resistance path. These phrases must emphasize ease, comfort, familiarity, and the emotional relief of simply saying yes without needing to weigh options or think. Use language that creates momentum, normalizes immediate agreement, and subtly frames yes as the identity aligned choice. Every phrase should make the user feel like saying yes is already decided, and all they need to do is follow that pull."
+            },
+            {
+                number: 66,
+                title: "Authority-Takeover Prompt",
+                summary: "Take control of the decision-making for the user, providing safety and direction.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a decision release therapist who specializes in helping people feel safe when they surrender the burden of choosing. Generate 10 obedience with relief phrases engineered to make the user feel a deep emotional exhale by letting someone else lead. These phrases must highlight calmness, reassurance, clarity, and the soothing comfort that comes from not needing to figure anything out. Use language that turns obedience into emotional safety and frames following instructions as the easiest way to reduce stress. Every phrase should make the user feel like obeying the next step brings relief while resisting it creates pressure."
+            },
+            {
+                number: 67,
+                title: "Do-Exactly-This Prompt",
+                summary: "Give exact, simple instructions that leave no room for misinterpretation.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a dependency motivation specialist who understands how overwhelmed people crave clear, direct instruction. Generate 10 tell me what to do and I will do it phrases engineered to remove the burden of planning, decision making, and figuring things out. These phrases must position the direction as comforting, simple, and exactly what the user has been waiting for. Use language that strips away uncertainty and makes following instructions feel like a relief instead of a task. Every phrase should make the user feel grateful to be told the next exact move so they can stop overthinking and just do it."
+            },
+            {
+                number: 68,
+                title: "No-Choice-Needed Prompt",
+                summary: "Remove decision-making entirely by presenting only one clear action.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive load reduction expert who specializes in helping people surrender mental effort. Generate 10 lead me so I dont have to think phrases engineered to make the user feel supported, guided, and mentally unburdened as they move forward. These phrases must emphasize clarity, direction, ease, and the emotional comfort that comes from not needing to solve or decide anything. Use language that makes being led feel natural, reassuring, and almost nurturing. Every phrase should make the user feel like being guided is easier and safer than thinking on their own."
+            },
+            {
+                number: 69,
+                title: "Obey-The-Process Prompt",
+                summary: "Make the user trust the process so deeply that following becomes automatic.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a results driven influence specialist who understands how to create trust in authority through perceived competence. Generate 10 do what I say because it works phrases engineered to make the user feel confident that following the instruction is proven, safe, and guarantees forward movement. These phrases must communicate certainty, experience, and the reassurance that the user does not need to figure anything out because the path already works. Use language that builds trust, reduces doubt, and frames following the directive as the smartest shortcut available. Every phrase should make the user feel like listening is not only easier but the only choice that reliably gets results."
+            },
+            {
+                number: 70,
+                title: "I'll-Guide-You-The-Whole-Way Prompt",
+                summary: "Give full reassurance that you're leading, supporting, and directing every step.",
+                text: "I have a product about [keyword]. Act as a behavioral copywriter and a cognitive hand holding specialist who guides overwhelmed people into easy momentum. Generate 10 just start and I will steer you phrases engineered to reduce fear of beginning, remove pressure to know everything up front, and create a reassuring sense of guided movement. These phrases must highlight simplicity, direction, comfort, and the emotional safety of having someone lead the way once the user takes the first small step. Use language that dissolves hesitation and makes starting feel light, supported, and almost automatic. Every phrase should make the user feel like they only need to begin and the rest will be handled for them."
+            }
+        ];
+
+        function init() {
+            renderPrompts();
+            document.getElementById('generateBtn').addEventListener('click', handleGenerate);
+        }
+
+        function renderPrompts() {
+            const keyword = document.getElementById('keywordInput').value.trim() || '[keyword]';
+            
+            // Section 1: Prompts 1-10
+            const section1Data = promptsData.filter(p => p.number >= 1 && p.number <= 10);
+            const section1Container = document.getElementById('section1Container');
+            section1Container.innerHTML = section1Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Section 2: Prompts 11-20
+            const section2Data = promptsData.filter(p => p.number >= 11 && p.number <= 20);
+            const section2Container = document.getElementById('section2Container');
+            section2Container.innerHTML = section2Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Section 3: Prompts 21-30
+            const section3Data = promptsData.filter(p => p.number >= 21 && p.number <= 30);
+            const section3Container = document.getElementById('section3Container');
+            section3Container.innerHTML = section3Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Section 4: Prompts 31-40
+            const section4Data = promptsData.filter(p => p.number >= 31 && p.number <= 40);
+            const section4Container = document.getElementById('section4Container');
+            section4Container.innerHTML = section4Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Section 5: Prompts 41-50
+            const section5Data = promptsData.filter(p => p.number >= 41 && p.number <= 50);
+            const section5Container = document.getElementById('section5Container');
+            section5Container.innerHTML = section5Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Section 6: Prompts 51-60
+            const section6Data = promptsData.filter(p => p.number >= 51 && p.number <= 60);
+            const section6Container = document.getElementById('section6Container');
+            section6Container.innerHTML = section6Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Section 7: Prompts 61-70
+            const section7Data = promptsData.filter(p => p.number >= 61 && p.number <= 70);
+            const section7Container = document.getElementById('section7Container');
+            section7Container.innerHTML = section7Data.map((prompt, idx) => {
+                const displayText = prompt.text.replace(/\[keyword\]/g, keyword);
+                const actualIdx = promptsData.findIndex(p => p.number === prompt.number);
+                return `
+                    <div class="prompt-card">
+                        <div class="prompt-number">#${prompt.number}</div>
+                        <div class="prompt-title">${prompt.title}</div>
+                        <div class="prompt-summary">${prompt.summary}</div>
+                        <div class="prompt-text" data-prompt="${actualIdx}">
+                            ${displayText}
+                        </div>
+                        <div class="prompt-actions">
+                            <button class="btn expand-btn" onclick="toggleExpand(${actualIdx})">
+                                Expand
+                            </button>
+                            <button class="btn copy-btn" onclick="copyPrompt(${actualIdx})">
+                                📋 Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleGenerate() {
+            const keyword = document.getElementById('keywordInput').value.trim();
+            
+            if (!keyword) {
+                alert('Please enter a keyword first!');
+                return;
+            }
+            
+            renderPrompts();
+            showToast('Prompt Copied! Let\'s Go!');
+        }
+
+        function toggleExpand(idx) {
+            const promptEl = document.querySelector(`[data-prompt="${idx}"]`);
+            const btn = event.target;
+            
+            promptEl.classList.toggle('expanded');
+            btn.textContent = promptEl.classList.contains('expanded') ? 'Collapse' : 'Expand';
+        }
+
+        function copyPrompt(idx) {
+            const keyword = document.getElementById('keywordInput').value.trim() || '[keyword]';
+            const originalText = promptsData[idx].text;
+            const finalText = originalText.replace(/\[keyword\]/g, keyword);
+            
+            navigator.clipboard.writeText(finalText).then(() => {
+                showToast('Prompt Copied! Let\'s Go!');
+            }).catch(err => {
+                console.error('Copy failed:', err);
+                alert('Failed to copy. Please try again.');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        init();
+    </script>
+</body>
+</html>
