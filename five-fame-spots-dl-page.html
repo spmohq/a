@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Five Fame Spots v1 (OTO1 for Famous By Tonight, the Red Carpet Pack): first build. Photo + name make 5 NEW scenes: newspaper front page, Walk of Fame star, stadium scoreboard, postage stamp, airport arrivals. Extras: home town box, 5 newspaper headline choices. Easy Guide, Make Money, rebrand with locked export. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Fame Spots</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,900;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#ffc94d;--bg:#12030a;--card:#241019;--tx:#fff6ee;--mu:#c9a7b0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1000px 520px at 50% -8%,#7a1230cc,transparent),linear-gradient(#12030a,#0a0206);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:960px;margin:auto;padding:18px 16px 40px}
+header{text-align:center;padding:14px 0}
+h1{font:400 clamp(38px,9vw,72px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--ac);text-shadow:0 0 28px #ff3b5c88;overflow-wrap:anywhere}
+.tag{color:var(--mu);margin-top:8px}
+.carpet{height:10px;border-radius:99px;margin:14px auto 0;max-width:420px;background:linear-gradient(90deg,transparent,#c4122f,#ff3b5c,#c4122f,transparent)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;color:var(--tx);background:var(--card);padding:10px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:2px}
+nav button.on,.pri{background:var(--ac);color:#2a0710}
+.panel{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px}
+.tab{display:none}.tab.on{display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.step b{display:block;margin-bottom:8px}
+.drop{display:flex;align-items:center;justify-content:center;gap:12px;border:2px dashed var(--ac);border-radius:16px;min-height:76px;cursor:pointer;text-align:center;padding:10px;position:relative}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+input[type=text]{width:100%;min-height:76px;border-radius:16px;border:2px solid #4a2230;background:#17070e;color:var(--tx);font:800 22px Inter,sans-serif;text-align:center;padding:10px}
+.big{width:100%;font:400 30px Anton,Impact,sans-serif;letter-spacing:2px;padding:18px;box-shadow:0 0 34px -4px #ff3b5c}
+.big:disabled{opacity:.45;box-shadow:none;cursor:default}
+.link{background:none;text-decoration:underline;color:var(--mu);display:block;margin:8px auto 0}
+#more{display:none;margin-top:18px;text-align:center}
+#more h3{font:400 24px Anton,Impact,sans-serif;letter-spacing:1px;margin-bottom:10px}
+#chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{background:#17070e;border:2px solid #4a2230}
+.chip.on{border-color:var(--ac);box-shadow:0 0 22px -6px var(--ac)}
+#all{margin-top:16px}
+#grid{columns:2 260px;column-gap:14px;margin-top:18px}
+.shot{break-inside:avoid;margin-bottom:14px;background:var(--card);border-radius:16px;padding:8px;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.shot canvas{width:100%;height:auto;display:block;border-radius:10px;cursor:pointer}
+.shot button{width:100%;margin-top:8px}
+@keyframes pop{from{opacity:0;transform:translateY(-60px) scale(.7)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0a0206ee;z-index:30;font:400 clamp(34px,9vw,80px) Anton,Impact,sans-serif;text-align:center;padding:20px}
+ol,ul{padding-left:20px}li{margin-bottom:10px}
+h2{font:400 28px Anton,Impact,sans-serif;margin-bottom:12px;letter-spacing:.5px}
+footer{text-align:center;color:var(--mu);font-size:13px;margin-top:26px}
+footer a{color:var(--ac)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row input[type=text]{min-height:44px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.shot{animation:none}#flash{display:none}}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<div id="count" role="status"></div>
+<div class="wrap">
+<header><h1 data-b="name">Five Fame Spots</h1><p class="tag" data-b="tag">Five brand-new places to be the star. One photo, one button.</p><div class="carpet"></div></header>
+<nav>
+<button class="on" data-t="make">Fame Spots</button>
+<button data-t="guide">Easy Guide</button>
+<button data-t="money">Make Money</button>
+<!--RB--><button data-t="brand">Rebrand</button><!--/RB-->
+</nav>
+
+<section class="tab on" id="make">
+<div class="panel">
+<div class="steps">
+<div class="step"><b>1. Your photo</b><label class="drop"><input type="file" id="file" accept="image/*"><img id="thumb" alt="" hidden><span id="dropTx">Tap to pick a photo</span></label></div>
+<div class="step"><b>2. Your name</b><input type="text" id="nm" maxlength="18" placeholder="SHAN" autocomplete="off"></div>
+<div class="step"><b>3. Home town (optional)</b><input type="text" id="city" maxlength="16" placeholder="LAHORE" autocomplete="off"></div>
+</div>
+<button class="pri big" id="go" disabled>ROLL OUT THE RED CARPET</button>
+<button class="link" id="sample">No photo handy? Try a sample star</button>
+<div id="more">
+<h3>Pick the newspaper headline</h3>
+<div id="chips"></div>
+<button class="pri" id="all">Download all 5</button>
+</div>
+</div>
+<div id="grid"></div>
+</section>
+
+<section class="tab panel" id="guide">
+<h2>Easy Guide</h2>
+<ol>
+<li><b>Tap the photo box</b> and pick a clear picture with the face near the middle.</li>
+<li><b>Type a name.</b> Short names look biggest.</li>
+<li><b>Type your home town</b> if you like. It goes on the airport board and banner. Leave it empty and it says HOME TOWN.</li>
+<li><b>Press ROLL OUT THE RED CARPET.</b> Five new pictures drop in.</li>
+<li><b>Want a different newspaper headline?</b> Tap one of the five choices and only the front page changes.</li>
+<li><b>Save:</b> tap Download under any picture, or Download all 5. If your browser asks to allow several downloads, say yes.</li>
+</ol>
+</section>
+
+<section class="tab panel" id="money">
+<h2>Ways to earn with this</h2>
+<ul>
+<li><b>Sell a "front page" keepsake.</b> A framed-style newspaper with someone's name makes an easy gift for birthdays and big news.</li>
+<li><b>Sell a home town set.</b> Put their town on the airport board and banner for farewells and welcome-home parties.</li>
+<li><b>Sell a sports fan set.</b> The scoreboard picture suits team members, gamers and proud parents.</li>
+<li><b>Easiest advert:</b> record your screen as the five pictures drop in, using your own photo, and post the clip.</li>
+</ul>
+<p>Only use photos you have permission to use. These are ideas, not promises. No income is guaranteed and results vary.</p>
+</section>
+
+<!--RB-->
+<section class="tab panel" id="brand">
+<h2>Make it your own</h2>
+<div class="row"><label for="bn">App name</label><input type="text" id="bn" maxlength="30"></div>
+<div class="row"><label for="bt">Tagline</label><input type="text" id="bt" maxlength="90"></div>
+<div class="row"><label for="bc">Accent colour</label><input type="color" id="bc"></div>
+<button class="pri" id="export">Download your branded app</button>
+<p style="margin-top:10px;color:var(--mu)">The downloaded copy has this Rebrand tab removed.</p>
+</section>
+<!--/RB-->
+
+<footer>
+<p>No login, no API key, no subscription for this app. Your photo stays on your device.</p>
+<p>Just for fun: the newspaper, star, scoreboard, stamp and airport board are pretend, not real publicity. Use only photos you have permission to use. Results vary.</p>
+<p><a href="https://easysimplesystem.com/plr-license.html" target="_blank" rel="noopener">License</a></p>
+</footer>
+</div>
+
+<script>
+/*RB*/const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;/*/RB*/
+const BRAND=/*CFG*/{"name":"Five Fame Spots","tag":"Five brand-new places to be the star. One photo, one button.","color":"#ffc94d"}/*/CFG*/;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function applyBrand(){
+  document.title=BRAND.name;
+  $$('[data-b]').forEach(e=>e.textContent=BRAND[e.dataset.b]);
+  document.documentElement.style.setProperty('--ac',BRAND.color);
+}
+applyBrand();
+$$('nav button').forEach(b=>b.onclick=()=>{
+  $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));
+});
+
+let photo=null,made=false,busy=false,hl=0;
+const ANTON='Anton, Impact, sans-serif',SERIF="'Playfair Display', Georgia, serif",SANS='Inter, Arial, sans-serif';
+
+function setPhoto(src){
+  const img=new Image();
+  img.onload=()=>{
+    photo=img;
+    $('#thumb').src=src;$('#thumb').hidden=false;$('#dropTx').textContent='Great photo! Tap to change';
+    $('#go').disabled=false;
+    if(made)render(false);
+  };
+  img.onerror=()=>{$('#dropTx').textContent="That file didn't open. Try a JPG or PNG photo."};
+  img.src=src;
+}
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f);
+};
+$('#sample').onclick=()=>{
+  const c=document.createElement('canvas');c.width=c.height=900;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,900,900);bg.addColorStop(0,'#ff5f8f');bg.addColorStop(1,'#5b3df5');g.fillStyle=bg;g.fillRect(0,0,900,900);
+  const el=(x,y,a,b,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
+  el(450,930,330,260,'#15102b');el(450,420,215,245,'#2a1710');el(450,465,180,220,'#d89a74');el(450,300,190,105,'#2a1710');
+  g.fillStyle='#15102b';[[290,405],[470,405]].forEach(([x,y])=>{g.beginPath();g.roundRect(x,y,140,80,30);g.fill()});g.fillRect(420,425,60,12);
+  g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';g.beginPath();g.arc(450,540,80,.35,2.8);g.stroke();
+  setPhoto(c.toDataURL());
+  if(!$('#nm').value)$('#nm').value='Sam';
+};
+
+/* helpers */
+function face(g,x,y,w,h){
+  const s=Math.max(w/photo.width,h/photo.height),iw=photo.width*s,ih=photo.height*s;
+  const dx=(w-iw)/2,dy=Math.min(0,Math.max(h-ih,(h-ih)*.3));
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(photo,x+dx,y+dy,iw,ih);g.restore();
+}
+function tone(g,x,y,w,h,fn){
+  const im=g.getImageData(x,y,w,h),d=im.data;
+  for(let i=0;i<d.length;i+=4){const l=Math.max(0,Math.min(255,(.299*d[i]+.587*d[i+1]+.114*d[i+2]-128)*1.2+128));const r=fn(l/255);d[i]=r[0];d[i+1]=r[1];d[i+2]=r[2]}
+  g.putImageData(im,x,y);
+}
+function text(g,t,x,y,size,fam,col,max,align='center',wt=''){
+  g.font=`${wt} ${size}px ${fam}`;
+  while(max&&g.measureText(t).width>max&&size>10){size-=2;g.font=`${wt} ${size}px ${fam}`}
+  g.fillStyle=col;g.textAlign=align;g.textBaseline='alphabetic';g.fillText(t,x,y);
+}
+function wrapFit(g,t,max,size,fam,wt,maxLines){
+  for(;size>30;size-=4){
+    g.font=`${wt} ${size}px ${fam}`;const L=[];let c='';
+    t.split(' ').forEach(w=>{const n=c?c+' '+w:w;if(g.measureText(n).width>max&&c){L.push(c);c=w}else c=n});L.push(c);
+    if(L.length<=maxLines&&L.every(l=>g.measureText(l).width<=max))return{L,size};
+  }
+  return{L:[t],size:30};
+}
+function fill(g,col,x,y,w,h){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function shade(g,x,y,w,h,a,b){const l=g.createLinearGradient(0,y,0,y+h);l.addColorStop(0,a);l.addColorStop(1,b);fill(g,l,x,y,w,h)}
+function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function glow(g,x,y,r,col){const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,col);l.addColorStop(1,'transparent');fill(g,l,x-r,y-r,r*2,r*2)}
+function rnd(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647}
+function crowd(g,r,y0,w,n,col){for(let i=0;i<n;i++){const x=r()*w,y=y0+r()*90;dot(g,x,y,30+r()*25,col);fill(g,col,x-45,y+20,90,160)}}
+const AC=()=>BRAND.color;
+const HEADS=[
+  ['Storm',N=>`${N} TAKES THE TOWN BY STORM`],
+  ['Legend',N=>`LOCAL LEGEND ${N} BREAKS THE INTERNET`],
+  ['Fantastic',N=>`${N} SPOTTED BEING ABSOLUTELY FANTASTIC`],
+  ['Demand',N=>`NATION DEMANDS MORE ${N}`],
+  ['Agree',N=>`EVERYONE AGREES: ${N} IS A STAR`]
+];
+
+const SCENES=[
+{id:'frontpage',title:'Newspaper Front Page',w:1000,h:1300,draw(g,N){
+  const r=rnd(5);fill(g,'#ece3cb',0,0,1000,1300);
+  for(let i=0;i<500;i++)fill(g,'#00000008',r()*1000,r()*1300,2+r()*40,1);
+  fill(g,'#1b1b1b',40,40,920,4);fill(g,'#1b1b1b',40,1256,920,4);
+  text(g,'THE DAILY SPOTLIGHT',500,150,100,SERIF,'#1b1b1b',900,'center','900');
+  fill(g,'#1b1b1b',40,172,920,3);fill(g,'#1b1b1b',40,180,920,1);
+  const d=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  text(g,`LATE EDITION  ·  ${d}  ·  FREE FOR EVERYONE`,500,212,20,SANS,'#333',900,'center','800');
+  fill(g,'#1b1b1b',40,226,920,2);
+  const H=wrapFit(g,HEADS[hl][1](N),900,100,SERIF,'900',3);
+  H.L.forEach((l,i)=>text(g,l,500,300+i*(H.size*1.04),H.size,SERIF,'#111',900,'center','900'));
+  const py=300+(H.L.length-1)*H.size*1.04+40;
+  face(g,70,py,860,430);tone(g,70,py,860,430,l=>{const v=Math.round(25+l*215);return[v,v-3,v-14]});
+  g.strokeStyle='#111';g.lineWidth=4;g.strokeRect(70,py,860,430);
+  text(g,`${N} said to be "very, very happy" about the news.`,500,py+472,26,SERIF,'#333',860,'center','italic 700');
+  const cy=py+505;
+  for(let c=0;c<3;c++){const x=70+c*300;for(let y=cy;y<1236;y+=18)fill(g,'#2a2a2a55',x,y,r()>.15?270-r()*60:150,6);if(c)fill(g,'#1b1b1b55',x-15,cy,2,1236-cy)}
+}},
+{id:'star',title:'Walk of Fame Star',w:1200,h:1200,draw(g,N){
+  const r=rnd(11);fill(g,'#2b2b31',0,0,1200,1200);
+  for(let i=0;i<1400;i++)dot(g,r()*1200,r()*1200,1+r()*3,['#4a4a55','#1e1e24','#6a6a78','#3a3a44'][i%4]);
+  g.strokeStyle='#17171c';g.lineWidth=6;for(let k=0;k<=1200;k+=300){g.beginPath();g.moveTo(k,0);g.lineTo(k,1200);g.moveTo(0,k);g.lineTo(1200,k);g.stroke()}
+  const star=(cx,cy,R,rr)=>{g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?rr:R;g.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}g.closePath()};
+  star(600,640,560,235);g.fillStyle='#d4a73a';g.fill();
+  star(600,640,520,215);const l=g.createLinearGradient(0,100,0,1100);l.addColorStop(0,'#e83e8c');l.addColorStop(1,'#7b1740');g.fillStyle=l;g.fill();
+  g.save();star(600,640,520,215);g.clip();for(let i=0;i<500;i++)dot(g,r()*1200,r()*1200,1+r()*3,i%2?'#ffffff33':'#00000033');g.restore();
+  g.lineJoin='round';g.strokeStyle='#ffe28a';g.lineWidth=6;star(600,640,545,226);g.stroke();
+  g.save();g.beginPath();g.arc(600,610,200,0,7);g.clip();face(g,400,410,400,400);g.restore();
+  g.strokeStyle='#d4a73a';g.lineWidth=18;g.beginPath();g.arc(600,610,208,0,7);g.stroke();
+  fill(g,'#d4a73a',320,845,560,110);fill(g,'#2b1a05',330,855,540,90);
+  text(g,N,600,925,78,ANTON,'#ffd66b',500);
+  text(g,'WALK OF FAME',600,1175,52,ANTON,'#bfbfcc',900);
+  glow(g,260,260,260,'#ffffff18');glow(g,1000,1000,300,'#ffffff12');
+}},
+{id:'scoreboard',title:'Stadium Scoreboard',w:1600,h:1000,draw(g,N){
+  const r=rnd(21);shade(g,0,0,1600,1000,'#050a1f','#101b3a');
+  glow(g,160,60,420,'#fff8d555');glow(g,1440,60,420,'#fff8d555');
+  fill(g,'#2b2f40',770,640,60,360);
+  g.shadowColor=AC();g.shadowBlur=60;fill(g,'#05060d',120,70,1360,620);g.shadowBlur=0;
+  g.strokeStyle='#3b4058';g.lineWidth=10;g.strokeRect(120,70,1360,620);
+  face(g,160,110,500,540);tone(g,160,110,500,540,l=>[Math.round(20+l*235),Math.round(10+l*170),Math.round(l*60)]);
+  g.strokeStyle='#ffb300';g.lineWidth=6;g.strokeRect(160,110,500,540);
+  text(g,'MVP OF THE NIGHT',1070,190,64,ANTON,'#ffb300',740);
+  text(g,N,1070,350,170,ANTON,'#fff',740);
+  [['ENERGY',100],['SNACKS',97],['REPLIES',12]].forEach(([k,v],i)=>{const y=450+i*72;text(g,k,720,y,44,ANTON,'#9fb3ff',300,'left');text(g,String(v),1440,y,56,ANTON,'#ffb300',200,'right');fill(g,'#ffffff1a',720,y+14,720,6)});
+  g.globalAlpha=.4;g.fillStyle='#000';for(let x=120;x<1480;x+=7)g.fillRect(x,70,2,620);for(let y=70;y<690;y+=7)g.fillRect(120,y,1360,2);g.globalAlpha=1;
+  for(let x=160;x<1460;x+=80){dot(g,x,100,5,'#ffe9a0')}
+  crowd(g,r,860,1600,110,'#03050c');
+  for(let i=0;i<12;i++)glow(g,r()*1600,900+r()*70,40,'#fff6');
+}},
+{id:'stamp',title:'Postage Stamp',w:1000,h:1250,draw(g,N){
+  const r=rnd(41);fill(g,'#c9b79a',0,0,1000,1250);
+  for(let i=0;i<700;i++)fill(g,'#00000010',r()*1000,r()*1250,2+r()*50,1);
+  g.save();g.shadowColor='#0006';g.shadowBlur=40;g.shadowOffsetY=18;fill(g,'#fbf3e0',140,90,720,1070);g.restore();
+  g.fillStyle='#c9b79a';for(let x=140;x<=860;x+=36){dot(g,x,90,12,'#c9b79a');dot(g,x,1160,12,'#c9b79a')}
+  for(let y=90;y<=1160;y+=36){dot(g,140,y,12,'#c9b79a');dot(g,860,y,12,'#c9b79a')}
+  g.strokeStyle='#8a2b1a';g.lineWidth=4;g.strokeRect(190,140,620,970);
+  text(g,'FAME POST',500,215,66,SERIF,'#8a2b1a',540,'center','900');
+  face(g,215,240,570,640);tone(g,215,240,570,640,l=>[Math.round(60+l*190),Math.round(30+l*140),Math.round(18+l*90)]);
+  g.strokeStyle='#8a2b1a';g.lineWidth=3;g.strokeRect(215,240,570,640);
+  text(g,N,500,985,96,SERIF,'#8a2b1a',540,'center','900');
+  text(g,'LIMITED EDITION  ·  FIRST CLASS',500,1040,26,SANS,'#8a2b1a',540,'center','800');
+  text(g,'1ST',730,1095,56,ANTON,'#8a2b1a',100);
+  g.save();g.translate(780,300);g.rotate(-.35);g.strokeStyle='#1b2a6b99';g.lineWidth=7;
+  g.beginPath();g.arc(0,0,120,0,7);g.stroke();g.beginPath();g.arc(0,0,100,0,7);g.stroke();
+  text(g,'STAMPED',0,-6,36,ANTON,'#1b2a6bcc',180);text(g,'TONIGHT',0,34,36,ANTON,'#1b2a6bcc',180);
+  for(let k=0;k<5;k++){g.beginPath();g.moveTo(135,-40+k*20);for(let x=135;x<400;x+=20)g.quadraticCurveTo(x+10,-52+k*20,x+20,-40+k*20);g.stroke()}
+  g.restore();
+}},
+{id:'arrivals',title:'Airport Arrivals',w:1600,h:1000,draw(g,N,C){
+  const r=rnd(61);shade(g,0,0,1600,1000,'#0b1220','#1c2740');
+  fill(g,'#05080f',100,50,1400,420);g.strokeStyle='#445';g.lineWidth=8;g.strokeRect(100,50,1400,420);
+  text(g,'ARRIVALS',140,125,60,ANTON,'#ffd54a',500,'left');text(g,'TIME      FLIGHT      FROM',880,125,28,SANS,'#7f8bb0',560,'left','800');
+  const rows=[['09:05','FP 101','SOMEWHERE FAR','ON TIME'],['09:20','FP 238','MOON BASE','DELAYED'],['09:41','FP 777',C,'LANDED'],['10:10','FP 404','LOST LUGGAGE','ON TIME']];
+  rows.forEach((x,i)=>{const y=190+i*72,hot=i===2;
+    if(hot)fill(g,'#ffd54a',130,y-48,1340,66);
+    const col=hot?'#111':'#ffd54a';
+    text(g,x[0],150,y,40,ANTON,col,160,'left');text(g,x[1],330,y,40,ANTON,col,160,'left');
+    text(g,hot?`${N}, STAR, FROM ${C}`:x[2],510,y,40,ANTON,col,700,'left');text(g,x[3],1450,y,40,ANTON,col,200,'right')});
+  fill(g,'#0a0e18',0,780,1600,220);
+  g.save();g.beginPath();g.moveTo(300,560);g.lineTo(1300,560);g.lineTo(1340,930);g.lineTo(260,930);g.closePath();
+  g.fillStyle='#f6c4d9';g.shadowColor='#0008';g.shadowBlur=40;g.fill();g.restore();
+  g.strokeStyle='#e8a3c2';g.lineWidth=8;g.beginPath();g.moveTo(300,560);g.lineTo(1300,560);g.lineTo(1340,930);g.lineTo(260,930);g.closePath();g.stroke();
+  g.save();g.beginPath();g.arc(480,745,150,0,7);g.clip();face(g,330,595,300,300);g.restore();
+  g.strokeStyle='#fff';g.lineWidth=12;g.beginPath();g.arc(480,745,156,0,7);g.stroke();
+  text(g,'WELCOME HOME',880,690,92,ANTON,'#7b1740',620,'center');
+  text(g,N,880,810,110,ANTON,'#c4122f',620,'center');
+  text(g,`${C} MISSED YOU`,880,880,40,SANS,'#7b1740',620,'center','800');
+  for(let i=0;i<70;i++){const x=r()*1600;if(x>240&&x<1360)continue;dot(g,x,880+r()*60,30+r()*20,'#020308');fill(g,'#020308',x-40,900+r()*30,80,140)}fill(g,'#020308',0,965,1600,35);
+  for(let i=0;i<16;i++){let x=60+r()*1480;const y=520+r()*170;if(x>230&&x<1370&&y>540)x=x<800?120+r()*100:1380+r()*100;g.strokeStyle='#ffffff55';g.lineWidth=2;g.beginPath();g.moveTo(x,y+30);g.lineTo(x+r()*30-15,y+150);g.stroke();dot(g,x,y,30,['#ff3b5c','#ffd54a','#5cd6ff','#9aff7a'][i%4])}
+}}
+];
+
+const starName=()=>($('#nm').value.trim()||'You').toUpperCase();
+const cityName=()=>($('#city').value.trim()||'Home Town').toUpperCase();
+function paint(c,s){const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.save();s.draw(g,starName(),cityName());g.restore()}
+function render(animate){
+  if(animate){
+    $('#grid').innerHTML='';
+    SCENES.forEach((s,i)=>{
+      const d=document.createElement('div');d.className='shot';d.style.animationDelay=i*.35+'s';
+      const c=document.createElement('canvas');c.id='c-'+s.id;c.width=s.w;c.height=s.h;c.setAttribute('aria-label',s.title);
+      const b=document.createElement('button');b.textContent='Download '+s.title;
+      b.onclick=c.onclick=()=>save(c,s);
+      d.append(c,b);$('#grid').append(d);
+    });
+  }
+  SCENES.forEach(s=>paint($('#c-'+s.id),s));
+}
+function download(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+const slug=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'star';
+function save(c,s){c.toBlob(b=>download(b,`${slug(starName())}-${s.id}.png`),'image/png')}
+$('#all').onclick=()=>SCENES.forEach((s,i)=>setTimeout(()=>save($('#c-'+s.id),s),i*500));
+
+HEADS.forEach((h,i)=>{
+  const b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=h[0];
+  b.onclick=()=>{hl=i;$$('.chip').forEach((x,k)=>x.classList.toggle('on',k===i));if(made)paint($('#c-frontpage'),SCENES[0])};
+  $('#chips').append(b);
+});
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function flash(){const f=$('#flash');if(f.animate)f.animate([{opacity:.95},{opacity:0}],{duration:240})}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#go').onclick=async()=>{
+  if(!photo||busy)return;busy=true;$('#go').disabled=true;
+  const o=$('#count');o.style.display='flex';
+  const fonts=Promise.all([`40px Anton`,`900 40px "Playfair Display"`,`italic 700 40px "Playfair Display"`,`800 40px Inter`,`600 40px Inter`].map(f=>document.fonts.load(f))).catch(()=>{});
+  for(const line of ['Rolling out the red carpet...','Stopping the presses...',starName()+' IS EVERYWHERE!']){
+    o.textContent=line;
+    if(!calm)for(let i=0;i<2;i++){flash();await wait(190+Math.random()*120)}
+    await wait(300);
+  }
+  await Promise.race([fonts,wait(1500)]);
+  o.style.display='none';
+  made=true;render(true);$('#more').style.display='block';
+  flash();$('#go').disabled=false;$('#go').textContent='ROLL IT OUT AGAIN';busy=false;
+  $('#more').scrollIntoView({behavior:'smooth',block:'center'});
+};
+let t;const again=()=>{if(!made)return;clearTimeout(t);t=setTimeout(()=>render(false),200)};
+$('#nm').oninput=again;$('#city').oninput=again;
+
+/*RB*/
+$('#bn').value=BRAND.name;$('#bt').value=BRAND.tag;$('#bc').value=BRAND.color;
+['bn','bt','bc'].forEach(id=>$('#'+id).oninput=()=>{
+  BRAND.name=$('#bn').value||'My Fame App';BRAND.tag=$('#bt').value;BRAND.color=$('#bc').value;
+  applyBrand();if(made)render(false);
+});
+$('#export').onclick=()=>{
+  const json=JSON.stringify(BRAND).replace(/</g,'\\u003c');
+  const html=SOURCE
+    .replace(/<!--RB-->[\s\S]*?<!--\/RB-->/g,'')
+    .replace(/\/\*RB\*\/[\s\S]*?\/\*\/RB\*\//g,'')
+    .replace(/\/\*CFG\*\/[\s\S]*?\/\*\/CFG\*\//,()=>json);
+  download(new Blob([html],{type:'text/html'}),slug(BRAND.name)+'.html');
+};
+/*/RB*/
+</script>
+</body>
+</html>
