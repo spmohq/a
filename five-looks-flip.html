@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Five Looks Flip v2 (bump for Famous By Tonight). CHANGED IN v2: renamed from Five Looks Flip (that name was an existing hashtag and CapCut template); all 'glow-up' wording replaced; no other changes. v1: first build. Photo + name make 5 pictures, then one row of style buttons re-colours all five at once with a light-sweep. Easy Guide, Make Money, rebrand with locked export. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Looks Flip</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,900;1,700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#7cf5d0;--bg:#060d14;--card:#0f1c28;--tx:#eefcff;--mu:#8fb1bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 15% -5%,#0e4f55aa,transparent),radial-gradient(900px 500px at 90% 0,#4a1d6baa,transparent),var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:960px;margin:auto;padding:18px 16px 40px}
+header{text-align:center;padding:14px 0}
+h1{font:400 clamp(38px,9vw,70px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(90deg,#ffe27a,#ff6fd8,#7cf5d0,#7ab8ff);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.tag{color:var(--mu);margin-top:8px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;color:var(--tx);background:var(--card);padding:10px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:2px}
+nav button.on,.pri{background:var(--ac);color:#04161a}
+.panel{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px}
+.tab{display:none}.tab.on{display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.step b{display:block;margin-bottom:8px}
+.drop{display:flex;align-items:center;justify-content:center;gap:12px;border:2px dashed var(--ac);border-radius:16px;min-height:76px;cursor:pointer;text-align:center;padding:10px;position:relative}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+input[type=text]{width:100%;min-height:76px;border-radius:16px;border:2px solid #25465a;background:#08131c;color:var(--tx);font:800 22px Inter,sans-serif;text-align:center;padding:10px}
+.big{width:100%;font:400 30px Anton,Impact,sans-serif;letter-spacing:2px;padding:18px;box-shadow:0 0 34px -4px var(--ac)}
+.big:disabled{opacity:.45;box-shadow:none;cursor:default}
+.link{background:none;text-decoration:underline;color:var(--mu);display:block;margin:8px auto 0}
+#sw{display:none;margin-top:18px;text-align:center}
+#sw h3{font:400 26px Anton,Impact,sans-serif;letter-spacing:1px;margin-bottom:10px}
+#styles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.st{width:104px;padding:10px 6px;border-radius:18px;background:#08131c;border:2px solid #25465a;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.st i{width:56px;height:56px;border-radius:50%;display:block;box-shadow:0 0 0 3px #0003 inset}
+.st.on{border-color:var(--ac);box-shadow:0 0 28px -6px var(--ac)}
+#all{margin-top:16px}
+#grid{columns:2 260px;column-gap:14px;margin-top:18px}
+.shot{break-inside:avoid;margin-bottom:14px;background:var(--card);border-radius:16px;padding:8px;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.shot canvas{width:100%;height:auto;display:block;border-radius:10px;cursor:pointer}
+.shot button{width:100%;margin-top:8px}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-4deg)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#03070bee;z-index:30;font:400 clamp(34px,9vw,80px) Anton,Impact,sans-serif;text-align:center;padding:20px}
+ol,ul{padding-left:20px}li{margin-bottom:10px}
+h2{font:400 28px Anton,Impact,sans-serif;margin-bottom:12px;letter-spacing:.5px}
+footer{text-align:center;color:var(--mu);font-size:13px;margin-top:26px}
+footer a{color:var(--ac)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row input[type=text]{min-height:44px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.shot{animation:none}#flash{display:none}}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<div id="count" role="status"></div>
+<div class="wrap">
+<header><h1 data-b="name">Five Looks Flip</h1><p class="tag" data-b="tag">One photo. Five pictures. Flip the switch and every one changes look.</p></header>
+<nav>
+<button class="on" data-t="make">Glow Up</button>
+<button data-t="guide">Easy Guide</button>
+<button data-t="money">Make Money</button>
+<!--RB--><button data-t="brand">Rebrand</button><!--/RB-->
+</nav>
+
+<section class="tab on" id="make">
+<div class="panel">
+<div class="steps">
+<div class="step"><b>1. Your photo</b><label class="drop"><input type="file" id="file" accept="image/*"><img id="thumb" alt="" hidden><span id="dropTx">Tap to pick a photo</span></label></div>
+<div class="step"><b>2. Your name</b><input type="text" id="nm" maxlength="18" placeholder="SHAN" autocomplete="off"></div>
+</div>
+<button class="pri big" id="go" disabled>MAKE MY PICTURES</button>
+<button class="link" id="sample">No photo handy? Try a sample star</button>
+<div id="sw">
+<h3>3. Tap a look</h3>
+<div id="styles"></div>
+<button class="pri" id="all">Download all 5</button>
+</div>
+</div>
+<div id="grid"></div>
+</section>
+
+<section class="tab panel" id="guide">
+<h2>Easy Guide</h2>
+<ol>
+<li><b>Tap the photo box</b> and pick a clear picture with the face near the middle.</li>
+<li><b>Type a name.</b> Short names look biggest.</li>
+<li><b>Press MAKE MY PICTURES.</b> Five pictures pop up.</li>
+<li><b>Tap a look.</b> Gold, Neon, Ice, Old Hollywood or Comic. Watch all five change together. Tap Original to go back.</li>
+<li><b>Save:</b> tap Download under any picture, or Download all 5. If your browser asks to allow several downloads, say yes.</li>
+</ol>
+</section>
+
+<section class="tab panel" id="money">
+<h2>Ways to earn with this</h2>
+<ul>
+<li><b>Sell "five looks" gift sets.</b> One photo and name becomes the same pictures in several styles. That is a bigger set for the same effort.</li>
+<li><b>Match the style to the moment.</b> Gold for anniversaries and awards, Neon for birthday nights, Ice for winter parties, Old Hollywood for weddings, Comic for kids.</li>
+<li><b>Offer it as a bonus.</b> Add a styled set to something else you already sell.</li>
+<li><b>Easiest advert:</b> record your screen as you tap through the styles, using your own photo, and post the clip.</li>
+</ul>
+<p>Only use photos you have permission to use. These are ideas, not promises. No income is guaranteed and results vary.</p>
+</section>
+
+<!--RB-->
+<section class="tab panel" id="brand">
+<h2>Make it your own</h2>
+<div class="row"><label for="bn">App name</label><input type="text" id="bn" maxlength="30"></div>
+<div class="row"><label for="bt">Tagline</label><input type="text" id="bt" maxlength="90"></div>
+<div class="row"><label for="bc">Accent colour</label><input type="color" id="bc"></div>
+<button class="pri" id="export">Download your branded app</button>
+<p style="margin-top:10px;color:var(--mu)">The downloaded copy has this Rebrand tab removed.</p>
+</section>
+<!--/RB-->
+
+<footer>
+<p>No login, no API key, no subscription for this app. Your photo stays on your device.</p>
+<p>Just for fun: the covers, posters and signs are pretend, not real publicity. Use only photos you have permission to use. Results vary.</p>
+<p><a href="https://easysimplesystem.com/plr-license.html" target="_blank" rel="noopener">License</a></p>
+</footer>
+</div>
+
+<script>
+/*RB*/const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;/*/RB*/
+const BRAND=/*CFG*/{"name":"Five Looks Flip","tag":"One photo. Five pictures. Flip the switch and every one changes look.","color":"#7cf5d0"}/*/CFG*/;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function applyBrand(){
+  document.title=BRAND.name;
+  $$('[data-b]').forEach(e=>e.textContent=BRAND[e.dataset.b]);
+  document.documentElement.style.setProperty('--ac',BRAND.color);
+}
+applyBrand();
+$$('nav button').forEach(b=>b.onclick=()=>{
+  $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));
+});
+
+let photo=null,made=false,busy=false,styleId='orig',tick=0;
+const ANTON='Anton, Impact, sans-serif',SERIF="'Playfair Display', Georgia, serif",SANS='Inter, Arial, sans-serif';
+
+function setPhoto(src){
+  const img=new Image();
+  img.onload=()=>{
+    photo=img;
+    $('#thumb').src=src;$('#thumb').hidden=false;$('#dropTx').textContent='Great photo! Tap to change';
+    $('#go').disabled=false;
+    if(made)rebuild();
+  };
+  img.onerror=()=>{$('#dropTx').textContent="That file didn't open. Try a JPG or PNG photo."};
+  img.src=src;
+}
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f);
+};
+$('#sample').onclick=()=>{
+  const c=document.createElement('canvas');c.width=c.height=900;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,900,900);bg.addColorStop(0,'#ff5f8f');bg.addColorStop(1,'#5b3df5');g.fillStyle=bg;g.fillRect(0,0,900,900);
+  const el=(x,y,a,b,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()};
+  el(450,930,330,260,'#15102b');el(450,420,215,245,'#2a1710');el(450,465,180,220,'#d89a74');el(450,300,190,105,'#2a1710');
+  g.fillStyle='#15102b';[[290,405],[470,405]].forEach(([x,y])=>{g.beginPath();g.roundRect(x,y,140,80,30);g.fill()});g.fillRect(420,425,60,12);
+  g.strokeStyle='#fff';g.lineWidth=18;g.lineCap='round';g.beginPath();g.arc(450,540,80,.35,2.8);g.stroke();
+  setPhoto(c.toDataURL());
+  if(!$('#nm').value)$('#nm').value='Sam';
+};
+
+/* scene drawing */
+function face(g,x,y,w,h){
+  const s=Math.max(w/photo.width,h/photo.height),iw=photo.width*s,ih=photo.height*s;
+  const dx=(w-iw)/2,dy=Math.min(0,Math.max(h-ih,(h-ih)*.3));
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(photo,x+dx,y+dy,iw,ih);g.restore();
+}
+function text(g,t,x,y,size,fam,col,max,align='center',wt=''){
+  g.font=`${wt} ${size}px ${fam}`;
+  while(max&&g.measureText(t).width>max&&size>10){size-=2;g.font=`${wt} ${size}px ${fam}`}
+  g.fillStyle=col;g.textAlign=align;g.textBaseline='alphabetic';g.fillText(t,x,y);
+}
+function fill(g,col,x,y,w,h){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function shade(g,x,y,w,h,a,b){const l=g.createLinearGradient(0,y,0,y+h);l.addColorStop(0,a);l.addColorStop(1,b);fill(g,l,x,y,w,h)}
+function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function glow(g,x,y,r,col){const l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,col);l.addColorStop(1,'transparent');fill(g,l,x-r,y-r,r*2,r*2)}
+function rnd(seed){return()=>(seed=(seed*16807)%2147483647)/2147483647}
+const AC=()=>BRAND.color;
+
+const SCENES=[
+{id:'billboard',title:'City Billboard',w:1600,h:1100,draw(g,N){
+  const r=rnd(7);shade(g,0,0,1600,1100,'#070b24','#3b1d5e');
+  for(let i=0;i<120;i++)dot(g,r()*1600,r()*500,r()*2,'#fff9');
+  for(let x=0;x<1600;){const w=90+r()*120,h=180+r()*420;fill(g,'#0c0a1c',x,1000-h,w,h);
+    for(let a=x+14;a<x+w-20;a+=30)for(let b=1020-h;b<960;b+=40)if(r()>.62)fill(g,'#ffd978aa',a,b,12,18);x+=w+8}
+  fill(g,'#05040c',0,1000,1600,100);
+  fill(g,'#2b2940',420,840,36,170);fill(g,'#2b2940',1140,840,36,170);
+  g.shadowColor=AC();g.shadowBlur=70;fill(g,'#111',170,130,1260,720);g.shadowBlur=0;
+  face(g,810,150,600,680);
+  const side=g.createLinearGradient(810,0,940,0);side.addColorStop(0,'#111');side.addColorStop(1,'transparent');fill(g,side,810,150,130,680);
+  text(g,'EVERYONE IS',240,300,70,ANTON,'#fff',540,'left');
+  text(g,'TALKING ABOUT',240,385,70,ANTON,'#fff',540,'left');
+  text(g,N,240,610,210,ANTON,AC(),540,'left');
+  text(g,'SEEN IT YET?',240,730,40,SANS,'#fff',540,'left','800');
+  for(let x=300;x<=1300;x+=250){fill(g,'#555',x-4,92,8,40);glow(g,x,128,150,'#fff5c855');dot(g,x,92,16,'#fff7d6')}
+  for(let i=0;i<14;i++)glow(g,r()*1600,1030+r()*50,50,i%2?'#ff3b5c99':'#fff0b099');
+}},
+{id:'magazine',title:'Magazine Cover',w:1000,h:1300,draw(g,N){
+  face(g,0,0,1000,1300);
+  shade(g,0,0,1000,420,'#000b','transparent');shade(g,0,800,1000,500,'transparent','#000e');
+  text(g,'SPOTLIGHT',500,215,230,SERIF,'#fff',940,'center','900');
+  text(g,'THE ONE-PERSON SENSATION ISSUE',500,265,28,SANS,AC(),900,'center','800');
+  text(g,'Why nobody can',50,880,46,SERIF,'#fff',500,'left','italic 700');
+  text(g,'stop looking',50,935,46,SERIF,'#fff',500,'left','italic 700');
+  text(g,N,50,1110,170,ANTON,AC(),900,'left');
+  text(g,'"I just woke up like this"',50,1180,44,SERIF,'#fff',880,'left','italic 700');
+  fill(g,'#fff',760,1205,190,60);for(let x=772,i=0;x<935;i++){const w=2+(i*7)%7;fill(g,'#000',x,1212,w,46);x+=w+4}
+}},
+{id:'poster',title:'Movie Poster',w:1000,h:1480,draw(g,N){
+  face(g,0,0,1000,1480);
+  g.globalCompositeOperation='multiply';shade(g,0,0,1000,1480,'#6fb7d6','#ff9a4d');g.globalCompositeOperation='source-over';
+  shade(g,0,0,1000,360,'#000d','transparent');shade(g,0,760,1000,720,'transparent','#000');
+  text(g,'ONE PERSON. ONE NIGHT. NO WARNING.',500,100,34,SANS,'#fff',900,'center','600');
+  g.shadowColor='#000';g.shadowBlur=30;
+  text(g,N,500,1150,250,ANTON,'#fff',920);
+  text(g,'THE LEGEND BEGINS',500,1245,72,ANTON,AC(),900);g.shadowBlur=0;
+  text(g,`STARRING ${N}  ·  DIRECTED BY ${N}  ·  SNACKS BY ${N}'S MUM`,500,1320,24,SANS,'#bbb',900,'center','600');
+  text(g,'COMING TONIGHT',500,1420,56,ANTON,'#fff',900);
+}},
+{id:'card',title:'Collector Card',w:900,h:1260,draw(g,N){
+  const l=g.createLinearGradient(0,0,900,1260);['#ffe9a3','#ff8ad4','#7de3ff','#b6ff9e','#ffd34d'].forEach((c,i)=>l.addColorStop(i/4,c));
+  fill(g,l,0,0,900,1260);fill(g,'#140f2a',36,36,828,1188);
+  text(g,N,70,135,92,ANTON,'#fff',560,'left');text(g,'LEGENDARY',830,118,34,SANS,AC(),200,'right','800');
+  face(g,66,170,768,670);g.strokeStyle=AC();g.lineWidth=8;g.strokeRect(66,170,768,670);
+  text(g,'SUPERPOWERS',450,910,44,ANTON,AC());
+  [['Main Character Energy',99],['Snack Detection',97],['Looking Good In Photos',100],['Replying On Time',12]].forEach(([k,v],i)=>{
+    const y=965+i*66;text(g,k,70,y,30,SANS,'#fff',500,'left','600');text(g,String(v),830,y,34,ANTON,'#fff',90,'right');
+    fill(g,'#ffffff22',70,y+12,760,12);fill(g,l,70,y+12,7.6*v,12)});
+  g.globalAlpha=.16;g.save();g.beginPath();g.rect(0,0,900,1260);g.clip();g.rotate(-.5);fill(g,'#fff',-400,500,1600,90);fill(g,'#fff',-400,630,1600,30);g.restore();g.globalAlpha=1;
+}},
+{id:'concert',title:'Sold Out Show',w:1300,h:1300,draw(g,N){
+  const r=rnd(31);fill(g,'#0a0614',0,0,1300,1300);
+  [[150,'#ff2e88'],[650,'#ffd23a'],[1150,'#2ee6ff']].forEach(([x,c])=>{const l=g.createLinearGradient(x,0,650,1000);l.addColorStop(0,c+'cc');l.addColorStop(1,c+'00');g.fillStyle=l;g.beginPath();g.moveTo(x-20,0);g.lineTo(x+20,0);g.lineTo(950,1100);g.lineTo(350,1100);g.fill()});
+  text(g,'LIVE TONIGHT',650,120,60,ANTON,'#fff');
+  g.shadowColor=AC();g.shadowBlur=60;text(g,N,650,330,220,ANTON,'#fff',1180);g.shadowBlur=0;
+  g.save();g.beginPath();g.arc(650,700,310,0,7);g.clip();face(g,340,390,620,620);g.restore();
+  g.strokeStyle=AC();g.lineWidth=14;g.beginPath();g.arc(650,700,318,0,7);g.stroke();
+  for(let i=0;i<40;i++){const a=i/40*6.283;dot(g,650+Math.cos(a)*350,700+Math.sin(a)*350,9,'#fff6c9')}
+  g.save();g.translate(980,950);g.rotate(-.22);fill(g,'#e8203f',-250,-75,500,150);g.strokeStyle='#fff';g.lineWidth=6;g.strokeRect(-236,-61,472,122);text(g,'SOLD OUT',0,38,105,ANTON,'#fff',440);g.restore();
+  for(let i=0;i<90;i++){const x=r()*1300,y=1170+r()*90;dot(g,x,y,30+r()*25,'#05030a');fill(g,'#05030a',x-45,y+20,90,140);
+    if(r()>.72){fill(g,'#05030a',x+20,y-90,14,100);glow(g,x+27,y-95,26,'#ffffffcc')}}
+}}
+];
+
+/* glow-up styles */
+function lut(stops){
+  const c=document.createElement('canvas');c.width=256;c.height=1;const g=c.getContext('2d');
+  const l=g.createLinearGradient(0,0,256,0);stops.forEach(([p,col])=>l.addColorStop(p,col));g.fillStyle=l;g.fillRect(0,0,256,1);
+  return g.getImageData(0,0,256,1).data;
+}
+const STYLES=[
+  {id:'orig',name:'Original',sw:'conic-gradient(#ff5f8f,#5b3df5,#7cf5d0,#ffd34d,#ff5f8f)'},
+  {id:'gold',name:'Gold',sw:'linear-gradient(135deg,#7a4a05,#f0b429,#fff6cf)',map:[[0,'#160c00'],[.35,'#7a4a05'],[.7,'#f0b429'],[1,'#fff6cf']]},
+  {id:'neon',name:'Neon',sw:'linear-gradient(135deg,#b01bff,#ff2e93,#7dfcff)',map:[[0,'#07021f'],[.4,'#b01bff'],[.7,'#ff2e93'],[1,'#7dfcff']]},
+  {id:'ice',name:'Ice',sw:'linear-gradient(135deg,#2a77c9,#a5e4ff,#fff)',map:[[0,'#04122e'],[.45,'#2a77c9'],[.8,'#a5e4ff'],[1,'#ffffff']]},
+  {id:'hollywood',name:'Old Hollywood',sw:'linear-gradient(135deg,#000,#8c8577,#fffaf0)',map:[[0,'#000'],[.5,'#8c8577'],[1,'#fffaf0']],grain:true,vig:true},
+  {id:'comic',name:'Comic',sw:'repeating-radial-gradient(circle at 30% 30%,#ff3b5c 0 4px,#ffe14d 4px 9px,#2a7bff 9px 14px)',comic:true}
+];
+function stylize(src,st){
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d');
+  g.drawImage(src,0,0);
+  const im=g.getImageData(0,0,c.width,c.height),d=im.data;
+  if(st.map){
+    const L=lut(st.map);
+    for(let i=0;i<d.length;i+=4){
+      let l=.299*d[i]+.587*d[i+1]+.114*d[i+2];l=Math.max(0,Math.min(255,(l-128)*1.15+128))|0;
+      let n=st.grain?(Math.random()-.5)*26:0;
+      d[i]=Math.max(0,Math.min(255,L[l*4]+n));d[i+1]=Math.max(0,Math.min(255,L[l*4+1]+n));d[i+2]=Math.max(0,Math.min(255,L[l*4+2]+n));
+    }
+  }else if(st.comic){
+    const q=v=>Math.max(0,Math.min(255,Math.round(v/64)*64));
+    for(let i=0;i<d.length;i+=4){
+      const gr=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+      d[i]=q(gr+(d[i]-gr)*1.7);d[i+1]=q(gr+(d[i+1]-gr)*1.7);d[i+2]=q(gr+(d[i+2]-gr)*1.7);
+    }
+  }
+  g.putImageData(im,0,0);
+  if(st.comic){
+    g.globalAlpha=.16;g.fillStyle='#000';
+    const step=Math.max(10,Math.round(c.width/110));
+    for(let y=0;y<c.height;y+=step)for(let x=((y/step)%2)*step/2;x<c.width;x+=step){g.beginPath();g.arc(x,y,step*.22,0,7);g.fill()}
+    g.globalAlpha=1;
+  }
+  if(st.vig){
+    const v=g.createRadialGradient(c.width/2,c.height/2,Math.min(c.width,c.height)*.35,c.width/2,c.height/2,Math.max(c.width,c.height)*.75);
+    v.addColorStop(0,'transparent');v.addColorStop(1,'#000c');g.fillStyle=v;g.fillRect(0,0,c.width,c.height);
+  }
+  return c;
+}
+
+/* state: base canvases, style cache, display canvases */
+const base={},cache={},shown={};
+const starName=()=>($('#nm').value.trim()||'You').toUpperCase();
+function buildBase(){
+  SCENES.forEach(s=>{
+    const c=document.createElement('canvas');c.width=s.w;c.height=s.h;const g=c.getContext('2d');
+    s.draw(g,starName());base[s.id]=c;cache[s.id]={orig:c};
+  });
+}
+function getStyled(s,id){
+  if(!cache[s.id][id])cache[s.id][id]=stylize(base[s.id],STYLES.find(x=>x.id===id));
+  return cache[s.id][id];
+}
+function rebuild(){
+  buildBase();
+  SCENES.forEach(s=>{const c=$('#c-'+s.id);if(!c)return;const src=getStyled(s,styleId);c.getContext('2d').drawImage(src,0,0);shown[s.id]=src});
+}
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function switchTo(id){
+  if(id===styleId&&!busy)return;
+  const my=++tick;styleId=id;
+  $$('.st').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  const t0=performance.now(),DUR=900;
+  const jobs=SCENES.map((s,i)=>({s,prev:shown[s.id],next:getStyled(s,id),c:$('#c-'+s.id),delay:i*110}));
+  if(calm){jobs.forEach(j=>{j.c.getContext('2d').drawImage(j.next,0,0);shown[j.s.id]=j.next});return}
+  (function frame(now){
+    if(my!==tick)return;
+    let done=true;
+    jobs.forEach(j=>{
+      const g=j.c.getContext('2d'),w=j.c.width,h=j.c.height;
+      const t=Math.max(0,Math.min(1,(now-t0-j.delay)/DUR));
+      const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      if(t<1)done=false;
+      g.drawImage(j.prev,0,0);
+      if(t>0){
+        const x=w*e;g.save();g.beginPath();g.rect(0,0,x,h);g.clip();g.drawImage(j.next,0,0);g.restore();
+        if(t<1){const l=g.createLinearGradient(x-90,0,x+14,0);l.addColorStop(0,'transparent');l.addColorStop(.8,'#fffc');l.addColorStop(1,'#fff');g.fillStyle=l;g.fillRect(x-90,0,104,h)}
+      }
+    });
+    if(done){jobs.forEach(j=>shown[j.s.id]=j.next);return}
+    requestAnimationFrame(frame);
+  })(performance.now());
+}
+
+function buildStyleRow(){
+  $('#styles').innerHTML='';
+  STYLES.forEach(s=>{
+    const b=document.createElement('button');b.className='st'+(s.id==='orig'?' on':'');b.dataset.s=s.id;
+    b.innerHTML=`<i style="background:${s.sw}"></i><span>${s.name}</span>`;
+    b.onclick=()=>switchTo(s.id);$('#styles').append(b);
+  });
+}
+buildStyleRow();
+
+function download(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+const slug=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'star';
+function save(s){
+  const src=cache[s.id][styleId]||getStyled(s,styleId);
+  src.toBlob(b=>download(b,`${slug(starName())}-${s.id}-${styleId==='orig'?'original':styleId}.png`),'image/png');
+}
+function buildGrid(){
+  $('#grid').innerHTML='';
+  SCENES.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='shot';d.style.animationDelay=i*.3+'s';
+    const c=document.createElement('canvas');c.id='c-'+s.id;c.width=s.w;c.height=s.h;c.setAttribute('aria-label',s.title);
+    const b=document.createElement('button');b.textContent='Download '+s.title;
+    b.onclick=c.onclick=()=>save(s);
+    d.append(c,b);$('#grid').append(d);
+  });
+}
+$('#all').onclick=()=>SCENES.forEach((s,i)=>setTimeout(()=>save(s),i*500));
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function flash(){const f=$('#flash');if(f.animate)f.animate([{opacity:.95},{opacity:0}],{duration:240})}
+$('#go').onclick=async()=>{
+  if(!photo||busy)return;busy=true;$('#go').disabled=true;
+  const o=$('#count');o.style.display='flex';
+  const fonts=Promise.all([`40px Anton`,`900 40px "Playfair Display"`,`italic 700 40px "Playfair Display"`,`800 40px Inter`,`600 40px Inter`].map(f=>document.fonts.load(f))).catch(()=>{});
+  for(const line of ['Warming up the lights...',starName()+' IS ABOUT TO GLOW!']){
+    o.textContent=line;
+    if(!calm){flash();await wait(260)}
+    await wait(380);
+  }
+  await Promise.race([fonts,wait(1500)]);
+  o.style.display='none';
+  styleId='orig';tick++;$$('.st').forEach(b=>b.classList.toggle('on',b.dataset.s==='orig'));
+  buildBase();buildGrid();SCENES.forEach(s=>{$('#c-'+s.id).getContext('2d').drawImage(base[s.id],0,0);shown[s.id]=base[s.id]});
+  made=true;$('#sw').style.display='block';
+  flash();$('#go').disabled=false;$('#go').textContent='MAKE MY PICTURES AGAIN';busy=false;
+  $('#sw').scrollIntoView({behavior:'smooth',block:'center'});
+};
+let nmT;$('#nm').oninput=()=>{if(!made)return;clearTimeout(nmT);nmT=setTimeout(()=>{tick++;rebuild()},250)};
+
+/*RB*/
+$('#bn').value=BRAND.name;$('#bt').value=BRAND.tag;$('#bc').value=BRAND.color;
+['bn','bt','bc'].forEach(id=>$('#'+id).oninput=()=>{
+  BRAND.name=$('#bn').value||'My Looks App';BRAND.tag=$('#bt').value;BRAND.color=$('#bc').value;
+  applyBrand();if(made){tick++;rebuild()}
+});
+$('#export').onclick=()=>{
+  const json=JSON.stringify(BRAND).replace(/</g,'\\u003c');
+  const html=SOURCE
+    .replace(/<!--RB-->[\s\S]*?<!--\/RB-->/g,'')
+    .replace(/\/\*RB\*\/[\s\S]*?\/\*\/RB\*\//g,'')
+    .replace(/\/\*CFG\*\/[\s\S]*?\/\*\/CFG\*\//,()=>json);
+  download(new Blob([html],{type:'text/html'}),slug(BRAND.name)+'.html');
+};
+/*/RB*/
+</script>
+</body>
+</html>
