@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Person and Book - (as lesson)</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sub-header {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .nav-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--text-primary);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #020617;
+      transform: translateY(-1px);
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .section-divider {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+      margin-top: 15px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      scroll-margin-top: 24px;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 6px 16px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      line-height: 1.4;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      min-height: 110px;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 25px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', 'Noto Sans Bengali', monospace;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 22px;
+      line-height: 1.65;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .top-btn-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .top-link {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .top-link:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+      padding-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 22px; }
+      .nav-card { padding: 18px; }
+      .prompt-content { font-size: 0.85rem; }
+      .step-header { flex-direction: column; align-items: stretch; }
+      .clear-btn { align-self: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="pageTop">
+    <header>
+      <h1>Person and Book</h1>
+      <p class="sub-header">(as lesson)</p>
+    </header>
+
+    <!-- 2 Navigations: One for Input Fields, One for Prompts -->
+    <div class="nav-wrapper">
+      <nav class="nav-card" aria-label="Input Fields Navigation">
+        <span class="nav-title">Input Fields Navigation</span>
+        <div class="nav-buttons" id="inputNavButtons"></div>
+      </nav>
+
+      <nav class="nav-card" aria-label="Prompts Navigation">
+        <span class="nav-title">Prompts Navigation</span>
+        <div class="nav-buttons" id="promptNavButtons"></div>
+      </nav>
+    </div>
+
+    <div class="prompt-workflow">
+      <div class="section-divider">Dynamic Input Fields</div>
+
+      <!-- Input Field 1 -->
+      <div class="step-card" id="card-inputActivity">
+        <div class="step-header">
+          <span class="step-label">আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম</span>
+          <button class="clear-btn" onclick="resetInput('inputActivity')">Reset</button>
+        </div>
+        <label for="inputActivity">নির্দিষ্ট কাজ বা কর্মকাণ্ড — [এখানে আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম লিখুন]</label>
+        <textarea id="inputActivity" class="dynamic-input" placeholder="এখানে আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম লিখুন..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <!-- Input Field 2 -->
+      <div class="step-card" id="card-inputSuccessType">
+        <div class="step-header">
+          <span class="step-label">প্রত্যাশিত পরিস্থিতি বা সাফল্যের ধরন</span>
+          <button class="clear-btn" onclick="resetInput('inputSuccessType')">Reset</button>
+        </div>
+        <label for="inputSuccessType">প্রত্যাশিত পরিস্থিতি বা সাফল্যের ধরন (ঐচ্ছিক) — [যেমন: আর্থিক সংকট থেকে ঘুরে দাঁড়ানো, ৬ মাসের মধ্যে আয় শুরু করা, ব্যবসায় সফল হওয়া ইত্যাদি]</label>
+        <textarea id="inputSuccessType" class="dynamic-input" placeholder="যেমন: আর্থিক সংকট থেকে ঘুরে দাঁড়ানো, ৬ মাসের মধ্যে আয় শুরু করা, ব্যবসায় সফল হওয়া ইত্যাদি..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <!-- Input Field 3 -->
+      <div class="step-card" id="card-inputPersonName">
+        <div class="step-header">
+          <span class="step-label">ব্যক্তির নাম</span>
+          <button class="clear-btn" onclick="resetInput('inputPersonName')">Reset</button>
+        </div>
+        <label for="inputPersonName">ব্যক্তির নাম — [এখানে আপনার পছন্দের ব্যক্তির নাম লিখুন]</label>
+        <textarea id="inputPersonName" class="dynamic-input" placeholder="এখানে আপনার পছন্দের ব্যক্তির নাম লিখুন..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <!-- Input Field 4 -->
+      <div class="step-card" id="card-inputPersonTopic">
+        <div class="step-header">
+          <span class="step-label">আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয়</span>
+          <button class="clear-btn" onclick="resetInput('inputPersonTopic')">Reset</button>
+        </div>
+        <label for="inputPersonTopic">আলোচনার নির্দিষ্ট বিষয় বা পরিস্থিতি — [এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয় লিখুন]</label>
+        <textarea id="inputPersonTopic" class="dynamic-input" placeholder="এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয় লিখুন..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <!-- Input Field 5 -->
+      <div class="step-card" id="card-inputBookName">
+        <div class="step-header">
+          <span class="step-label">বইয়ের নাম</span>
+          <button class="clear-btn" onclick="resetInput('inputBookName')">Reset</button>
+        </div>
+        <label for="inputBookName">বইয়ের নাম — [এখানে বইয়ের নাম লিখুন]</label>
+        <textarea id="inputBookName" class="dynamic-input" placeholder="এখানে বইয়ের নাম লিখুন..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <!-- Input Field 6 -->
+      <div class="step-card" id="card-inputBookActivity">
+        <div class="step-header">
+          <span class="step-label">আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম</span>
+          <button class="clear-btn" onclick="resetInput('inputBookActivity')">Reset</button>
+        </div>
+        <label for="inputBookActivity">আলোচনার বিষয় — [এখানে আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম লিখুন]</label>
+        <textarea id="inputBookActivity" class="dynamic-input" placeholder="এখানে আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম লিখুন..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <!-- Input Field 7 -->
+      <div class="step-card" id="card-inputBookSituation">
+        <div class="step-header">
+          <span class="step-label">আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয়</span>
+          <button class="clear-btn" onclick="resetInput('inputBookSituation')">Reset</button>
+        </div>
+        <label for="inputBookSituation">আলোচনার বিষয় — [এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয় লিখুন]</label>
+        <textarea id="inputBookSituation" class="dynamic-input" placeholder="এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয় লিখুন..." oninput="updatePrompts()"></textarea>
+        <div class="top-btn-wrap">
+          <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+        </div>
+      </div>
+
+      <div class="section-divider">Prompts</div>
+
+      <!-- Prompt Result Cards -->
+      <div id="promptsContainer" class="prompt-workflow">
+        <!-- Prompts injected by JavaScript -->
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const inputNavItems = [
+      { cardId: "card-inputActivity", fieldId: "inputActivity", name: "আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম" },
+      { cardId: "card-inputSuccessType", fieldId: "inputSuccessType", name: "প্রত্যাশিত পরিস্থিতি বা সাফল্যের ধরন" },
+      { cardId: "card-inputPersonName", fieldId: "inputPersonName", name: "ব্যক্তির নাম" },
+      { cardId: "card-inputPersonTopic", fieldId: "inputPersonTopic", name: "আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয়" },
+      { cardId: "card-inputBookName", fieldId: "inputBookName", name: "বইয়ের নাম" },
+      { cardId: "card-inputBookActivity", fieldId: "inputBookActivity", name: "আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম" },
+      { cardId: "card-inputBookSituation", fieldId: "inputBookSituation", name: "আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয়" }
+    ];
+
+    const templates = [
+      {
+        id: 1,
+        cardId: "prompt-card-1",
+        name: "REAL SUCCESS STORY & SUCCESS SECRET FINDER",
+        text: `CONTEXT
+
+আমি কোনও একটি নির্দিষ্ট কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের মাধ্যমে একজন সাধারণ মানুষের বাস্তব জীবনে কীভাবে সাফল্য এসেছে, তা জানতে চাই।
+
+আমার উদ্দেশ্য শুধুমাত্র একটি অনুপ্রেরণামূলক সাফল্যের গল্প শোনা নয়। আমি জানতে চাই, মানুষটি ঠিক কী করেছিলেন, কীভাবে করেছিলেন, কী কী সমস্যার মুখোমুখি হয়েছিলেন এবং তাঁর সাফল্যের পেছনে প্রকৃত কারণগুলি কী ছিল।
+
+INPUT: আলোচনার বিষয়
+
+নির্দিষ্ট কাজ বা কর্মকাণ্ড:
+
+[এখানে আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম লিখুন]
+
+প্রত্যাশিত পরিস্থিতি বা সাফল্যের ধরন (ঐচ্ছিক):
+
+[যেমন: আর্থিক সংকট থেকে ঘুরে দাঁড়ানো, ৬ মাসের মধ্যে আয় শুরু করা, ব্যবসায় সফল হওয়া ইত্যাদি]
+
+TASK
+
+উপরের বিষয়টির সঙ্গে সম্পর্কিত কোনও বাস্তব ব্যক্তির সাফল্যের গল্প খুঁজে বের করুন এবং নিচের বিষয়গুলি বিস্তারিতভাবে আলোচনা করুন।
+
+১. বাস্তব সাফল্যের গল্প
+
+- ব্যক্তিটির পরিচয় এবং তাঁর প্রাথমিক পরিস্থিতি তুলে ধরুন।
+- তিনি কী ধরনের সমস্যার মধ্যে ছিলেন, তা ব্যাখ্যা করুন।
+- কীভাবে এবং কেন তিনি আলোচ্য কাজ বা কর্মকাণ্ডটি শুরু করেছিলেন, তা জানান।
+- তাঁর সাফল্যের যাত্রার গুরুত্বপূর্ণ ঘটনাগুলি ধারাবাহিকভাবে তুলে ধরুন।
+- শেষ পর্যন্ত তিনি কী ধরনের সাফল্য অর্জন করেছিলেন, তা নির্দিষ্ট তথ্যসহ জানান।
+
+২. তাঁর সাফল্যের প্রকৃত রহস্য (Real Success Secrets)
+
+সাফল্যের পেছনে থাকা বিষয়গুলি বিশ্লেষণ করুন।
+
+যেমন:
+- তাঁর গুরুত্বপূর্ণ সিদ্ধান্তগুলি।
+- বিশেষ কৌশল বা কাজের পদ্ধতি।
+- প্রতিদিনের অভ্যাস ও ধারাবাহিকতা।
+- ভুল, ব্যর্থতা এবং সেগুলি থেকে পাওয়া শিক্ষা।
+- অন্যদের থেকে তাঁর কাজের পদ্ধতির পার্থক্য।
+- কোন বিষয়গুলি তাঁর সাফল্যে সবচেয়ে বেশি ভূমিকা রেখেছিল।
+
+শুধু সাধারণ মোটিভেশনাল কথা নয়, তাঁর বাস্তব কাজ ও সিদ্ধান্তের ভিত্তিতে সাফল্যের কারণগুলি ব্যাখ্যা করুন।
+
+৩. এই সাফল্য থেকে আমাদের শেখার বিষয়
+
+- একজন সাধারণ মানুষ তাঁর অভিজ্ঞতা থেকে কী শিখতে পারেন?
+- একই ধরনের কাজ শুরু করতে চাইলে কোন বিষয়গুলি অনুসরণ করা যেতে পারে?
+- কোন ভুলগুলি এড়িয়ে চলা উচিত?
+- আজকের দিনে নতুন কেউ এই কাজ শুরু করতে চাইলে তাঁর প্রথম পদক্ষেপ কী হওয়া উচিত?
+
+৪. বাস্তব জীবনে প্রয়োগ
+
+আলোচ্য ব্যক্তির অভিজ্ঞতার ভিত্তিতে একটি সহজ ও বাস্তবসম্মত Action Plan তৈরি করুন, যা একজন নতুন মানুষ অনুসরণ করে নিজের যাত্রা শুরু করতে পারেন।
+
+IMPORTANT RULES
+
+1. অবশ্যই বাস্তব ব্যক্তির সত্যিকারের সাফল্যের গল্প ব্যবহার করবেন। কাল্পনিক গল্পকে বাস্তব হিসেবে উপস্থাপন করবেন না।
+2. সম্ভব হলে মূল ব্যক্তি, তাঁর সাক্ষাৎকার, নির্ভরযোগ্য সংবাদমাধ্যম বা প্রামাণ্য উৎস থেকে তথ্য সংগ্রহ ও যাচাই করুন।
+3. সাফল্যের সময়সীমা, আয়, পরিসংখ্যান বা অন্য কোনও নির্দিষ্ট দাবি করলে তার উৎস উল্লেখ করুন।
+4. সাফল্যের পেছনের প্রকৃত কারণ ও প্রমাণিত তথ্যের মধ্যে পার্থক্য বজায় রাখুন।
+5. কোনও তথ্য নিশ্চিতভাবে যাচাই করা সম্ভব না হলে তা স্পষ্টভাবে জানান।
+6. একজনের ব্যতিক্রমী সাফল্যকে সবার জন্য নিশ্চিত ফলাফল হিসেবে উপস্থাপন করবেন না।
+7. সহজ, সাবলীল ও বাস্তব উদাহরণসহ ব্যাখ্যা করুন।
+
+FINAL OBJECTIVE
+
+আলোচনাটি পড়ে যেন একজন সাধারণ মানুষ শুধু অনুপ্রাণিত না হন, বরং বুঝতে পারেন:
+
+সফল মানুষটি ঠিক কী করেছিলেন, কেন করেছিলেন এবং তাঁর অভিজ্ঞতা থেকে নিজের জীবনে কীভাবে বাস্তব কিছু প্রয়োগ করা সম্ভব।`
+      },
+      {
+        id: 2,
+        cardId: "prompt-card-2",
+        name: "GREAT PERSONALITY – LIFE STORIES, QUOTES & LIFE LESSONS",
+        text: `CONTEXT
+
+আমি কোনও একজন বিখ্যাত, জ্ঞানী বা অনুপ্রেরণাদায়ক ব্যক্তির জীবন, বাস্তব অভিজ্ঞতা, কাজ এবং বাণী থেকে নির্দিষ্ট একটি পরিস্থিতি সম্পর্কে শিক্ষা নিতে চাই।
+
+আমার উদ্দেশ্য শুধুমাত্র তাঁর জীবনী জানা বা কিছু অনুপ্রেরণামূলক বাণী পড়া নয়।
+
+আমি জানতে চাই, তাঁর জীবনের কোনও বাস্তব ঘটনা বা কাজের সঙ্গে আমার আলোচ্য পরিস্থিতির কী সম্পর্ক রয়েছে এবং সেই ঘটনা ও তাঁর বাণী থেকে বর্তমান জীবনে কীভাবে সঠিক চিন্তা ও কাজের দিশা পাওয়া যেতে পারে।
+
+INPUT: আলোচনার বিষয়
+
+ব্যক্তির নাম:
+
+[এখানে আপনার পছন্দের ব্যক্তির নাম লিখুন]
+
+আলোচনার নির্দিষ্ট বিষয় বা পরিস্থিতি:
+
+[এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয় লিখুন]
+
+TASK
+
+উপরের ব্যক্তি এবং আলোচ্য পরিস্থিতিকে কেন্দ্র করে নিচের বিষয়গুলি নিয়ে একটি তথ্যসমৃদ্ধ ও শিক্ষণীয় আলোচনা তৈরি করুন।
+
+১. ব্যক্তির জীবন থেকে প্রাসঙ্গিক বাস্তব ঘটনা
+
+- ওই ব্যক্তির জীবনের এমন কোনও একটি বাস্তব ঘটনা, কাজ বা অভিজ্ঞতা খুঁজে বের করুন, যা আলোচ্য পরিস্থিতির সঙ্গে সম্পর্কিত।
+- ঘটনাটি কোন সময়ে এবং কী পরিস্থিতিতে ঘটেছিল, তার প্রেক্ষাপট ব্যাখ্যা করুন।
+- সেই সময় ওই ব্যক্তি কী করেছিলেন এবং কেন করেছিলেন, তা তুলে ধরুন।
+- ঘটনাটির পরিণতি এবং তা থেকে পাওয়া শিক্ষাগুলি ব্যাখ্যা করুন।
+
+২. ওই ব্যক্তির প্রাসঙ্গিক বাণী (Quotes)
+
+আলোচ্য পরিস্থিতি বা সমস্যার সঙ্গে সম্পর্কিত ওই ব্যক্তির কয়েকটি প্রাসঙ্গিক বাণী তুলে ধরুন।
+
+প্রতিটি বাণীর ক্ষেত্রে:
+
+- মূল বাণীটি যথাসম্ভব নির্ভুলভাবে উল্লেখ করুন।
+- প্রয়োজন হলে সহজ বাংলায় তার অর্থ ব্যাখ্যা করুন।
+- বাণীটি কোন পরিস্থিতিতে বা কী প্রসঙ্গে বলা হয়েছিল, তা জানান।
+- আলোচ্য পরিস্থিতিতে বাণীটির ব্যবহারিক গুরুত্ব ব্যাখ্যা করুন।
+- সম্ভব হলে নির্ভরযোগ্য উৎস বা মূল গ্রন্থের নাম উল্লেখ করুন।
+
+৩. অন্যান্য বিখ্যাত ব্যক্তির প্রাসঙ্গিক বাণী
+
+আলোচ্য পরিস্থিতিতে কীভাবে চিন্তা করা বা কাজ করা উচিত, সে সম্পর্কে অন্যান্য বিখ্যাত, জ্ঞানী বা প্রাসঙ্গিক ব্যক্তির বাণীও তুলে ধরুন।
+
+প্রতিটি বাণীর সঙ্গে বক্তার নাম, বাণীর অর্থ এবং আলোচ্য পরিস্থিতির সঙ্গে তার সম্পর্ক ব্যাখ্যা করুন।
+
+৪. বাস্তব জীবনে এই শিক্ষাগুলির প্রয়োগ
+
+এবার উপরের ঘটনা ও বাণীগুলির আলোকে ব্যাখ্যা করুন:
+
+- এই ধরনের পরিস্থিতিতে একজন মানুষের কীভাবে চিন্তা করা উচিত?
+- কোন মানসিকতা বা দৃষ্টিভঙ্গি তাঁকে সাহায্য করতে পারে?
+- বাস্তবে কী কী পদক্ষেপ নেওয়া যেতে পারে?
+- কোন ধরনের চিন্তা বা আচরণ এড়িয়ে চলা উচিত?
+- নিজের পরিস্থিতিতে এই শিক্ষাগুলি কীভাবে প্রয়োগ করা সম্ভব?
+
+৫. শেষ কথা: মূল শিক্ষা
+
+আলোচনার শেষে একটি সংক্ষিপ্ত অথচ অর্থবহ উপসংহার দিন।
+
+যাতে পাঠক বুঝতে পারেন, ওই ব্যক্তির জীবন ও বাণী থেকে তাঁর নিজের বর্তমান পরিস্থিতির জন্য সবচেয়ে গুরুত্বপূর্ণ শিক্ষাটি কী।
+
+IMPORTANT RULES
+
+1. ব্যক্তির জীবনের বাস্তব ও যাচাইযোগ্য ঘটনা ব্যবহার করবেন। কাল্পনিক ঘটনা তৈরি করবেন না।
+2. ওই ব্যক্তির নামে প্রচলিত বাণী এবং প্রকৃতপক্ষে তাঁর বলা বা লেখা বাণীর মধ্যে পার্থক্য বজায় রাখবেন।
+3. কোনও বাণীর সত্যতা বা মূল উৎস যাচাই করা সম্ভব না হলে সেটিকে নিশ্চিত উদ্ধৃতি হিসেবে উপস্থাপন করবেন না।
+4. অন্য বিখ্যাত ব্যক্তিদের বাণীর ক্ষেত্রেও একই নিয়ম অনুসরণ করবেন।
+5. কোনও ব্যক্তির বক্তব্যকে তার মূল প্রসঙ্গ থেকে বিচ্ছিন্ন করে ভুল অর্থে ব্যবহার করবেন না।
+6. শুধু বাণী সংগ্রহ করবেন না। প্রতিটি বাণীর সঙ্গে আলোচ্য পরিস্থিতির বাস্তব সম্পর্ক ব্যাখ্যা করবেন।
+7. সহজ, সাবলীল, মানবিক ও সহানুভূতিশীল ভাষায় আলোচনা করবেন।
+8. স্বাস্থ্য, মানসিক স্বাস্থ্য বা অন্য কোনও সংবেদনশীল বিষয় আলোচনায় এলে অনুপ্রেরণাকে পেশাদার চিকিৎসা বা প্রয়োজনীয় সাহায্যের বিকল্প হিসেবে উপস্থাপন করবেন না।
+
+FINAL OBJECTIVE
+
+আলোচনাটি পড়ে যেন একজন মানুষ শুধু অনুপ্রেরণা না পান, বরং বুঝতে পারেন:
+
+একজন জ্ঞানী ও অভিজ্ঞ মানুষের জীবন, কাজ এবং বাণী থেকে নিজের বর্তমান পরিস্থিতিতে কীভাবে চিন্তা করার, সাহস রাখার এবং বাস্তব পদক্ষেপ নেওয়ার শিক্ষা পাওয়া যায়।`
+      },
+      {
+        id: 3,
+        cardId: "prompt-card-3",
+        name: "BOOK-BASED ACTIVITY & WISDOM FINDER",
+        text: `CONTEXT
+
+আমি কোনও একটি নির্দিষ্ট কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ড সম্পর্কে একটি নির্দিষ্ট ধর্মীয়, আধ্যাত্মিক, দার্শনিক বা জ্ঞানমূলক বইয়ে কী বলা হয়েছে, তা জানতে চাই।
+
+আমার উদ্দেশ্য শুধুমাত্র বই থেকে কিছু উদ্ধৃতি সংগ্রহ করা নয়। আমি জানতে চাই, আলোচ্য কাজটি সম্পর্কে বইটি কী শিক্ষা দেয়, কেন সেই শিক্ষা দেওয়া হয়েছে এবং বর্তমান জীবনে সেই শিক্ষাগুলি কীভাবে কাজে লাগানো সম্ভব।
+
+INPUT
+
+বইয়ের নাম:
+
+[এখানে বইয়ের নাম লিখুন]
+
+আলোচনার বিষয়:
+
+[এখানে আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম লিখুন]
+
+TASK
+
+উপরের বই এবং নির্দিষ্ট কাজ বা কর্মকাণ্ডকে কেন্দ্র করে নিচের বিষয়গুলি বিস্তারিতভাবে আলোচনা করুন।
+
+১. বইটিতে কী বলা হয়েছে
+
+আলোচ্য কাজ বা কর্মকাণ্ড সম্পর্কে বইটিতে কী শিক্ষা, নির্দেশনা, উপদেশ বা দর্শন রয়েছে, তা খুঁজে বের করুন।
+
+২. প্রাসঙ্গিক উদ্ধৃতি, বাণী ও শ্লোক (Quotes)
+
+আলোচ্য কাজ বা কর্মকাণ্ডের সঙ্গে সম্পর্কিত বইটির কয়েকটি গুরুত্বপূর্ণ উদ্ধৃতি তুলে ধরুন।
+
+প্রতিটি উদ্ধৃতির ক্ষেত্রে:
+
+- মূল ভাষায় উদ্ধৃতিটি পাওয়া গেলে তা উল্লেখ করুন।
+- তার নির্ভুল বা প্রচলিত বাংলা অনুবাদ দিন।
+- বইয়ের অধ্যায়, পরিচ্ছেদ, শ্লোক, আয়াত বা যথাসম্ভব নির্দিষ্ট অবস্থান উল্লেখ করুন।
+- উদ্ধৃতিটির মূল বক্তব্য সহজ বাংলায় ব্যাখ্যা করুন।
+- উদ্ধৃতিটি কোন প্রসঙ্গে বলা হয়েছে, তা ব্যাখ্যা করুন।
+- আলোচ্য কাজ বা কর্মকাণ্ডের সঙ্গে এর সম্পর্ক বুঝিয়ে দিন।
+
+৩. বইটির শিক্ষার গভীর বিশ্লেষণ
+
+বইটির বক্তব্যের ভিত্তিতে ব্যাখ্যা করুন:
+
+- আলোচ্য কাজটি সম্পর্কে বইটি কী দৃষ্টিভঙ্গি তুলে ধরেছে?
+- কাজটি করার ক্ষেত্রে কোন মানসিকতা বা মূল্যবোধ গুরুত্বপূর্ণ?
+- কোন ধরনের আচরণ বা ভুল এড়িয়ে চলার পরামর্শ দেওয়া হয়েছে?
+- বইটির শিক্ষা অনুযায়ী একজন মানুষের কীভাবে কাজটি করা উচিত?
+
+৪. বর্তমান জীবনে এই শিক্ষার প্রয়োগ
+
+আলোচ্য কাজটি বাস্তবে করতে গেলে বইটির শিক্ষা কীভাবে কাজে লাগানো যেতে পারে, তা বাস্তব উদাহরণসহ ব্যাখ্যা করুন।
+
+৫. Practical Action Plan
+
+বইটির শিক্ষার ভিত্তিতে একটি সহজ ও বাস্তবসম্মত Action Plan তৈরি করুন, যা একজন সাধারণ মানুষ নিজের জীবনে প্রয়োগ করতে পারেন।
+
+IMPORTANT RULES
+
+1. শুধুমাত্র INPUT-এ উল্লেখ করা বইটিকেই মূল তথ্যসূত্র হিসেবে ব্যবহার করুন।
+2. অন্য কোনও বইয়ের বক্তব্য বা উদ্ধৃতি এই বইয়ের নামে উপস্থাপন করবেন না।
+3. প্রকৃত ও প্রামাণ্য উৎস থেকে তথ্য সংগ্রহ করুন।
+4. কোনও শ্লোক, বাণী বা উদ্ধৃতি নিজে তৈরি করে বইয়ের নামে চালাবেন না।
+5. প্রতিটি উদ্ধৃতির উৎস ও অবস্থান যথাসম্ভব নির্দিষ্টভাবে উল্লেখ করুন।
+6. মূল বক্তব্য, অনুবাদ এবং আপনার নিজস্ব ব্যাখ্যার মধ্যে পার্থক্য বজায় রাখুন।
+7. কোনও উদ্ধৃতির সত্যতা বা উৎস নিশ্চিত করা সম্ভব না হলে তা স্পষ্টভাবে জানান।
+8. বইটির বক্তব্যকে তার মূল প্রেক্ষাপট থেকে বিচ্ছিন্ন করে ব্যাখ্যা করবেন না।
+9. নির্ভরযোগ্য তথ্যসূত্র পাওয়া না গেলে অনুমান করে তথ্য তৈরি করবেন না।
+10. সহজ, সাবলীল ও বোধগম্য ভাষায় আলোচনা করুন।
+
+FINAL OBJECTIVE
+
+আলোচনাটি পড়ে যেন একজন সাধারণ মানুষ বুঝতে পারেন:
+
+একটি নির্দিষ্ট কাজ বা কর্মকাণ্ড সম্পর্কে তাঁর নির্বাচিত বইটি কী শিক্ষা দেয়, কেন সেই শিক্ষা গুরুত্বপূর্ণ এবং কীভাবে সেই শিক্ষাগুলি নিজের বাস্তব জীবনের কাজে প্রয়োগ করা সম্ভব।`
+      },
+      {
+        id: 4,
+        cardId: "prompt-card-4",
+        name: "BOOK-BASED LIFE SITUATION & WINNING GUIDE",
+        text: `CONTEXT
+
+জীবনে বিভিন্ন সময়ে মানুষ আর্থিক সংকট, ব্যর্থতা, অসুস্থতা, হতাশা, ভয়, অনিশ্চয়তা, সম্পর্কের সমস্যা, আত্মবিশ্বাসের অভাব এবং নানা ধরনের প্রতিকূল পরিস্থিতির মুখোমুখি হয়।
+
+আমি জানতে চাই, একটি নির্দিষ্ট ধর্মীয়, আধ্যাত্মিক, দার্শনিক বা জ্ঞানমূলক বইয়ে এই ধরনের পরিস্থিতি সম্পর্কে কী শিক্ষা, উপদেশ, দৃষ্টিভঙ্গি ও করণীয় নির্দেশ করা হয়েছে।
+
+আমার উদ্দেশ্য শুধুমাত্র অনুপ্রেরণামূলক বাণী সংগ্রহ করা নয়। আমি জানতে চাই, বইটির শিক্ষা একজন মানুষকে কীভাবে প্রতিকূলতা মোকাবিলা করতে, নিজের মানসিক শক্তি ফিরে পেতে, সঠিক সিদ্ধান্ত নিতে এবং কাঙ্ক্ষিত লক্ষ্যের দিকে এগিয়ে যেতে সাহায্য করতে পারে।
+
+INPUT
+
+বইয়ের নাম:
+
+[এখানে বইয়ের নাম লিখুন]
+
+আলোচনার বিষয়:
+
+[এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয় লিখুন]
+
+TASK
+
+উপরের বই এবং আলোচ্য পরিস্থিতিকে কেন্দ্র করে নিচের বিষয়গুলি ধারাবাহিকভাবে আলোচনা করুন।
+
+১. আলোচ্য পরিস্থিতি সম্পর্কে বইটিতে কী বলা হয়েছে
+
+বইটির মধ্যে আলোচ্য পরিস্থিতির সঙ্গে সম্পর্কিত বক্তব্য, শিক্ষা, উপদেশ বা দর্শন খুঁজে বের করুন।
+
+ব্যাখ্যা করুন:
+
+- এই ধরনের পরিস্থিতিতে মানুষের কীভাবে চিন্তা করা উচিত?
+- প্রতিকূলতার সময় কোন মানসিকতা বজায় রাখা প্রয়োজন?
+- ভয়, হতাশা, দুঃখ, ব্যর্থতা বা অনিশ্চয়তার সঙ্গে কীভাবে মোকাবিলা করতে বলা হয়েছে?
+- নিজের দায়িত্ব ও কর্তব্য সম্পর্কে কী শিক্ষা দেওয়া হয়েছে?
+- পরিবর্তন আনার জন্য একজন মানুষের নিজের কী করা উচিত?
+
+২. প্রাসঙ্গিক শ্লোক, আয়াত, বাণী ও উদ্ধৃতি (Quotes)
+
+বইটি থেকে আলোচ্য পরিস্থিতির সঙ্গে সম্পর্কিত কয়েকটি গুরুত্বপূর্ণ উদ্ধৃতি তুলে ধরুন।
+
+প্রতিটি উদ্ধৃতির ক্ষেত্রে:
+
+- মূল ভাষায় উদ্ধৃতিটি পাওয়া গেলে তা উল্লেখ করুন।
+- তার নির্ভুল বা প্রচলিত বাংলা অনুবাদ দিন।
+- বইয়ের অধ্যায়, পরিচ্ছেদ, শ্লোক, আয়াত বা যথাসম্ভব নির্দিষ্ট অবস্থান উল্লেখ করুন।
+- উদ্ধৃতিটির প্রকৃত অর্থ সহজ ভাষায় ব্যাখ্যা করুন।
+- কোন পরিস্থিতিতে বা কী প্রসঙ্গে বক্তব্যটি এসেছে, তা জানান।
+- বর্তমান পরিস্থিতিতে সেই শিক্ষাটি কীভাবে কাজে লাগতে পারে, তা ব্যাখ্যা করুন।
+
+৩. বইটির শিক্ষা থেকে মানসিক শক্তি ও দৃষ্টিভঙ্গি
+
+আলোচ্য পরিস্থিতিতে ঘুরে দাঁড়ানোর জন্য বইটি কী ধরনের মানসিক শক্তি, দৃষ্টিভঙ্গি ও মূল্যবোধের কথা বলে, তা বিশ্লেষণ করুন।
+
+যেমন:
+
+- আশা ও বিশ্বাস।
+- ধৈর্য ও অধ্যবসায়।
+- আত্মবিশ্বাস ও আত্মনিয়ন্ত্রণ।
+- ভয় ও হতাশা অতিক্রম করা।
+- দায়িত্ব গ্রহণ ও কর্তব্য পালন।
+- ব্যর্থতা থেকে শিক্ষা নেওয়া।
+- সঠিক সিদ্ধান্ত নেওয়া।
+- নিজের সীমাবদ্ধতা মেনে নিয়ে এগিয়ে যাওয়া।
+
+৪. বইটির শিক্ষার বাস্তব প্রয়োগ
+
+আলোচ্য পরিস্থিতি থেকে বেরিয়ে এসে কাঙ্ক্ষিত লক্ষ্যে পৌঁছনোর জন্য বইটির শিক্ষা কীভাবে কাজে লাগানো যেতে পারে, তা ব্যাখ্যা করুন।
+
+এখানে আলোচনা করুন:
+
+- প্রথমে নিজের পরিস্থিতিকে কীভাবে বুঝতে হবে।
+- কোন চিন্তাভাবনা বা অভ্যাস পরিবর্তন করা প্রয়োজন।
+- কোন কাজগুলি অবিলম্বে শুরু করা উচিত।
+- কীভাবে ধৈর্য ও ধারাবাহিকতা বজায় রাখা যায়।
+- বাধা বা ব্যর্থতা এলে কীভাবে প্রতিক্রিয়া জানাতে হবে।
+- কীভাবে নিজের অগ্রগতি পর্যালোচনা করতে হবে।
+- কাঙ্ক্ষিত লক্ষ্যে পৌঁছনোর জন্য কী ধরনের বাস্তব পদক্ষেপ নেওয়া প্রয়োজন।
+
+৫. দৈনন্দিন জীবনে প্রয়োগযোগ্য Action Plan
+
+বইটির শিক্ষার ভিত্তিতে আলোচ্য পরিস্থিতির জন্য একটি সহজ, বাস্তবসম্মত ও ধাপে ধাপে অনুসরণযোগ্য Action Plan তৈরি করুন।
+
+৬. শেষ কথা: ঘুরে দাঁড়ানোর মূল শিক্ষা
+
+আলোচনার শেষে একটি সংক্ষিপ্ত অথচ অর্থবহ উপসংহার দিন।
+
+যাতে পাঠক বুঝতে পারেন:
+
+- তাঁর বর্তমান পরিস্থিতি থেকে সবচেয়ে গুরুত্বপূর্ণ শিক্ষাটি কী।
+- কোন মানসিকতা তাঁকে এগিয়ে যেতে সাহায্য করতে পারে।
+- আজ থেকেই তিনি কোন একটি বাস্তব পদক্ষেপ নিতে পারেন।
+
+IMPORTANT RULES
+
+1. শুধুমাত্র INPUT-এ উল্লেখ করা বইটিকেই মূল তথ্যসূত্র হিসেবে ব্যবহার করুন।
+2. অন্য কোনও বইয়ের বক্তব্য বা উদ্ধৃতি এই বইয়ের নামে উপস্থাপন করবেন না।
+3. প্রকৃত ও প্রামাণ্য উৎস থেকে তথ্য সংগ্রহ করুন।
+4. কোনও শ্লোক, আয়াত, বাণী বা উদ্ধৃতি তৈরি করে বইয়ের নামে চালাবেন না।
+5. প্রতিটি উদ্ধৃতির উৎস ও অবস্থান যথাসম্ভব নির্দিষ্টভাবে উল্লেখ করুন।
+6. মূল বক্তব্য, অনুবাদ এবং আপনার নিজস্ব ব্যাখ্যার মধ্যে পার্থক্য বজায় রাখুন।
+7. কোনও উদ্ধৃতির সত্যতা বা উৎস নিশ্চিত করা সম্ভব না হলে তা স্পষ্টভাবে জানান।
+8. বইটির বক্তব্যকে তার মূল প্রেক্ষাপট থেকে বিচ্ছিন্ন করে ব্যাখ্যা করবেন না।
+9. অন্ধ বিশ্বাস, অলৌকিক প্রতিশ্রুতি বা নিশ্চিত সাফল্যের দাবি করবেন না।
+10. স্বাস্থ্য, মানসিক স্বাস্থ্য, আর্থিক সংকট বা অন্য কোনও সংবেদনশীল বিষয় আলোচনায় এলে বইটির অনুপ্রেরণাকে প্রয়োজনীয় চিকিৎসা, পেশাদার পরামর্শ বা বাস্তব পদক্ষেপের বিকল্প হিসেবে উপস্থাপন করবেন না।
+11. নির্ভরযোগ্য তথ্যসূত্র পাওয়া না গেলে অনুমান করে তথ্য তৈরি করবেন না।
+12. সহজ, মানবিক, সহানুভূতিশীল ও বাস্তবমুখী ভাষায় আলোচনা করুন।
+
+FINAL OBJECTIVE
+
+আলোচনাটি পড়ে যেন একজন মানুষ শুধু সাময়িক অনুপ্রেরণা না পান, বরং বুঝতে পারেন:
+
+তাঁর নির্বাচিত বইটির শিক্ষা কীভাবে তাঁকে জীবনের প্রতিকূল পরিস্থিতিতে মানসিক শক্তি, সঠিক দৃষ্টিভঙ্গি, বাস্তব করণীয় এবং নিজের কাঙ্ক্ষিত লক্ষ্যে পৌঁছনোর পথ খুঁজে পেতে সাহায্য করতে পারে।`
+      }
+    ];
+
+    function buildNavigations() {
+      const inputNav = document.getElementById('inputNavButtons');
+      inputNav.innerHTML = '';
+      inputNavItems.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-btn';
+        btn.textContent = item.name;
+        btn.onclick = () => scrollToEl(item.cardId, item.fieldId);
+        inputNav.appendChild(btn);
+      });
+
+      const promptNav = document.getElementById('promptNavButtons');
+      promptNav.innerHTML = '';
+      templates.forEach(t => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-btn';
+        btn.textContent = t.name;
+        btn.onclick = () => scrollToEl(t.cardId);
+        promptNav.appendChild(btn);
+      });
+    }
+
+    function scrollToEl(elementId, focusFieldId = null) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (focusFieldId) {
+          setTimeout(() => {
+            const field = document.getElementById(focusFieldId);
+            if (field) field.focus({ preventScroll: true });
+          }, 350);
+        }
+      }
+    }
+
+    function createCards() {
+      const container = document.getElementById('promptsContainer');
+      container.innerHTML = '';
+      templates.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'step-card';
+        card.id = t.cardId;
+        card.innerHTML = `
+          <div class="step-header">
+            <span class="step-label">${t.name}</span>
+          </div>
+          <div class="prompt-content" id="p${t.id}"></div>
+          <button class="btn copy-btn" onclick="copyText('p${t.id}', this)">
+            <span>Copy ${t.name}</span>
+          </button>
+          <div class="top-btn-wrap">
+            <button class="top-link" onclick="scrollToEl('pageTop')">Back to Navigation</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updatePrompts() {
+      const activityVal = document.getElementById('inputActivity').value.trim() || "[এখানে আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম লিখুন]";
+      const successTypeVal = document.getElementById('inputSuccessType').value.trim() || "[যেমন: আর্থিক সংকট থেকে ঘুরে দাঁড়ানো, ৬ মাসের মধ্যে আয় শুরু করা, ব্যবসায় সফল হওয়া ইত্যাদি]";
+      const personNameVal = document.getElementById('inputPersonName').value.trim() || "[এখানে আপনার পছন্দের ব্যক্তির নাম লিখুন]";
+      const personTopicVal = document.getElementById('inputPersonTopic').value.trim() || "[এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয় লিখুন]";
+      const bookNameVal = document.getElementById('inputBookName').value.trim() || "[এখানে বইয়ের নাম লিখুন]";
+      const bookActivityVal = document.getElementById('inputBookActivity').value.trim() || "[এখানে আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম লিখুন]";
+      const bookSituationVal = document.getElementById('inputBookSituation').value.trim() || "[এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয় লিখুন]";
+
+      templates.forEach(t => {
+        let updatedText = t.text;
+        if (t.id === 1) {
+          updatedText = updatedText
+            .split("[এখানে আপনার পছন্দের কাজ, উদ্যোগ, পদ্ধতি বা কর্মকাণ্ডের নাম লিখুন]")
+            .join(activityVal)
+            .split("[যেমন: আর্থিক সংকট থেকে ঘুরে দাঁড়ানো, ৬ মাসের মধ্যে আয় শুরু করা, ব্যবসায় সফল হওয়া ইত্যাদি]")
+            .join(successTypeVal);
+        }
+        if (t.id === 2) {
+          updatedText = updatedText
+            .split("[এখানে আপনার পছন্দের ব্যক্তির নাম লিখুন]")
+            .join(personNameVal)
+            .split("[এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা বা জীবনের অভিজ্ঞতার বিষয় লিখুন]")
+            .join(personTopicVal);
+        }
+        if (t.id === 3) {
+          updatedText = updatedText
+            .split("[এখানে বইয়ের নাম লিখুন]")
+            .join(bookNameVal)
+            .split("[এখানে আপনার পছন্দের কাজ, উদ্যোগ, অভ্যাস, সিদ্ধান্ত বা কর্মকাণ্ডের নাম লিখুন]")
+            .join(bookActivityVal);
+        }
+        if (t.id === 4) {
+          updatedText = updatedText
+            .split("[এখানে বইয়ের নাম লিখুন]")
+            .join(bookNameVal)
+            .split("[এখানে আপনার পছন্দের পরিস্থিতি, সমস্যা, চ্যালেঞ্জ বা জীবনের অভিজ্ঞতার বিষয় লিখুন]")
+            .join(bookSituationVal);
+        }
+        document.getElementById(`p${t.id}`).textContent = updatedText;
+      });
+    }
+
+    function resetInput(fieldId) {
+      document.getElementById(fieldId).value = "";
+      updatePrompts();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    window.onload = () => {
+      buildNavigations();
+      createCards();
+      updatePrompts();
+    };
+  </script>
+</body>
+</html>
