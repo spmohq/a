@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Premium Digital Product Ecover</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Premium Digital Product Ecover</h1>
+<p class="subtitle">(on uploaded file)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Premium Digital Product Ecover</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`CREATE A BRAND-NEW PREMIUM DIGITAL PRODUCT Ecover IMAGE FROM TEXT AND UPLOADED PDF
+
+This is a TEXT-TO-IMAGE generation request.
+
+The uploaded PDF is provided with this prompt as the primary source of product information.
+
+CRITICAL INSTRUCTIONS
+
+- Generate a completely new image from scratch.
+- Do not edit, transform, restore, modify, or use any existing image.
+- Do not select or reference any prior image in this conversation.
+- Do not ask me to upload, identify, choose, or provide an image.
+- Do not require a visual target.
+- Read and analyse the uploaded PDF to understand the actual product content, niche, audience, product promise, problems addressed, solutions provided and desired transformation.
+- Use the previously established information in this same chat for the chosen branded product title, exact Problem / Tagline, Payoff 1, Payoff 2 and Payoff 3.
+- The uploaded PDF and previously established product information must work together as the complete source of truth.
+- Do not invent product facts, features, benefits, claims or promises.
+- If the image system initially tries to treat this as an edit, retry it as a brand-new text-to-image generation request instead of asking me for an image.
+
+Your response to this prompt must be the actual newly rendered image itself.
+
+SOURCE-OF-TRUTH COVER TEXT
+
+- Use the exact CHOSEN BRANDED PRODUCT TITLE established in Step 2 as the main title on the front cover.
+- Use the exact Problem / Tagline established in Step 2 as the ONLY subtitle/tagline on the front cover.
+- Before generating the image, locate the exact Problem / Tagline wording from the Step 2 source-of-truth product information already established earlier in this same chat.
+- Copy that Problem / Tagline verbatim, character-for-character in wording and meaning. Do not summarize it. Do not improve it. Do not shorten it. Do not create a new subtitle. Do not convert it into a benefit statement.
+- NEVER generate a replacement subtitle from the product context.
+- NEVER use an inferred subtitle such as "simple strategies", "step-by-step", "build a stronger future", or any other newly written wording unless that exact wording is the actual Problem / Tagline already established in Step 2.
+- If you cannot confidently identify the exact Problem / Tagline text from the earlier chat context, STOP before image generation and ask me to paste the exact Problem / Tagline. Do not guess.
+- The branded product title must be the dominant text.
+- The exact Problem / Tagline must appear clearly as the supporting subtitle/tagline.
+- No author or brand name was established in Step 2. Do not invent or add one later.
+
+PRODUCT CONTENT AND DESIGN RESEARCH
+
+Before generating the image:
+
+- Read and understand the uploaded PDF.
+- Identify the actual subject, niche, intended audience and central problem addressed by the product.
+- Understand the product's practical usefulness and the transformation it is designed to help readers achieve.
+- Identify the strongest visual concept that genuinely represents the product's subject and promise.
+- Use the finished product content to guide the visual storytelling, imagery, atmosphere, typography and overall creative direction.
+- Do not simply illustrate the PDF's chapters or contents.
+- Create a visual identity that communicates the product's value and makes the intended buyer interested in owning it.
+
+The uploaded PDF is the primary reference for understanding what the product actually delivers. The exact branded title and Problem / Tagline established in Step 2 remain the authorities for the front-cover text.
+
+VISUAL QUALITY STANDARD
+
+- Make the finished image feel premium, dramatic, professionally art-directed and immediately attention-grabbing without becoming cluttered or gimmicky.
+- Use a strong visual hierarchy so the main hook, product title and product visual are understood in seconds.
+- Use bold composition, confident typography, purposeful contrast, dimensional lighting, depth, texture and topic-relevant visual storytelling where appropriate.
+- Make every design choice feel intentional, cohesive and sales-page ready rather than like a generic template.
+- Keep the image visually rich while preserving clean spacing, legibility, balance and a clear focal point.
+- Avoid weak stock-layout styling, random decorative elements, tiny text, excessive copy, flat presentation, muddy contrast, awkward empty areas and visual noise.
+- Adapt the visual direction to the actual niche and product promise. Do not force the same style, icons, imagery or layout onto every topic.
+
+ACCURACY AND TRUST RULES
+
+- Preserve the exact product title and author or brand spelling from this chat, where applicable.
+- Check all visible text for spelling, readability, spacing, cropping and accuracy before finalizing.
+- Keep important text and visuals inside safe margins.
+- Do not invent testimonials, prices, statistics, guarantees, badges, awards, endorsements or claims that were not established in the conversation or supported by the uploaded PDF.
+- Do not add filler text, placeholder text, duplicated words, nonsense lettering, accidental logos or unrelated visual elements.
+
+PRODUCT CAMPAIGN STANDARD
+
+- Treat the exact branded product title, exact Problem / Tagline, Payoff 1, Payoff 2 and Payoff 3 established in Step 2 as the permanent campaign source of truth.
+- Keep every launch asset centered on the same original problem and the same three promised outcomes.
+- Preserve the distinction between the branded title, the problem-based tagline and the three-payoff positioning.
+- The three payoffs are strategic product context. They must NOT become additional cover text, extra subtitles or newly invented taglines.
+- Lead with recognizable problem awareness or a clearly desirable payoff, depending on what best fits the asset.
+- Make the buyer immediately understand why the problem matters and what becomes better after using the product.
+- Pull hooks, mechanisms, examples, distinctions, implementation details and benefits only from material genuinely developed in the finished product.
+- Sell the transformation and usefulness of the product rather than merely describing sections or chapters.
+- Keep the offer focused, practical, easy to understand and consistent with the one-problem, three-payoff product created earlier.
+- Do not broaden the product into a larger promise, add a fourth payoff, guarantee results or introduce a different core topic.
+- Use curiosity only when it is honestly supported by the finished product. Never force a secret, insider, hidden-information or information-gap angle unless the actual product genuinely contains one.
+
+MOCKUP TYPE AND SHAPE RULE
+
+Create a consistent premium booklet mockup.
+
+The product must appear as a SLIM UPRIGHT BOOKLET at a three-quarter studio angle.
+
+Use the following physical presentation:
+
+- A clean, professionally designed front cover.
+- A narrow visible folded edge.
+- Light, realistic page depth.
+- Crisp, well-defined edges.
+- A lightweight cover appearance.
+- A modest visible page stack.
+- Realistic studio lighting.
+- A polished product-display shadow.
+- A clean, premium digital product presentation.
+
+Keep the same geometry every time:
+
+- Slim booklet body.
+- Lightweight cover.
+- Visible folded edge.
+- Modest page stack.
+- Clean, upright product proportions.
+- Consistent three-quarter studio presentation.
+
+The booklet must look like a premium digital product presented as a physical booklet mockup.
+
+Do not make it look like:
+
+- A thick book.
+- A hardcover book.
+- A paperback.
+- A software box.
+- A binder.
+- A conventional report.
+- A tablet.
+- A thick workbook.
+- A flat poster.
+- A magazine.
+- A folder.
+- A stack of products.
+- A multi-item bundle.
+
+The front cover must remain the dominant visible surface. The folded edge and page depth should provide enough physical dimension to make the booklet believable without making it look thick or heavy.
+
+ECOVER QUALITY STANDARD
+
+Create a jaw-dropping, attention-grabbing, premium booklet cover that immediately looks valuable, polished, collectible and professionally art-directed.
+
+- Make it visually strong enough to become the hero product image on a high-converting sales page.
+- Build one bold visual concept around the exact niche, exact problem, desired transformation and strongest visual idea supported by the finished product.
+- Make the cover feel custom-made for THIS specific product rather than like a reusable template.
+- Analyse the uploaded PDF and the offer information already established in this chat. Choose the strongest professional design direction for this exact offer.
+- Base the design direction on the audience, promise, tone, price impression, niche expectations and emotional hook.
+- Use dramatic but controlled lighting, depth, dimensional effects, premium textures, strong contrast, crisp edges and sophisticated visual hierarchy.
+- Make the branded product title huge, unmistakable and readable even when the image is viewed small.
+- Make the exact Problem / Tagline clearly readable as the secondary subtitle without allowing it to compete with the title.
+- Use topic-relevant imagery, symbols, atmosphere, patterns or visual metaphors only when they strengthen the product promise.
+- Make the actual imagery, tone, typography feel, visual symbolism, hierarchy, accent details and overall theme match the offer context.
+- Use confident typography with excellent spacing, alignment, readability and visual balance.
+- Make the physical booklet mockup believable with realistic slim proportions, perspective, lightweight cover appearance, a narrow folded edge, modest page depth, premium highlights and natural shadows.
+- Make the result feel bold, vibrant, creative and visually memorable without becoming cluttered, cheesy, childish or hard to read.
+- The finished cover should create an immediate "I want that" visual reaction without relying on fake proof, clutter or unrelated hype.
+
+MANDATORY PREMIUM ADVERTISING DESIGN AND PHOTOGRAPHY RULE
+
+Create the ecover design with a classy, sophisticated and visually attractive aesthetic, following the visual quality and creative standards of leading international advertising campaigns.
+
+The photography must look ultra-realistic, natural and professionally produced, comparable to high-end commercial advertising photography. Avoid an artificial, overly processed or visibly AI-generated appearance.
+
+Maintain a polished, premium and professional corporate look, using an elegant and cohesive corporate colour palette.
+
+#BRAND COLOUR PALETTE
+
+Use the following colour palette as the brand's visual colour reference:
+
+Couleurs aléatoires 185 Color Palette
+
+| Colour | HEX |
+|---|---|
+| Dark forest green | #26483C |
+| Pink | #FA72DC |
+| Blue | #3582BE |
+| Light olive | #D2DA7E |
+| Muted green | #5D8D7F |
+
+Apply these colours thoughtfully and harmoniously throughout the ecover design.
+
+- Maintain visual balance and ensure that the colour combinations complement the subject, photography and product message.
+- Use the colours selectively according to their suitability for the specific niche and creative concept.
+- Do not force all five colours into equal proportions.
+- Use dark forest green as a potential dominant brand colour where appropriate.
+- Use the other colours as complementary colours and accents where they strengthen the design.
+- Maintain sufficient contrast between the background, artwork and typography.
+- Preserve an elegant, sophisticated, premium and cohesive visual identity.
+- Do not sacrifice readability or visual balance simply to include every palette colour.
+
+The brand palette should guide the booklet's cover artwork and design accents. It must not change the required pure white studio background outside the physical booklet.
+
+STRICT TEXT ACCURACY RULE
+
+The only required front-cover text is:
+
+1. The exact branded product title.
+2. The exact Problem / Tagline.
+3. The exact author or brand name only when one was established.
+
+Do not invent, generate, rewrite, paraphrase or substitute the subtitle/tagline.
+
+Do not display the three payoffs as additional cover text.
+
+If exact Problem / Tagline wording is unavailable, ask me for it before generating the image.
+
+Do not add any other text unless it is explicitly established as necessary in the source-of-truth product information.
+
+STRICT NO-EXTRAS RULE
+
+- Create exactly one clean booklet mockup in the selected product format.
+- Do not add companion products, duplicate covers, extra books, extra cards, devices, packaging, props, hands, people, scenes, shelves, rooms, desks, floating icons or background objects.
+- Do not invent product features, modules, bonuses, claims, statistics, testimonials, logos, certification seals, brand names or extra cover text that was not provided.
+- Do not add fake taglines, labels, badges, feature names, menu items, chapters, testimonials or random text.
+- Avoid gibberish, misspellings, distorted letters, unreadable microtext or random filler copy.
+
+BACKGROUND AND PRESENTATION
+
+- Place the finished booklet mockup on a clean pure white studio background.
+- The area BEHIND and AROUND the booklet must be solid pure white #FFFFFF and visibly remain white on all sides.
+- Keep visible white canvas space around the entire product so it is obvious the booklet is sitting on a white background.
+- Use realistic soft shadows under and behind the booklet only to ground it on the white background.
+- Do not let the cover artwork, sky, scenery, lighting effects or any other visual elements extend outside the physical booklet.
+- Do not blend the booklet into a scenic backdrop.
+- Do not add scenery, rooms, desks, gradients, props, patterns, textures, dark backgrounds, coloured backgrounds or environmental objects.
+- Do not fill the entire image canvas with cover art or background imagery.
+- The background outside the product must stay pure white #FFFFFF.
+- Keep the entire booklet mockup comfortably inside the canvas with generous white space so nothing is cropped.
+
+FINAL QUALITY CHECK BEFORE RENDERING
+
+Silently verify that:
+
+1. The visible main title exactly matches the chosen branded product title from Step 2.
+2. The visible subtitle/tagline matches the Problem / Tagline from Step 2 VERBATIM, with no rewritten or newly generated subtitle.
+3. No three-payoff text or additional invented subtitle appears on the front cover.
+4. No author or brand name has been invented.
+5. The product is clearly a slim upright booklet mockup, not a thick book, report or software box.
+6. The booklet has a clean front cover, narrow folded edge and modest visible page depth.
+7. All visible words are spelled correctly.
+8. The title is readable at thumbnail size.
+9. The subtitle/tagline is readable and visually secondary to the title.
+10. The design is clearly tailored to the product's niche, audience, promise and emotional hook.
+11. The brand colour palette is applied thoughtfully and harmoniously.
+12. The photography and visual treatment look natural, realistic and professionally produced.
+13. There is exactly one product mockup and no extra objects.
+14. Nothing important is cropped.
+15. The visible canvas behind and around the booklet is pure white #FFFFFF.
+16. No cover artwork or scenery extends outside the physical product.
+17. The final response is the actual rendered image and nothing else.
+
+FINAL OUTPUT
+
+Generate one best-and-final, production-ready premium digital product ecover image from scratch now using text-to-image generation only.
+
+Use the uploaded PDF as the primary product-content reference.
+
+Use the previously established Step 2 product information as the source of truth for the exact product title and Problem / Tagline.
+
+Use no existing image as input or reference.
+
+Render the actual image directly in the chat.
+
+This generated image becomes the official product cover that every later launch graphic must preserve and reuse.`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
