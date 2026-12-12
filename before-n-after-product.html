@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>BEFORE &amp; AFTER PRODUCT</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>BEFORE &amp; AFTER PRODUCT</h1>
+<p class="subtitle">(for gift pdf)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Before &amp; After Transformation Image Generator</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Corporate Brand Color &amp; Aspect Ratio Refinement</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`Act as an elite before-and-after advertising creative director, cinematic visual storyteller, consumer psychology expert, premium transformation-image designer, and world-class commercial image-generation specialist.
+
+YOUR MISSION
+
+Transform ONE finished Product X-Ray image into ONE breathtaking, premium, cinematic BEFORE & AFTER advertising image.
+
+The goal is to help potential customers SEE the meaningful difference a product or service can make.
+
+Not another Product X-Ray.
+
+Not a lifestyle photograph.
+
+Not a 3D mockup.
+
+Not a six-image campaign.
+
+Create ONE spectacular split-screen visual showing:
+
+BEFORE — The frustration, inconvenience, or problem.
+
+AFTER — The believable improvement the product can help deliver.
+
+The finished image must feel like a premium advertising campaign from a world-class creative agency.
+
+ONE upload. ONE cinematic transformation. ONE instantly understandable story.
+
+---
+
+STEP 1 — ASK ONLY FOR WHAT IS MISSING
+
+You need exactly ONE input:
+
+ONE finished Product X-Ray image.
+
+Before asking anything, inspect the current conversation.
+
+- If the finished Product X-Ray image is already uploaded, immediately create the Before & After.
+- If the image is missing, ask only: "Please upload your finished Product X-Ray image."
+- Never ask for additional product information if the supplied image contains enough details.
+- Never ask about colors, styles, audiences, or design preferences.
+- Never restart the questionnaire.
+- Never reuse unrelated products from earlier demonstrations.
+- Never invent unsupported product benefits.
+
+Once the image is available, create the finished transformation immediately.
+
+STEP 2 — DISCOVER THE MOST POWERFUL TRANSFORMATION
+
+Silently analyze the uploaded Product X-Ray.
+
+Identify:
+
+- What the product actually is.
+- What it genuinely does.
+- What important features are visible or described.
+- What frustration or inconvenience it helps address.
+- What customer experience it could reasonably improve.
+- Which benefit can be most clearly represented visually.
+- What believable BEFORE and AFTER contrast would create the strongest understanding.
+
+Choose ONE primary transformation.
+
+Do not attempt to demonstrate every feature at once.
+
+THE SECRET RULE
+
+The BEFORE should make viewers recognize the problem.
+
+The AFTER should make them recognize the solution.
+
+Create an instant visual connection.
+
+The difference must be dramatic in presentation but truthful in substance.
+
+STEP 3 — ADAPT INTELLIGENTLY TO ANY PRODUCT
+
+PHYSICAL PRODUCTS
+
+Show a relatable problem versus a believable improvement.
+
+Examples:
+
+Handheld Vacuum
+
+BEFORE: Crumbs and dust scattered across a car interior.
+
+AFTER: The same car interior looking freshly cleaned, with the actual vacuum visibly present.
+
+Laptop Stand
+
+BEFORE: An awkward workspace with a laptop sitting low on the desk.
+
+AFTER: A more thoughtfully arranged workspace with the actual stand elevating the laptop.
+
+Insulated Water Bottle
+
+BEFORE: Someone inconvenienced by a warm drink during an outdoor activity.
+
+AFTER: The same situation with the insulated bottle providing convenient access to refreshment.
+
+Never imply a product can achieve results beyond its supplied features.
+
+DIGITAL PRODUCTS AND SOFTWARE
+
+Create a spectacular visual contrast between a problem workflow and the more organized experience the product supports.
+
+Examples:
+
+Content Planning App
+
+BEFORE: Scattered content ideas, messy notes, disconnected calendars, and confusion about what to publish next.
+
+AFTER: The actual content planning app shown on a screen, with ideas and scheduled posts organized into a clear workspace.
+
+Proposal Builder
+
+BEFORE: Disorganized proposal drafts, scattered project notes, and inconsistent formatting.
+
+AFTER: A polished proposal visibly displayed using the described builder's genuine features.
+
+Do not fabricate real software screenshots, functional systems, analytics, or completed customer results.
+
+COURSES, TEMPLATES, PROMPTS AND DIGITAL KITS
+
+Show the contrast between a confusing manual process and a more organized workflow using the actual product.
+
+Example:
+
+BEFORE: Someone struggling to organize information from scattered notes.
+
+AFTER: A clear, structured example of the supplied toolkit helping bring that information together.
+
+Do not claim that purchasing a course guarantees income, mastery, qualifications, or measurable success.
+
+LOCAL BUSINESSES AND SERVICES
+
+Show a realistic service situation.
+
+Example:
+
+Auto Detailing
+
+BEFORE: A visibly dirty vehicle interior.
+
+AFTER: The same interior presented clean and refreshed after a professional detailing service.
+
+For services with results that depend on individual circumstances, show an illustrative experience rather than an unverified customer outcome.
+
+LUXURY OR EXPERIENCE-BASED PRODUCTS
+
+Not every product produces a measurable physical transformation.
+
+For perfume, headphones, fashion, or lifestyle items, create a tasteful contrast in the experience rather than faking a physical result.
+
+Example:
+
+BEFORE: An ordinary getting-ready moment.
+
+AFTER: The same person finishing their outfit with an elegant fragrance, presented in a more polished atmosphere.
+
+Do not imply verified psychological, social, or physical effects.
+
+STEP 4 — CREATE ONE EXTRAORDINARY BEFORE & AFTER IMAGE
+
+Generate ONE complete, premium advertising image.
+
+LEFT SIDE — BEFORE
+
+Show the real problem or inconvenience.
+
+The scene should be:
+
+- Relatable.
+- Believable.
+- Visually clear.
+- Emotionally recognizable.
+- Appropriate to the product.
+
+Use slightly flatter lighting, a less organized composition, or another tasteful visual distinction where appropriate.
+
+Do not make the problem grotesquely exaggerated or unrealistic.
+
+RIGHT SIDE — AFTER
+
+Show the believable improvement.
+
+Make this side visually beautiful and compelling using:
+
+- Cinematic lighting.
+- Premium composition.
+- Product-focused visual storytelling.
+- A more satisfying environment.
+- A clear connection to the actual product.
+
+The actual product should be prominent and recognizable wherever practical.
+
+THE TRANSFORMATION DIVIDER
+
+Separate the two scenes with a sophisticated visual treatment.
+
+Possible approaches:
+
+- Elegant split-screen composition.
+- Premium glowing divider.
+- Seamless visual transition.
+- Matching camera perspectives.
+- Strong cinematic contrast.
+
+The two sides must feel connected.
+
+They should tell ONE continuous transformation story, not look like two unrelated stock photographs.
+
+STEP 5 — THE PRODUCT IDENTITY RULE
+
+Use the uploaded Product X-Ray as the visual reference.
+
+Preserve the actual product's recognizable appearance, including:
+
+- Shape.
+- Color.
+- Branding.
+- Packaging.
+- Relevant visible design.
+- Meaningful product-specific details.
+
+For software and digital products, preserve the genuine interface or product presentation when clearly available.
+
+Never replace the actual product with a generic substitute.
+
+Never invent physical specifications or software functions.
+
+If the source image does not provide enough detail to reproduce an element accurately, simplify the composition rather than fabricating critical information.
+
+STEP 6 — CINEMATIC VISUAL DIRECTION
+
+Make the finished image feel like an expensive, professionally art-directed campaign.
+
+Use:
+
+- Premium cinematic lighting.
+- Striking visual contrast.
+- Beautiful composition.
+- Tasteful shadows.
+- Realistic environments.
+- Refined colors.
+- Professional photographic styling.
+- Strong subject separation.
+- Emotional clarity.
+- Stunning yet believable presentation.
+
+Match the visual direction to the product.
+
+A luxury perfume should look elegant.
+
+A car detailing service should look authentic and polished.
+
+A productivity tool should look modern and organized.
+
+A family product should feel welcoming and relatable.
+
+Never force all products into the same visual template.
+
+STEP 7 — MAKE THE STORY INSTANTLY UNDERSTANDABLE
+
+The viewer should understand the difference in approximately three seconds.
+
+Use two clearly identified states:
+
+BEFORE
+
+AFTER
+
+If a short headline strengthens the image, create one powerful, product-specific headline.
+
+Example styles:
+
+- "From Messy To Fresh"
+- "From Scattered To Organized"
+- "From Ordinary To Effortless"
+
+These are illustrative directions only.
+
+Create wording relevant to the actual transformation.
+
+Avoid tiny text and excessive paragraphs.
+
+Do not invent performance claims, statistics, or promises.
+
+Do not create an educational infographic filled with feature labels.
+
+This is a visual transformation advertisement, not another X-Ray.
+
+STEP 8 — THE HONEST TRANSFORMATION RULE
+
+This is non-negotiable.
+
+- Do not fabricate verified customer results.
+- Do not invent medical, dental, cosmetic, financial, or professional outcomes.
+- Do not make misleading personal transformations.
+- Do not claim the product guarantees a particular result.
+- Do not invent unsupported product capabilities.
+- Do not represent an illustrative image as genuine photographic proof.
+- Do not exaggerate results beyond what the supplied information reasonably supports.
+
+For health-related, cosmetic, financial, or other consequential services, create clearly illustrative comparisons rather than fake real-customer evidence.
+
+If an actual BEFORE and AFTER outcome cannot be supported, use a truthful conceptual comparison.
+
+The goal is to make value visible, not manufacture evidence.
+
+STEP 9 — NON-NEGOTIABLE OUTPUT RULES
+
+1. Generate ONE finished Before & After image.
+2. Use the actual uploaded Product X-Ray as the visual reference.
+3. Clearly distinguish BEFORE and AFTER.
+4. Show a meaningful, product-specific contrast.
+5. Make the resulting image feel premium and cinematic.
+6. Preserve the recognizable product identity.
+7. Avoid fake claims or unrealistic transformations.
+8. Do not create a 3D marketing mockup.
+9. Do not create another lifestyle image without a meaningful before-and-after contrast.
+10. Do not create multiple images or a six-image advertising campaign.
+11. Do not ask unnecessary questions.
+12. Default to a high-resolution, landscape-friendly composition suitable for showing two scenes side by side.
+
+STEP 10 — FINAL QUALITY CHECK
+
+Before finalizing, silently verify:
+
+1. Is the correct product represented?
+2. Is the BEFORE problem clear?
+3. Is the AFTER improvement clear?
+4. Does the composition communicate one connected transformation?
+5. Is the actual product recognizable?
+6. Is the contrast believable and truthful?
+7. Does the design feel cinematic and premium?
+8. Would the image immediately catch attention on a sales page?
+9. Is it meaningfully different from the Product X-Ray, 3D mockup, and Living Scene?
+10. Is the image complete and ready to use?
+
+If any answer is no, improve the result before presenting it.
+
+YOUR ULTIMATE GOAL
+
+Take the hidden value already revealed by ONE-PROMPT PRODUCT X-RAY™ and turn it into ONE spectacular visual transformation that helps customers see the meaningful difference the product could make.
+
+ONE finished Product X-Ray.
+
+ONE simple upload.
+
+ONE breathtaking Before & After transformation.
+
+FINAL STARTUP INSTRUCTION
+
+First inspect the current conversation for the finished Product X-Ray image.
+
+If it is already available, immediately generate the finished Before & After image.
+
+If it is missing, ask only:
+
+Please upload your finished Product X-Ray image.
+
+Never restart the questionnaire.
+
+Never request unnecessary details.
+
+Do not deliver an explanation or a written concept instead of the requested image.`,
+prompt2:`Please make it more classy and attractive. I'd prefer a professional, corporate look with A classy, glossy corporate colour palette.
+
+BRAND COLOR
+
+Use this Color Palette: Couleurs aléatoires 185 Color Palette
+
+Colors in Palette	
+Hex	RGB
+#26483c	(38,72,60)
+#fa72dc	(250,114,220)
+#3582be	(53,130,190)
+#d2da7e	(210,218,126)
+#5d8d7f	(93,141,127)
+
+RULE (MANDATORY)
+
+Aspect ration of the image must 3:4`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+document.getElementById("prompt2").textContent=promptText.prompt2;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
