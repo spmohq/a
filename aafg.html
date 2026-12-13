@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ফেসবুক গ্রুপের তালিকা</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --quote-bg: #f1f5f9;
+      --quote-border: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    h1, h2, h3 {
+      color: var(--text);
+      line-height: 1.35;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4em;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0.8em 0;
+    }
+
+    ul, ol {
+      padding-left: 1.4em;
+      margin: 0.8em 0;
+    }
+
+    li {
+      margin: 0.4em 0;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2em 0;
+    }
+
+    blockquote {
+      margin: 1em 0;
+      padding: 0.8em 1em;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--quote-border);
+      border-radius: 0 8px 8px 0;
+    }
+
+    blockquote p {
+      margin: 0.3em 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* 100% Mobile Responsive Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.2em 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 100%;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    thead {
+      background-color: #f1f5f9;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Prompt Box with Copy Prompt Button */
+    .prompt-box {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      margin: 1em 0;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .copy-btn.copied {
+      background: #16a34a;
+    }
+
+    .prompt-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--code-text);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      h3 {
+        font-size: 1.05rem;
+      }
+
+      th, td {
+        padding: 8px 10px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <p><strong>You:</strong></p>
+      <p>আমার make money online, affiliate marketing, side hustle, work from home, online freelancing - এই niche গুলোতে ১০০টা Facebook Public groups - র একটা লিস্ট দরকার নাম ও  লিংক সহ যেগুলো মেম্বারদের পোস্ট auto-approve করে।<br>তুমি কি সেটা আমাকে দিতে পারো?</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <p>হ্যাঁ, পারব। আপনার জন্য ১০০টি Facebook Public Group-এর একটি research-based তালিকা তৈরি করা সম্ভব, যেখানে থাকবে:</p>
+      <ul>
+        <li><strong>Group Name</strong></li>
+        <li><strong>Direct Facebook Group Link</strong></li>
+        <li><strong>Niche / Category</strong></li>
+        <li><strong>Post Approval Status</strong></li>
+      </ul>
+
+      <p>আপনার পাঁচটি niche-ই কভার করব:</p>
+      <ol>
+        <li>Make Money Online</li>
+        <li>Affiliate Marketing</li>
+        <li>Side Hustle</li>
+        <li>Work From Home</li>
+        <li>Online Freelancing</li>
+      </ol>
+
+      <p>তবে একটি গুরুত্বপূর্ণ বিষয় আছে: Facebook-এর কোনো গ্রুপ Public হলেই সেখানে মেম্বারদের পোস্ট Auto-approve হয় না। অনেক গ্রুপে Admin approval, post review অথবা নির্দিষ্ট মেম্বারদের জন্য আলাদা posting restrictions থাকে।</p>
+      <p>তাই যাচাই না করে কোনও গ্রুপকে Auto-approve বলে চিহ্নিত করা ঠিক হবে না।</p>
+      <p>প্রাথমিক research-এ কিছু সম্ভাব্য গ্রুপের সূত্রও পেয়েছি। যেমন:</p>
+      <ul>
+        <li><a href="https://hackernoon.com/facebook-groups-remote-job-freelance-project-ee52c542946d?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Remote Work &amp; Digital Nomads Groups</a></li>
+        <li><a href="https://legiit.com/blog/best-facebook-groups-for-freelancers?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Best Facebook Groups for Freelancers</a></li>
+        <li><a href="https://soravjain.com/digital-marketing-facebook-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Digital Marketing Facebook Groups</a></li>
+      </ul>
+
+      <p><strong>আমার প্রস্তাব:</strong> তালিকাটি শুধু ১০০টি লিংক দিয়ে পূরণ না করে তিন ভাগে তৈরি করা উচিত:</p>
+      <ul>
+        <li><strong>Verified Auto-Approve:</strong> পোস্ট সরাসরি প্রকাশিত হয়।</li>
+        <li><strong>Likely Auto-Approve:</strong> ইতিবাচক তথ্য আছে, কিন্তু পুনরায় যাচাই প্রয়োজন।</li>
+        <li><strong>Unverified:</strong> গ্রুপটি প্রাসঙ্গিক, কিন্তু approval status জানা যায়নি।</li>
+      </ul>
+
+      <p>একটি বিষয় জানতে চাই:</p>
+      <p><strong>আপনি কোন ধরনের গ্রুপ চান?</strong></p>
+      <ol>
+        <li>Worldwide / International — মূলত English-speaking groups।</li>
+        <li>India-focused — ভারতীয় মেম্বারদের গ্রুপ।</li>
+        <li>Both — আন্তর্জাতিক ও ভারতীয়, দুটোই।</li>
+      </ol>
+      <p>আমার পরামর্শ ৩ নম্বর। এতে প্রচারের সম্ভাব্য audience অনেক বড় হবে।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Option 1</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <p>ঠিক আছে। তাহলে তালিকাটি হবে <strong>Worldwide / International Facebook Public Groups</strong>, যেখানে ইংরেজিভাষী আন্তর্জাতিক audience-কে অগ্রাধিকার দেব।</p>
+      <p>ভারতীয় গ্রুপের জন্য আলাদা কোটা রাখব না। আপনার উদ্দেশ্য অনুযায়ী US, UK, Canada, Australia এবং অন্যান্য দেশের audience-ও অন্তর্ভুক্ত হবে।</p>
+      <p>একটি বিশেষ ফিল্টার রাখব: শুধু গ্রুপের সদস্যসংখ্যা নয়, সেখানে promotional ও value-based posts প্রকাশের সুযোগ আছে কি না, সেটিও বিবেচনা করব।</p>
+
+      <h3>প্রাথমিকভাবে পাওয়া কার্যকর গ্রুপ</h3>
+      <p>এগুলি International audience-এর জন্য প্রাসঙ্গিক। তবে এগুলির Auto-approve status এখনও যাচাই করা যায়নি।</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Facebook Group</th>
+              <th>Direct Link</th>
+              <th>Niche</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Legiit</td>
+              <td><a href="https://www.facebook.com/groups/legiit?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Freelancing</td>
+            </tr>
+            <tr>
+              <td>Remote &amp; Travel Jobs</td>
+              <td><a href="https://www.facebook.com/groups/RemoteTravelJobs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Remote Jobs</td>
+            </tr>
+            <tr>
+              <td>LetsWorkRemotely</td>
+              <td><a href="https://www.facebook.com/groups/827012854123588/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Work From Home</td>
+            </tr>
+            <tr>
+              <td>Remote Job Leads</td>
+              <td><a href="https://www.facebook.com/groups/realwaystoearn/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Remote Jobs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sources:</p>
+      <p><a href="https://legiit.com/blog/best-facebook-groups-for-freelancers?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The Legiit Marketplace Blog</a> · <a href="https://hackernoon.com/facebook-groups-remote-job-freelance-project-ee52c542946d?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">HackerNoon</a></p>
+
+      <h3>একটি গুরুত্বপূর্ণ সীমাবদ্ধতা</h3>
+      <p>Meta-র documentation অনুযায়ী Public Group-এর পোস্ট দেখা গেলেও পোস্ট অনুমোদনের নিয়ন্ত্রণ Admin-এর হাতে থাকে।</p>
+      <p><a href="https://business-auth.facebook.com/business/learn/lessons/create-a-group?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Meta for Business</a> · <a href="https://roihacks.com/facebook-group-post-approval/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">ROIhacks.com</a></p>
+      <p>তাই এই মুহূর্তে ১০০টি গ্রুপের Auto-approve status নিশ্চিত করে দেওয়া সম্ভব নয়। অনুমান করে ১০০টি নাম দেওয়ার বদলে যাচাইযোগ্য তালিকা তৈরি করাই ভালো।</p>
+      <p><strong>আমার সুপারিশ:</strong> ১০০টি গ্রুপের তালিকা তৈরি করার সময় প্রতিটির জন্য দুটি আলাদা তথ্য রাখব:</p>
+      <ol>
+        <li>Member posts automatically published — Yes / No / Unknown</li>
+        <li>Promotional posts allowed — Yes / No / Restricted / Unknown</li>
+      </ol>
+      <p>এতে আপনি শুধু পোস্ট প্রকাশ করতে পারবেন এমন গ্রুপ নয়, আপনার Make Money Online ও Affiliate Marketing সংক্রান্ত কনটেন্ট প্রচারের উপযোগী গ্রুপও বেছে নিতে পারবেন।</p>
+      <p>১০০টি গ্রুপের ক্ষেত্রে এই দুই তথ্য আলাদা করে যাচাই করা জরুরি।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Agreed - proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h1>International Facebook Groups — Research List</h1>
+      <p>(20 candidate groups identified)   (Auto-approval not yet verified)</p>
+      <p>প্রথম research pass-এ ২০টি প্রাসঙ্গিক গ্রুপ পাওয়া গেছে। Facebook-এর login ও access restrictions-এর কারণে বাইরে থেকে প্রতিটি গ্রুপের বর্তমান posting settings দেখা যাচ্ছে না।</p>
+      <p>নিচের তালিকাটি তাই একটি <strong>candidate shortlist</strong>, ২০টি verified auto-approve group-এর তালিকা নয়।</p>
+
+      <h2>A. Work From Home / Remote Jobs</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Remote Work &amp; Jobs for Digital Nomads</td>
+              <td><a href="https://www.facebook.com/groups/remotework.digitalnomads/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Digital Nomad Jobs: Remote Job Opportunities</td>
+              <td><a href="https://www.facebook.com/groups/1260063160725901?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Remote &amp; Travel Jobs</td>
+              <td><a href="https://www.facebook.com/groups/RemoteTravelJobs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Digital Nomad Jobs – Work From Anywhere</td>
+              <td><a href="https://www.facebook.com/groups/1628093184157402?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Remote Jobs, Work Anywhere – Inventive Hub</td>
+              <td><a href="https://www.facebook.com/groups/1176956578995726?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Digital Nomad Jobs – letsworkremotely</td>
+              <td><a href="https://www.facebook.com/groups/827012854123588/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Remote Job Leads – Real Ways to Earn</td>
+              <td><a href="https://www.facebook.com/groups/realwaystoearn/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Remote Tech Jobs</td>
+              <td><a href="https://www.facebook.com/groups/remotestartupjobs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Remote Jobs</td>
+              <td><a href="https://www.facebook.com/groups/remotejobs?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Remote Work</td>
+              <td><a href="https://www.facebook.com/groups/WorkRemote?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Remote Marketing Jobs</td>
+              <td><a href="https://www.facebook.com/groups/1312551655428477?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Remote NonProfit</td>
+              <td><a href="https://www.facebook.com/groups/RemoteNonProfit?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Source: Anyplace-এর remote-work group research এবং Legiit-এর freelancer group research।</p>
+      <p><a href="https://www.anyplace.com/blog/posts/find-remote-work-today-join-these-20-active-facebook-groups?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Remote Work Guides, Tips, and More</a> · <a href="https://legiit.com/blog/best-facebook-groups-for-freelancers?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The Legiit Marketplace Blog</a></p>
+
+      <h2>B. Online Freelancing / Digital Services</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>13</td>
+              <td>The Legiit Facebook Group</td>
+              <td><a href="https://www.facebook.com/groups/legiit?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Superstar SEO</td>
+              <td><a href="https://www.facebook.com/groups/superstarseo?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>Cult of Copy Job Board</td>
+              <td><a href="https://www.facebook.com/groups/copyjobs?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>6 Figure Freelancers: The Freedom Project</td>
+              <td><a href="https://www.facebook.com/groups/TheFreelancersTemplar?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>Remote Jobs &amp; Projects for Developers</td>
+              <td><a href="https://www.facebook.com/groups/539394463145974/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>Jobs for Front-End Developers</td>
+              <td><a href="https://www.facebook.com/groups/556739801135588/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>C. Affiliate Marketing</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>19</td>
+              <td>Affiliate Marketing for Beginners</td>
+              <td><a href="https://www.facebook.com/groups/415121106437223?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Affiliate Marketing</td>
+              <td><a href="https://www.facebook.com/groups/affiliatemarketingcom/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sources:</p>
+      <p><a href="https://legiit.com/blog/best-facebook-groups-for-freelancers?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The Legiit Marketplace Blog</a> · <a href="https://mansionaccess.com/item/communities/ad0c038a-8fb8-4de1-92b0-83aae0485157?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Mansion Access</a> · <a href="https://thehiveindex.com/communities/affiliate-marketing/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for Affiliate-marketing</a></p>
+
+      <hr />
+
+      <h2>Posting suitability: বর্তমান research status</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Auto-approve</th>
+              <th>Promotional posts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Legiit</td>
+              <td>Unknown</td>
+              <td>Restricted: own website links not allowed</td>
+            </tr>
+            <tr>
+              <td>Superstar SEO</td>
+              <td>Unknown</td>
+              <td>Strict anti-spam rules</td>
+            </tr>
+            <tr>
+              <td>Cult of Copy</td>
+              <td>Unknown</td>
+              <td>Limited self-promotion allowed</td>
+            </tr>
+            <tr>
+              <td>Affiliate Marketing for Beginners</td>
+              <td>Unknown</td>
+              <td>Unknown</td>
+            </tr>
+            <tr>
+              <td>Affiliate Marketing</td>
+              <td>Unknown</td>
+              <td>Unknown</td>
+            </tr>
+            <tr>
+              <td>Remaining groups</td>
+              <td>Unknown</td>
+              <td>Unknown</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>কীভাবে Auto-approve যাচাই করবেন</h2>
+      <p>প্রতিটি গ্রুপে Join করার পর এই বিষয়গুলো পরীক্ষা করবেন:</p>
+      <ol>
+        <li>Group rules-এ post approval requirement আছে কি না।</li>
+        <li>সাধারণ সদস্যের পোস্ট সরাসরি প্রকাশিত হচ্ছে কি না।</li>
+        <li>Promotional posts ও external links অনুমোদিত কি না।</li>
+        <li>নতুন সদস্যদের জন্য আলাদা approval restriction আছে কি না।</li>
+      </ol>
+      <p><strong>একটি গুরুত্বপূর্ণ পার্থক্য:</strong> Auto-approve এবং promotional permission এক জিনিস নয়। কোনও গ্রুপে সাধারণ পোস্ট Auto-approve হলেও promotional পোস্ট নিষিদ্ধ থাকতে পারে।</p>
+
+      <hr />
+
+      <h2>আমার research-এর পরবর্তী লক্ষ্য</h2>
+      <p>এখনও ১০০টির লক্ষ্য পূরণ হয়নি। এই ২০টি প্রাথমিক candidate মাত্র। বাকি ৮০টি একই মানদণ্ডে খুঁজতে হবে।</p>
+      <p>আপনার জন্য চূড়ান্ত তালিকার কাঠামো হবে:</p>
+      <ul>
+        <li>100 Facebook Public Groups</li>
+        <li>Direct Group Links</li>
+        <li>Five niche categories</li>
+        <li>Auto-approval status</li>
+        <li>Promotional posting permission</li>
+        <li>Verification status</li>
+      </ul>
+      <p>আমি বিশেষভাবে এমন গ্রুপকে অগ্রাধিকার দেব যেখানে আপনার beginner-friendly online income content, free guides, helpful resources এবং genuine recommendations শেয়ার করার সুযোগ রয়েছে।</p>
+      <p><strong>একটি বিষয় মাথায় রাখবেন:</strong> ১০০টি গ্রুপ পাওয়া সম্ভব হলেও, ১০০টি Auto-approve গ্রুপের দাবি প্রমাণ ছাড়া করব না। আপনার কাজে লাগবে এমন নির্ভরযোগ্য তালিকাই বেশি গুরুত্বপূর্ণ।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Ok, proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>দ্বিতীয় research batch: আরও আন্তর্জাতিক গ্রুপ</h2>
+      <p>এবার Freelancing, Virtual Assistant, Side Hustle এবং Affiliate Marketing-এর পাশাপাশি কিছু specialist community যুক্ত করছি।</p>
+      <p>নিচের লিংকগুলি প্রকাশিত group directories ও community listings থেকে পাওয়া। এগুলির বর্তমান সদস্যসংখ্যা, public status এবং posting permissions Facebook-এ ঢুকে যাচাই করতে হবে।</p>
+
+      <h3>D. Virtual Assistant / Freelance Work</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>21</td>
+              <td>Virtual Assistant Savvies</td>
+              <td><a href="https://www.facebook.com/groups/699202366887797/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Virtual Assistant Tribe Job Board</td>
+              <td><a href="https://www.facebook.com/groups/275348265972185/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>Virtual Assistant Jobs</td>
+              <td><a href="https://www.facebook.com/groups/229361207231512/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>Freelancing Females</td>
+              <td><a href="https://www.facebook.com/groups/521845388203729/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>Freelance Kit / Freelance Heroes</td>
+              <td><a href="https://www.facebook.com/groups/1402032126567965/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>26</td>
+              <td>Sisters in SEO</td>
+              <td><a href="https://www.facebook.com/groups/sistersinseo?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>27</td>
+              <td>VA Handbookers</td>
+              <td><a href="https://www.thevahandbook.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">thevahandbook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sources:</p>
+      <p><a href="https://www.delegated.com/blog/how-to-become-a-virtual-assistant?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Delegated (formerly Red Butler)</a> · <a href="https://www.thevahandbook.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The VA Handbook</a> · <a href="https://virtualcopia.com/how-to-find-clients-as-a-virtual-assistant/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">virtualcopia.com</a> · <a href="https://projectanywhere.co/2019/08/10/so-you-want-to-work-remotely/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Project Anywhere</a></p>
+
+      <h3>E. Affiliate Marketing / Online Business</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>28</td>
+              <td>Affiliate Marketing - Worldwide</td>
+              <td><a href="https://www.facebook.com/groups/660080627366565/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>29</td>
+              <td>Affiliate Marketing Ninjas</td>
+              <td><a href="https://www.facebook.com/groups/amninjas/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>30</td>
+              <td>Learn Digital Marketing &amp; Affiliate Marketing</td>
+              <td><a href="https://www.facebook.com/groups/digitalbhupendra/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>31</td>
+              <td>Digital Nomads Hub</td>
+              <td><a href="https://www.facebook.com/groups/756306204446638/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sources:</p>
+      <p><a href="https://thehiveindex.com/communities/affiliate-marketing-worldwide/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a> · <a href="https://thehiveindex.com/communities/affiliate-marketing-ninjas/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a> · <a href="https://thehiveindex.com/communities/learn-digital-marketing-affiliate-marketing/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook...</a> · <a href="https://travel.getnomad.app/nomad/resources/digital-nomad-communities/online-communities/digital-nomads-hub?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The Nomad Terminal</a></p>
+      <p>(31 candidate entries accumulated)</p>
+
+      <h2>গুরুত্বপূর্ণ যাচাইয়ের ফলাফল</h2>
+      <p>এই ৩১টি এন্ট্রির সবকটিকে আপনার শর্ত পূরণকারী বলা যাবে না।</p>
+      <p>বিশেষ করে:</p>
+      <ul>
+        <li>Female Digital Nomads এবং Digital Nomad Jobs-এর কয়েকটি বড় গ্রুপ Private হিসেবে তালিকাভুক্ত। তাই সেগুলি আপনার Public Group শর্তে বাদ যাবে। <a href="https://travel.getnomad.app/nomad/resources/digital-nomad-communities?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The Nomad Terminal</a></li>
+        <li>Affiliate Marketing Ninjas-এ self-promotion নিষিদ্ধ বলে গ্রুপের বিবরণে উল্লেখ রয়েছে। <a href="https://thehiveindex.com/communities/affiliate-marketing-ninjas/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a></li>
+        <li>Digital Nomads Hub-কে একটি directory Public হিসেবে চিহ্নিত করেছে। তবে Auto-approve নিশ্চিত নয়। <a href="https://travel.getnomad.app/nomad/resources/digital-nomad-communities/online-communities/digital-nomads-hub?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">The Nomad Terminal</a></li>
+      </ul>
+
+      <h2>চূড়ান্ত তালিকার জন্য আমার প্রস্তাবিত স্কোরিং</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>বিষয়</th>
+              <th>মূল্যায়ন</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Public Group</td>
+              <td>Mandatory</td>
+            </tr>
+            <tr>
+              <td>Member post auto-approval</td>
+              <td>Mandatory</td>
+            </tr>
+            <tr>
+              <td>Promotional posts allowed</td>
+              <td>Mandatory</td>
+            </tr>
+            <tr>
+              <td>International audience</td>
+              <td>Preferred</td>
+            </tr>
+            <tr>
+              <td>Active community</td>
+              <td>Preferred</td>
+            </tr>
+            <tr>
+              <td>Relevant niche</td>
+              <td>Mandatory</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>আমার সৎ মূল্যায়ন:</strong> ৩১টি candidate পাওয়া গেছে, কিন্তু এখনো ১০০টি যোগ্য গ্রুপ বা Auto-approve গ্রুপের সংখ্যা দাবি করার মতো প্রমাণ নেই।</p>
+      <p>পরবর্তী ধাপে বাকি গ্রুপ খোঁজার পাশাপাশি Facebook-এ সরাসরি যাচাইয়ের ওপর জোর দেওয়া উচিত। বিশেষ করে Auto-approve এবং promotional permission—এই দুটি শর্তে কোনও ছাড় দেওয়া উচিত নয়।</p>
+      <p>আপনার মূল উদ্দেশ্য শুধু গ্রুপে লিংক পোস্ট করা নয়; আপনার online-income beginner audience-এর কাছে নিয়মিত helpful content পৌঁছে দেওয়া। সেই মানদণ্ডেই তালিকাটি তৈরি করা উচিত।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Yes, proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>তৃতীয় research batch: Make Money Online, Side Hustle ও Entrepreneurship</h2>
+      <p>এই পর্যায়ে কয়েকটি নতুন candidate যোগ করছি। আগের তালিকার সঙ্গে duplicate এড়িয়ে চলা এবং ভুল group classification বাদ দেওয়া জরুরি।</p>
+
+      <h3>F. Make Money Online / Online Income</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>32</td>
+              <td>Make Money Online With AI</td>
+              <td><a href="https://www.facebook.com/groups/whitehatseonetwork/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>33</td>
+              <td>Make Money Online Society</td>
+              <td><a href="https://www.facebook.com/groups/makemoneyonlinesociety/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>34</td>
+              <td>Affiliate Marketing for Beginners</td>
+              <td><a href="https://www.facebook.com/groups/415121106437223?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>35</td>
+              <td>BizGurukul Affiliate Marketing Online Business</td>
+              <td><a href="https://www.facebook.com/groups/358284035492078?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Source: Facebook group link directory.</p>
+      <p><a href="https://mansionaccess.vercel.app/brands/facebook/important-urls?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">mansionaccess.vercel.app</a></p>
+
+      <h3>G. Side Hustle / Entrepreneurship</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>36</td>
+              <td>Side Hustle Nation</td>
+              <td><a href="https://www.facebook.com/groups/SideHustleNation/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>37</td>
+              <td>Freedom Business Network</td>
+              <td><a href="https://www.facebook.com/groups/freedombusinessnetwork/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>38</td>
+              <td>Small Business Connections</td>
+              <td><a href="https://www.facebook.com/groups/1689029377976773/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>39</td>
+              <td>Heart-centered, Soul-driven Entrepreneurs</td>
+              <td><a href="https://www.facebook.com/groups/hcsde/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>40</td>
+              <td>The Confidence Hub</td>
+              <td><a href="https://www.facebook.com/groups/theconfidencehub?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>41</td>
+              <td>Business Strategy Marketing by Saloua</td>
+              <td><a href="https://www.facebook.com/groups/businessstrategymarketingbysaloua?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sources: Side Hustle Nation resource and entrepreneurship group directory.</p>
+      <p><a href="https://willpowerebook.com/wp-content/uploads/2024/05/The-Side-Hustle-Path.pdf?utm_source=chatgpt.com#page=57" target="_blank" rel="noopener noreferrer">willpowerebook.com</a> · <a href="https://www.breakupwithmyboss.com/wp-content/uploads/2021/11/2-My-Favorite-Fishing-Holes.pdf?utm_source=chatgpt.com#page=4" target="_blank" rel="noopener noreferrer">Break Up With My Boss</a> · <a href="https://marmont-web-production.s3.amazonaws.com/uploads/media_kits/6275b45151d0aa76e8f37746/61cf834c-23a5-49a5-8d80-699fd0a4d42d.pdf?utm_source=chatgpt.com#page=5" target="_blank" rel="noopener noreferrer">marmont-web-production.s3.amazonaws.com</a></p>
+
+      <p><strong>বিশেষ সতর্কতা:</strong> Side Hustle Nation একটি Private Group হিসেবে বর্ণিত হয়েছে এবং সেখানে affiliate links ও self-promotion নিষিদ্ধ। তাই আপনার মূল শর্তে এটি বাদ দেওয়াই উচিত। <a href="https://blog.sidehustle.industries/2026/10/08/free-communities-that-help-beginners/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Side Hustle Industries</a></p>
+
+      <h2>বর্তমান research tracker</h2>
+      <p><strong>41</strong></p>
+      <p>Raw candidate entries</p>
+      <p><strong>0</strong></p>
+      <p>Independently verified auto-approve groups</p>
+      <p><strong>100</strong></p>
+      <p>Research target</p>
+      <p><strong>Pending</strong></p>
+      <p>Facebook settings verification</p>
+
+      <hr />
+
+      <p>41 হলো আগের ও বর্তমান batch-এর raw entries; duplicate এবং unsuitable groups বাদ দিলে সংখ্যা কমবে।</p>
+
+      <h2>পরবর্তী research-এর অগ্রাধিকার</h2>
+      <p>আমি পরবর্তী batch-এ এই তিন ধরনের গ্রুপকে বেশি গুরুত্ব দেব:</p>
+      <ol>
+        <li>Open promotional communities — যেখানে নিয়ম মেনে promotional content দেওয়া যায়।</li>
+        <li>General online-income communities — যেখানে beginners-এর জন্য helpful content প্রাসঙ্গিক।</li>
+        <li>Freelancing ও remote-work communities — যেখানে আপনার free guides ও educational resources কাজে লাগতে পারে।</li>
+      </ol>
+      <p><strong>একটি বাস্তব পরামর্শ:</strong> আপনার ক্ষেত্রে ১০০টি গ্রুপে একই promotional link পোস্ট করার চেয়ে ২০–৩০টি genuinely relevant গ্রুপে নিয়মিত helpful content দেওয়া বেশি কার্যকর হতে পারে।</p>
+      <p>চূড়ান্ত তালিকায় কোনো গ্রুপকে Verified Auto-Approve বলব কেবল Facebook-এ তার posting behaviour বা নির্ভরযোগ্য admin confirmation পাওয়া গেলে। বাকি গ্রুপগুলোকে আলাদা করে Unknown রাখব।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>চতুর্থ research batch: যাচাইযোগ্য Facebook community candidates</h2>
+      <p>এবার একটি গুরুত্বপূর্ণ উন্নতি করেছি: শুধু নাম ও লিংক নয়, Facebook group directory-তে পাওয়া community description এবং member count-ও বিবেচনা করছি।</p>
+
+      <h3>H. Affiliate Marketing / E-commerce / Digital Business</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+              <th>Relevance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>42</td>
+              <td>Shopify Dropshipping Community</td>
+              <td><a href="https://www.facebook.com/groups/shopifydropshipping/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online business</td>
+            </tr>
+            <tr>
+              <td>43</td>
+              <td>SEO Backlinks, Guest Posting Sites, Buy Link Building, SEO Marketplace</td>
+              <td><a href="https://www.facebook.com/groups/682609893014564/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Digital marketing / Freelancing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Research findings:</strong></p>
+      <ul>
+        <li>Shopify Dropshipping Community: directory-তে প্রায় 85K members এবং 2016 থেকে চালু থাকার তথ্য রয়েছে। <a href="https://thehiveindex.com/communities/shopify-dropshipping-facebook/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a></li>
+        <li>SEO Backlinks group: directory-তে Public Facebook Group এবং প্রায় 35K members বলে উল্লেখ রয়েছে। <a href="https://thehiveindex.com/communities/seo-backlinks-guest-posting-sites-buy-link-building-seo-marketplace/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Hive Index</a></li>
+      </ul>
+
+      <h2>আপনার জন্য একটি গুরুত্বপূর্ণ candidate: Affiliate Marketing - Worldwide</h2>
+      <p><img src="https://images.openai.com/static-rsc-4/ivQj2MOEHkZSG3BvernkN-7HE3E78Dq8qRGg9R97uYGgMiMsiCeDLNPX_XzPzkTENQanj3CN9TyOCXnvBvs8HVJ3lAc4llF3lYnru8Pz5zO2L5gvb3lwuRawXji3NacQSpO_6im_NnGa3vkBFXZmMMB8XGxXDAm8TtBBUsMo23QDCC2wvKEKbwnr2MJM4N4o?purpose=inline" alt="Affiliate Marketing" /> · <strong>Affiliate Marketing - Worldwide</strong></p>
+      <p>(Promotion-friendly description)</p>
+      <p>প্রায় 324K members (directory-reported)</p>
+      <p><a href="https://www.facebook.com/groups/660080627366565/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></p>
+      <p>এই গ্রুপের directory description-এ প্রতিদিন business, channel, page বা website পোস্ট করার কথা বলা হয়েছে। অর্থাৎ promotional suitability-র একটি ইতিবাচক ইঙ্গিত আছে। তবে Auto-approval নিশ্চিত নয়। <a href="https://thehiveindex.com/communities/affiliate-marketing-worldwide/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a></p>
+
+      <hr />
+
+      <h2>এখন পর্যন্ত গবেষণার প্রকৃত অবস্থা</h2>
+      <p>একটি সংশোধন: আগের ৪১টি entry-কে ৪১টি স্বতন্ত্র ও যাচাইকৃত Public Group হিসেবে গণ্য করা যাবে না। কিছু duplicate, কিছু ভুলভাবে শ্রেণিবদ্ধ এবং কিছু link-এর যথার্থতা পুনরায় যাচাই প্রয়োজন।</p>
+      <p>তাই সেগুলিকে verified database-এ সরাসরি যোগ করছি না।</p>
+      <p>আমাদের চূড়ান্ত database-এ এই কলামগুলো রাখব:</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Group Name</td>
+              <td>Required</td>
+            </tr>
+            <tr>
+              <td>Direct Facebook URL</td>
+              <td>Required</td>
+            </tr>
+            <tr>
+              <td>Public / Private</td>
+              <td>Verify</td>
+            </tr>
+            <tr>
+              <td>Niche</td>
+              <td>Required</td>
+            </tr>
+            <tr>
+              <td>Auto-approval</td>
+              <td>Verify</td>
+            </tr>
+            <tr>
+              <td>Promotion Allowed</td>
+              <td>Verify</td>
+            </tr>
+            <tr>
+              <td>External Links Allowed</td>
+              <td>Verify</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>একটি বাস্তব সীমাবদ্ধতা:</strong> আমি আপনার হয়ে Facebook-এ Join করে সদস্য হিসেবে পোস্ট দিয়ে Auto-approval পরীক্ষা করতে পারছি না। এই যাচাইয়ের জন্য Facebook-এর অভ্যন্তরীণ access প্রয়োজন।</p>
+      <p>আমার পরামর্শ, ১০০টি সংখ্যা পূরণ করার জন্য নিম্নমানের বা Private Group যোগ না করে যাচাইযোগ্য candidate সংগ্রহ করি। চূড়ান্ত ১০০টির তালিকায় Verified এবং Unverified আলাদা থাকবে।</p>
+      <p>এভাবেই এগোব।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Yes, proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>পঞ্চম research batch: Remote Work ও Work From Home</h2>
+      <p>এই batch-এ আগের তালিকার বাইরে নতুন community candidates পেয়েছি।</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group / Community</th>
+              <th>Direct link</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>44</td>
+              <td>Virtual Working Community</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Virtual+Working+Community&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Remote Work</td>
+            </tr>
+            <tr>
+              <td>45</td>
+              <td>Remote Work &amp; Careers</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Remote+Work+%26+Careers&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Remote Jobs</td>
+            </tr>
+            <tr>
+              <td>46</td>
+              <td>Remote Work Association</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Remote+Work+Association&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Remote Work</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>এই তিনটির নাম ও আনুমানিক member count একটি community directory-তে পাওয়া গেছে; কিন্তু নির্দিষ্ট Facebook group URL স্বাধীনভাবে মেলানো যায়নি। তাই এগুলি সরাসরি group link নয়, Facebook search links।</p>
+      <p><a href="https://www.opencommunity.directory/remote-work/facebook-virtual-working-community?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">OpenCommunity</a> · <a href="https://www.opencommunity.directory/remote-work/facebook-remote-work-careers?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">OpenCommunity</a> · <a href="https://www.opencommunity.directory/remote-work/facebook-remote-work-association?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">OpenCommunity</a></p>
+
+      <h3>I. Additional Remote Work / Specialist Freelancing Groups</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Facebook Link</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>47</td>
+              <td>Remote Jobs at Best Startups</td>
+              <td><a href="https://www.facebook.com/groups/1113634295337385?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Remote Jobs</td>
+            </tr>
+            <tr>
+              <td>48</td>
+              <td>Virtual Solutions 2017</td>
+              <td><a href="https://www.facebook.com/groups/virtualsolutions2017/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Virtual Assistant</td>
+            </tr>
+            <tr>
+              <td>49</td>
+              <td>React Native Remote Jobs</td>
+              <td><a href="https://www.facebook.com/groups/reactnativejb?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Freelancing</td>
+            </tr>
+            <tr>
+              <td>50</td>
+              <td>Binders Full of Remote Proofreading and Editing Jobs</td>
+              <td><a href="https://www.facebook.com/groups/162848024395096?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Freelance Writing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>এগুলির নাম ও লিংকের ভিত্তি একটি remote-work group directory; বর্তমান Public status ও posting settings নিশ্চিত নয়।</p>
+      <p><a href="https://www.anyplace.com/blog/posts/find-remote-work-today-join-these-20-active-facebook-groups?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Remote Work Guides, Tips, and More</a> · Internal Error · <a href="https://www.facebook.com/groups/virtualsolutions2017/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a> · Internal Error · Internal Error</p>
+
+      <hr />
+
+      <h2>এখন পর্যন্ত অগ্রগতি</h2>
+      <p><strong>50</strong></p>
+      <p>Candidate entries collected</p>
+      <p>Research target · <strong>100</strong></p>
+      <p>এই সংখ্যা raw candidates-এর। Duplicate, invalid ও unsuitable entries বাদ দেওয়ার পর প্রকৃত সংখ্যা কমবে।</p>
+
+      <hr />
+
+      <p>Verified Auto-approve · <strong>0</strong></p>
+      <p>Verified promotional permission · <strong>0</strong></p>
+
+      <h3>পরবর্তী পর্যায়ে কী গুরুত্বপূর্ণ?</h3>
+      <p>আপনার উদ্দেশ্য মাথায় রেখে একটি বিষয় বিশেষভাবে বলব: Make Money Online ও Affiliate Marketing গ্রুপে promotional permission খুব গুরুত্বপূর্ণ। Remote Jobs গ্রুপে আপনার educational content গ্রহণযোগ্য হলেও সরাসরি affiliate link গ্রহণযোগ্য নাও হতে পারে।</p>
+      <p>Affiliate links ব্যবহারের ক্ষেত্রে যথাযথ disclosure-ও রাখবেন।</p>
+      <p><a href="https://www.awin.com/gb/affiliate-marketing/affiliate-marketing-on-facebook?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Awin</a> · <a href="https://www.postpartner.io/for/affiliate-marketers/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">PostPartner</a></p>
+      <p><strong>পরবর্তী research target: 51–75।</strong> একইভাবে নতুন গ্রুপ খুঁজব, duplicate বাদ দেব এবং যাচাই না হওয়া approval status-কে Unknown রাখব।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>ষষ্ঠ research batch: Virtual Assistant, Freelancing ও Online Business</h2>
+      <p>এবার আগের তালিকায় না থাকা কয়েকটি নতুন Facebook community পেয়েছি। VirtualCopia-র freelancer community research-এ এগুলির নাম ও Facebook links দেওয়া আছে।</p>
+      <p><a href="https://virtualcopia.com/how-to-find-clients-as-a-virtual-assistant/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">virtualcopia.com</a></p>
+
+      <h3>J. Virtual Assistant / Freelance Communities</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>51</td>
+              <td>Virtual Assistant Connections</td>
+              <td><a href="https://www.facebook.com/groups/1885366444936937?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>52</td>
+              <td>Virtual Assistant Networking Group</td>
+              <td><a href="https://www.facebook.com/groups/2385469824?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>53</td>
+              <td>Your Virtual Assistant BFF</td>
+              <td><a href="https://www.facebook.com/groups/399248663778607?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>54</td>
+              <td>VA for Hire – Content for Bloggers</td>
+              <td><a href="https://www.facebook.com/groups/929537027062803?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>55</td>
+              <td>Virtual Assistant Tips, Tricks &amp; Advice</td>
+              <td><a href="https://www.facebook.com/groups/vatipstricks?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>56</td>
+              <td>The Virtual Assistant Club</td>
+              <td><a href="https://www.facebook.com/groups/thevirtualassistantclub?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>57</td>
+              <td>Rockstar Bloggers and Virtual Assistants</td>
+              <td><a href="https://www.facebook.com/groups/rockstarbloggersandvas?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>58</td>
+              <td>Digital Nomad Girls Community</td>
+              <td><a href="https://www.facebook.com/groups/DigitalNomadGirls?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>এই নাম ও লিংকগুলি directory-তে প্রকাশিত। Facebook-এর বর্তমান Public/Private status, activity এবং posting permissions এখনও যাচাই করা হয়নি।</p>
+
+      <h3>K. Online Business / Entrepreneurship</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+              <th>Relevance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>59</td>
+              <td>Productize Community</td>
+              <td><a href="https://www.facebook.com/groups/192719694795609/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Freelancing / Online Business</td>
+            </tr>
+            <tr>
+              <td>60</td>
+              <td>SaaS Founders – Build &amp; Scale</td>
+              <td><a href="https://www.facebook.com/groups/saasfoundersnetwork?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Entrepreneurship</td>
+            </tr>
+            <tr>
+              <td>61</td>
+              <td>Outbound Profits</td>
+              <td><a href="https://www.facebook.com/groups/salesappointmentsonautopilot?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Business / Marketing</td>
+            </tr>
+            <tr>
+              <td>62</td>
+              <td>B2B Marketers and Founders</td>
+              <td><a href="https://www.facebook.com/groups/b2bmarketersnfounders/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Digital Marketing</td>
+            </tr>
+            <tr>
+              <td>63</td>
+              <td>Ecommerce Entrepreneurs</td>
+              <td><a href="https://www.facebook.com/groups/ABetterLemonadeStand/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Business</td>
+            </tr>
+            <tr>
+              <td>64</td>
+              <td>Shopify Newbies</td>
+              <td><a href="https://www.facebook.com/groups/ShopifyNewbies/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Side Hustle / E-commerce</td>
+            </tr>
+            <tr>
+              <td>65</td>
+              <td>Grow Together: SEO, Link Building, and Outreach</td>
+              <td><a href="https://www.facebook.com/groups/GrowTogetherSEO/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Freelancing / Digital Marketing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Sources: Hive Index community directory.</p>
+      <p><a href="https://thehiveindex.com/communities/productize-community/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a> · <a href="https://thehiveindex.com/communities/saas-founders-build-and-scale/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a> · <a href="https://thehiveindex.com/communities/outbound-profits/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for Saas, Entrepreneurship</a> · <a href="https://thehiveindex.com/communities/b2b-marketers-and-founders/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a> · <a href="https://thehiveindex.com/communities/ecommerce-entrepreneurs/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for Ecommerce</a> · <a href="https://thehiveindex.com/communities/shopify-newbies/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for Ecommerce</a> · <a href="https://thehiveindex.com/communities/grow-together-seo-link-building-and-outreach/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Hive Index</a></p>
+
+      <hr />
+
+      <h2>Research progress</h2>
+      <p><strong>Raw candidate collection</strong> · <strong>65 / 100</strong></p>
+
+      <hr />
+
+      <p>Public status independently verified · <strong>Pending</strong></p>
+      <p>Auto-approval verified · <strong>0</strong></p>
+      <p>Promotional permission verified · <strong>0</strong></p>
+
+      <h3>আমার একটি গুরুত্বপূর্ণ সিদ্ধান্ত</h3>
+      <p>এখন থেকে তালিকাটিকে দুটি আলাদা database হিসেবে বিবেচনা করা ভালো:</p>
+      <p><strong>Database A — Group Discovery</strong></p>
+      <p>১০০টি relevant Facebook Group, নাম, লিংক ও niche।</p>
+      <p><strong>Database B — Posting Permission Verification</strong></p>
+      <p>প্রতিটি গ্রুপের Public status, Auto-approval, promotional permission এবং external link permission।</p>
+      <p>কারণ দ্বিতীয় database-এর তথ্য Facebook-এর ভিতরে যাচাই না করে নির্ভরযোগ্যভাবে পূরণ করা সম্ভব নয়।</p>
+      <p>পরবর্তী batch-এর লক্ষ্য হবে ৬৬–৮০। সেখানে Make Money Online, Affiliate Marketing এবং Side Hustle গ্রুপের সংখ্যা বাড়ানোর চেষ্টা করব। এই তিনটি আপনার মূল প্রচারের জন্য সবচেয়ে প্রাসঙ্গিক।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>সপ্তম research batch: Affiliate Marketing, Make Money Online ও Digital Marketing</h2>
+      <p>এবার আপনার মূল niche-গুলিকে অগ্রাধিকার দিয়ে নতুন candidates সংগ্রহ করেছি। বিশেষ করে Affiliate Marketing, Internet Marketing, Online Income এবং Digital Marketing communities।</p>
+
+      <h3>L. Affiliate Marketing / Online Income</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Facebook Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>66</td>
+              <td>The ClickBank Affiliate Group</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=The+ClickBank+Affiliate+Group&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>67</td>
+              <td>Make Money Online – Liam James Kay</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Make+Money+Online+Liam+James+Kay&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>68</td>
+              <td>SEO Signals Lab</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=SEO+Signals+Lab&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>69</td>
+              <td>Conversion Rate Community</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Conversion+Rate+Community&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>70</td>
+              <td>The Affiliate SEO Mastermind</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=The+Affiliate+SEO+Mastermind&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>71</td>
+              <td>Affiliate Niche Builders</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Affiliate+Niche+Builders&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>72</td>
+              <td>Automation Nation</td>
+              <td><a href="https://www.facebook.com/search/groups/?q=Automation+Nation&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>এই community-গুলির নাম affiliate marketing community directories-তে পাওয়া গেছে। তবে কয়েকটি Private বা Closed group হিসেবে তালিকাভুক্ত; তাই Public Group-এর শর্ত পূরণ করে কি না, তা নিশ্চিত নয়।</p>
+      <p><a href="https://topgold.forum/topic/406784-list-of-the-best-affiliate-marketing-facebook-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">TopGold.Forum</a> · <a href="https://www.travelpayouts.com/blog/facebook-affiliate-marketing-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">travelpayouts.com</a> · <a href="https://khrisdigital.com/affiliate-marketing-facebook-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">KhrisDigital</a> · <a href="https://cyberpanel.net/blog/list-of-facebook-affiliate-marketing-groups?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">CyberPanel</a></p>
+
+      <h3>M. Digital Marketing / Online Business</h3>
+      <p>এগুলি আপনার educational content ও beginner-friendly resources-এর জন্য সম্ভাব্য audience community।</p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Facebook Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>73</td>
+              <td>Digital Marketing Enthusiasts</td>
+              <td><a href="https://www.facebook.com/groups/dmenthusiasts/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>74</td>
+              <td>SEO Experts Worldwide</td>
+              <td><a href="https://www.facebook.com/groups/1423658021273649/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>75</td>
+              <td>Digital Marketing &amp; SEO Jobs, Updates, Tricks &amp; Tips</td>
+              <td><a href="https://www.facebook.com/groups/DigitalMarketing.Jobs.Updates/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>76</td>
+              <td>Digital Marketing Professionals</td>
+              <td><a href="https://www.facebook.com/groups/477605858945052/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>77</td>
+              <td>Digital Marketing (SEO-SMO-SEM)</td>
+              <td><a href="https://www.facebook.com/groups/sem.marketing/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>78</td>
+              <td>Learn Digital Marketing</td>
+              <td><a href="https://www.facebook.com/groups/learndm/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>79</td>
+              <td>Digital Marketing VIPs</td>
+              <td><a href="https://www.facebook.com/groups/dmvipsbygm/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+            <tr>
+              <td>80</td>
+              <td>Internet Marketing, Make Money Online, MLM, Advertising</td>
+              <td><a href="https://www.facebook.com/groups/advertise.advertising.advertisement/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Source: Sorav Jain's Facebook digital marketing group directory. এটি পুরোনো directory, তাই বর্তমান group status ও activity যাচাই প্রয়োজন।</p>
+      <p><a href="https://soravjain.com/digital-marketing-facebook-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Sorav Jain</a></p>
+
+      <hr />
+
+      <h2>Research progress: 80 entries</h2>
+      <p><strong>Candidate collection</strong> · <strong>80 / 100</strong></p>
+
+      <hr />
+
+      <p>Auto-approve verified · <strong>0</strong></p>
+      <p>Promotional permission verified · <strong>0</strong></p>
+      <p>Final eligibility · <strong>Pending</strong></p>
+
+      <h3>পরবর্তী ও শেষ research batch: 81–100</h3>
+      <p>শেষ ২০টি candidate সংগ্রহের ক্ষেত্রে আমি এই priority রাখব:</p>
+      <ol>
+        <li>Make Money Online</li>
+        <li>Affiliate Marketing</li>
+        <li>Work From Home</li>
+        <li>Side Hustle</li>
+        <li>Online Freelancing</li>
+      </ol>
+      <p>একটি গুরুত্বপূর্ণ সংশোধন: আগের batches-এর কিছু entries-তে Facebook search link, পুরোনো directory link এবং সম্ভাব্য duplicate রয়েছে। তাই ৮০-কে ৮০টি স্বতন্ত্র, কার্যকর Public Group হিসেবে ধরে নেওয়া ঠিক হবে না।</p>
+      <p><strong>শেষ লক্ষ্য শুধু ১০০টি নাম পূরণ করা নয়; আপনার কাজে লাগবে এমন ১০০টি স্বতন্ত্র community খুঁজে বের করা।</strong> Auto-approval এবং promotional permission যাচাই না হওয়া পর্যন্ত সেগুলি Unknown-ই থাকবে।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>অষ্টম research batch: Make Money Online ও Affiliate Marketing</h2>
+      <p>এই পর্যায়ের research-এ কয়েকটি অতিরিক্ত candidate পাওয়া গেছে। তবে আগের তালিকার সঙ্গে সম্ভাব্য overlap এবং Public status যাচাইয়ের বিষয় মাথায় রাখতে হবে।</p>
+
+      <h3>N. Additional Facebook Group Candidates</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Group Name</th>
+              <th>Direct Link</th>
+              <th>Niche</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>81</td>
+              <td>Global Affiliate Marketers Network</td>
+              <td><a href="https://www.facebook.com/groups/GlobalAffiliateMarketersNetwork/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Affiliate Marketing</td>
+            </tr>
+            <tr>
+              <td>82</td>
+              <td>Make Money Online</td>
+              <td><a href="https://www.facebook.com/groups/makemoneyon/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Income</td>
+            </tr>
+            <tr>
+              <td>83</td>
+              <td>Affiliate Marketer</td>
+              <td><a href="https://www.facebook.com/groups/Affiliatemarketer/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Affiliate Marketing</td>
+            </tr>
+            <tr>
+              <td>84</td>
+              <td>Best Web Opportunities</td>
+              <td><a href="https://www.facebook.com/groups/bestwebopps/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Business</td>
+            </tr>
+            <tr>
+              <td>85</td>
+              <td>Make Money Online Leaders</td>
+              <td><a href="https://www.facebook.com/groups/makemoneyonlineleaders/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Make Money Online</td>
+            </tr>
+            <tr>
+              <td>86</td>
+              <td>New Home Business Opportunities</td>
+              <td><a href="https://www.facebook.com/groups/NewHomeBusinessOpportunities/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Side Hustle</td>
+            </tr>
+            <tr>
+              <td>87</td>
+              <td>Top Rated Online Business Opportunities</td>
+              <td><a href="https://www.facebook.com/groups/TopRatedOnlineBusinessOpportunities/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Business</td>
+            </tr>
+            <tr>
+              <td>88</td>
+              <td>Simple Freedom Home Business</td>
+              <td><a href="https://www.facebook.com/groups/simplefreedomhomebusiness/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Work From Home</td>
+            </tr>
+            <tr>
+              <td>89</td>
+              <td>Income Streams With Bernadette</td>
+              <td><a href="https://www.facebook.com/groups/IncomeStreamsWithBernadette/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">facebook.com</a></td>
+              <td>Online Income</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Source: <a href="https://www.marketanylink.com/fblist.php?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group List for Marketers and Business Owners</a>. এটি একটি directory listing; group status বা approval settings-এর প্রমাণ নয়।</p>
+
+      <h3>অতিরিক্ত গুরুত্বপূর্ণ findings</h3>
+      <ul>
+        <li><strong>Affiliate Marketing:</strong> প্রায় 165K members-এর একটি community পাওয়া গেছে। <a href="https://thehiveindex.com/communities/affiliate-marketing/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">View community details</a>।</li>
+        <li><strong>Affiliate Marketing for Beginners:</strong> একটি directory-তে প্রায় 226K members উল্লেখ আছে। <a href="https://mansionaccess.com/item/communities/ad0c038a-8fb8-4de1-92b0-83aae0485157?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">View community details</a>।</li>
+        <li><strong>Affiliate Marketing - Worldwide:</strong> প্রায় 324K members-এর community listing পাওয়া গেছে। <a href="https://hivefindr.com/categories/affiliate-marketing?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">View community details</a>।</li>
+        <li><strong>Affiliate Marketing Ninjas:</strong> প্রায় 32K members, কিন্তু self-promotion নিষিদ্ধ। <a href="https://thehiveindex.com/communities/affiliate-marketing-ninjas/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">View group rules and description</a>।</li>
+      </ul>
+
+      <hr />
+
+      <h2>Final research assessment</h2>
+      <p><strong>89</strong></p>
+      <p>Raw candidate entries collected</p>
+
+      <hr />
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Verification metric</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Independently verified Public groups</td>
+              <td>Pending</td>
+            </tr>
+            <tr>
+              <td>Verified Auto-approve groups</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Verified promotional permission</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td>Duplicate-free final count</td>
+              <td>Not established</td>
+            </tr>
+            <tr>
+              <td>Remaining target</td>
+              <td>11 raw entries</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>একটি সৎ সংশোধন:</strong> আগের তালিকাগুলিতে কিছু নামের সঙ্গে ভুল বা অনিশ্চিত Facebook URL, duplicate এবং Private Group মিশে যাওয়ার সম্ভাবনা রয়েছে। সেগুলিকে যাচাই করা ১০০টি Public Group হিসেবে উপস্থাপন করা ঠিক হবে না।</p>
+      <p>আমি ১০০টি পূরণ করার জন্য আরও ১১টি অনুমাননির্ভর লিংক যোগ করছি না।</p>
+
+      <h3>আপনার জন্য সবচেয়ে কার্যকর পরবর্তী কাজ</h3>
+      <p>Facebook-এ গ্রুপগুলির posting settings পরীক্ষা করে এই চারটি তথ্য সংগ্রহ করতে হবে:</p>
+      <ol>
+        <li>Public group?</li>
+        <li>Member posts auto-approved?</li>
+        <li>Promotional posts permitted?</li>
+        <li>External links permitted?</li>
+      </ol>
+      <p>এই চারটি শর্ত পূরণ না হলে সেটিকে আপনার final promotional list-এ Verified হিসেবে রাখা যাবে না।</p>
+      <p><strong>আমার চূড়ান্ত সুপারিশ:</strong> ১০০টি অপরীক্ষিত গ্রুপের চেয়ে ২০–৩০টি সত্যিকারের Auto-approve ও promotion-friendly international group আপনার উদ্দেশ্যে অনেক বেশি মূল্যবান হবে।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>Proceed</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <h2>শেষ research pass: আরও আন্তর্জাতিক community candidates</h2>
+      <p>এইবার একটি বড় আন্তর্জাতিক community directory পরীক্ষা করেছি। Nomad Watch-এর directory-তে ১,১১৭টি Facebook Group তালিকাভুক্ত এবং Global filter-এ ৮৫টি group পাওয়া যাচ্ছে। তবে সবগুলি আপনার পাঁচটি niche-এর সঙ্গে সম্পর্কিত নয়।</p>
+      <p><a href="https://nomad.watch/communities?dir=desc&is_global=1&platform=facebook-group&sort=name&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Nomad Watch</a></p>
+      <p>নিচের কয়েকটি নতুন candidate প্রাসঙ্গিক:</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Group Name</th>
+              <th>Niche</th>
+              <th>Discovery Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The Virtual Assistant Group</td>
+              <td>Freelancing / VA</td>
+              <td><a href="https://nomad.watch/communities/the-virtual-assistant-group?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+            <tr>
+              <td>Successful Digital Nomads</td>
+              <td>Online Work</td>
+              <td><a href="https://nomad.watch/communities/successful-digital-nomads?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+            <tr>
+              <td>Start Up – Remote Agency HQ</td>
+              <td>Online Business</td>
+              <td><a href="https://nomad.watch/communities/start-up-remote-agency-hq-digital-nomad-entrepreneurs?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+            <tr>
+              <td>Remote Water Cooler</td>
+              <td>Remote Work</td>
+              <td><a href="https://nomad.watch/communities/remote-water-cooler?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+            <tr>
+              <td>Remote Like Me Community</td>
+              <td>Work From Home</td>
+              <td><a href="https://nomad.watch/communities/remote-like-me-community?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+            <tr>
+              <td>Work From Anywhere Community</td>
+              <td>Remote Work</td>
+              <td><a href="https://nomad.watch/communities/work-from-anywhere-community-for-remote-workers-digital-nomads?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+            <tr>
+              <td>Nomadbase – The Digital Nomad Community</td>
+              <td>Online Work</td>
+              <td><a href="https://nomad.watch/communities/nomadbase-the-digital-nomad-community?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">nomad.watch</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>এগুলি directory listing, সরাসরি Facebook group URLs নয়। কিছু ক্ষেত্রে Facebook invite link দেখতে directory-তে sign-in করতে হয়। Public ও Auto-approve status অজানা।</p>
+
+      <h2>আমার research থেকে একটি গুরুত্বপূর্ণ পর্যবেক্ষণ</h2>
+      <p>Affiliate Marketing - Worldwide গ্রুপের description-এ প্রতিদিন business, channel, page ও website শেয়ার করার অনুমতি উল্লেখ আছে। এটি promotional suitability-র ভালো প্রাথমিক candidate।</p>
+      <p><a href="https://thehiveindex.com/communities/affiliate-marketing-worldwide/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Facebook Group for...</a></p>
+      <p>অন্যদিকে, Affiliate Marketing Ninjas-এর মতো গ্রুপে self-promotion নিষিদ্ধ।</p>
+      <p><a href="https://hivefindr.com/categories/affiliate-marketing?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">HiveFindr</a></p>
+      <p>তাই শুধু বড় member count দেখে গ্রুপ বাছাই করা উচিত নয়।</p>
+
+      <hr />
+
+      <h2>এখন আপনার ১০০টি গ্রুপের প্রকৃত অবস্থান</h2>
+      <p>আমি একটি বিষয় পরিষ্কার করে দিতে চাই: আগের ৮৯টি entry-র সবকটি স্বতন্ত্র, কার্যকর Facebook Public Group হিসেবে যাচাই করা হয়নি। তাই সেগুলির সঙ্গে এই নতুন candidates যোগ করে ১০০টি verified group দাবি করা সঠিক হবে না।</p>
+      <p><strong>আমার সুপারিশ: এখন থেকে ১০০টির target-এর বদলে ১০০টি quality-checked group-এর database তৈরি করি।</strong></p>
+      <p>প্রতিটি গ্রুপের জন্য চূড়ান্ত রেকর্ড:</p>
+      <ul>
+        <li>Direct Facebook URL</li>
+        <li>Public Group confirmation</li>
+        <li>Auto-approve confirmation</li>
+        <li>Promotional content permission</li>
+        <li>External link permission</li>
+        <li>Last checked date</li>
+      </ul>
+      <p>একটি অতিরিক্ত পরামর্শ: আপনার promotional strategy-তে প্রথমে helpful educational posts, beginner guides এবং practical tips ব্যবহার করুন। Affiliate বা product link দেওয়ার আগে গ্রুপের নিয়ম মেনে চলুন।</p>
+      <p><a href="https://www.awin.com/gb/affiliate-marketing/affiliate-marketing-on-facebook?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Awin</a> · <a href="https://hivefindr.com/categories/affiliate-marketing?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">HiveFindr</a></p>
+      <p><strong>সবচেয়ে গুরুত্বপূর্ণ কথা:</strong> Auto-approval পরীক্ষা করার জন্য আপনার Facebook account দিয়ে গ্রুপে যোগদান ও posting behaviour পরীক্ষা করা প্রয়োজন। এই অংশটি আমি বাইরে থেকে নিশ্চিত করতে পারছি না। তাই কোনও অনুমানকে Verified হিসেবে দেখাব না।</p>
+
+      <hr />
+
+      <p><strong>You:</strong></p>
+      <p>আমাকে সোর্স গুলোর লিংক দাও যেখানে তুমি ওই লিস্ট গুলো পেয়েছো। কোন কোন সার্চ কিওয়ার্ড দিয়ে সার্চ ইন্জিন সার্চ করলে এই ধরনের লিস্ট আমিও পেতে পারবো, সেগুলোও দাও</p>
+
+      <hr />
+
+      <p><strong>ChatGPT:</strong></p>
+      <p>অবশ্যই। আপনার আগের ১০০টি Facebook Group-এর research-এ যে ধরনের website, directory ও article ব্যবহার করেছি, সেগুলির সরাসরি লিংক এবং নিজে Google Search করে একই ধরনের তালিকা খুঁজে পাওয়ার জন্য copy-paste search keywords নিচে দিলাম।</p>
+      <p>একটি বিষয় আগে পরিষ্কার করি: আগের তালিকার সব Group একই সোর্স থেকে পাওয়া নয়। কিছু এসেছে directory থেকে, কিছু পুরোনো blog article থেকে, আর কিছু Facebook search-এর মাধ্যমে খোঁজার candidate। তাই কোনও সোর্সকেই ১০০টি গ্রুপের সম্পূর্ণ যাচাইকৃত উৎস বলা যাবে না।</p>
+
+      <h2>1. মূল সোর্স ওয়েবসাইট ও ডিরেক্টরি</h2>
+      <p><img src="https://images.openai.com/static-rsc-4/A5f7oPV2_PfCS8VGSlvyiETdKwEqvhKWjot7XH_g-5v2BHjWk3b_jUwjOkNKajdLvfMUx3d67PwghrHidvBmzES-G4_qaM4S0S2BDhrCagqYfYR9dWl7jvbTSGhilHWyX9aE2jLx7exTl-M1ZaQkFYUEE6GQPe6d2LEClcqYzuo?purpose=inline" alt="NomadChat.FR - Réseau social de voyageurs et nomades digitaux" /> · <strong>1.</strong></p>
+      <blockquote>
+        <p>Interactive content unavailable: Entity</p>
+      </blockquote>
+      <p>(বিশেষভাবে সুপারিশ করছি)</p>
+      <p>বিভিন্ন দেশের Digital Nomad, Remote Work ও Facebook Communities-এর directory। Platform, location, members এবং category দিয়ে filter করা যায়।</p>
+      <p><a href="https://nomad.watch/communities?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Open Nomad Watch Communities</a></p>
+      <p>এখানে ১,১১৭টি Facebook Group listing দেখানো হয়েছে।</p>
+
+      <hr />
+
+      <p><img src="https://images.openai.com/static-rsc-4/iBDpgwW1pR2vvzMmwjn89MYpzy4zj4yk1rjf9dTZURxcpUy9_M4s00FaH2fiUrJHr2Z82gvNlRVkx_lLWE6ZfX-jciAMeugYMrtoPyUy3bCGWFoo3w3wKnK6-7v3h2qfLk9y3jf9Nwo6uAzQ-TbUboy86R05af41WNfuqOB9hUk?purpose=inline" alt="Digital Marketing Consultant in Chennai India - Hire Sorav Jain Today" /> · <strong>2. Sorav Jain — Digital Marketing Groups</strong></p>
+      <p>১০১টি Digital Marketing Facebook Group-এর একটি পুরোনো তালিকা। SEO, Affiliate Marketing, Online Marketing ও Entrepreneurship সম্পর্কিত অনেক group আছে।</p>
+      <p><a href="https://soravjain.com/digital-marketing-facebook-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">101 Digital Marketing Groups to Join on Facebook</a></p>
+
+      <hr />
+
+      <blockquote>
+        <p>Image unavailable / 图片不可用 · <strong>3. VirtualCopia</strong></p>
+      </blockquote>
+      <p>Virtual Assistant, Freelancing ও Remote Work-এর Facebook Group-এর তালিকা।</p>
+      <p><a href="https://virtualcopia.com/how-to-find-clients-as-a-virtual-assistant/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">How to Find Clients When You're Newly Self-Employed</a></p>
+
+      <hr />
+
+      <p><img src="https://images.openai.com/static-rsc-4/B-08d2fOJwUGN3p-AVjfLCkToiQD5S86A6xG7k1cY3zpLeqYcjUUo7MNocgJaWjhNGSjOduh_AMwoM0LjGoLXlxv_Es5gzK7HjTow_pR5I-8B0oW-t4iYPMwIf71n4WDEJuUoIhqhH7S5xpR3I8pwO9soyjrFI-b82vln7bekrE?purpose=inline" alt="Asu Capital Partners" /> · <strong>4. Anyplace</strong></p>
+      <p>Remote Work ও Digital Nomad সম্পর্কিত ২০টি Facebook Group-এর তালিকা।</p>
+      <p><a href="https://www.anyplace.com/blog/posts/find-remote-work-today-join-these-20-active-facebook-groups?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">20 Active Facebook Groups for Remote Work</a></p>
+
+      <hr />
+
+      <p><img src="https://images.openai.com/static-rsc-4/hmyTTcoexTGd_DUCEf72hjo6YehxPK2NzGesa6ZEHFM28UySqqqVLJwLcsR8jKElbRgyQSP2Dl5oeb-l3_ipyUR4XARQhV7OOm9HW4xLPISQXomHjn-z_Hv8OMcQ-FTPdnY2IzDta4f5pm5X3Y9C7oUi-K0kYOabHbqRCjICYBM?purpose=inline" alt="TOPGold.Forum (@topgoldforum) on X" /> · <strong>5. TopGold Forum</strong></p>
+      <p>Affiliate Marketing ও Monetization community-এর তালিকা। Affiliate SEO Mastermind, ClickBank Affiliate, Automation Nation ইত্যাদি খুঁজতে কাজে লাগবে।</p>
+      <p><a href="https://topgold.forum/topic/406784-list-of-the-best-affiliate-marketing-facebook-groups/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Best Affiliate Marketing Facebook Groups</a></p>
+
+      <h2>2. Google Search-এর জন্য ready-to-use keywords</h2>
+      <p>নিচের keywords সরাসরি Google-এ copy-paste করতে পারবেন।</p>
+
+      <h3>A. Make Money Online</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>best make money online Facebook groups list</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>"make money online" Facebook groups directory</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>"online income" Facebook groups for beginners</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>"work from home" "make money online" Facebook groups</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>site:facebook.com/groups/ "make money online"</pre>
+      </div>
+
+      <h3>B. Affiliate Marketing</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>best affiliate marketing Facebook groups list</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>"affiliate marketing" Facebook groups for beginners</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>affiliate marketing communities Facebook group directory</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>best Facebook groups for affiliate marketers worldwide</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>site:facebook.com/groups/ "affiliate marketing"</pre>
+      </div>
+
+      <h3>C. Side Hustle</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>best side hustle Facebook groups worldwide</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>side hustle communities Facebook groups list</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>online side hustles Facebook groups for beginners</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>entrepreneurship and side hustle Facebook groups</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>site:facebook.com/groups/ "side hustle"</pre>
+      </div>
+
+      <h3>D. Work From Home / Remote Jobs</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>best work from home Facebook groups list</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>remote work Facebook groups worldwide</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>remote jobs Facebook groups for international members</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>work from anywhere Facebook communities directory</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>site:facebook.com/groups/ "remote jobs"</pre>
+      </div>
+
+      <h3>E. Online Freelancing</h3>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>best freelancing Facebook groups worldwide</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>freelancer communities Facebook groups directory</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups for beginner freelancers</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>virtual assistant Facebook groups list</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>site:facebook.com/groups/ "freelancing jobs"</pre>
+      </div>
+
+      <hr />
+
+      <h2>3. Auto-approval ও promotional permission খোঁজার keywords</h2>
+      <p>এগুলি বিশেষ গুরুত্বপূর্ণ। কারণ আপনার আসল প্রয়োজন শুধু Facebook Group খুঁজে পাওয়া নয়, সেখানে নিজের পোস্ট প্রকাশ করতে পারা।</p>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups with no post approval required</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups that allow members to post freely</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups with automatic post approval</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups allowing promotional posts</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups that allow affiliate links</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups with no admin approval for posts</pre>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>Facebook groups allowing self promotion</pre>
+      </div>
+
+      <p>মনে রাখবেন, এই keywords দিয়ে পাওয়া কোনও search result-ই Auto-approval-এর প্রমাণ নয়। Facebook-এর ভিতরে গিয়ে যাচাই করতে হবে।</p>
+
+      <h2>4. আরও ভালো ফল পাওয়ার জন্য Google Search Operators</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Operator</th>
+              <th>কী কাজে লাগবে</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>site:facebook.com/groups/</code></td>
+              <td>Facebook Group-এর URL খুঁজবে</td>
+            </tr>
+            <tr>
+              <td><code>"exact phrase"</code></td>
+              <td>নির্দিষ্ট শব্দবন্ধ খুঁজবে</td>
+            </tr>
+            <tr>
+              <td><code>intitle:</code></td>
+              <td>পেজের title-এ keyword খুঁজবে</td>
+            </tr>
+            <tr>
+              <td><code>-India</code></td>
+              <td>India-সংক্রান্ত ফল বাদ দেবে</td>
+            </tr>
+            <tr>
+              <td><code>after:2024-01-01</code></td>
+              <td>নির্দিষ্ট সময়ের পরের পেজ খুঁজবে</td>
+            </tr>
+            <tr>
+              <td><code>OR</code></td>
+              <td>একাধিক keyword-এর যেকোনও একটি খুঁজবে</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>উদাহরণ:</p>
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <span>text</span>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+        </div>
+        <pre>site:facebook.com/groups/ ("affiliate marketing" OR "make money online") -India</pre>
+      </div>
+
+      <p>এটি international-oriented ফল খুঁজতে সাহায্য করতে পারে, তবে সব ফল international হবে এমন নিশ্চয়তা নেই।</p>
+
+      <hr />
+
+      <h2>5. আমার সবচেয়ে পছন্দের ৫টি Search Query</h2>
+      <p>আপনি যদি দ্রুত নতুন নতুন group directory খুঁজতে চান, তাহলে এই পাঁচটি দিয়ে শুরু করুন।</p>
+      <p>(01) · <strong>Affiliate Marketing</strong></p>
+      <p>best affiliate marketing Facebook groups directory worldwide</p>
+      <p>(02) · <strong>Make Money Online</strong></p>
+      <p>make money online Facebook groups list for beginners</p>
+      <p>(03) · <strong>Side Hustle</strong></p>
+      <p>best international side hustle Facebook communities</p>
+      <p>(04) · <strong>Remote Work</strong></p>
+      <p>remote work Facebook groups directory worldwide</p>
+      <p>(05) · <strong>Freelancing</strong></p>
+      <p>freelancing Facebook groups list for beginners worldwide</p>
+
+      <h2>6. আমার পরামর্শ: এই Research Workflow ব্যবহার করুন</h2>
+      <ol>
+        <li>
+          <strong>Google Search</strong><br />
+          উপরের niche-specific keywords দিয়ে নতুন directory ও group-list articles খুঁজুন।
+        </li>
+        <li>
+          <strong>Directory Research</strong><br />
+          Nomad Watch, Sorav Jain, VirtualCopia এবং Anyplace-এর মতো সোর্স থেকে candidate সংগ্রহ করুন।
+        </li>
+        <li>
+          <strong>Facebook Verification</strong><br />
+          প্রতিটি group-এর Public status, সদস্যদের posting permission এবং group rules পরীক্ষা করুন।
+        </li>
+        <li>
+          <strong>Auto-approval Test</strong><br />
+          অনুমোদিতভাবে একটি সাধারণ, নিয়মসম্মত পোস্ট করে সেটি সরাসরি প্রকাশিত হচ্ছে কি না দেখুন।
+        </li>
+        <li>
+          <strong>Final Database</strong><br />
+          শুধু যাচাই করা তথ্যকে Verified হিসেবে চিহ্নিত করুন। বাকি ক্ষেত্রে Unknown রাখুন।
+        </li>
+      </ol>
+
+      <p><strong>শেষ কথা:</strong> আপনার research-এর জন্য প্রথমে Nomad Watch এবং Sorav Jain-এর directory ব্যবহার করাই সবচেয়ে ভালো শুরু হবে। তারপর Google-এর <code>site:facebook.com/groups/</code> operator দিয়ে আরও নির্দিষ্ট গ্রুপ খুঁজবেন।</p>
+      <p>এতে শুধু ১০০টি নয়, ভবিষ্যতে কয়েকশো relevant Facebook Group-এর নিজস্ব database-ও তৈরি করতে পারবেন।</p>
+    </div>
+  </div>
+
+  <script>
+    function copyPrompt(button) {
+      const promptBox = button.closest('.prompt-box');
+      const codeText = promptBox.querySelector('pre').innerText;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(function () {
+          showCopiedState(button);
+        }).catch(function () {
+          fallbackCopy(codeText, button);
+        });
+      } else {
+        fallbackCopy(codeText, button);
+      }
+    }
+
+    function fallbackCopy(text, button) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showCopiedState(button);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showCopiedState(button) {
+      const originalText = button.innerText;
+      button.innerText = 'Copied!';
+      button.classList.add('copied');
+      setTimeout(function () {
+        button.innerText = originalText;
+        button.classList.remove('copied');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
