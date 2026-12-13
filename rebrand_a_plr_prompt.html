@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebrand a PLR Prompt</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1:#020617; --bg2:#0f172a; --card:rgba(30,41,59,.4);
+      --border:rgba(255,255,255,.08); --text:#f8fafc; --muted:#94a3b8;
+      --accent:#22d3ee; --success:#10b981; --danger:#f43f5e;
+      --code:rgba(0,0,0,.3); --shadow:0 10px 30px -10px rgba(0,0,0,.5);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,sans-serif;background:fixed linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text);line-height:1.6;padding:60px 20px;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+    .container{max-width:900px;width:100%;margin:auto}
+    header{text-align:center;margin-bottom:50px}
+    h1{font-size:2.8rem;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:8px}
+    .sub-header{font-size:1.2rem;font-weight:600;color:var(--accent);letter-spacing:.02em}
+    .workflow{display:flex;flex-direction:column;gap:30px}
+    .step-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:35px;box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+    .step-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+    .step-label{font-weight:800;font-size:.8rem;background:var(--accent);color:#020617;padding:5px 16px;border-radius:6px;letter-spacing:.05em}
+    .clear-btn{background:transparent;border:1px solid var(--danger);color:var(--danger);padding:6px 14px;border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer}
+    .clear-btn:hover{background:var(--danger);color:#fff}
+    label{display:block;color:var(--accent);font-weight:700;font-size:.9rem;margin-bottom:12px}
+    .dynamic-input{width:100%;background:var(--code);border:1px solid var(--border);padding:16px;border-radius:12px;color:#fff;font:1rem/1.5 Inter,sans-serif;outline:none;resize:vertical;min-height:180px}
+    .dynamic-input:focus{border-color:var(--accent)}
+    .prompt-content{background:var(--code);padding:25px;border-radius:12px;font: .92rem/1.6 "Source Code Pro",monospace;color:#cbd5e1;white-space:pre-wrap;border:1px solid rgba(255,255,255,.05);margin-bottom:22px;word-break:break-word;max-height:560px;overflow-y:auto}
+    .btn{padding:14px 32px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;width:100%;border:none}
+    .copy-btn{background:rgba(34,211,238,.1);color:var(--accent);border:1px solid var(--accent)}
+    .copy-btn:hover{background:var(--accent);color:#020617}
+    .copy-btn.copied{background:var(--success);border-color:var(--success);color:#fff}
+    .footer{margin-top:80px;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding:40px 0;width:100%}
+    @media(max-width:600px){body{padding:35px 14px}h1{font-size:2rem}.sub-header{font-size:1rem}.step-card{padding:22px}.prompt-content{font-size:.82rem;padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Rebrand a PLR Prompt</h1>
+      <p class="sub-header">()</p>
+    </header>
+
+    <section class="workflow">
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">INPUT</span>
+          <button class="clear-btn" type="button" onclick="resetInput()">Reset</button>
+        </div>
+        <label for="plrPrompt">[Insert Prompt to Rebrand]</label>
+        <textarea id="plrPrompt" class="dynamic-input" placeholder="Paste the PLR prompt you want to rebrand here..." oninput="updatePrompts()"></textarea>
+      </div>
+
+      <div id="promptsContainer"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    const prompt1 = `Respond to the following PROMPT in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় "আপনি" বলে সম্বোধন করবেন। কখনও "তুমি" বা "তুই" ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT
+
+নীচের Promptটি একটি PLR (Private Label Rights) প্রোডাক্ট। আমি Prompt-র মালিকানা ও ব্র্যান্ডিং পরিবর্তন করে নিজের নামে বাজারজাত ও বিক্রি করতে চাই।
+
+আপনার কাজ হলো প্রথমে Promptটি ভালোভাবে পর্যালোচনা করা। Promptটির মূল উদ্দেশ্য, প্রধান ফিচার, কার্যপদ্ধতি, Target Audience এবং ব্যবহারকারীর জন্য এর ব্যবহারিক উপযোগিতা বোঝার চেষ্টা করুন।
+
+এরপর Promptটির জন্য একটি স্বতন্ত্র, আকর্ষণীয় এবং বাজারজাত করার উপযোগী Brand Name সাজেস্ট করুন।
+
+Naming Guidelines:
+- নামটি Prompt-র মূল কাজ ও উদ্দেশ্যের সঙ্গে সামঞ্জস্যপূর্ণ হতে হবে।
+- নামটি সহজে মনে রাখা, উচ্চারণ করা এবং লেখা সম্ভব হওয়া উচিত।
+- নামটি স্বতন্ত্র, আধুনিক এবং ব্র্যান্ড হিসেবে ব্যবহারযোগ্য হওয়া উচিত।
+- সাধারণ বা অতিরিক্ত জেনেরিক নাম এড়িয়ে চলুন।
+- নামের মধ্যে Promptটির মূল Value বা Function-এর ইঙ্গিত থাকা ভালো।
+
+OUTPUT STRUCTURE
+
+Prompt Name / Brand Name:
+Promptটির জন্য আপনার সেরা একটি Brand Name দিন।
+
+Prompt Tagline:
+ব্র্যান্ডের মূল উদ্দেশ্য ও ব্যবহারিক Value প্রকাশ করে এমন একটি সংক্ষিপ্ত Tagline লিখুন।
+
+Sales Page Value Proposition:
+একটি সংক্ষিপ্ত, আকর্ষণীয় এবং Customer-Focused Value Proposition লিখুন। এতে স্পষ্ট হবে Promptটি কী কাজে লাগে, কীভাবে ব্যবহারকারীকে সাহায্য করে এবং কেন এটি তাঁর কাছে মূল্যবান হতে পারে।
+
+Product Category:
+Promptটি কোন Product Category বা Market Niche-এর অন্তর্গত, তা নির্দিষ্ট করুন।
+
+IMPORTANT RULES
+- Prompt-র প্রকৃত ফিচার ও কার্যকারিতার ভিত্তিতেই সমস্ত উত্তর তৈরি করবেন।
+- Prompt-এ নেই এমন কোনও ফিচার, সুবিধা বা কার্যকারিতা কল্পনা করে যোগ করবেন না।
+- অনুমানকে প্রতিষ্ঠিত তথ্য হিসেবে উপস্থাপন করবেন না।
+- একাধিক নামের তালিকা দেবেন না। সবদিক বিবেচনা করে একটি সেরা Brand Name নির্বাচন করুন।
+- উত্তর সংক্ষিপ্ত, নির্দিষ্ট এবং বাজারজাত করার উপযোগী রাখুন।
+
+PLR PROMPT:
+
+[Insert Prompt to Rebrand]`;
+
+    const prompt2 = `প্রস্তাবিত ব্র্যান্ডনেমকে ব্যবহার করে চূড়ান্ত ready-to-sell প্রম্পটটা ইংরেজিতে লিখে দাও। নামের সঙ্গে একটা ট্যাগলাইন দিও`;
+
+    const prompt3 = `Thank You For Your Purchase
+please make sure you have free ChatGPT account
+to Use Exclusive Contents ...
+
+If you don't have ChatGPT account you can sign up
+FREE by clicking the link below
+Click Here to Create Free ChatGPT Account (https://chatgpt.com/)
+Access Your Prompt
+If you have any questions you can reach out to me on my personal email address spmhqo@gmail.com I wish you All the best…
+Thank you 
+Siva`;
+
+    const prompts = [
+      { id: 1, text: prompt1, dynamic: true },
+      { id: 2, text: prompt2 },
+      { id: 3, text: prompt3 }
+    ];
+
+    function createCards() {
+      const container = document.getElementById("promptsContainer");
+      container.innerHTML = "";
+      prompts.forEach((prompt) => {
+        const card = document.createElement("div");
+        card.className = "step-card";
+        card.innerHTML = `
+          <div class="step-header"><span class="step-label">PROMPT #${prompt.id}</span></div>
+          <div class="prompt-content" id="prompt${prompt.id}"></div>
+          <button class="btn copy-btn" type="button" onclick="copyText('prompt${prompt.id}', this)">
+            <span>Copy Prompt #${prompt.id}</span>
+          </button>`;
+        container.appendChild(card);
+      });
+    }
+
+    function updatePrompts() {
+      const suppliedPrompt = document.getElementById("plrPrompt").value.trim() || "[Insert Prompt to Rebrand]";
+      document.getElementById("prompt1").textContent = prompt1.replace("[Insert Prompt to Rebrand]", suppliedPrompt);
+      document.getElementById("prompt2").textContent = prompt2;
+      document.getElementById("prompt3").textContent = prompt3;
+    }
+
+    function resetInput() {
+      document.getElementById("plrPrompt").value = "";
+      updatePrompts();
+    }
+
+    async function copyText(id, button) {
+      const text = document.getElementById(id).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = button.innerHTML;
+        button.innerHTML = "<span>Copied to Clipboard!</span>";
+        button.classList.add("copied");
+        setTimeout(() => {
+          button.innerHTML = original;
+          button.classList.remove("copied");
+        }, 2000);
+      } catch (error) {
+        alert("Copy failed. Please select and copy the prompt manually.");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      createCards();
+      updatePrompts();
+    });
+  </script>
+</body>
+</html>
