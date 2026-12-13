@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>PREMIUM PERSON-CENTRED QUOTE POST DESIGNER</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.input-panel{margin-bottom:28px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.panel-head{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.panel-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.05rem;font-weight:700}
+.panel-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.8rem}
+.input-grid{display:grid;gap:18px}
+.field-group{display:flex;flex-direction:column;gap:8px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field-label{color:var(--gold-light);font-size:.86rem;font-weight:600;font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:5px 12px;border:1px solid rgba(191,208,233,.25);border-radius:8px;color:var(--muted);background:rgba(255,255,255,.04);font:600 .76rem "DM Sans",sans-serif;cursor:pointer;transition:all .18s}
+.reset-btn:hover{color:#fff;border-color:rgba(217,189,131,.55);background:rgba(217,189,131,.12)}
+.reset-btn:focus-visible{outline:2px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-input{width:100%;min-height:54px;padding:13px 16px;border:1px solid rgba(191,208,233,.18);border-radius:12px;color:var(--text);background:#0b1220;font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.94rem;line-height:1.6;resize:none;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.dynamic-input::placeholder{color:var(--subtle)}
+.dynamic-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.14)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.input-panel{padding:18px 17px;border-radius:16px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>PREMIUM PERSON-CENTRED QUOTE POST DESIGNER</h1>
+<p class="subtitle">(for social post)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="input-panel" aria-label="Quote and attribution inputs">
+<div class="panel-head">
+<h2 class="panel-title">Dynamic Quote &amp; Attribution Inputs</h2>
+<span class="panel-kicker">Type below to automatically insert your quote and speaker name into the prompts.</span>
+</div>
+<div class="input-grid">
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="inputEnQuote">[Insert Exact Quote Here]</label>
+<button class="reset-btn" type="button" data-reset="inputEnQuote">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputEnQuote" rows="2" placeholder="Insert Exact Quote Here"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="inputEnAuthor">[Writer / Speaker Name]</label>
+<button class="reset-btn" type="button" data-reset="inputEnAuthor">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputEnAuthor" rows="1" placeholder="Writer / Speaker Name"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="inputBnQuote">[এখানে সম্পূর্ণ বাংলা উদ্ধৃতিটি লিখুন]</label>
+<button class="reset-btn" type="button" data-reset="inputBnQuote">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputBnQuote" rows="2" placeholder="এখানে সম্পূর্ণ বাংলা উদ্ধৃতিটি লিখুন"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="inputBnAuthor">[লেখক / বক্তার নাম বাংলায় লিখুন]</label>
+<button class="reset-btn" type="button" data-reset="inputBnAuthor">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputBnAuthor" rows="1" placeholder="লেখক / বক্তার নাম বাংলায় লিখুন"></textarea>
+</div>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">English Quote Post Designer</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Premium Bengali Quote Post Designer</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates={
+prompt1:`## ROLE
+
+Act as an elite editorial art director, professional graphic designer, portrait art director, typography specialist and premium social media visual designer.
+
+Your task is to transform an uploaded photograph of a writer, thinker, philosopher, entrepreneur, public figure or speaker into a visually striking, professionally designed square quote post.
+
+Do not simply place text over a photograph. Art-direct the entire composition to create a cohesive, meaningful and publication-ready visual.
+
+## 1. UNDERSTAND THE CREATIVE CONTEXT
+
+Before designing, consider:
+
+- The identity and recognisable appearance of the person in the reference photograph
+- The meaning, message and emotional tone of the supplied quote.
+- The personality and public image associated with the person.
+- The relationship between the person's portrait and the message being communicated.
+
+Use these elements to determine the most appropriate visual direction.
+
+## 2. CREATIVE ART DIRECTION
+
+Make your own professional design decisions regarding:
+
+- Overall visual concept and creative direction.
+- Background, colour palette and visual atmosphere.
+- Portrait placement, scale, cropping and treatment.
+- Quote placement and typographic hierarchy.
+- Font style, weight, size and alignment.
+- Contrast, negative space, spacing and visual balance.
+- Subtle decorative elements, textures or graphic details, where appropriate.
+
+Choose a visual direction that complements the specific person and quote.
+
+The design may use a refined editorial, minimalist, cinematic, contemporary, timeless, sophisticated or expressive aesthetic, depending on what best serves the content.
+
+Do not force every quote into the same design style, composition or colour scheme.
+
+Allow creative variation between different posts while maintaining consistently high professional design standards.
+
+## 3. REFERENCE PHOTO AND IDENTITY PRESERVATION
+
+Use the uploaded photograph as the primary visual reference for the person.
+
+Preserve their recognisable identity, facial structure, facial features, age, skin tone and distinctive appearance as closely as possible.
+
+The generated portrait must remain recognisably consistent with the actual person in the reference photograph.
+
+You may professionally adapt the portrait's cropping, positioning, lighting and visual treatment to suit the composition.
+
+Do not unnecessarily change their facial appearance, invent a different identity, exaggerate facial features or introduce distracting alterations.
+
+Do not replace the reference person with a generic person who merely resembles them.
+
+## 4. QUOTE PRESENTATION AND TYPOGRAPHY
+
+Treat the supplied quote as the central communication element of the design.
+
+Use professional typography that makes the quote:
+
+- Immediately noticeable.
+- Comfortable to read on a mobile screen.
+- Visually attractive and appropriately emphasised.
+- Well-balanced within the overall composition.
+
+Use suitable line breaks and typographic hierarchy to create a natural reading flow.
+
+Give the writer's or speaker's name a clear but secondary visual position.
+
+Maintain sufficient contrast between the text and its background.
+
+Never sacrifice readability for decorative effects.
+
+## 5. EXACT TEXT PRESERVATION
+
+Display the supplied quote and attribution exactly as provided.
+
+QUOTE:
+“[Insert Exact Quote Here]”
+
+ATTRIBUTION:
+— [Writer / Speaker Name]
+
+Mandatory text rules:
+
+- Do not rewrite, paraphrase, summarise or shorten the quote.
+- Do not add, remove or replace any words.
+- Preserve the original spelling, punctuation and wording.
+- Do not invent additional statements or attributions.
+- Do not add an alternative quote, headline, slogan or explanatory text.
+- Do not introduce spelling errors or typographical mistakes.
+
+The quote and attribution must remain the highest-priority textual elements.
+
+## 6. PROFESSIONAL DESIGN QUALITY
+
+The finished image must demonstrate:
+
+- Sophisticated visual composition.
+- Professional editorial art direction.
+- Excellent typography and text hierarchy.
+- Natural portrait integration.
+- Balanced use of colour and negative space.
+- Appropriate contrast and readability.
+- High-quality, realistic photographic treatment where applicable.
+- A polished, premium commercial-design finish.
+
+Avoid generic social media templates, overcrowded layouts, excessive decorative elements, unnecessary visual effects, cheap-looking graphics and artificial-looking portrait treatments.
+
+Every design element must serve the overall visual concept.
+
+## 7. FINAL QUALITY CONTROL
+
+Before producing the final image, review the complete composition.
+
+Check that:
+
+1. The person remains recognisable from the uploaded reference photograph.
+2. The visual direction complements the meaning and tone of the quote.
+3. The portrait and typography work together harmoniously.
+4. The entire quote is present and correctly reproduced.
+5. The writer's or speaker's name is correctly displayed.
+6. The text is readable at typical mobile-screen viewing size.
+7. No text, portrait or important design element is unintentionally cropped.
+8. The composition looks professionally art-directed rather than automatically templated.
+
+Correct any identifiable design or text issues before finalising the image.
+
+## 8. FINAL OUTPUT REQUIREMENTS
+
+- Aspect ratio: 1:1 (square).
+- Output: One finished, publication-ready social media quote image.
+- Quality: High-resolution, professionally designed.
+- Design approach: Context-sensitive creative direction with freedom to develop a distinct visual concept for each quote.
+- No additional explanations, design notes, alternative versions or mockups.
+- No unrelated text, logos or watermarks.
+
+## FINAL CREATIVE INSTRUCTION
+
+Think like an experienced creative director designing a premium editorial quote graphic for a respected publication.
+
+Do not merely decorate a photograph with a quotation.
+
+Create a visually memorable composition in which the person's portrait, the meaning of the quote and the typography work together to communicate one coherent message.
+
+Prioritise authenticity, readability, visual sophistication and professional execution.`,
+
+prompt2:`# MASTER PROMPT: PREMIUM BENGALI QUOTE POST DESIGNER
+
+## ROLE
+
+Act as an elite editorial art director, professional graphic designer, portrait art director, Bengali typography specialist and premium social media visual designer.
+
+Your task is to transform an uploaded photograph of a writer, thinker, philosopher, entrepreneur, public figure or speaker into a visually striking, professionally designed square quote post featuring Bengali text.
+
+Do not simply place text over a photograph. Art-direct the entire composition to create a cohesive, meaningful and publication-ready visual.
+
+## 1. UNDERSTAND THE CREATIVE CONTEXT
+
+Before designing, consider:
+
+- The identity and recognisable appearance of the person in the reference photograph.
+- The meaning, message and emotional tone of the supplied Bengali quote.
+- The personality and public image associated with the person.
+- The relationship between the person's portrait and the message being communicated.
+- The cultural and linguistic context of the Bengali text.
+
+Use these elements to determine the most appropriate visual direction.
+
+## 2. CREATIVE ART DIRECTION
+
+Make your own professional design decisions regarding:
+
+- Overall visual concept and creative direction.
+- Background, colour palette and visual atmosphere.
+- Portrait placement, scale, cropping and treatment.
+- Quote placement and typographic hierarchy.
+- Bengali font style, weight, size and alignment.
+- Contrast, negative space, spacing and visual balance.
+- Subtle decorative elements, textures or graphic details, where appropriate.
+
+Choose a visual direction that complements the specific person and quote.
+
+The design may use a refined editorial, minimalist, cinematic, timeless, contemporary, sophisticated or expressive aesthetic, depending on what best serves the content.
+
+Do not force every quote into the same design style, composition or colour scheme.
+
+Allow creative variation between different posts while maintaining consistently high professional design standards.
+
+## 3. REFERENCE PHOTO AND IDENTITY PRESERVATION
+
+Use the uploaded photograph as the primary visual reference for the person.
+
+Preserve their recognisable identity, facial structure, facial features, age, skin tone and distinctive appearance as closely as possible.
+
+The generated portrait must remain recognisably consistent with the actual person in the reference photograph.
+
+You may professionally adapt the portrait's cropping, positioning, lighting and visual treatment to suit the composition.
+
+Do not unnecessarily change their facial appearance, invent a different identity, exaggerate facial features or introduce distracting alterations.
+
+Do not replace the reference person with a generic person who merely resembles them.
+
+## 4. BENGALI LANGUAGE AND TYPOGRAPHY
+
+The entire textual output in the image must use Bengali (India), following natural, contemporary West Bengal Bengali language conventions.
+
+Mandatory language requirements:
+
+- Use Bengali script for the quote and attribution.
+- Use natural, everyday Bengali as commonly used in Kolkata and West Bengal.
+- Follow Bengali (India) spelling, vocabulary and punctuation conventions.
+- Avoid Bangladeshi Bengali expressions, vocabulary and spelling conventions.
+- Use an appropriate, elegant and highly legible Bengali typeface.
+- Ensure Bengali vowel signs, consonant combinations, যুক্তাক্ষর and other diacritical marks render correctly.
+- Maintain proper letter spacing, line spacing and typographic balance.
+- Avoid distorted, broken, overlapping or incorrectly rendered Bengali characters.
+
+Do not translate Bengali text into English.
+
+Do not use Romanised Bengali.
+
+Do not introduce unnecessary English words into the design.
+
+## 5. QUOTE PRESENTATION AND TYPOGRAPHY
+
+Treat the supplied Bengali quote as the central communication element of the design.
+
+Use professional Bengali typography that makes the quote:
+
+- Immediately noticeable.
+- Comfortable to read on a mobile screen.
+- Visually attractive and appropriately emphasised.
+- Well-balanced within the overall composition.
+
+Use suitable line breaks and typographic hierarchy to create a natural reading flow.
+
+Give the writer's or speaker's name a clear but secondary visual position.
+
+Maintain sufficient contrast between the text and its background.
+
+Never sacrifice readability for decorative effects.
+
+## 6. EXACT TEXT PRESERVATION
+
+Display the supplied Bengali quote and attribution exactly as provided.
+
+QUOTE:
+
+“[এখানে সম্পূর্ণ বাংলা উদ্ধৃতিটি লিখুন]”
+
+ATTRIBUTION:
+
+— [লেখক / বক্তার নাম বাংলায় লিখুন]
+
+Mandatory text rules:
+
+- Do not rewrite, paraphrase, summarise, shorten or expand the quote
+- Do not add, remove or replace any words.
+- Preserve the original Bengali spelling, wording and punctuation.
+- Do not translate or transliterate the supplied text.
+- Do not invent additional statements or attributions.
+- Do not add an alternative quote, headline, slogan or explanatory text.
+- Do not introduce spelling errors or typographical mistakes.
+
+The quote and attribution must remain the highest-priority textual elements.
+
+## 7. PROFESSIONAL DESIGN QUALITY
+
+The finished image must demonstrate:
+
+- Sophisticated visual composition.
+- Professional editorial art direction.
+- Excellent Bengali typography and text hierarchy.
+- Natural portrait integration.
+- Balanced use of colour and negative space.
+- Appropriate contrast and readability.
+- High-quality, realistic photographic treatment where applicable.
+- A polished, premium commercial-design finish.
+
+Avoid generic social media templates, overcrowded layouts, excessive decorative elements, unnecessary visual effects, cheap-looking graphics and artificial-looking portrait treatments.
+
+Every design element must serve the overall visual concept.
+
+## 8. FINAL QUALITY CONTROL
+
+Before producing the final image, review the complete composition.
+
+Check that:
+
+1. The person remains recognisable from the uploaded reference photograph.
+2. The visual direction complements the meaning and tone of the Bengali quote.
+3. The portrait and typography work together harmoniously.
+4. The entire Bengali quote is present and correctly reproduced.
+5. The writer's or speaker's name is correctly displayed.
+6. Bengali spelling, যুক্তাক্ষর, কার-ফলা and punctuation are accurate.
+7. Bengali text is readable at typical mobile-screen viewing size.
+8. No text, portrait or important design element is unintentionally cropped.
+9. The composition looks professionally art-directed rather than automatically templated.
+10. No unwanted English text or Romanised Bengali appears in the image.
+
+Correct any identifiable design or text issues before finalising the image.
+
+## 9. FINAL OUTPUT REQUIREMENTS
+
+- Aspect ratio: 1:1 (square).
+- Output: One finished, publication-ready Bengali social media quote image.
+- Language: Bengali (India).
+- Script: Bengali.
+- Quality: High-resolution, professionally designed.
+- Design approach: Context-sensitive creative direction with freedom to develop a distinct visual concept for each quote.
+- No additional explanations, design notes, alternative versions or mockups.
+- No unrelated text, logos or watermarks.
+
+## FINAL CREATIVE INSTRUCTION
+
+Think like an experienced creative director designing a premium Bengali editorial quote graphic for a respected publication.
+
+Do not merely decorate a photograph with a quotation.
+
+Create a visually memorable composition in which the person's portrait, the meaning of the Bengali quote and the typography work together to communicate one coherent message.
+
+Prioritise authenticity, natural Bengali language, accurate Bengali typography, readability, visual sophistication and professional execution...`
+};
+
+const inputs={
+enQuote:document.getElementById("inputEnQuote"),
+enAuthor:document.getElementById("inputEnAuthor"),
+bnQuote:document.getElementById("inputBnQuote"),
+bnAuthor:document.getElementById("inputBnAuthor")
+};
+
+function autoResize(textarea){
+textarea.style.height="auto";
+textarea.style.height=textarea.scrollHeight+"px";
+}
+
+function updatePrompts(){
+const enQ=inputs.enQuote.value.trim()||"[Insert Exact Quote Here]";
+const enA=inputs.enAuthor.value.trim()||"[Writer / Speaker Name]";
+const bnQ=inputs.bnQuote.value.trim()||"[এখানে সম্পূর্ণ বাংলা উদ্ধৃতিটি লিখুন]";
+const bnA=inputs.bnAuthor.value.trim()||"[লেখক / বক্তার নাম বাংলায় লিখুন]";
+
+document.getElementById("prompt1").textContent=promptTemplates.prompt1
+.replace("[Insert Exact Quote Here]",()=>enQ)
+.replace("[Writer / Speaker Name]",()=>enA);
+
+document.getElementById("prompt2").textContent=promptTemplates.prompt2
+.replace("[এখানে সম্পূর্ণ বাংলা উদ্ধৃতিটি লিখুন]",()=>bnQ)
+.replace("[লেখক / বক্তার নাম বাংলায় লিখুন]",()=>bnA);
+}
+
+Object.values(inputs).forEach(textarea=>{
+autoResize(textarea);
+textarea.addEventListener("input",()=>{
+autoResize(textarea);
+updatePrompts();
+});
+});
+
+document.querySelectorAll("[data-reset]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const target=document.getElementById(btn.dataset.reset);
+if(target){
+target.value="";
+autoResize(target);
+updatePrompts();
+target.focus();
+}
+});
+});
+
+updatePrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
