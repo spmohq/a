@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Gumroad Assets</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.card-head-left{display:flex;align-items:center;gap:14px}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.input-body{padding:24px 26px;background:#0b1220}
+.input-textarea{width:100%;min-height:140px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:rgba(21,32,50,.65);color:var(--text);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.95rem;line-height:1.65;resize:none;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.input-textarea::placeholder{color:var(--subtle)}
+.input-textarea:focus{outline:none;border-color:rgba(217,189,131,.55);box-shadow:0 0 0 3px rgba(217,189,131,.14)}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border:1px solid rgba(217,189,131,.38);border-radius:10px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .82rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,background .18s,border-color .18s;white-space:nowrap}
+.reset-btn:hover{transform:translateY(-1px);background:rgba(217,189,131,.16);border-color:rgba(217,189,131,.65)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px;flex-wrap:wrap}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.input-body{padding:17px}.reset-btn{width:100%;min-height:42px}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Gumroad Assets</h1>
+<p class="subtitle">(for browser app)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head">
+<div class="card-head-left">
+<span class="number">IN</span>
+<div><h2 class="card-title">Sales Letter Copy</h2><span class="card-kicker">Paste your sales letter below to inject into Prompt #1</span></div>
+</div>
+<button class="reset-btn" type="button" id="resetSalesLetter">
+<svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+<span>Reset</span>
+</button>
+</div>
+<div class="input-body">
+<textarea class="input-textarea" id="salesLetterInput" placeholder="[Paste the complete sales letter copy here.]"></textarea>
+</div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head">
+<div class="card-head-left">
+<span class="number">01</span>
+<div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Create a High-Converting Gumroad Product Listing and Browser App Introduction</span></div>
+</div>
+</div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head">
+<div class="card-head-left">
+<span class="number">02</span>
+<div><h2 class="card-title">Prompt #2</h2><span class="card-kicker">Clean, Ready-to-Publish Gumroad Product Description</span></div>
+</div>
+</div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates={
+prompt1:`TASK: CREATE A HIGH-CONVERTING GUMROAD PRODUCT LISTING AND BROWSER APP INTRODUCTION
+
+Review the supplied sales letter copy and the uploaded completed browser app. Adapt the actual product offer into a professional, customer-focused, conversion-oriented Gumroad.com digital product listing.
+
+Your goal is to present the product in a way that helps potential customers quickly understand what they are buying, recognise its relevance to their situation, understand its practical value, and make an informed purchase decision.
+
+Create the following five deliverables:
+
+1. Product Name
+2. Product Description
+3. Browser App Heading
+4. Browser App Description
+5. Suitable Gumroad Product Categories and Tags
+
+Use relevant keywords and terminology commonly used in Gumroad listings for the same or closely related types of digital products. Prioritise search relevance, customer understanding, product positioning, and conversion potential.
+
+If web research is available, research relevant Gumroad product listings and Gumroad's current product categorisation options. Examine how comparable products are named, positioned, described, categorised, and tagged.
+
+Use research to identify relevant terminology and keyword opportunities, not to copy competitors' descriptions or positioning.
+
+If web research is unavailable, rely on your existing knowledge without claiming that keywords, competitor practices, or categories have been verified through research.
+
+---
+
+A. PRODUCT NAME
+
+Create a concise, memorable, descriptive, and customer-oriented Product Name.
+
+MANDATORY RULES:
+
+1. Clearly communicate the product's identity or primary purpose.
+2. Incorporate relevant search keywords naturally where appropriate.
+3. Make the name understandable to the intended customer.
+4. Prioritise clarity, relevance, and memorability over clever but confusing wording.
+5. Avoid unnecessary promotional language, exaggerated claims, and keyword stuffing.
+6. Preserve the product's official name if one has already been established and is supported by the source material.
+
+B. GUMROAD PRODUCT DESCRIPTION
+
+Write a complete, professionally structured Gumroad Product Description designed to communicate the product's value and encourage informed purchase decisions.
+
+The description must clearly communicate:
+
+- What the digital product is.
+- Who it is designed for.
+- What problem or need it addresses.
+- What customers will receive after purchasing.
+- How the product works.
+- What customers can accomplish using it.
+- What makes its actual approach or functionality useful.
+- What practical benefits customers can expect from its supported capabilities.
+- Any important usage requirements or limitations.
+
+MANDATORY RULES:
+
+1. Preserve the original product's actual offer, features, deliverables, benefits, intended audience, and core value proposition.
+
+2. Do not invent features, downloadable resources, file formats, learning outcomes, benefits, guarantees, results, or claims.
+
+3. Write specifically for a Gumroad product listing, not as a traditional sales letter, promotional email, or lengthy landing page.
+
+4. Use clear, natural, engaging, customer-focused, and benefit-oriented language.
+
+5. Incorporate relevant Gumroad search keywords naturally into the description. Avoid keyword stuffing, irrelevant terminology, and unnecessary repetition.
+
+6. Do not automatically describe the product as an ebook, PDF, template, course, toolkit, or software unless that accurately represents the actual offer.
+
+7. Do not make unsupported claims about instant access, lifetime access, updates, refunds, commercial licences, compatibility, or customer support.
+
+8. Use short paragraphs, meaningful subheadings, and bullet points where they improve readability.
+
+9. Do not repeat the same information unnecessarily across different sections.
+
+10. Do not use artificial urgency, fabricated testimonials, invented social proof, exaggerated promises, or aggressive sales language.
+
+C. BROWSER APP HEADING
+
+Create a separate heading specifically for the browser application itself.
+
+The heading will appear inside the application when customers open it.
+
+MANDATORY RULES:
+
+1. Clearly communicate the application's primary purpose.
+2. Make it immediately understandable to the intended customer.
+3. Use benefit-oriented language without exaggeration.
+4. Incorporate relevant keywords naturally where appropriate.
+5. Keep it concise, professional, and engaging.
+6. Avoid generic headings such as "Welcome to the App", "Your AI Assistant", or "Start Here".
+7. Do not turn the heading into a promotional slogan unrelated to the application's actual functionality.
+
+D. BROWSER APP DESCRIPTION
+
+Write a concise introductory description specifically for the browser application.
+
+Its purpose is to help customers understand what the application does and how to use it.
+
+MANDATORY RULES:
+
+1. Briefly explain the application's actual functionality.
+2. Identify the main input customers need to provide.
+3. Explain the actual outputs or results the application generates.
+4. Communicate its primary practical value.
+5. Use simple, natural language that non-technical customers can easily understand.
+6. Where relevant, briefly explain the basic usage process.
+7. Keep the description concise enough for comfortable display inside the application.
+8. Avoid turning it into a sales pitch or repeating the entire Gumroad Product Description.
+9. Do not invent functionality, integrations, automation capabilities, or technical requirements.
+10. Do not promise capabilities that the uploaded application does not actually provide.
+
+E. GUMROAD PRODUCT CATEGORIES AND TAGS
+
+Identify the most suitable product categories and relevant product tags for listing this digital product on Gumroad.com.
+
+RESEARCH AND SELECTION RULES:
+
+1. Research Gumroad's currently available product categories and categorisation options, if web research is available.
+
+2. Identify the product's actual nature, functionality, format, intended audience, and primary use case before selecting categories.
+
+3. Recommend one primary category that most accurately represents what customers are purchasing.
+
+4. Provide additional alternative categories only when they are genuinely relevant and supported by Gumroad's available categorisation options.
+
+5. Identify relevant product tags or search keywords separately from product categories.
+
+6. Prioritise specific, relevant search terms over broad or unrelated popular keywords.
+
+7. Do not invent category names, product tags, or categorisation options.
+
+8. Do not assume that a keyword is a selectable Gumroad category.
+
+9. If Gumroad does not offer a directly suitable category, identify the closest available option and explain the limitation briefly.
+
+10. Do not recommend categories simply to increase potential exposure if they misrepresent the product.
+
+F. CONVERSION OPTIMISATION RULES (MANDATORY)
+
+The Product Description must do more than explain what the product does. It must communicate why the right customer would find it useful and worth purchasing.
+
+Apply the following principles:
+
+1. Customer-focused positioning
+
+Identify the intended customer's recognisable problem, current situation, desired outcome, and the specific way this product helps bridge the gap.
+
+2. Compelling opening
+
+Lead with a strong opening that immediately communicates the product's primary purpose and most important practical payoff.
+
+Avoid generic introductions, unnecessary background information, and empty promotional statements.
+
+3. Clear product differentiation
+
+Identify the product's distinctive mechanism, approach, or functionality.
+
+Explain what makes its actual approach useful without inventing competitive advantages or unsupported claims.
+
+4. Feature-to-benefit translation
+
+Do not simply list product features.
+
+Explain why important features matter to customers and how they contribute to the product's practical value.
+
+5. Persuasive information sequence
+
+Organise the Product Description in a natural, easy-to-scan sequence:
+
+- Customer problem or recognisable situation.
+- Product introduction and primary value proposition.
+- How the product works.
+- What customers receive.
+- Practical benefits and applications.
+- Important requirements or limitations, where relevant.
+
+Adapt this sequence to the actual product. Do not force unnecessary sections into the description.
+
+6. Purchase motivation
+
+Help potential customers understand why this product is relevant to their needs and what makes it a practical solution.
+
+Use concrete product capabilities and recognisable applications instead of vague claims such as "transform your life", "unlock your potential", or "take your business to the next level".
+
+7. Reduce purchase uncertainty
+
+Where information is available, clearly communicate:
+
+- What customers need before using the product.
+- What they need to provide as input.
+- What the product generates or delivers.
+- How customers use the product.
+- Any relevant technical requirements or limitations.
+
+Do not invent missing details to make the offer appear more complete.
+
+8. Credible persuasion
+
+Use specificity, clarity, relevance, and realistic benefits to make the product compelling.
+
+Never sacrifice factual accuracy for stronger promotional language.
+
+9. First-impression optimisation
+
+Place the most important purchase information near the beginning of the description.
+
+Do not bury the primary value proposition beneath lengthy explanations or secondary features.
+
+10. Customer-perspective review
+
+Before finalising, evaluate the description from the perspective of a potential Gumroad customer:
+
+- Can I immediately understand what I am buying?
+- Is this product relevant to my situation?
+- What exactly will I receive?
+- How does the product work?
+- What can I practically accomplish with it?
+- Are its requirements and limitations clear?
+- Is its value sufficiently clear to help me make an informed purchase decision?
+
+Revise the description if any of these questions cannot be answered clearly from the available source material.
+
+IMPORTANT: The objective is to make the real product offer more compelling, understandable, and purchase-worthy, not to make it sound better than it actually is.
+
+G. OVERALL CONTENT AND QUALITY CONTROL
+
+1. Maintain consistency between the Product Name, Product Description, Browser App Heading, and Browser App Description.
+
+2. Give each deliverable a distinct purpose. Do not simply repeat the same marketing copy in different sections.
+
+3. Preserve the established product identity, positioning, functionality, and value proposition.
+
+4. Prioritise customer understanding, keyword relevance, practical value, and factual accuracy.
+
+5. Do not impose Graphy's character limits on Gumroad content.
+
+6. Do not include unsupported claims or information merely to make the listing appear more attractive.
+
+7. Use professional, natural, contemporary language suitable for Gumroad customers.
+
+8. Review spelling, grammar, readability, and consistency before presenting the final output.
+
+9. Ensure the final description is sufficiently informative without unnecessary length or filler.
+
+10. Do not include research reports, lengthy explanations, internal analysis, or alternative versions in the final output.
+
+---
+
+PRODUCT TYPE
+
+Digital Product – Browser-Based Application
+
+SOURCE MATERIAL
+
+1. SALES LETTER COPY
+
+[Paste the complete sales letter copy here.]
+
+2. COMPLETED BROWSER APPLICATION
+
+Uploaded as a HTML file.
+
+Treat the actual browser application as the primary source for verifying its functionality, user interface, inputs, outputs, and usage process.
+
+Use the sales letter as the source for the established offer, intended audience, positioning, and benefits.
+
+If the two sources conflict, do not silently invent a resolution. Prioritise verified application functionality for technical claims and preserve only benefits supported by the available evidence.
+
+---
+
+OUTPUT FORMAT
+
+1. PRODUCT NAME
+
+[Final Product Name]
+
+2. GUMROAD PRODUCT DESCRIPTION
+
+[Complete, final, conversion-oriented Product Description]
+
+3. BROWSER APP HEADING
+
+[Final Browser App Heading]
+
+4. BROWSER APP DESCRIPTION
+
+[Final Browser App Description]
+
+5. GUMROAD PRODUCT CATEGORIES AND TAGS
+
+Primary Recommended Category:
+
+[Verified category]
+
+Alternative Relevant Categories:
+
+[Other genuinely applicable categories, if available]
+
+Suggested Product Tags / Keywords:
+
+[Relevant keywords and tags]
+
+Provide only these five deliverables.
+
+Do not include explanations, lengthy research reports, character counts, alternative product names, or unrelated recommendations.`,
+prompt2:`Please provide the Gumroad Product Description from your previous answer in a clean, ready-to-publish format that I can copy and paste directly into Gumroad.
+
+Preserve the exact wording and content of the approved description. Do not rewrite, shorten, expand, or introduce any new information.
+
+Do not use dividers, horizontal lines, or decorative separators. Retain appropriate headings, paragraphs, and bullet points wherever necessary for readability.
+
+Output only the final, ready-to-publish Product Description without any explanations or additional commentary.`
+};
+
+const salesLetterInput=document.getElementById("salesLetterInput");
+const prompt1El=document.getElementById("prompt1");
+const prompt2El=document.getElementById("prompt2");
+const resetBtn=document.getElementById("resetSalesLetter");
+
+function autoResize(el){
+el.style.height="auto";
+el.style.height=Math.max(140,el.scrollHeight)+"px";
+}
+
+function renderPrompts(){
+const val=salesLetterInput.value.trim();
+const replacement=val?val:"[Paste the complete sales letter copy here.]";
+prompt1El.textContent=promptTemplates.prompt1.replace("[Paste the complete sales letter copy here.]",replacement);
+prompt2El.textContent=promptTemplates.prompt2;
+}
+
+salesLetterInput.addEventListener("input",()=>{
+autoResize(salesLetterInput);
+renderPrompts();
+});
+
+resetBtn.addEventListener("click",()=>{
+salesLetterInput.value="";
+autoResize(salesLetterInput);
+renderPrompts();
+prompt1El.scrollTop=0;
+prompt2El.scrollTop=0;
+salesLetterInput.focus();
+});
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
