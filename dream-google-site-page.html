@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Dream Google Site Page</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+
+.inputs-card{margin-bottom:32px;padding:26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.inputs-header{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--border)}
+.inputs-grid{display:grid;gap:18px}
+.field-group{display:flex;flex-direction:column;gap:8px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field-label{color:var(--gold-light);font-family:"Noto Sans Bengali","Hind Siliguri","DM Sans",sans-serif;font-size:.95rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:5px 12px;border:1px solid rgba(217,189,131,.38);border-radius:8px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .15s}
+.reset-btn:hover{background:rgba(217,189,131,.18);border-color:var(--gold);transform:translateY(-1px)}
+.reset-btn:active{transform:translateY(0)}
+.dynamic-textarea{width:100%;min-height:66px;padding:13px 16px;border:1px solid var(--border);border-radius:12px;color:#f4f7fc;background:#0b1220;font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.95rem;line-height:1.6;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.dynamic-textarea.tall{min-height:110px}
+.dynamic-textarea::placeholder{color:var(--subtle);opacity:.75}
+.dynamic-textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.16)}
+
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.inputs-card{padding:18px 17px;border-radius:16px;margin-bottom:22px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Dream Google Site Page</h1>
+<p class="subtitle">(for my content)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="inputs-card" aria-label="Dynamic Content Fields">
+<div class="inputs-header">
+<span class="number">✦</span>
+<div>
+<h2 class="card-title">Fill Your Content Details</h2>
+<span class="card-kicker">Type below to automatically update the HTML code in Prompt #1</span>
+</div>
+</div>
+<div class="inputs-grid">
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="input_title">[কনটেন্টের শিরোনাম]</label>
+<button type="button" class="reset-btn" data-reset="input_title">Reset</button>
+</div>
+<textarea id="input_title" class="dynamic-textarea" rows="2" placeholder="[কনটেন্টের শিরোনাম]"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="input_brand">[সাইট বা ব্র্যান্ডের নাম]</label>
+<button type="button" class="reset-btn" data-reset="input_brand">Reset</button>
+</div>
+<textarea id="input_brand" class="dynamic-textarea" rows="2" placeholder="[সাইট বা ব্র্যান্ডের নাম]"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="input_desc">[এই পেজের সংক্ষিপ্ত বিবরণ]</label>
+<button type="button" class="reset-btn" data-reset="input_desc">Reset</button>
+</div>
+<textarea id="input_desc" class="dynamic-textarea" rows="2" placeholder="[এই পেজের সংক্ষিপ্ত বিবরণ]"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="input_subtitle">[কনটেন্টের উপ-শিরোনাম]</label>
+<button type="button" class="reset-btn" data-reset="input_subtitle">Reset</button>
+</div>
+<textarea id="input_subtitle" class="dynamic-textarea" rows="2" placeholder="[কনটেন্টের উপ-শিরোনাম]"></textarea>
+</div>
+
+<div class="field-group">
+<div class="field-top">
+<label class="field-label" for="input_content">[এখানে আপনার মূল লেখা, প্যারাগ্রাফ, ছবি, তালিকা, টেবিল বা যেকোনো HTML কনটেন্ট বসান।]</label>
+<button type="button" class="reset-btn" data-reset="input_content">Reset</button>
+</div>
+<textarea id="input_content" class="dynamic-textarea tall" rows="4" placeholder="[এখানে আপনার মূল লেখা, প্যারাগ্রাফ, ছবি, তালিকা, টেবিল বা যেকোনো HTML কনটেন্ট বসান।]"></textarea>
+</div>
+
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Dream Google Site Page HTML Code</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant or Google Sites embed.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+
+<script type="text/plain" id="prompt1Template">
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>[কনটেন্টের শিরোনাম] | [সাইট বা ব্র্যান্ডের নাম]</title>
+  <meta name="description" content="[এই পেজের সংক্ষিপ্ত বিবরণ]">
+
+  <link rel="icon" href="spm.ico" type="image/x-icon">
+
+  <!-- Google Fonts: Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-primary: #26483c;
+      --brand-dark: #172d25;
+      --brand-mid: #2f5c4e;
+      --brand-accent: #3582be;
+      --brand-soft: #5d8d7f;
+      --brand-highlight: #d2da7e;
+      --brand-glow: rgba(250, 114, 220, 0.20);
+      --text-main: #1b2a25;
+      --text-muted: #4f665e;
+      --surface-subtle: #f3f8f6;
+      --border-light: #cbd8d3;
+    }
+
+- {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .page-header {
+      padding: 44px 0 40px;
+      background:
+        radial-gradient(circle at 92% 14%, var(--brand-glow), transparent 36%),
+        radial-gradient(circle at 8% 18%, rgba(53, 130, 190, 0.24), transparent 42%),
+        linear-gradient(135deg, #1b352c 0%, var(--brand-primary) 56%, var(--brand-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--brand-soft);
+      box-shadow: 0 10px 30px rgba(38, 72, 60, 0.16);
+    }
+
+    .container-narrow {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .page-main {
+      padding: 48px 0 56px;
+      background: #ffffff;
+    }
+
+    /* সার্বজনীন সাপোর্ট বক্স */
+    .support-widget {
+      margin-top: 44px;
+      background:
+        radial-gradient(circle at 92% 14%, var(--brand-glow), transparent 36%),
+        radial-gradient(circle at 8% 18%, rgba(53, 130, 190, 0.22), transparent 42%),
+        linear-gradient(135deg, #1b352c 0%, var(--brand-primary) 56%, var(--brand-mid) 100%);
+      border: 2px solid var(--brand-soft);
+      border-radius: 16px;
+      padding: 28px 24px;
+      color: #ffffff;
+      box-shadow: 0 12px 32px rgba(38, 72, 60, 0.18);
+    }
+
+    .support-widget-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .support-widget-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.5vw, 27px);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .support-widget-header p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 680px) {
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+      .support-widget {
+        padding: 22px 16px;
+      }
+    }
+
+    .support-card {
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--brand-primary);
+      border-bottom: 2px solid #eef3f1;
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .auto-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: #e6f2ed;
+      color: var(--brand-primary);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f8faf9;
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input.auto-filled-field {
+      background: #f1f7f4;
+      border-color: var(--brand-soft);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      background: #ffffff;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    .helper-note {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .preview-box {
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--brand-soft);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      min-height: 195px;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .action-btn:hover {
+      opacity: 0.93;
+    }
+
+    .action-btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-whatsapp {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border: 1.5px solid var(--brand-highlight);
+    }
+
+    .btn-email {
+      background: var(--brand-accent);
+      color: #ffffff;
+    }
+
+    .btn-copy {
+      background: #f4f7f6;
+      color: var(--brand-primary);
+      border: 1.5px solid var(--brand-soft);
+    }
+
+    .page-footer {
+      background:
+        radial-gradient(circle at 85% 0%, rgba(53, 130, 190, 0.22), transparent 45%),
+        linear-gradient(180deg, var(--brand-primary) 0%, var(--brand-dark) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 14px;
+      line-height: 1.8;
+      border-top: 3px solid var(--brand-highlight);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <div class="container-narrow">
+      <h1 id="pageMainHeading" style="margin:0; font-size:clamp(30px, 4vw, 38px); font-weight:800; line-height:1.35; color:#ffffff; text-shadow:0 2px 12px rgba(0,0,0,0.22);">
+        [কনটেন্টের শিরোনাম]
+      </h1>
+      <p style="margin:14px 0 0; font-size:17px; font-weight:600; line-height:1.8; color:rgba(255,255,255,0.94);">
+        [কনটেন্টের উপ-শিরোনাম]
+      </p>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container-narrow">
+
+      <div id="mainContent">
+        <p style="margin-top:0;">
+          [এখানে আপনার মূল লেখা, প্যারাগ্রাফ, ছবি, তালিকা, টেবিল বা যেকোনো HTML কনটেন্ট বসান।]
+        </p>
+      </div>
+
+      <!-- Universal সাপোর্ট বক্স -->
+      <section class="support-widget" aria-label="কনটেন্ট সম্পর্কিত প্রশ্ন পাঠানোর বক্স">
+        <div class="support-widget-header">
+          <h2>এই কনটেন্ট সম্পর্কে কোনো প্রশ্ন আছে?</h2>
+          <p>নিচের ঘরগুলো পূরণ করুন—আপনার বার্তাটি ডানদিকে স্বয়ংক্রিয়ভাবে তৈরি হবে। এক ক্লিকেই পাঠিয়ে দিন বা কপি করুন।</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <div>
+              <h3 class="card-title">১. বিষয় ও প্রশ্ন লিখুন</h3>
+
+              <div class="form-group">
+                <label for="contentTitle">কনটেন্ট শিরোনাম <span class="auto-tag">স্বয়ংক্রিয়</span></label>
+                <input type="text" id="contentTitle" class="auto-filled-field" readonly>
+              </div>
+
+              <div class="form-group">
+                <label for="contentTopic">বিষয় / নির্দিষ্ট অংশ</label>
+                <input type="text" id="contentTopic" placeholder="যেমন: কোনো পয়েন্ট, ধাপ বা সেকশন">
+              </div>
+
+              <div class="form-group">
+                <label for="userQuestion">আপনার প্রশ্ন</label>
+                <textarea id="userQuestion" placeholder="এখানে আপনার প্রশ্ন বা জানার বিষয়টি লিখুন..."></textarea>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 4px;">
+                <label for="userName">আপনার নাম (ঐচ্ছিক)</label>
+                <input type="text" id="userName" placeholder="যেমন: আপনার নাম">
+              </div>
+            </div>
+
+            <p class="helper-note">* প্রয়োজনে বার্তা পাঠানোর পর চ্যাটে বা ইমেইলে স্ক্রিনশট বা ছবি যুক্ত করতে পারেন।</p>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <h3 class="card-title">২. সরাসরি বার্তা পাঠান</h3>
+              <div id="messagePreview" class="preview-box"></div>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="action-btn btn-whatsapp" onclick="sendWhatsApp()">WhatsApp-এ প্রশ্ন পাঠান</button>
+              <button type="button" class="action-btn btn-email" onclick="sendEmail()">ইমেইলে প্রশ্ন পাঠান</button>
+              <button type="button" id="copyBtn" class="action-btn btn-copy" onclick="copyMessage()">বার্তাটি কপি করুন</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p id="footerText" style="margin:0; font-size:14px; line-height:1.8; color:rgba(255,255,255,0.9);">
+      কপিরাইট &copy; <span id="currentYear"></span> শিবপ্রসাদ মুখার্জি। সর্বস্বত্ব সংরক্ষিত।
+    </p>
+  </footer>
+
+  <script>
+    const SITE_CONFIG = {
+      whatsappNumber: "919339126139",
+      supportEmail: "spmhqo@gmail.com",
+      brandName: "শিবপ্রসাদ মুখার্জি",
+      palette: {
+        primary: "#26483c",
+        dark: "#172d25",
+        mid: "#2f5c4e",
+        accent: "#3582be",
+        soft: "#5d8d7f",
+        highlight: "#d2da7e",
+        glow: "rgba(250, 114, 220, 0.20)"
+      }
+    };
+
+    const titleInput = document.getElementById("contentTitle");
+    const topicInput = document.getElementById("contentTopic");
+    const questionInput = document.getElementById("userQuestion");
+    const nameInput = document.getElementById("userName");
+    const previewBox = document.getElementById("messagePreview");
+
+    function applySiteConfig() {
+      const root = document.documentElement.style;
+      const p = SITE_CONFIG.palette;
+      root.setProperty("--brand-primary", p.primary);
+      root.setProperty("--brand-dark", p.dark);
+      root.setProperty("--brand-mid", p.mid);
+      root.setProperty("--brand-accent", p.accent);
+      root.setProperty("--brand-soft", p.soft);
+      root.setProperty("--brand-highlight", p.highlight);
+      root.setProperty("--brand-glow", p.glow);
+
+      const year = new Date().getFullYear();
+      const yearEl = document.getElementById("currentYear");
+      const footerEl = document.getElementById("footerText");
+      if (yearEl) yearEl.textContent = year;
+      if (footerEl) {
+        footerEl.innerHTML = `কপিরাইট &copy; ${year} ${SITE_CONFIG.brandName}। সর্বস্বত্ব সংরক্ষিত।`;
+      }
+    }
+
+    function loadDefaultContentTitle() {
+      const h1 = document.getElementById("pageMainHeading");
+      const h1Text = h1 ? h1.textContent.trim() : "";
+
+      let rawTitle = document.title.trim();
+      if (rawTitle.includes("|")) {
+        rawTitle = rawTitle.split("|")[0].trim();
+      }
+
+      const isPlaceholder = !rawTitle || rawTitle.startsWith("[");
+      if (isPlaceholder) {
+        rawTitle = (h1Text && !h1Text.startsWith("["))
+          ? h1Text
+          : (rawTitle.replace(/^\[|\]$/g, "").trim() || "কনটেন্ট");
+      }
+
+      titleInput.value = rawTitle;
+    }
+
+    function generateMessageText() {
+      const contentTitle = titleInput.value.trim();
+      const topic = topicInput.value.trim();
+      const question = questionInput.value.trim();
+      const name = nameInput.value.trim();
+
+      let msg = "নমস্কার,\nনিচের কনটেন্টটি নিয়ে আমার একটি প্রশ্ন আছে:";
+      msg += `\n\nকনটেন্ট: ${contentTitle}`;
+
+      if (topic) {
+        msg += `\nবিষয়: ${topic}`;
+      }
+
+      if (question) {
+        msg += `\n\nপ্রশ্ন:\n${question}`;
+      } else {
+        msg += `\n\nপ্রশ্ন:\n[বামদিকের ঘরে আপনার প্রশ্নটি লিখুন]`;
+      }
+
+      if (name) {
+        msg += `\n\nনাম: ${name}`;
+      }
+
+      return msg;
+    }
+
+    function updatePreview() {
+      previewBox.textContent = generateMessageText();
+    }
+
+    topicInput.addEventListener("input", updatePreview);
+    questionInput.addEventListener("input", updatePreview);
+    nameInput.addEventListener("input", updatePreview);
+
+    function sendWhatsApp() {
+      const text = encodeURIComponent(generateMessageText());
+      window.open(`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${text}`, "_blank", "noopener,noreferrer");
+    }
+
+    function sendEmail() {
+      const contentTitle = titleInput.value.trim();
+      const topic = topicInput.value.trim();
+      const subjectLine = topic
+        ? `প্রশ্ন (${topic}): ${contentTitle}`
+        : `প্রশ্ন: ${contentTitle}`;
+      const bodyText = generateMessageText();
+
+      const gmailUrl =
+        `https://mail.google.com/mail/?view=cm&fs=1` +
+        `&to=${encodeURIComponent(SITE_CONFIG.supportEmail)}` +
+        `&su=${encodeURIComponent(subjectLine)}` +
+        `&body=${encodeURIComponent(bodyText)}`;
+
+      const opened = window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        window.location.href = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyText)}`;
+      }
+    }
+
+    function copyMessage() {
+      const text = generateMessageText();
+      const copyBtn = document.getElementById("copyBtn");
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = "বার্তা কপি হয়েছে ✓";
+        copyBtn.style.background = SITE_CONFIG.palette.highlight;
+        copyBtn.style.color = "#1b2a25";
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.style.background = "";
+          copyBtn.style.color = "";
+        }, 2000);
+      });
+    }
+
+    applySiteConfig();
+    loadDefaultContentTitle();
+    updatePreview();
+  </script>
+
+</body>
+</html>
+</script>
+
+<script>
+const basePrompt1 = document.getElementById("prompt1Template").textContent.replace(/^\n/, "");
+
+const fieldConfigs = [
+  {
+    id: "input_title",
+    placeholder: "[কনটেন্টের শিরোনাম]"
+  },
+  {
+    id: "input_brand",
+    placeholder: "[সাইট বা ব্র্যান্ডের নাম]"
+  },
+  {
+    id: "input_desc",
+    placeholder: "[এই পেজের সংক্ষিপ্ত বিবরণ]"
+  },
+  {
+    id: "input_subtitle",
+    placeholder: "[কনটেন্টের উপ-শিরোনাম]"
+  },
+  {
+    id: "input_content",
+    placeholder: "[এখানে আপনার মূল লেখা, প্যারাগ্রাফ, ছবি, তালিকা, টেবিল বা যেকোনো HTML কনটেন্ট বসান।]"
+  }
+];
+
+function refreshPrompts() {
+  let updatedPrompt = basePrompt1;
+  fieldConfigs.forEach(field => {
+    const el = document.getElementById(field.id);
+    const val = el && el.value.trim() !== "" ? el.value : field.placeholder;
+    updatedPrompt = updatedPrompt.split(field.placeholder).join(val);
+  });
+  document.getElementById("prompt1").textContent = updatedPrompt;
+}
+
+fieldConfigs.forEach(field => {
+  const el = document.getElementById(field.id);
+  if (el) {
+    el.addEventListener("input", refreshPrompts);
+  }
+});
+
+document.querySelectorAll("[data-reset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const targetId = btn.getAttribute("data-reset");
+    const targetInput = document.getElementById(targetId);
+    if (targetInput) {
+      targetInput.value = "";
+      targetInput.focus();
+      refreshPrompts();
+    }
+  });
+});
+
+refreshPrompts();
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const original = button.innerHTML;
+    try {
+      await copyText(document.getElementById(button.dataset.copy).textContent);
+      button.classList.add("copied");
+      button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+        button.classList.remove("copied");
+      }, 2000);
+    } catch (error) {
+      button.innerHTML = "<span>Copy unavailable</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+      }, 2200);
+    }
+  });
+});
+</script>
+</body>
+</html>
