@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Important Tools</title>
+  <style>
+  * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #e8eef5;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 44px 16px 84px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Glossy Solid Executive Navy & Platinum Header */
+    .page-header {
+      background-color: #0f2540;
+      border-radius: 14px;
+      padding: 42px 30px;
+      text-align: center;
+      margin-bottom: 40px;
+      border: 1px solid #071426;
+      border-top: 2px solid #7dd3fc;
+      border-bottom: 4px solid #0284c7;
+      box-shadow:
+        0 20px 40px rgba(7, 20, 38, 0.28),
+        inset 0 22px 0 rgba(255, 255, 255, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header h1 {
+      color: #ffffff;
+      font-size: clamp(1.9rem, 4.4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Section Navigation inside Header */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(125, 211, 252, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-nav a {
+      display: inline-block;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #e0f2fe;
+      text-decoration: none;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .section-nav a:hover {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #bae6fd;
+      transform: translateY(-1px);
+    }
+
+    /* Crisp Corporate Card Blocks */
+    .section-block {
+      background-color: #ffffff;
+      border-radius: 12px;
+      margin-bottom: 34px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      border-bottom: 3px solid #0f2540;
+      box-shadow:
+        0 14px 30px rgba(15, 37, 64, 0.1),
+        0 2px 6px rgba(15, 37, 64, 0.05);
+      scroll-margin-top: 20px;
+    }
+
+    /* Glossy Solid Slate-Indigo Corporate Section Header */
+    .section-header {
+      background-color: #1e293b;
+      padding: 17px 26px;
+      border-bottom: 3px solid #0284c7;
+      box-shadow:
+        inset 0 18px 0 rgba(255, 255, 255, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sky-Blue Corporate Accent Bar */
+    .section-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background-color: #0284c7;
+    }
+
+    .section-header h2 {
+      color: #ffffff;
+      font-size: clamp(1rem, 2.3vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 100% Mobile Responsive Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.tools-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.tools-table td {
+      padding: 20px 26px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      transition: background-color 0.16s ease;
+    }
+
+    table.tools-table tr:nth-child(odd) td {
+      background-color: #ffffff;
+    }
+
+    table.tools-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    table.tools-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.tools-table tr:hover td {
+      background-color: #f0f9ff;
+    }
+
+    /* Link + Button Stack */
+    .link-item-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tool-url {
+      color: #0f2540;
+      font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid #94a3b8;
+      padding-bottom: 2px;
+      max-width: 100%;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-url:hover {
+      color: #0284c7;
+      border-bottom-color: #0284c7;
+    }
+
+    /* Glossy Solid Sapphire Corporate Button */
+    .open-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 7px;
+      background-color: #0284c7;
+      border: 1px solid #075985;
+      border-top: 1px solid #bae6fd;
+      border-bottom: 3px solid #0c4a6e;
+      box-shadow:
+        0 4px 12px rgba(2, 132, 199, 0.32),
+        inset 0 18px 0 rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.16s ease;
+    }
+
+    .open-link-btn:hover {
+      background-color: #0f2540;
+      border-color: #071426;
+      border-top-color: #7dd3fc;
+      border-bottom-color: #0284c7;
+      box-shadow:
+        0 6px 16px rgba(15, 37, 64, 0.35),
+        inset 0 18px 0 rgba(255, 255, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .open-link-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+
+    /* Back to Top Button (Bottom RHS) */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: #0f2540;
+      color: #ffffff;
+      border: 1px solid #071426;
+      border-top: 1px solid #7dd3fc;
+      border-bottom: 3px solid #0284c7;
+      box-shadow:
+        0 8px 20px rgba(7, 20, 38, 0.35),
+        inset 0 16px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.22s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: #0284c7;
+      border-color: #075985;
+      border-top-color: #bae6fd;
+      border-bottom-color: #0c4a6e;
+      transform: translateY(-2px);
+    }
+
+    .back-to-top svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 10px 70px;
+      }
+
+      .page-header {
+        padding: 26px 16px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+      }
+
+      .section-nav {
+        gap: 8px;
+        margin-top: 18px;
+        padding-top: 16px;
+      }
+
+      .section-nav a {
+        font-size: 0.72rem;
+        padding: 6px 10px;
+      }
+
+      .section-block {
+        border-radius: 10px;
+        margin-bottom: 22px;
+      }
+
+      .section-header {
+        padding: 14px 16px;
+      }
+
+      table.tools-table td {
+        padding: 15px 16px;
+      }
+
+      .open-link-btn {
+        width: 100%;
+        max-width: 190px;
+        padding: 10px 16px;
+      }
+
+      .back-to-top {
+        bottom: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="container">
+    <header class="page-header">
+      <h1>Important Tools</h1>
+      <nav class="section-nav" aria-label="Section Navigation">
+        <a href="#create-a-method-page">CREATE A METHOD PAGE</a>
+        <a href="#understand-an-ai-prompt">UNDERSTAND AN AI PROMPT</a>
+        <a href="#before-and-after-image">BEFORE &amp; AFTER IMAGE</a>
+        <a href="#social-quote">SOCIAL QUOTE</a>
+        <a href="#google-site">GOOGLE SITE</a>
+        <a href="#social-post-for-google-site-content">SOCIAL POST FOR GOOGLE SITE CONTENT</a>
+        <a href="#software-box">SOFTWARE BOX</a>
+        <a href="#pd-and-slc">PD &amp; SLC</a>
+        <a href="#package-a-browser-app">PACKAGE A BROWSER APP</a>
+      </nav>
+    </header>
+
+    <!-- SECTION: CREATE A METHOD PAGE -->
+    <section id="create-a-method-page" class="section-block">
+      <div class="section-header">
+        <h2>CREATE A METHOD PAGE</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/method-page-genie.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/method-page-genie.html</a>
+                  <a href="https://a.spmukherjee.co.in/method-page-genie.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: UNDERSTAND AN AI PROMPT -->
+    <section id="understand-an-ai-prompt" class="section-block">
+      <div class="section-header">
+        <h2>UNDERSTAND AN AI PROMPT</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/understand-n-position.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/understand-n-position.html</a>
+                  <a href="https://a.spmukherjee.co.in/understand-n-position.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/rebrand_a_plr_prompt.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/rebrand_a_plr_prompt.html</a>
+                  <a href="https://a.spmukherjee.co.in/rebrand_a_plr_prompt.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: BEFORE & AFTER IMAGE -->
+    <section id="before-and-after-image" class="section-block">
+      <div class="section-header">
+        <h2>BEFORE &amp; AFTER IMAGE</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/before-n-after-product.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/before-n-after-product.html</a>
+                  <a href="https://a.spmukherjee.co.in/before-n-after-product.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: SOCIAL QUOTE -->
+    <section id="social-quote" class="section-block">
+      <div class="section-header">
+        <h2>SOCIAL QUOTE</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/social-quote-genie.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/social-quote-genie.html</a>
+                  <a href="https://a.spmukherjee.co.in/social-quote-genie.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/person-n-book.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/person-n-book.html</a>
+                  <a href="https://a.spmukherjee.co.in/person-n-book.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: GOOGLE SITE -->
+    <section id="google-site" class="section-block">
+      <div class="section-header">
+        <h2>GOOGLE SITE</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/narrative-led-method-adoption-strategy.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/narrative-led-method-adoption-strategy.html</a>
+                  <a href="https://a.spmukherjee.co.in/narrative-led-method-adoption-strategy.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/image-for-google-site.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/image-for-google-site.html</a>
+                  <a href="https://a.spmukherjee.co.in/image-for-google-site.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/content-to-html.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/content-to-html.html</a>
+                  <a href="https://a.spmukherjee.co.in/content-to-html.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/create-bangla-page.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/create-bangla-page.html</a>
+                  <a href="https://a.spmukherjee.co.in/create-bangla-page.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/dream-google-site-page.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/dream-google-site-page.html</a>
+                  <a href="https://a.spmukherjee.co.in/dream-google-site-page.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/create-snippet-for-bangla-site.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/create-snippet-for-bangla-site.html</a>
+                  <a href="https://a.spmukherjee.co.in/create-snippet-for-bangla-site.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/create-slug-url.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/create-slug-url.html</a>
+                  <a href="https://a.spmukherjee.co.in/create-slug-url.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: SOCIAL POST FOR GOOGLE SITE CONTENT -->
+    <section id="social-post-for-google-site-content" class="section-block">
+      <div class="section-header">
+        <h2>SOCIAL POST FOR GOOGLE SITE CONTENT</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/caption-genie.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/caption-genie.html</a>
+                  <a href="https://a.spmukherjee.co.in/caption-genie.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/hashtag-prompt-genie.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/hashtag-prompt-genie.html</a>
+                  <a href="https://a.spmukherjee.co.in/hashtag-prompt-genie.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/social-media-image-square-ad.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/social-media-image-square-ad.html</a>
+                  <a href="https://a.spmukherjee.co.in/social-media-image-square-ad.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: SOFTWARE BOX -->
+    <section id="software-box" class="section-block">
+      <div class="section-header">
+        <h2>SOFTWARE BOX</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/software-box-for-my-browser-app.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/software-box-for-my-browser-app.html</a>
+                  <a href="https://a.spmukherjee.co.in/software-box-for-my-browser-app.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: PD & SLC -->
+    <section id="pd-and-slc" class="section-block">
+      <div class="section-header">
+        <h2>PD &amp; SLC</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/own-copy-system.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/own-copy-system.html</a>
+                  <a href="https://a.spmukherjee.co.in/own-copy-system.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: PACKAGE A BROWSER APP -->
+    <section id="package-a-browser-app" class="section-block">
+      <div class="section-header">
+        <h2>PACKAGE A BROWSER APP</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="tools-table">
+          <tbody>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/aff-gift-pdf.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/aff-gift-pdf.html</a>
+                  <a href="https://a.spmukherjee.co.in/aff-gift-pdf.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/gumroad-assets-for-browser-app.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/gumroad-assets-for-browser-app.html</a>
+                  <a href="https://a.spmukherjee.co.in/gumroad-assets-for-browser-app.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/graphy-assets-for-browser-app.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/graphy-assets-for-browser-app.html</a>
+                  <a href="https://a.spmukherjee.co.in/graphy-assets-for-browser-app.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="link-item-wrapper">
+                  <a href="https://a.spmukherjee.co.in/premium-digital-product-ecover.html" target="_blank" rel="noopener noreferrer" class="tool-url">https://a.spmukherjee.co.in/premium-digital-product-ecover.html</a>
+                  <a href="https://a.spmukherjee.co.in/premium-digital-product-ecover.html" target="_blank" rel="noopener noreferrer" class="open-link-btn">Open Link</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Back to Top Button (Bottom RHS) -->
+  <a href="#top" id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4l-8 8h5v8h6v-8h5z" />
+    </svg>
+  </a>
+
+  <script>
+    const backToTopBtn = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 250) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    });
+  </script>
+</body>
+</html>
