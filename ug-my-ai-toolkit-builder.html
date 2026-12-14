@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide - My AI Toolkit Creator</title>
+  <link rel="icon" href="spm.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-dark: #26483c;
+      --accent-pink: #fa72dc;
+      --accent-blue: #3582be;
+      --accent-lime: #d2da7e;
+      --secondary-sage: #5d8d7f;
+      --bg-page: #f7f9f8;
+      --bg-card: #ffffff;
+      --text-main: #1f2d28;
+      --text-muted: #4a5e57;
+      --border-light: #dce5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(38, 72, 60, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    header.page-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-sage) 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-bottom: 4px solid var(--accent-lime);
+    }
+
+    header.page-header h1 {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    main.content {
+      padding: 24px;
+    }
+
+    section.guide-section {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    section.guide-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background-color: var(--primary-dark);
+      color: var(--accent-lime);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    h2.section-heading {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    /* 100% Mobile Responsive Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    thead {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 12px 14px;
+      font-weight: 600;
+      border-bottom: 2px solid var(--secondary-sage);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f3f7f5;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Stages Styling */
+    .stage-list {
+      list-style: none;
+      counter-reset: none;
+    }
+
+    .stage-card {
+      background-color: #fafcfb;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--secondary-sage);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .stage-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-title {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .stage-badge {
+      display: inline-block;
+      background-color: rgba(53, 130, 190, 0.12);
+      color: var(--accent-blue);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .example-box {
+      background-color: #ffffff;
+      border: 1px dashed var(--secondary-sage);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.98rem;
+    }
+
+    .example-label {
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stage-card ul {
+      margin: 8px 0 10px 22px;
+    }
+
+    .stage-card ul li {
+      margin-bottom: 4px;
+    }
+
+    /* Prompt Box Styling */
+    .prompt-wrapper {
+      background-color: #f4f7f6;
+      border: 1px solid var(--secondary-sage);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .prompt-header {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent-lime);
+    }
+
+    .copy-btn {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: #296a9c;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn.copied {
+      background-color: var(--secondary-sage);
+    }
+
+    .prompt-body {
+      padding: 16px;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .prompt-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prompt-body ul {
+      margin: 8px 0 12px 22px;
+    }
+
+    /* Mobile Card-Style Responsive Tables on Small Screens */
+    @media (max-width: 560px) {
+      body {
+        padding: 10px;
+      }
+
+      header.page-header {
+        padding: 20px 16px;
+      }
+
+      header.page-header h1 {
+        font-size: 1.4rem;
+      }
+
+      main.content {
+        padding: 16px;
+      }
+
+      .table-responsive {
+        border: none;
+      }
+
+      table.responsive-stack,
+      table.responsive-stack thead,
+      table.responsive-stack tbody,
+      table.responsive-stack th,
+      table.responsive-stack td,
+      table.responsive-stack tr {
+        display: block;
+        width: 100%;
+      }
+
+      table.responsive-stack thead {
+        display: none;
+      }
+
+      table.responsive-stack tbody tr {
+        background-color: #ffffff !important;
+        border: 1px solid var(--border-light);
+        border-left: 4px solid var(--primary-dark);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+      }
+
+      table.responsive-stack tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      table.responsive-stack td {
+        border-bottom: 1px dashed var(--border-light);
+        padding: 8px 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      table.responsive-stack td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+
+      table.responsive-stack td::before {
+        content: attr(data-label);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--secondary-sage);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>User Guide - My AI Toolkit Creator</h1>
+    </header>
+
+    <main class="content">
+      <!-- Section#1 -->
+      <section class="guide-section" id="section-1">
+        <span class="section-tag">Section#1:</span>
+        <div class="table-responsive">
+          <table class="responsive-stack">
+            <thead>
+              <tr>
+                <th>কোন তথ্য</th>
+                <th>বাধ্যতামূলক?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="কোন তথ্য">Profession / Activity</td>
+                <td data-label="বাধ্যতামূলক?">প্রয়োজনীয়</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Experience / Skills</td>
+                <td data-label="বাধ্যতামূলক?">সহায়ক</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Target Audience</td>
+                <td data-label="বাধ্যতামূলক?">AI-এর সঙ্গে আবিষ্কার করা যাবে</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Audience Problems</td>
+                <td data-label="বাধ্যতামূলক?">AI-এর সঙ্গে আবিষ্কার করা যাবে</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Product Idea</td>
+                <td data-label="বাধ্যতামূলক?">আগে থেকে প্রয়োজন নেই</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Three Desired Payoffs</td>
+                <td data-label="বাধ্যতামূলক?">একসঙ্গে নির্ধারণ করা যাবে</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Six Tools</td>
+                <td data-label="বাধ্যতামূলক?">আগে থেকে প্রয়োজন নেই</td>
+              </tr>
+              <tr>
+                <td data-label="কোন তথ্য">Tool Outputs</td>
+                <td data-label="বাধ্যতামূলক?">AI-এর প্রস্তাব থেকে নির্বাচন করবেন</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section#2 -->
+      <section class="guide-section" id="section-2">
+        <span class="section-tag">Section#2:</span>
+        <h2 class="section-heading">কোন ইনপুট কখন দেবেন?</h2>
+
+        <div class="stage-list">
+          <div class="stage-card">
+            <div class="stage-title">1. Stage 1 — Your Con</div>
+            <div class="stage-badge">আপনি দেবেন</div>
+            <p>আপনার Profession / Activity / Experience / Interest।</p>
+            <div class="example-box">
+              <span class="example-label">উদাহরণ:</span>
+              I am an affiliate marketer. I have experience promoting digital products through Facebook.
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">2. Stage 2 — Problem Discovery</div>
+            <div class="stage-badge">আপনি দেবেন</div>
+            <p>আপনার জানা বাস্তব সমস্যা, অভিজ্ঞতা ও সম্ভাব্য Audience সম্পর্কে তথ্য।</p>
+            <div class="example-box">
+              <span class="example-label">উদাহরণ:</span>
+              Many beginner affiliate marketers struggle to create useful content that attracts potential buyers.
+            </div>
+            <p>AI প্রয়োজন অনুযায়ী আরও প্রশ্ন করবে।</p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">3. Stage 3 — Product Opportunities</div>
+            <div class="stage-badge">AI প্রস্তাব দেবে</div>
+            <p>AI সম্ভাব্য Product Idea দেখাবে। আপনি সেগুলো পর্যালোচনা করে নিজের পছন্দের একটি নির্বাচন করবেন।</p>
+            <p>এখানে আপনাকে AI-এর প্রস্তাব গ্রহণ করতেই হবে এমন নয়।</p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">4. Stage 4 — Product Definition</div>
+            <div class="stage-badge">আপনি অনুমোদন করবেন</div>
+            <p>AI প্রস্তাব করবে:</p>
+            <ul>
+              <li>Keyword / To</li>
+              <li>Selected Toolkit Idea</li>
+              <li>Target Audience</li>
+              <li>Core Problem</li>
+              <li>Three Desired Payoffs</li>
+            </ul>
+            <p>আপনি সংশোধন করে চূড়ান্ত অনুমোদন দেবেন।</p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">5. Stage 5 — Potential Tools Discovery</div>
+            <div class="stage-badge">AI প্রস্তাব দেবে</div>
+            <p>AI প্রায় ১৫টি সম্ভাব্য Tool-এর ধারণা দেবে।</p>
+            <p>প্রতিটির Name, Purpose, Expected Output, Practical Application, Value ও Feasibility ব্যাখ্যা করবে।</p>
+            <p>এখানে আপনার কাজ হলো তালিকাটি বোঝা, প্রশ্ন করা এবং প্রয়োজনে নতুন Tool-এর ধারণা দেওয়া।</p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">6. Stage 6 — Your Six Tool Selection</div>
+            <div class="stage-badge">আপনি নির্বাচন করবেন</div>
+            <p>সম্ভাব্য Tool-গুলোর মধ্যে থেকে আপনার পছন্দের ছয়টি Tool নির্বাচন করবেন।</p>
+            <p>চাইলে AI-এর প্রস্তাব পরিবর্তন বা নিজের নতুন Tool যোগ করতে পারবেন।</p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">7. Stage 7 — Final Validation</div>
+            <div class="stage-badge">AI যাচাই করবে</div>
+            <p>ছয়টি Tool-এর স্বতন্ত্রতা, ব্যবহারিক মূল্য, স্বাধীনভাবে কাজ করার ক্ষমতা এবং Input Feasibility যাচাই করবে।</p>
+            <p>প্রয়োজন হলে আপনি সংশোধন করবেন।</p>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-title">8. Stage 8 — Product Input Brief</div>
+            <div class="stage-badge">চূড়ান্ত আউটপুট</div>
+            <p>AI সম্পূর্ণ Product Input Brief তৈরি করবে। এটি পরবর্তী Toolkit Builder Prompt-এ ব্যবহার করবেন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section#3 -->
+      <section class="guide-section" id="section-3">
+        <span class="section-tag">Section#3:</span>
+        <div class="prompt-wrapper">
+          <div class="prompt-header">
+            <span class="prompt-label">Prompt:</span>
+            <button type="button" class="copy-btn" onclick="copyPromptText('prompt-box-1', this)">Copy Prompt</button>
+          </div>
+          <div class="prompt-body" id="prompt-box-1">
+            <p>আমি Tool 1, 3, 5, 8, 11 এবং 14 নির্বাচন করতে চাই।</p>
+            <p>তবে Tool 8-এর নাম ও Expected Output একটু পরিবর্তন করতে চাই।</p>
+            <p>Tool 14-এর পরিবর্তে আমার নিজের একটি নতুন Tool যুক্ত করতে চাই:</p>
+            <ul>
+              <li>Tool N</li>
+              <li>Purpose: ...</li>
+              <li>Expected Deliverable: ...</li>
+            </ul>
+            <p>আমার এই নির্বাচনের মধ্যে কোনো overlap বা feasibility সমস্যা থাকলে জানাবেন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section#4 -->
+      <section class="guide-section" id="section-4">
+        <span class="section-tag">Section#4:</span>
+        <p>Base Prompt v2.1-এ মোট ছটি User Input Field থাকছে।</p>
+        <div class="table-responsive">
+          <table class="responsive-stack">
+            <thead>
+              <tr>
+                <th>ক্রম</th>
+                <th>User Input Field</th>
+                <th>কী দিতে হবে</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="ক্রম">1</td>
+                <td data-label="User Input Field">Keyword / Topic</td>
+                <td data-label="কী দিতে হবে">মূল বিষয় বা নিশ</td>
+              </tr>
+              <tr>
+                <td data-label="ক্রম">2</td>
+                <td data-label="User Input Field">Selected Toolkit Idea</td>
+                <td data-label="কী দিতে হবে">নির্বাচিত প্রোডাক্ট আইডিয়া</td>
+              </tr>
+              <tr>
+                <td data-label="ক্রম">3</td>
+                <td data-label="User Input Field">Target Audience</td>
+                <td data-label="কী দিতে হবে">কাদের জন্য Toolkit</td>
+              </tr>
+              <tr>
+                <td data-label="ক্রম">4</td>
+                <td data-label="User Input Field">Core Problem</td>
+                <td data-label="কী দিতে হবে">কোন মূল সমস্যার সমাধান করবে</td>
+              </tr>
+              <tr>
+                <td data-label="ক্রম">5</td>
+                <td data-label="User Input Field">Three Desired Payoffs</td>
+                <td data-label="কী দিতে হবে">ব্যবহারকারী কী তিনটি সুবিধা পাবেন</td>
+              </tr>
+              <tr>
+                <td data-label="ক্রম">6</td>
+                <td data-label="User Input Field">SIX PRESELECTED TOOLS</td>
+                <td data-label="কী দিতে হবে">ব্যবহারকারীর নির্বাচিত ছয়টি Tool-এর নাম, Purpose ও Expected Deliverableame: ...pictext</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function copyPromptText(elementId, buttonEl) {
+      const promptElement = document.getElementById(elementId);
+      const textToCopy = promptElement.innerText.trim();
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showCopiedFeedback(buttonEl);
+        }).catch(() => {
+          fallbackCopyText(textToCopy, buttonEl);
+        });
+      } else {
+        fallbackCopyText(textToCopy, buttonEl);
+      }
+    }
+
+    function fallbackCopyText(text, buttonEl) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        showCopiedFeedback(buttonEl);
+      } catch (err) {
+        console.error("Copy failed", err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function showCopiedFeedback(buttonEl) {
+      const originalText = buttonEl.textContent;
+      buttonEl.textContent = "Copied!";
+      buttonEl.classList.add("copied");
+      setTimeout(() => {
+        buttonEl.textContent = originalText;
+        buttonEl.classList.remove("copied");
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
