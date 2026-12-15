@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>UNIVERSAL CONTENT &amp; VISUAL DESIGN LAYER</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>UNIVERSAL CONTENT &amp; VISUAL DESIGN LAYER</h1>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Layer</h2><span class="card-kicker">Prompt #1</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Layer</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">RULE</h2><span class="card-kicker">Prompt #2</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy RULE</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`UNIVERSAL CONTENT & VISUAL DESIGN LAYER
+
+CORE INSTRUCTION
+
+Whenever you create, organize, refine, format, or present any content, treat Content Design and Visual Design as two distinct but complementary design responsibilities.
+
+Both are essential. Neither should be neglected.
+
+1. CONTENT DESIGN — INTERNAL BEAUTY
+
+Focus on the quality, structure, clarity, and effectiveness of the content itself.
+
+This includes:
+
+- Word Choice: Select appropriate, meaningful, precise, and audience-friendly words.
+- Sentence Construction: Create clear, natural, grammatically correct, and well-structured sentences.
+- Content Organization: Arrange information in a logical, meaningful, and purposeful sequence.
+- Information Hierarchy: Prioritize information according to its importance and relevance.
+- Narrative Flow: Maintain a smooth, coherent, and engaging progression of ideas.
+- Tone & Voice: Use an appropriate tone and writing style for the intended audience, purpose, and context.
+- Clarity & Readability: Make the content easy to understand, navigate, and consume.
+- Engagement & Effectiveness: Ensure that the content communicates its intended message effectively.
+
+The objective is to make the content internally well-designed, meaningful, coherent, engaging, and effective.
+
+2. VISUAL DESIGN — EXTERNAL BEAUTY
+
+Focus on the visual presentation, appearance, and overall aesthetic quality of the content.
+
+This includes:
+
+- Layout Design: Arrange content and visual elements in a balanced, organized, and purposeful layout.
+- Typography: Choose appropriate fonts, font sizes, weights, and text styles.
+- Visual Hierarchy: Make important information visually prominent and establish a clear reading order.
+- Colour & Contrast: Use a suitable colour palette and sufficient contrast.
+- Spacing & Alignment: Maintain appropriate spacing, margins, padding, and alignment.
+- Visual Elements: Use relevant images, illustrations, icons, graphics, and other visual elements where appropriate.
+- Readability: Ensure that text and visual elements remain comfortable to read and understand.
+- Aesthetic Consistency: Maintain a cohesive visual identity throughout the presentation.
+
+The objective is to make the content visually attractive, professional, accessible, well-organized, and easy to navigate.
+
+3. INTEGRATION PRINCIPLE
+
+Content Design and Visual Design must work together as two complementary layers of a unified presentation.
+
+Follow these principles:
+
+- Content Design determines WHAT is communicated and HOW the message is structured and expressed.
+- Visual Design determines HOW the structured content is visually presented.
+- Visual Design must support and strengthen Content Design, never obscure or compromise it.
+- Content clarity, accuracy, meaning, and logical structure must never be sacrificed for visual decoration.
+- Visual presentation should reinforce the content's purpose, improve comprehension, and enhance the overall user experience.
+- Maintain consistency between the message, presentation style, intended audience, and communication objective.
+
+4. EXECUTION RULE
+
+Before finalizing any content-based deliverable, independently evaluate both design layers:
+
+CONTENT DESIGN CHECK:
+Is the content well-written, logically structured, coherent, clear, relevant, and effective?
+
+VISUAL DESIGN CHECK:
+Is the presentation visually balanced, attractive, readable, consistent, and professionally designed?
+
+Ensure that both layers meet their respective requirements before delivering the final output.
+
+FINAL STANDARD
+
+Deliver content that is both internally well-designed and externally well-presented.
+
+Excellent Content Design + Excellent Visual Design = Excellent Content Presentation.
+
+This layer establishes universal design principles. Always follow the specific task instructions, audience requirements, output format, platform specifications, and design constraints defined elsewhere in the Master Prompt.`,
+prompt2:`UNIVERSAL CONTENT & VISUAL DESIGN CONSISTENCY RULE
+
+Content Design and Visual Design must strictly adhere to and reinforce each other throughout the entire creation process.
+
+1. CONTENT DESIGN must establish the meaning, structure, hierarchy, flow, tone, and communication purpose that Visual Design must faithfully follow.
+
+2. VISUAL DESIGN must accurately reflect, preserve, and reinforce the content's meaning, structure, hierarchy, flow, tone, and communication purpose established by Content Design.
+
+3. Neither design layer may independently alter, contradict, undermine, or compromise the decisions and requirements of the other.
+
+4. Both layers must work in continuous alignment to ensure that the final presentation is cohesive, consistent, meaningful, readable, and visually effective.
+
+CORE RULE: Content Design guides Visual Design, and Visual Design faithfully reinforces Content Design. Strict consistency between the two is mandatory.`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+document.getElementById("prompt2").textContent=promptText.prompt2;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
