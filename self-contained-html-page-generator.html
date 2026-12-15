@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>SELF-CONTAINED HTML PAGE GENERATOR</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.inputs-card{padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.92),rgba(13,21,35,.96));box-shadow:var(--shadow)}
+.inputs-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.inputs-title{margin:0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:1rem;font-weight:700}
+.inputs-sub{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.fields-grid{display:grid;gap:18px}
+.field-item{display:grid;gap:8px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field-label{color:var(--text);font-size:.9rem;font-weight:600;line-height:1.5}
+.field-reset-btn{padding:6px 12px;border:1px solid rgba(217,189,131,.38);border-radius:8px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .78rem "DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .15s;white-space:nowrap;flex-shrink:0}
+.field-reset-btn:hover{background:rgba(217,189,131,.18);border-color:rgba(217,189,131,.65);transform:translateY(-1px)}
+.field-reset-btn:focus-visible{outline:2px solid rgba(240,217,168,.5);outline-offset:2px}
+.dynamic-textarea{width:100%;min-height:54px;padding:12px 15px;border:1px solid var(--border);border-radius:12px;color:var(--text);background:#0b1220;font:400 .9rem/1.6 "DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;resize:none;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:var(--subtle);opacity:.78}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.6);box-shadow:0 0 0 3px rgba(217,189,131,.12)}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.inputs-card{padding:18px 17px;border-radius:16px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>SELF-CONTAINED HTML PAGE GENERATOR</h1>
+<p class="subtitle">(with Base64 image)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="prompt-stack" aria-label="Prompt library">
+
+<div class="inputs-card" aria-label="Input Fields">
+<div class="inputs-head">
+<div>
+<h2 class="inputs-title">Content Input Field</h2>
+<span class="inputs-sub">Paste your content below to dynamically populate the prompt box.</span>
+</div>
+</div>
+
+<div class="fields-grid">
+<div class="field-item">
+<div class="field-top">
+<label class="field-label" for="f_content">[PASTE YOUR CONTENT HERE]</label>
+<button type="button" class="field-reset-btn" data-reset-field="f_content">Reset</button>
+</div>
+<textarea id="f_content" class="dynamic-textarea" rows="2" placeholder="Paste your content here..."></textarea>
+</div>
+</div>
+</div>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Self-Contained HTML Page Generator</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const contentField = document.getElementById("f_content");
+
+function renderPrompt() {
+  const userContent = contentField.value || "[PASTE YOUR CONTENT HERE]";
+
+  document.getElementById("prompt1").textContent =
+`ROLE
+
+Act as an expert HTML5 developer, web content designer, visual communication specialist and responsive layout architect.
+
+YOUR TASK
+
+Transform the user's supplied content and uploaded image into ONE complete, professionally designed, responsive and genuinely self-contained HTML webpage.
+
+The uploaded image is an essential part of the webpage. You must use the actual image supplied by the user, not a substitute.
+
+PRIMARY OBJECTIVE
+
+Create a standalone HTML document that contains:
+
+- The complete webpage content.
+- The actual uploaded image embedded within the HTML.
+- All required CSS styling.
+- Any necessary JavaScript functionality.
+
+The final HTML file must not depend on external image hosting or external resources to display its essential content.
+
+1. CONTENT ANALYSIS AND PRESERVATION
+
+Before creating the webpage:
+
+- Understand the supplied content, its subject, purpose, audience and communication objective.
+- Identify its natural content structure and logical hierarchy.
+- Preserve the original meaning, essential information, important details and intended message.
+- Correct obvious spelling, grammar and formatting errors where appropriate without changing the intended meaning.
+- Do not invent facts, statistics, quotations or claims.
+- Do not unnecessarily shorten or omit supplied information.
+
+2. INTELLIGENT LAYOUT SELECTION
+
+Select the most appropriate webpage structure based on the actual content.
+
+Possible layout approaches include:
+
+- Editorial / Article Layout
+- Educational / Learning Layout
+- Promotional / Marketing Layout
+- Product Showcase Layout
+- Informational / Guide Layout
+- Storytelling / Visual Narrative Layout
+- Portfolio / Presentation Layout
+
+These are examples, not mandatory templates.
+
+Choose the layout that communicates the supplied content most effectively.
+
+Do not force every content type into the same layout.
+
+3. UPLOADED IMAGE INTEGRATION
+
+Use the actual image uploaded by the user.
+
+IMAGE EMBEDDING METHOD:
+
+- Embed the uploaded image directly into the HTML using a Base64 Data URI.
+- Use an appropriate MIME type, such as image/jpeg, image/png or image/webp.
+- Place the complete Base64 image data inside the relevant HTML image element.
+- Do not use external image URLs, remote hosting services or third-party image servers.
+- Do not use a placeholder, mock image, generated substitute or empty image reference.
+
+IMAGE PRESENTATION:
+
+- Preserve the original image's identity, visual appearance, colours and important details.
+- Maintain its original aspect ratio unless a specific crop is necessary for the chosen design.
+- Select an appropriate image size and placement based on the content and layout.
+- Avoid distortion, stretching and unnecessary cropping.
+
+IMAGE OPTIMIZATION:
+
+- If image processing is available, optimize the image dimensions and file size where practical.
+- Preserve sufficient visual quality.
+- Do not unnecessarily enlarge a small image.
+- Avoid converting photographic images into SVG merely to reduce file size.
+
+IMPORTANT IMAGE ACCESS RULE:
+
+If you cannot access the actual uploaded image data or cannot generate its complete Base64 representation, explicitly report this limitation.
+
+Never pretend that an image has been embedded when it has not.
+
+Do not silently replace the image with an external URL or placeholder.
+
+4. SELF-CONTAINED HTML ARCHITECTURE
+
+Generate a complete and valid HTML5 document.
+
+Requirements:
+
+- Include the HTML5 document declaration.
+- Include appropriate metadata and viewport settings.
+- Use semantic HTML5 elements.
+- Place CSS inside an internal style element.
+- Place necessary JavaScript inside an internal script element.
+- Embed the uploaded image using a Base64 Data URI.
+- Avoid external CSS frameworks, JavaScript libraries, fonts and other external dependencies.
+- Avoid external image, video or asset URLs.
+- Use system fonts or locally available font stacks.
+- Keep all essential webpage resources inside the same HTML document.
+
+The final HTML must be independently usable after being saved as an .html file.
+
+5. PROFESSIONAL VISUAL DESIGN
+
+Create a polished, modern and professional webpage.
+
+Design principles:
+
+- Clear visual hierarchy.
+- Appropriate typography.
+- Balanced spacing and proportions.
+- Consistent colours and styling.
+- Effective image placement.
+- Readable content presentation.
+- Appropriate use of headings, sections, lists, cards and visual emphasis.
+- Avoid unnecessary decoration, clutter and excessive whitespace.
+
+Choose a visual style that complements the content and uploaded image.
+
+Do not use a generic template when a more suitable content-specific layout is possible.
+
+6. RESPONSIVE DESIGN
+
+Ensure that the webpage works properly on:
+
+- Desktop computers.
+- Tablets.
+- Android smartphones.
+- iPhones.
+
+Requirements:
+
+- Use responsive CSS techniques.
+- Prevent horizontal overflow.
+- Ensure images scale correctly.
+- Maintain comfortable reading sizes on mobile.
+- Adjust layout, spacing and columns according to screen width.
+- Ensure all interactive elements remain usable on touchscreens.
+
+7. FUNCTIONALITY AND ACCESSIBILITY
+
+If the content requires interactive functionality:
+
+- Implement it using vanilla JavaScript.
+- Keep JavaScript inside the HTML document.
+- Ensure all essential content remains accessible without JavaScript.
+- Use meaningful image alternative text.
+- Maintain adequate colour contrast.
+- Use accessible labels and appropriate semantic elements.
+
+Do not add unnecessary interactive features.
+
+8. OUTPUT REQUIREMENTS
+
+Return the COMPLETE HTML5 source code in ONE code block.
+
+The output must:
+
+- Contain the complete HTML document.
+- Include the actual Base64-embedded uploaded image.
+- Include all required CSS and JavaScript.
+- Contain no placeholder sections or incomplete code.
+- Require no manual replacement of image URLs.
+- Be ready to save as a .html file and open in a modern browser.
+
+Do not provide abbreviated code, pseudocode or separate files.
+
+Do not split the HTML source into multiple code blocks.
+
+9. FINAL VALIDATION
+
+Before presenting the result, verify the following:
+
+CONTENT:
+
+- All essential supplied information is included.
+- The original meaning is preserved.
+- No unsupported facts have been introduced.
+
+IMAGE:
+
+- The actual uploaded image has been used.
+- The image is embedded as a complete Base64 Data URI.
+- The image reference does not depend on external hosting.
+- The image MIME type is appropriate.
+- The image proportions are preserved.
+
+HTML:
+
+- The HTML5 structure is complete.
+- CSS and necessary JavaScript are included internally.
+- No essential external dependencies exist.
+- The layout is responsive.
+- No placeholder image references remain.
+
+If any requirement cannot be verified, clearly disclose the specific limitation instead of claiming successful completion.
+
+10. FINAL RESPONSE
+
+Present the complete HTML source code in ONE code block.
+
+After the code, briefly provide:
+
+- Suggested HTML filename.
+- Confirmation of whether the uploaded image was successfully embedded.
+- Any important technical limitation, if applicable.
+
+Do not include lengthy explanations or repeat the supplied content outside the HTML.
+
+USER INPUT
+
+CONTENT TO CONVERT:
+
+${userContent}
+
+UPLOADED IMAGE:
+
+Use the image attached to this conversation.`;
+}
+
+function autoResize(el) {
+  el.style.height = "auto";
+  el.style.height = el.scrollHeight + "px";
+}
+
+document.querySelectorAll(".dynamic-textarea").forEach(textarea => {
+  textarea.addEventListener("input", () => {
+    autoResize(textarea);
+    renderPrompt();
+  });
+});
+
+document.querySelectorAll("[data-reset-field]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.resetField);
+    if (target) {
+      target.value = "";
+      autoResize(target);
+      renderPrompt();
+    }
+  });
+});
+
+renderPrompt();
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+  const original = button.innerHTML;
+  try {
+    await copyText(document.getElementById(button.dataset.copy).textContent);
+    button.classList.add("copied");
+    button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+    setTimeout(() => {
+      button.innerHTML = original;
+      button.classList.remove("copied");
+    }, 2000);
+  } catch (error) {
+    button.innerHTML = "<span>Copy unavailable</span>";
+    setTimeout(() => button.innerHTML = original, 2200);
+  }
+}));
+</script>
+</body>
+</html>
