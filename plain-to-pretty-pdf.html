@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<!-- v7 (new name): the app is now called Plain To Pretty PDF (screen title, browser tab and rebrand default). Nothing else changed.
+v6 (no banner, no hash): # signs no longer print (C# and F# stay, #1 becomes No. 1). Empty copyright/trademark
+strips are dropped, a one-row table never prints as a colour banner, and the last row of a pasted table stays in it.
+v5 (own footer): new box to put your own name, website, email or copyright line at the bottom of every PDF page.
+Web addresses and emails there are clickable. Tap any page footer to jump to the box. Nothing else changed.
+v4 (clean symbols): leftover # signs, stray asterisks, backticks and backslashes from AI text no longer
+print in the PDF. Make it smarter steps now name each button. Nothing else changed.
+v3 (front end final): added tap-to-fix, Make it smarter (Claude), Easy Guide tab, Make Money tab,
+PLR rebrand panel with locked export, license link, honesty footer. Master file: keep it private.
+v2 (smart cover): the cover now fills the whole page: topic artwork chosen from the text, topic label,
+auto title size, subtitle taken from the text, "Inside" highlights and fact badges. Inside pages unchanged.
+v1 (design test): first build of the design engine. Paste box + one button, auto headings/lists/checklists/
+callouts/tables/links, cover, clickable contents, clean page breaks, 3 looks, Save as PDF.
+Not in yet: tap-to-fix, Make it smarter, Easy Guide, Make Money, PLR rebrand panel. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plain To Pretty PDF</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{--ui:#7c6cff}
+body{font-family:"Segoe UI",system-ui,sans-serif,"Segoe UI Emoji","Noto Color Emoji";background:#0d0f17;color:#eef0f7;min-height:100vh}
+header{text-align:center;padding:28px 16px 14px}
+header h1{font-size:30px;letter-spacing:-.5px}
+header p{color:#9aa0b8;margin-top:4px}
+main{max-width:860px;margin:0 auto;padding:0 14px 60px}
+textarea{width:100%;height:230px;background:#171a27;color:#eef0f7;border:1px solid #2c3146;border-radius:14px;padding:16px;font:15px/1.5 inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--ui);border-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px}
+#go{width:100%;margin-top:12px;padding:18px;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(100deg,var(--ui),#ff5c8a);box-shadow:0 8px 30px #0006}
+#go:active{transform:scale(.99)}
+.small{background:none;color:#9aa0b8;text-decoration:underline;margin-top:10px;font-size:13px}
+#status{text-align:center;height:26px;margin:10px 0;color:#c9c2ff;font-weight:600}
+#bar{display:none;position:sticky;top:0;z-index:5;background:#0d0f17ee;padding:10px 0;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#bar button{padding:10px 16px;background:#1d2132;color:#eef0f7;border:2px solid transparent}
+#bar button.on{border-color:var(--ui)}
+#footRow{flex-basis:100%;text-align:left;font-size:13px;font-weight:600;color:#cfd3e6}
+#footText{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:10px;border:2px solid var(--ui);background:#171a27;color:#fff;font:15px inherit}
+.foot a{color:inherit}.foot{cursor:pointer}
+#bar #save{background:#1fbf75;font-weight:700;color:#04130b}
+#hint{display:none;text-align:center;color:#9aa0b8;font-size:13px;margin-bottom:12px}
+#pages{width:794px;margin:0 auto}
+
+/* ---------- looks ---------- */
+.bold{--a2:#ffb020;--bg:#fff;--ink:#1d1f27;--head:#111218;--acc:#ff5a1f;--soft:#fff1ea;--cover:linear-gradient(150deg,#14151c 55%,#2a1710);--cink:#fff;--hf:"Segoe UI",system-ui,sans-serif;--bf:"Segoe UI",system-ui,sans-serif}
+.elegant{--a2:#dcc27a;--bg:#fbf8f1;--ink:#2d2a24;--head:#1f3b30;--acc:#9a7a2f;--soft:#f1eadb;--cover:linear-gradient(160deg,#1f3b30,#10231c);--cink:#f6efdc;--hf:Georgia,"Times New Roman",serif;--bf:Georgia,"Times New Roman",serif}
+.fresh{--a2:#8cf3e2;--bg:#fff;--ink:#22253a;--head:#2b2a78;--acc:#5b4ff0;--soft:#eeecff;--cover:linear-gradient(135deg,#4a3ae8,#0fb5ae);--cink:#fff;--hf:"Trebuchet MS","Segoe UI",sans-serif;--bf:"Segoe UI",system-ui,sans-serif}
+
+/* ---------- page ---------- */
+.page{width:794px;height:1120px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;margin-bottom:22px;box-shadow:0 10px 40px #0008;font:15.5px/1.62 var(--bf),"Segoe UI Emoji","Noto Color Emoji"}
+.body{position:absolute;left:72px;right:72px;top:74px;height:960px;overflow:hidden;display:flow-root}
+.foot{position:absolute;left:72px;right:72px;bottom:34px;display:flex;justify-content:space-between;gap:20px;font-size:11px;opacity:.55;border-top:1px solid currentColor;padding-top:8px;white-space:nowrap}
+.foot span:first-child{overflow:hidden;text-overflow:ellipsis}
+.body>*{overflow-wrap:anywhere}
+h2,h3{font-family:var(--hf);color:var(--head);line-height:1.22}
+h2{font-size:27px;padding:14px 0 14px}
+h2::after{content:"";display:block;width:54px;height:5px;background:var(--acc);border-radius:3px;margin-top:10px}
+h3{font-size:19px;padding:10px 0 8px;border-left:5px solid var(--acc);padding-left:12px;margin:8px 0 8px}
+p{padding-bottom:12px}
+b,strong{color:var(--head)}
+a{color:var(--acc)}
+ul,ol{list-style:none;padding-bottom:12px}
+li{position:relative;padding:3px 0 3px 30px}
+ul.dot li::before{content:"";position:absolute;left:7px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+li .em{position:absolute;left:0;top:3px}
+ol li{padding-left:40px;min-height:30px;margin-bottom:5px}
+ol li i{position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px/27px var(--hf);text-align:center}
+ul.check li{background:var(--soft);border-radius:8px;padding:8px 12px 8px 42px;margin-bottom:6px}
+ul.check li::before{content:"";position:absolute;left:14px;top:12px;width:15px;height:15px;border:2px solid var(--acc);border-radius:4px;background:var(--bg)}
+ul.check li.done::after{content:"✓";position:absolute;left:17px;top:6px;font-weight:800;color:var(--acc)}
+.call{background:var(--soft);border-left:6px solid var(--acc);border-radius:10px;padding:14px 18px;margin:4px 0 16px}
+.call em{display:block;font:800 12px var(--hf);letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);font-style:normal}
+blockquote{font:italic 20px/1.5 Georgia,serif;color:var(--head);text-align:center;padding:14px 30px 22px}
+.btnrow{padding:4px 0 16px}
+.btnrow a{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:10px;max-width:100%}
+table{width:100%;border-collapse:collapse;margin:4px 0 18px;font-size:14px}
+th{background:var(--acc);color:#fff;text-align:left}
+th,td{padding:9px 12px;border-bottom:1px solid #8883;vertical-align:top}
+tr:nth-child(even) td{background:var(--soft)}
+
+/* cover + contents */
+.cover{background:var(--cover);color:var(--cink);display:flex;flex-direction:column}
+.art{flex:1;min-height:380px;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cin{padding:30px 64px 40px;border-top:8px solid var(--acc)}
+.kick{display:inline-block;background:var(--acc);color:#fff;font:800 12px var(--hf);letter-spacing:2.5px;text-transform:uppercase;padding:7px 14px;border-radius:30px}
+.cover h1{font:800 58px/1.08 var(--hf),"Segoe UI Emoji";overflow-wrap:anywhere;outline:none;margin:18px 0 14px;letter-spacing:-.5px}
+.cover .sub{font-size:19px;line-height:1.5;opacity:.85;outline:none;padding:0}
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.inside div{display:flex;gap:12px;align-items:center;background:#ffffff14;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.35;min-width:0}
+.inside i{font:800 20px var(--hf);color:var(--a2);font-style:normal}
+.inside span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.facts{display:flex;margin-top:24px;border-top:1px solid #ffffff33;padding-top:20px}
+.facts div{flex:1;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.9}
+.facts b{display:block;font:800 26px var(--hf);color:var(--a2);letter-spacing:0}
+.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 0;border-bottom:1px dashed #8885}
+.toc a.sub{padding-left:26px;font-size:14px;opacity:.85}
+.toc a span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.toc a b{color:var(--acc)}
+.pop{animation:pop .45s ease backwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
+
+.tabs{display:flex;gap:8px;justify-content:center;margin:0 14px 16px;flex-wrap:wrap}
+.tabs button{padding:10px 18px;background:#1d2132;color:#cfd3e6;font-weight:600}
+.tabs button.on{background:var(--ui);color:#fff}
+.tab{display:none}.tab.on{display:block}
+.card{background:#171a27;border:1px solid #2c3146;border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.card h3{color:#fff;border:0;padding:0;margin:0 0 6px;font-size:18px}
+.card p{color:#c3c7da;padding:0 0 6px}
+.card p b{color:#fff}
+.badge{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--ui);color:#fff;font:800 15px/30px system-ui;text-align:center;margin-right:10px}
+#smart{width:100%;margin-top:10px;padding:14px;background:#1d2132;color:#fff;border:2px solid var(--ui);font-weight:700}
+#panel{display:none;margin-top:10px}
+#panel button{padding:12px 18px;background:var(--ui);color:#fff;font-weight:700;margin:6px 0 10px}
+#panel textarea{height:110px;font-size:12px;display:none}
+#tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;background:#171a27;border:2px solid var(--ui);border-radius:16px;padding:10px;z-index:20;box-shadow:0 10px 40px #000a}
+#tip button{padding:9px 12px;background:#262b40;color:#fff}
+.body [data-i]{cursor:pointer}.body [data-i]:hover{outline:2px dashed var(--ui);outline-offset:2px}
+.body .sel{outline:3px solid var(--ui)!important;outline-offset:2px}
+footer{max-width:720px;margin:0 auto;padding:10px 16px 90px;text-align:center;color:#7d829c;font-size:12px;line-height:1.7}
+footer a{color:#cfd3e6}
+#rbToggle{background:none;color:#7d829c;text-decoration:underline;font-size:12px;margin-top:8px}
+#rebrand{display:none;text-align:left;margin-top:10px}
+#rebrand label{display:block;margin:8px 0 4px;color:#cfd3e6}
+#rebrand input{width:100%;padding:9px;border-radius:8px;border:1px solid #2c3146;background:#0d0f17;color:#fff;font:inherit}
+#rebrand input[type=color]{width:70px;height:40px;padding:3px}
+#exportBtn{margin-top:12px;padding:12px 18px;background:#1fbf75;color:#04130b;font-weight:700}
+
+@media print{
+ .tabs,#tip,footer,#t-guide,#t-money,#t-make>:not(#pages){display:none!important}
+ #t-make{display:block!important}
+ .body [data-i]{outline:none!important}
+ @page{size:A4;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:none;min-height:0}
+ header{display:none!important}
+ main{max-width:none;padding:0;margin:0}
+ #pages{zoom:1!important;margin:0;width:210mm}
+ .page{margin:0;height:296.8mm;box-shadow:none;break-after:page;animation:none}
+ .page:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header><h1 id="appName">Plain To Pretty PDF</h1><p id="appTag">Any text in. A beautifully designed PDF out.</p></header>
+<nav class="tabs">
+ <button class="on" data-tab="make">Make My PDF</button>
+ <button data-tab="guide">Easy Guide</button>
+ <button data-tab="money">Make Money</button>
+</nav>
+<main>
+<section class="tab on" id="t-make">
+<textarea id="txt" dir="auto" placeholder="Paste your text here: notes, an article, a document, a messy list..."></textarea>
+<button id="go">✨ Make My PDF Beautiful</button>
+<div style="text-align:center"><button class="small" id="sample">Try it with a messy example</button></div>
+<button id="smart">Messy text? Make it smarter with Claude</button>
+<div class="card" id="panel">
+ <h3>Let Claude organise your text</h3>
+ <p><span class="badge">1</span>Paste your text in the big box at the top. Then press the <b>"Open Claude"</b> button just below.</p>
+ <button id="openClaude">Open Claude (your text is copied too)</button>
+ <p><span class="badge">2</span><span id="claudeStep">In Claude, press send.</span></p>
+ <p><span class="badge">3</span>Press the copy icon on Claude's box of text.</p>
+ <p><span class="badge">4</span>Paste it over your old text in the big box, then press the <b>"✨ Make My PDF Beautiful"</b> button above.</p>
+ <textarea id="backup" readonly></textarea>
+</div>
+<div id="status"></div>
+<div id="bar">
+ <button data-look="bold" class="on">Bold</button>
+ <button data-look="elegant">Elegant</button>
+ <button data-look="fresh">Fresh</button>
+ <button id="save">⬇ Save as PDF</button>
+ <label id="footRow">Your footer on every page<input id="footText" maxlength="90" dir="auto" placeholder="e.g. © 2026 Your Name | www.yourwebsite.com"></label>
+</div>
+<div id="hint">Tap any line on a page to change its style. Click the cover title to retype it. In the print window choose "Save as PDF".</div>
+<div id="pages" class="bold"></div>
+</section>
+
+<section class="tab" id="t-guide">
+ <div class="card"><h3><span class="badge">1</span>Paste</h3><p>Copy any words you have. Put them in the big box.</p></div>
+ <div class="card"><h3><span class="badge">2</span>Press the big button</h3><p>Your pages appear: cover, contents and all.</p></div>
+ <div class="card"><h3><span class="badge">3</span>Pick a look</h3><p>Press Bold, Elegant or Fresh. Keep the one you like.</p></div>
+ <div class="card"><h3><span class="badge">4</span>Fix anything</h3><p>Tap a line, then choose: Big heading, Small heading, Text, Bullets, Steps, Checklist or Tip box. Click the cover title to type a new one. Type your name or website in <b>Your footer on every page</b>.</p></div>
+ <div class="card"><h3><span class="badge">5</span>Still messy?</h3><p>Press "Make it smarter with Claude" and follow the four small steps.</p></div>
+ <div class="card"><h3><span class="badge">6</span>Save</h3><p>Press "Save as PDF". In the window that opens, choose <b>Save as PDF</b> and press Save. Chrome works best.</p></div>
+</section>
+
+<section class="tab" id="t-money">
+ <div class="card"><h3>Sell small ebooks</h3><p>Take something you know, or a draft you checked and improved. Turn it into a short guide. List it on a marketplace such as Etsy, Gumroad or Payhip.</p></div>
+ <div class="card"><h3>Sell printable checklists and planners</h3><p>Type a list where each line starts with [ ] and it becomes tick boxes. Make one for moving house, exam week or a wedding day.</p></div>
+ <div class="card"><h3>Freshen up content you have rights to</h3><p>If you own private label content, paste it in and give it a new look. Read its licence first.</p></div>
+ <div class="card"><h3>Your first product in 5 steps</h3><p><span class="badge">1</span>Pick one small problem.<br><span class="badge">2</span>Write one page of real help about it.<br><span class="badge">3</span>Make the PDF here.<br><span class="badge">4</span>Read every page and fix mistakes.<br><span class="badge">5</span>List it with the cover as your picture.</p></div>
+ <div class="card"><p>Sell only words you wrote or have permission to sell. Check each marketplace's rules. Earnings are not guaranteed; results vary.</p></div>
+</section>
+</main>
+
+<div id="tip">
+ <button data-as="h2">Big heading</button><button data-as="h3">Small heading</button><button data-as="p">Text</button><button data-as="dot">Bullets</button><button data-as="num">Steps</button><button data-as="check">Checklist</button><button data-as="call">Tip box</button><button data-as="del">Remove</button><button data-as="x">Close</button>
+</div>
+
+<footer>
+ <div>Your design is made in your browser. Text goes to Claude only if you choose "Make it smarter".</div>
+ <div>No login, no API key, no subscription for this app. Use it with your own Claude account.</div>
+ <div>Independent tool. Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</div>
+ <div>Automatic formatting can guess wrong and results vary, so always read every page before you share or sell it.</div>
+ <div><a href="https://easysimplesystem.com/plr-license.html" target="_blank" rel="noopener">License</a></div>
+ <button id="rbToggle">Rebrand settings (PLR owner)</button>
+ <div class="card" id="rebrand">
+  <label for="rbName">App name</label><input id="rbName" maxlength="40">
+  <label for="rbTag">Tagline</label><input id="rbTag" maxlength="90">
+  <label for="rbColor">Accent color</label><input id="rbColor" type="color" value="#7c6cff">
+  <button id="exportBtn">Download your branded app</button>
+ </div>
+</footer>
+<script>
+const SOURCE=document.documentElement.outerHTML; /* untouched copy, used by the branded download */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EMO=/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier}|\p{Regional_Indicator})*)\s*(.+)$/u;
+const BUL=/^(?:[-*•●▪◦‣–—»→]\s+|[•●▪◦‣]\s*)(.+)$/;
+const NUM=/^(\d{1,3})[.)]\s+(.+)$/;
+const BOX=/^(?:[-*•]\s*)?(\[[ xX]?\]|☐|☑|✅|✔️?|□)\s*(.+)$/u;
+const CALL=/^(pro tip|tip|note|warning|important|remember|bonus|action step|key takeaway|caution)\s*[:\-–—!]\s*(.+)$/i;
+const CHAP=/^(chapter|step|part|day|week|module|lesson|section)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/i;
+
+/* inline: bold, links, "Label: text" */
+function inline(s,label){
+ let h=esc(s)
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')
+  .replace(/(^|[\s(])((?:https?:\/\/|www\.)[^\s<]*[^\s<.,;:!?)])/g,(m,a,u)=>a+'<a href="'+(u[0]=='w'?'https://':'')+u+'">'+u+'</a>')
+  .replace(/\*\*(.+?)\*\*|__(.+?)__/g,(m,a,b)=>'<b>'+(a||b)+'</b>');
+ if(label&&!h.startsWith('<'))h=h.replace(/^([^:<.!?]{2,40}:)(\s)/,(m,a,sp)=>a.split(' ').length<=6?'<b>'+a+'</b>'+sp:m);
+ return h;
+}
+
+const clean=s=>s.replace(/^#+\s*/,'').replace(/^\*\*(.+)\*\*:?$/,'$1').replace(/:$/,'').trim();
+const sentenceCase=s=>s===s.toUpperCase()&&/[A-Z]{3}/.test(s)?s.toLowerCase().replace(/(^|\s)\p{L}/gu,c=>c.toUpperCase()):s;
+
+function isHeading(t,next){
+ if(t.length>70||/[.,;!?]$/.test(t)&&!CHAP.test(t))return false;
+ if(!next||/^https?:/.test(t)||/[|\t]/.test(t))return false;
+ const words=t.split(/\s+/).length;
+ if(t===t.toUpperCase()&&/\p{Lu}{3}/u.test(t))return words<=10;
+ if(/^\*\*[^*]+\*\*:?$/.test(t)||CHAP.test(t))return true;
+ if(t.endsWith(':'))return words<=8;
+ return words<=8&&/^[\p{Lu}\p{N}]/u.test(t)&&!t.includes(': ');
+}
+
+/* split a wall of text into easy paragraphs */
+function chunks(t){
+ if(t.length<420)return[t];
+ const s=t.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+|$)\s*/g)||[t];
+ const out=[];let cur='';
+ for(const x of s){cur+=x;if(cur.length>260&&/[.!?]\s*$/.test(cur)){out.push(cur.trim());cur=''}}
+ if(cur.trim())out.push(cur.trim());
+ return out;
+}
+
+/* strip the leftover signs that AI chats add, but keep real ones like C#, #1 and hashtags */
+function scrub(line){
+ let t=line.replace(/[＃﹟♯]|&#35;|&num;/g,'#').replace(/&nbsp;/g,' ').replace(/\\([#*_`>\[\]().!+\-|~])/g,'$1').trim();
+ /* an empty "Copyright & Branding © ® ™" strip has no real words, so it is left out */
+ const bare=t.replace(/[*_#]/g,'');
+ if(/[©®™]/.test(bare)&&!bare.replace(/copyright|branding|\band\b|trademarks?|all rights reserved|\(c\)|\b(19|20)\d\d\b/gi,'').replace(/[©®™\s|:&.,\-–—·•\[\]()]/g,''))return'';
+ if(/[|\t]/.test(t))t=t.replace(/(^|[|\t])( *)\**#\**( *)(?=[|\t]|$)/g,'$1$2No.$3');
+ const h=t.match(/^([^\p{L}\p{N}#]{0,8}?)(#{1,6})(?!#)\s*(.*)$/u);
+ if(h&&!t.includes('\t')){
+  const[,pre,marks,rest]=h;
+  const isHead=/^\s/.test(t.slice(pre.length+marks.length))||marks.length>1||!rest.includes('#')&&/^\p{L}+\s+\S/u.test(rest)&&rest.length<70;
+  if(!rest)t=pre.trim();
+  else if(isHead)t=(marks.length<3?'## ':'### ')+pre.replace(/[*_>\-•\s]+/g,' ').trimStart()+rest.replace(/\s*#+\s*(\*\*)?$/,'').replace(/\*\*/g,'');
+ }
+ /* everything except web addresses */
+ const out=t.split(/((?:https?:\/\/|www\.)[^\s)]+)/).map((x,i)=>i%2?x:x
+   .replace(/(?!^)#{2,}|^#{7,}/g,'')
+   .replace(/(\s)#(?=\s(?!\d)|$)/g,'$1')
+   .replace(/`+/g,'')
+   .replace(/~~/g,'')
+   .replace(/\*{3,}(?=\S)|(?<=\S)\*{3,}/g,'**')
+   .replace(/(^|[^*\w])\*(?![*\s])([^*]*[^*\s])\*(?![*\w])/g,'$1$2')
+  ).join('').replace(/\*\*(?=(?:(?!\*\*).)*$)/,m=>0?m:'\u0000').replace(/^([\s\S]*)\u0000([\s\S]*)$/,(m,a,b)=>(a.split('**').length-1)%2?a+'**'+b:a+b).trim();
+ /* no # reaches the page; the heading marker added above is kept for the layout step */
+ const mark=(out.match(/^#{2,3} /)||[''])[0];
+ return mark+out.slice(mark.length).split(/((?:https?:\/\/|www\.)[^\s)]+)/).map((x,i)=>i%2?x:x
+   .replace(/(?<![\p{L}\p{N}])#(?=\d)/gu,'No. ')
+   .replace(/(?<!(?<![\p{L}])[CF])#(?![\uFE0F\u20E3])/gu,'')
+   .replace(/ {2,}/g,' ')
+  ).join('').trim();
+}
+function parse(raw){
+ const meta={};
+ raw=raw.replace(/^[ \t]*(SUBTITLE|TOPIC):[ \t]*(.+)$/gm,(x,k,v)=>{meta[k]=scrub(v);return''});
+ const L=raw.replace(/\r/g,'').replace(/[​﻿]/g,'').split('\n').map(scrub).filter(x=>!/^([-*_=~]\s*){3,}$|^```/.test(x));
+ const B=[];
+ const list=(type,item)=>{const p=B[B.length-1];if(p&&p.type===type)p.items.push(item);else B.push({type,items:[item]})};
+ let blank=true;
+ for(let i=0;i<L.length;i++){
+  const t=L[i];let m;
+  if(!t){blank=true;continue}
+  const next=L.slice(i+1).find(x=>x);
+  const prevBlank=blank;blank=false;
+  const last=B[B.length-1];
+  if((t.match(/\|/g)||[]).length>=2||t.includes('\t')&&!prevBlank&&last&&last.type=='table'||t.includes('|')&&(next&&next.includes('|')||!prevBlank&&last&&last.type=='table')||t.split('\t').length>1&&next&&next.includes('\t')){
+   const cells=t.replace(/^\||\|$/g,'').split(/\||\t/).map(c=>c.trim());
+   if(cells.every(c=>/^:?-{2,}:?$/.test(c)))continue;
+   const p=B[B.length-1];if(p&&p.type=='table'&&(!prevBlank||p.items[0].length==cells.length))p.items.push(cells);else B.push({type:'table',items:[cells]});
+  }
+  else if(m=t.match(/^(#{1,6})\s+(.+)/))B.push({type:m[1].length<3?'h2':'h3',text:clean(m[2])});
+  else if(m=t.match(/^>\s*(.+)/))B.push({type:'quote',text:m[1]});
+  else if(m=t.match(BOX))list('check',{text:m[2],done:/x|☑|✅|✔/i.test(m[1])});
+  else if(m=t.match(/^(?:[-*•]\s*)?(?:\*\*)?(pro tip|tip|note|warning|important|remember|bonus|action step|key takeaway|caution)(?:\*\*)?\s*[:\-–—!](?:\*\*)?\s*(.+)$/i))B.push({type:'call',label:m[1],text:m[2]});
+  else if(m=t.match(NUM)){
+   if(prevBlank&&next&&!NUM.test(next)&&!BUL.test(next)&&next.length>70&&m[2].length<60)B.push({type:'h3',text:m[1]+'. '+clean(m[2])});
+   else list('num',{n:m[1],text:m[2]});
+  }
+  else if(m=t.match(BUL))list('dot',{text:m[1]});
+  else if(m=t.match(EMO)){
+   if(m[2].length<60&&prevBlank&&next&&!EMO.test(next)&&!/[.!?]$/.test(m[2]))B.push({type:'h3',text:t});
+   else list('dot',{text:m[2],emo:m[1]});
+  }
+  else if(/^(https?:\/\/|www\.)\S+$/.test(t))B.push({type:'btn',url:t.startsWith('www')?'https://'+t:t});
+  else if(/^["“].{20,}["”]$/.test(t))B.push({type:'quote',text:t});
+  else if(isHeading(t,next)){
+   const p=B[B.length-1];
+   /* several short lines in a row with no blank between them are a list, not headings */
+   const short=x=>x&&x.length<=70&&!/[.!?:]$/.test(x)&&!/^[#*\-•\d]/.test(x);
+   if(short(t)&&p&&(p.type=='h2'||p.type=='h3'||p.type=='dot'&&p.plain)&&short(L[i+1])&&!prevBlank){list('dot',{text:t});B[B.length-1].plain=true}
+   else if(short(t)&&p&&p.type=='dot'&&p.plain&&!prevBlank)list('dot',{text:t});
+   else{
+    const big=CHAP.test(t)||t===t.toUpperCase()||prevBlank&&!t.endsWith(':');
+    B.push({type:big?'h2':'h3',text:sentenceCase(clean(t))});
+   }
+  }
+  else chunks(t).forEach(c=>B.push({type:'p',text:c}));
+ }
+ let title='',i=B.findIndex(b=>b.type=='h2'||b.type=='h3');
+ if(i===0&&!CHAP.test(B[0].text))title=B.shift().text;
+ else if(i===0)title='My Complete Guide';
+ else{const w=(L.find(x=>x)||'My Document').replace(/[#*]/g,'').split(/[.!?]/)[0].split(/\s+/);title=w.slice(0,8).join(' ')+(w.length>8?'…':'')}
+ const blocks=B.map(b=>b.type=='table'&&b.items.length<2?{type:'p',text:b.items[0].filter(Boolean).join(' · ')}:b);
+ return{title,blocks,meta};
+}
+
+function el(html){const d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+let uid=0;
+function node(b,i){const n=build(b);n.dataset.i=i;if(n.matches('ul,ol'))[...n.children].forEach((li,k)=>li.dataset.k=k);return n}
+function build(b){
+ switch(b.type){
+  case'h2':case'h3':return el(`<${b.type} dir="auto" id="h${uid++}">${inline(b.text)}</${b.type}>`);
+  case'p':return el(`<p dir="auto">${inline(b.text,true)}</p>`);
+  case'call':return el(`<div class="call" dir="auto"><em>${esc(b.label)}</em><span>${inline(b.text.charAt(0).toUpperCase()+b.text.slice(1))}</span></div>`);
+  case'quote':return el(`<blockquote dir="auto">${inline(b.text)}</blockquote>`);
+  case'btn':return el(`<div class="btnrow"><a href="${esc(b.url)}">Open ${esc(b.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} →</a></div>`);
+  case'table':{
+   const[h,...r]=b.items;const row=(c,g)=>'<tr>'+c.map(x=>`<${g}>${inline(x)}</${g}>`).join('')+'</tr>';
+   return el(`<table><thead>${row(h,'th')}</thead><tbody>${r.map(c=>row(c,'td')).join('')}</tbody></table>`);
+  }
+  default:{
+   const tag=b.type=='num'?'ol':'ul';
+   return el(`<${tag} class="${b.type}">`+b.items.map(it=>`<li dir="auto"${it.done?' class="done"':''}>${it.n?`<i>${it.n}</i>`:''}${it.emo?`<span class="em">${it.emo}</span>`:''}${inline(it.text,true)}</li>`).join('')+`</${tag}>`).cloneNode(true);
+  }
+ }
+}
+
+/* ---------- smart cover ---------- */
+const TOPICS={
+ sunrise:['Daily Routine','morning|routine|habit|wake|daily|day|sunrise|productiv'],
+ money:['Money & Business','money|business|income|sales?|sell|profit|market(ing)?|client|budget|invest|price|customer'],
+ fitness:['Health & Fitness','fitness|workout|exercise|health|muscle|weight|run(ning)?|gym|walk|body'],
+ food:['Food & Kitchen','recipe|food|cook|meal|kitchen|eat|ingredient|bake|dinner|breakfast'],
+ learn:['Learning Guide','learn|study|lesson|course|school|student|exam|read(ing)?|book|teach'],
+ tech:['Tech & AI','ai|software|app|computer|code|digital|online|data|website|tool|prompt'],
+ calm:['Calm & Mindset','mind|calm|stress|sleep|focus|breathe|relax|peace|confidence|meditat'],
+ travel:['Travel Guide','travel|trip|flight|hotel|visit|city|tour|beach|mountain|journey']};
+function topicOf(title,text){
+ let best='abstract',score=2;
+ for(const k in TOPICS){
+  const re=new RegExp('\\b('+TOPICS[k][1]+')(s|ing|ity)?\\b','gi');
+  const n=(title.match(re)||[]).length*4+(text.match(re)||[]).length;
+  if(n>score){score=n;best=k}
+ }
+ return best;
+}
+const plain=s=>s.replace(/\*\*|__|\[|\]\([^)]*\)/g,'').replace(/(https?:\/\/|www\.)\S+/g,'').trim();
+function subtitleOf(B){
+ let best='',top=0;
+ B.filter(b=>b.type=='p').slice(0,12).forEach((b,i)=>(plain(b.text).match(/[^.!?]+[.!?]/g)||[]).forEach(x=>{
+  x=x.trim();if(x.length<30||x.length>130)return;
+  const sc=1+(/\b(guide|how|helps?|way|learn|simple|steps?|plan|gives?|shows?)\b/i.test(x)?5:0)+(i==0?1:0);
+  if(sc>top){top=sc;best=x}
+ }));
+ return best||'A clear, practical guide you can use today.';
+}
+
+/* original artwork drawn in code, coloured by the chosen look */
+const A='style="fill:var(--acc)"',A2='style="fill:var(--a2)"',L=(c,w)=>`style="fill:none;stroke:var(--${c});stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"`;
+const C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" ${f} opacity="${o}"/>`;
+const R=(x,y,w,h,f,o=1,rx=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" ${f} opacity="${o}"/>`;
+const P=(d,f,o=1)=>`<path d="${d}" ${f} opacity="${o}"/>`;
+const W='fill="#fff"';
+const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const ART={
+ sunrise:()=>times(4,i=>C(397,400,130+i*75,A,.22-i*.045))+times(13,i=>{const a=Math.PI*(1+i/12);return P(`M${397+Math.cos(a)*150} ${400+Math.sin(a)*150}L${397+Math.cos(a)*(i%2?215:260)} ${400+Math.sin(a)*(i%2?215:260)}`,L('a2',9),.85)})+C(397,400,118,A2)+P('M0 390Q180 300 400 400T794 365V600H0Z',A,.95)+P('M0 450Q240 370 470 465T794 440V600H0Z',A,.6)+P('M0 510Q200 455 420 515T794 500V600H0Z','fill="#000"',.45),
+ money:()=>times(6,i=>R(90+i*108,430-i*55-(i%2)*14,72,300,i%2?A2:A,.4+i*.12))+P('M100 360L235 290L320 325L470 195L545 225L690 80',L('a2',10))+P('M640 76L698 72L694 130',L('a2',10))+times(3,i=>C(130+i*56,150-i*22,30,A2,.9)+C(130+i*56,150-i*22,18,L('acc',5))),
+ fitness:()=>times(3,i=>C(397,270,110+i*70,L('acc',22-i*6),.7-i*.2))+P('M0 270H240L285 190L350 390L425 110L490 340L525 270H794',L('a2',12))+C(397,270,14,W),
+ food:()=>C(397,270,200,W,.1)+C(397,270,165,A,.9)+C(397,270,112,W,.92)+C(360,245,46,A2)+C(440,280,38,A)+C(385,320,30,'fill="#3fae5a"')+P('M135 110V430M105 110V190Q105 225 135 225T165 190V110',L('a2',13))+P('M665 430V110Q615 150 630 280H665',L('a2',13)),
+ learn:()=>times(3,i=>C(397,250,120+i*80,A,.16-i*.04))+P('M397 210Q300 150 150 175V400Q300 375 397 440Z',W,.95)+P('M397 210Q494 150 644 175V400Q494 375 397 440Z',W,.82)+times(4,i=>P(`M190 ${225+i*40}Q280 ${213+i*40} 362 ${250+i*40}M432 ${250+i*40}Q514 ${213+i*40} 604 ${225+i*40}`,L('acc',7),.55))+P('M150 420Q300 395 397 462Q494 395 644 420',L('a2',12))+times(7,i=>C(130+i*92,95+(i%3)*30,7+i%3*3,A2,.9)),
+ tech:()=>{const N=[[397,265],[210,150],[590,140],[150,370],[630,380],[390,80],[380,450],[60,210],[735,250]];return [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,7],[2,8],[1,5],[4,8],[3,7]].map(([a,b])=>P(`M${N[a]}L${N[b]}`,L('acc',4),.8)).join('')+C(397,265,115,A,.18)+N.map(([x,y],i)=>C(x,y,i?20:58,i%2?A2:A)+C(x,y,i?8:26,W,.9)).join('')},
+ calm:()=>times(6,i=>`<ellipse cx="397" cy="420" rx="${80+i*70}" ry="${20+i*17}" ${L(i%2?'a2':'acc',5)} opacity="${.9-i*.13}"/>`)+C(397,190,105,A2)+C(440,160,92,'style="fill:var(--acc)"',.55)+times(14,i=>C(40+(i*137)%720,40+(i*89)%260,3+i%3,W,.7)),
+ travel:()=>C(610,140,75,A2)+P('M0 470L220 210L360 370L500 180L794 470V600H0Z',A,.95)+P('M165 275L220 210L270 270L235 262L215 285L195 265ZM446 250L500 180L568 250L530 240L508 268L480 242Z',W)+P('M0 520L180 380L340 520L560 370L794 520V600H0Z','fill="#000"',.4)+P('M60 190Q180 40 400 100',`${L('a2',5)} stroke-dasharray="4 18"`)+P('M398 70L462 108L392 128L404 106Z',W),
+ abstract:t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%99991;const n=()=>(h=(h*75+74)%65537)/65537;
+  return times(5,i=>C(80+n()*640,60+n()*380,60+n()*130,i%2?A2:A,.25+n()*.4))+times(4,i=>R(60+n()*600,60+n()*340,70+n()*130,70+n()*130,L(i%2?'a2':'acc',8),.9,24))+times(30,i=>C(30+(i%10)*24,40+Math.floor(i/10)*24,3,W,.5))}
+};
+
+function makeCover(){
+ const B=doc.blocks,all=doc.title+' '+B.map(b=>b.text||(b.items||[]).map(x=>x.text||x.join(' ')).join(' ')).join(' ');
+ const want=(doc.meta.TOPIC||'').toLowerCase();
+ const topic=TOPICS[want]||want=='abstract'?want:topicOf(doc.title,all);
+ let heads=B.filter(b=>b.type=='h2').map(b=>plain(b.text));
+ if(heads.length<3)heads=B.filter(b=>/^h/.test(b.type)).map(b=>plain(b.text));
+ heads=[...new Set(heads)].slice(0,4);
+ const words=all.split(/\s+/).filter(Boolean).length;
+ const count=t=>B.filter(b=>b.type==t).reduce((n,b)=>n+b.items.length,0);
+ const facts=[['','pages'],[Math.max(1,Math.round(words/200)),'min read']];
+ const checks=count('check'),steps=count('num'),tips=B.filter(b=>b.type=='call').length;
+ if(checks)facts.push([checks,'checklist items']);
+ if(steps)facts.push([steps,'action steps']);
+ if(tips&&facts.length<4)facts.push([tips,'quick tips']);
+ if(facts.length<3&&heads.length)facts.push([B.filter(b=>/^h/.test(b.type)).length,'sections']);
+ const c=el(`<section class="page cover"><div class="art"><svg viewBox="0 0 794 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[topic](doc.title)}</svg></div><div class="cin"><span class="kick">${topic=='abstract'?'Complete Guide':TOPICS[topic][0].replace('&','&amp;')}</span><h1 contenteditable="true" dir="auto"></h1><p class="sub" contenteditable="true" dir="auto"></p>${heads.length>1?'<div class="inside">'+heads.map((h,i)=>`<div><i>0${i+1}</i><span dir="auto">${esc(h)}</span></div>`).join('')+'</div>':''}<div class="facts">${facts.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div></div></section>`);
+ return c;
+}
+
+/* ---------- your own footer ---------- */
+const linkify=t=>esc(t).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+|((https?:\/\/)?(www\.)?[\p{L}\p{N}-]+(\.[\p{L}\p{N}-]+)*\.[a-z]{2,}(\/[^\s|]*[^\s|.,;])?)/giu,
+ m=>`<a href="${m.includes('@')&&!m.includes('/')?'mailto:':/^https?:/i.test(m)?'':'https://'}${m}">${m}</a>`);
+function paintFoot(){
+ const t=$('#footText').value.trim();
+ box.querySelectorAll('.foot span:first-child').forEach(x=>x.innerHTML=t?linkify(t):esc(doc.title));
+}
+try{$('#footText').value=localStorage.getItem('ptp_footer')||''}catch(e){}
+$('#footText').oninput=()=>{try{localStorage.setItem('ptp_footer',$('#footText').value)}catch(e){}if(doc)paintFoot()};
+
+/* ---------- page maker ---------- */
+let doc,look='bold';
+const box=$('#pages');
+function newPage(){const p=el('<section class="page"><div class="body"></div><div class="foot"><span></span><span></span></div></section>');box.appendChild(p);return p.firstChild}
+const fits=body=>body.scrollHeight<=body.clientHeight+1;
+
+/* cut a too-tall block: returns the part that stays, leaves the rest in n */
+function split(n,body){
+ const tag=n.tagName;
+ if(tag=='UL'||tag=='OL'||tag=='TABLE'){
+  const from=tag=='TABLE'?n.tBodies[0]:n;
+  const head=n.cloneNode(true);const to=tag=='TABLE'?head.tBodies[0]:head;to.innerHTML='';body.appendChild(head);
+  let moved=0;
+  while(from.firstChild){to.appendChild(from.firstChild);if(!fits(body)){from.prepend(to.lastChild);break}moved++}
+  if(!moved){head.remove();return false}
+  return true;
+ }
+ const target=tag=='P'||tag=='BLOCKQUOTE'?n:n.classList.contains('call')?n.querySelector('span'):null;
+ if(!target)return false;
+ const words=target.innerHTML.split(/ (?![^<]*>)/);
+ const head=n.cloneNode(true),ht=head.matches('.call')?head.querySelector('span'):head;body.appendChild(head);
+ let lo=0,hi=words.length;
+ while(lo<hi){const m=Math.ceil((lo+hi)/2);ht.innerHTML=words.slice(0,m).join(' ');fits(body)?lo=m:hi=m-1}
+ if(lo<12||words.length-lo<6){head.remove();return false}
+ ht.innerHTML=words.slice(0,lo).join(' ');target.innerHTML=words.slice(lo).join(' ');
+ return true;
+}
+
+function flow(nodes){
+ let body=newPage();
+ for(const n of nodes){
+  let guard=0;
+  while(true){
+   body.appendChild(n);
+   const isHead=/^H[23]$/.test(n.tagName);
+   /* never leave a heading near the bottom edge */
+   if(fits(body)&&!(isHead&&body.children.length>1&&n.offsetTop+n.offsetHeight>body.clientHeight-90))break;
+   n.remove();
+   if(!isHead&&split(n,body)){body=newPage();if(++guard>200)break;continue}
+   if(!body.children.length){body.appendChild(n);break}
+   const keep=[];
+   while(body.lastChild&&/^H[23]$/.test(body.lastChild.tagName)&&body.children.length>1){keep.unshift(body.lastChild);body.lastChild.remove()}
+   body=newPage();keep.forEach(k=>body.appendChild(k));
+   if(++guard>200){body.appendChild(n);break}
+  }
+ }
+}
+
+function render(animate){
+ box.innerHTML='';box.style.zoom=1;box.className=look;uid=0;
+ const cover=makeCover();
+ box.appendChild(cover);
+ const h1=cover.querySelector('h1'),sub=cover.querySelector('.sub');
+ h1.textContent=doc.title;sub.textContent=doc.sub;
+ for(let z=58;z>28&&h1.offsetHeight>190;z-=3)h1.style.fontSize=z-3+'px';
+ h1.oninput=()=>{doc.title=h1.textContent;paintFoot()};
+ sub.oninput=()=>doc.sub=sub.textContent;
+ flow(doc.blocks.map(node));
+ /* contents */
+ const heads=[...box.querySelectorAll('.body h2,.body h3')];
+ if(heads.length>=3){
+  const first=box.children[1];
+  const rows=heads.map(h=>el(`<a class="${h.tagName=='H3'?'sub':''}" href="#${h.id}"><span>${esc(h.textContent)}</span><b></b></a>`));
+  const tocPages=[];let body;
+  const add=()=>{body=newPage();body.classList.add('toc');body.appendChild(el(`<h2>${tocPages.length?'Contents (continued)':'Contents'}</h2>`));tocPages.push(body.parentNode)};
+  add();
+  for(const r of rows){body.appendChild(r);if(!fits(body)){r.remove();add();body.appendChild(r)}}
+  tocPages.forEach(p=>box.insertBefore(p,first));
+  const all=[...box.children];
+  heads.forEach((h,i)=>rows[i].querySelector('b').textContent=all.indexOf(h.closest('.page'))+1);
+ }
+ cover.querySelector('.facts b').textContent=box.children.length;
+ [...box.children].forEach((p,i)=>{
+  const f=p.querySelector('.foot');if(f)f.children[1].textContent=i+1;
+  if(animate&&i<8){p.classList.add('pop');p.style.animationDelay=i*.18+'s';p.onanimationend=()=>p.classList.remove('pop')}
+ });
+ paintFoot();zoom();
+}
+const zoom=()=>{box.style.zoom=Math.min(1,($('main').clientWidth-28)/794)};
+addEventListener('resize',zoom);
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('#go').onclick=async()=>{
+ const raw=$('#txt').value.trim();
+ if(!raw){$('#status').textContent='Paste some text first 🙂';return}
+ $('#go').disabled=true;closeTip();box.innerHTML='';
+ for(const s of['👀 Reading your text…','🧠 Finding headings and lists…','🎨 Designing your pages…']){$('#status').textContent=s;await wait(500)}
+ await document.fonts.ready;
+ doc=parse(raw);doc.sub=doc.meta.SUBTITLE||subtitleOf(doc.blocks);
+ $('#bar').style.display='flex';$('#hint').style.display='block';
+ render(true);
+ $('#status').textContent=`Done! ${box.children.length} designed pages.`;
+ $('#go').disabled=false;
+ $('#bar').scrollIntoView({behavior:'smooth'});
+};
+document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{
+ look=b.dataset.look;document.querySelectorAll('[data-look]').forEach(x=>x.classList.toggle('on',x==b));render(true);
+});
+$('#save').onclick=()=>{const t=document.title;document.title=doc.title;print();document.title=t};
+
+/* ---------- tap to fix ---------- */
+let picked=null;
+const closeTip=()=>{$('#tip').style.display='none';box.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));picked=null};
+box.addEventListener('click',e=>{
+ if(e.target.closest('.foot')){e.preventDefault();$('#footText').focus();return}
+ const n=e.target.closest('.body [data-i]');if(!n)return;
+ if(e.target.closest('a')&&!e.target.closest('.toc'))e.preventDefault();
+ const b=doc.blocks[n.dataset.i];if(b.type=='table'||b.type=='btn')return;
+ const li=e.target.closest('li');
+ closeTip();(li||n).classList.add('sel');picked={i:+n.dataset.i,k:li?+li.dataset.k:0};
+ $('#tip').style.display='flex';
+});
+function change(as){
+ const{i,k}=picked,b=doc.blocks[i],isList=x=>['dot','num','check'].includes(x);
+ let out;
+ if(as=='del'){out=b.items?[{...b,items:b.items.filter((x,j)=>j!=k)}].filter(x=>x.items.length):[]}
+ else if(isList(as)){
+  const texts=b.items?b.items.map(x=>({text:x.text})):[{text:b.text}];
+  out=[{type:as,items:texts.map((x,j)=>as=='num'?{...x,n:j+1}:x)}];
+ }else{
+  const make=text=>as=='call'?{type:as,label:'Tip',text}:{type:as,text};
+  if(b.items){ /* change only the tapped line, keep the rest of the list around it */
+   const part=a=>a.length?[{...b,items:a}]:[];
+   out=[...part(b.items.slice(0,k)),make(b.items[k].text),...part(b.items.slice(k+1))];
+  }else out=[make(b.text)];
+ }
+ doc.blocks.splice(i,1,...out);
+ const y=scrollY;closeTip();render();scrollTo(0,y);
+}
+document.querySelectorAll('#tip button').forEach(x=>x.onclick=()=>x.dataset.as=='x'?closeTip():change(x.dataset.as));
+
+/* ---------- make it smarter ---------- */
+const ASK=`You are my document editor. Organise the text below so it becomes a beautiful PDF.
+Rules: keep my meaning, facts and wording. Do not invent facts, numbers, links or claims. Fix only obvious typos.
+Reply with ONE code block and nothing else, written in exactly this format:
+# Title
+SUBTITLE: one short sentence
+TOPIC: one of sunrise, money, fitness, food, learn, tech, calm, travel, abstract
+## Big heading
+### Small heading
+**bold** for key phrases (only a few)
+- bullet
+1. step
+[ ] checklist item
+TIP: helpful line that is already in my text
+> a memorable line from my text
+Use | between columns for tables. Short paragraphs.
+
+MY TEXT:
+`;
+$('#smart').onclick=()=>{const q=$('#panel');q.style.display=q.style.display=='block'?'none':'block'};
+function copy(t){
+ const b=$('#backup');b.value=t;
+ const old=()=>{b.style.display='block';b.select();try{document.execCommand('copy')}catch(e){}};
+ navigator.clipboard?navigator.clipboard.writeText(t).catch(old):old();
+}
+$('#openClaude').onclick=()=>{
+ const text=$('#txt').value.trim();
+ if(!text){$('#status').textContent='Paste your text in the big box first';return}
+ const full=ASK+text,whole=encodeURIComponent(full).length<6000;
+ copy(full);
+ $('#claudeStep').textContent=whole?'In Claude, press send.':'Your text is long, so click in Claude\'s box, paste (Ctrl+V), then press send.';
+ open('https://claude.ai/new'+(whole?'?q='+encodeURIComponent(full):''),'_blank','noopener');
+};
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ closeTip();
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x==b));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id=='t-'+b.dataset.tab));
+ if(doc)zoom();
+});
+
+$('#sample').onclick=()=>{$('#txt').value=`THE 7 DAY MORNING RESET
+
+Most people wake up and grab their phone. Ten minutes later they feel behind, rushed and a little annoyed with themselves. This short guide gives you a calmer way to start the day. It does not need special tools. It needs about twenty minutes and a little honesty about what you actually do every morning. Try it for one week. Change what does not fit your life. Keep what makes you feel awake and ready. Small steps work better than big promises, because you can repeat them on a bad day as well as a good one.
+
+Why mornings feel hard
+You decide too many things before your brain is ready. What to wear, what to eat, what to answer first. Each choice costs a little energy.
+Tip: decide tonight what you will wear tomorrow.
+
+What you need:
+A glass of water
+A notebook and pen
+A quiet corner
+
+Step 1: Wake without the phone
+🌞 Open the curtains first
+💧 Drink a full glass of water
+📵 Keep the phone in another room
+
+Step 2: Move for five minutes
+1. Stretch your arms and back
+2. Walk around the room
+3. Take ten slow breaths
+
+Your checklist
+[x] Alarm set across the room
+[ ] Water by the bed
+[ ] Notebook on the table
+
+Day | Focus | Time
+--- | --- | ---
+Monday | Water first | 2 min
+Tuesday | Stretch | 5 min
+Wednesday | Plan 3 tasks | 5 min
+
+"You do not need a perfect morning. You need one you can repeat."
+
+Remember: **missing one day is normal.** Start again the next morning.
+
+Read more: www.example.com/morning`};
+</script>
+<script id="rbjs">
+/* rebrand panel (master file only) */
+const rb={name:$('#rbName'),tag:$('#rbTag'),color:$('#rbColor')};
+rb.name.value=$('#appName').textContent;rb.tag.value=$('#appTag').textContent;
+const brand=d=>{
+ const n=rb.name.value.trim()||'Plain To Pretty PDF';
+ d.querySelector('#appName').textContent=n;d.querySelector('#appTag').textContent=rb.tag.value.trim();
+ d.title=n;d.documentElement.style.setProperty('--ui',rb.color.value);
+};
+Object.values(rb).forEach(x=>x.oninput=()=>brand(document));
+$('#rbToggle').onclick=()=>{const q=$('#rebrand');q.style.display=q.style.display=='block'?'none':'block'};
+$('#exportBtn').onclick=()=>{
+ const d=new DOMParser().parseFromString('<!DOCTYPE html>'+SOURCE,'text/html');
+ brand(d);
+ d.querySelectorAll('#rebrand,#rbToggle,#rbjs').forEach(x=>x.remove());
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+d.documentElement.outerHTML],{type:'text/html'}));
+ a.download=(rb.name.value.trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'my-app')+'.html';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>

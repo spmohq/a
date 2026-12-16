@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF To Book Picture</title>
+<!-- v1: first build of the bump app. Type a title or drop a cover picture, watch it fold into a 3D book, save a PNG.
+     Includes Easy Guide, Make Money, license link and PLR rebrand panel with locked export. Master file: keep it private. -->
+<style>
+:root{--ui:#ff8a3d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 600px at 70% -10%,#24305c,#0b0e1d 65%) #0b0e1d;color:#eef0fb;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:22px 16px 40px}
+header{text-align:center}
+h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:-.5px}
+header p{margin:4px 0 16px;color:#b9bfe0}
+nav{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+nav button{background:#171c34;color:#cfd3ee;border:1px solid #2b3155;border-radius:30px;padding:9px 16px}
+nav button.on{background:var(--ui);border-color:var(--ui);color:#160b03;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:780px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#141930;border:1px solid #29305a;border-radius:18px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #333b68;background:#0c1022;color:#fff;font:inherit}
+#drop{display:block;border:2px dashed #45508a;border-radius:12px;padding:14px;text-align:center;color:#c5cbef;font-weight:400;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:var(--ui);background:#1d2340}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#removePic{display:none;margin-top:8px;background:none;border:0;color:#ffb4a1;text-decoration:underline}
+.dots{display:flex;gap:10px;flex-wrap:wrap}
+.dots button{width:38px;height:38px;border-radius:50%;border:3px solid transparent}
+.dots button.on{border-color:#fff}
+#go{width:100%;margin-top:18px;padding:18px;border:0;border-radius:14px;background:var(--ui);color:#160b03;font-size:21px;font-weight:800;box-shadow:0 10px 30px -10px var(--ui)}
+.stage{border-radius:18px;overflow:hidden;background:#fff}
+.stage.clear{background:repeating-conic-gradient(#d9dbe6 0 25%,#fff 0 50%) 0 0/26px 26px}
+#view{display:block;width:100%;height:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1;min-width:150px;padding:13px;border-radius:12px;border:1px solid #333b68;background:#171c34;color:#fff}
+#save{background:#27d68a;border-color:#27d68a;color:#04170e;font-weight:800}
+#msg{min-height:24px;margin:8px 0 0;text-align:center;color:#ffd9a8}
+ol li{margin-bottom:10px}
+footer{text-align:center;color:#9aa1c6;font-size:13px;margin-top:22px}
+footer a{color:#cfd3ee}
+#rbToggle{margin-top:10px;background:none;border:1px solid #2b3155;color:#9aa1c6;border-radius:8px;padding:6px 10px}
+#rebrand{display:none;text-align:left;max-width:420px;margin:12px auto}
+#rbColor{width:70px;height:40px}
+#exportBtn{margin-top:12px;padding:12px 18px;border:0;border-radius:10px;background:#27d68a;color:#04170e;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="appName">PDF To Book Picture</h1><p id="appTag">Your PDF, standing up like a real book.</p></header>
+<nav>
+ <button class="on" data-t="make">Make It</button>
+ <button data-t="guide">Easy Guide</button>
+ <button data-t="money">Make Money</button>
+</nav>
+
+<section class="tab on" id="make">
+ <div class="grid">
+  <div class="card">
+   <label for="title">1. Type your book title</label>
+   <input type="text" id="title" maxlength="90" placeholder="My Puppy Training Plan">
+   <label for="author">Your name (if you like)</label>
+   <input type="text" id="author" maxlength="40" placeholder="By Sam">
+   <label>2. Pick a colour</label>
+   <div class="dots" id="dots"></div>
+   <label>Have a cover picture already? (if you like)</label>
+   <label id="drop">📎 Drop it here, or tap to choose<input type="file" id="file" accept="image/*"></label>
+   <button id="removePic">Remove my picture</button>
+   <button id="go">✨ MAKE MY BOOK</button>
+  </div>
+  <div>
+   <div class="stage" id="stage"><canvas id="view" width="1000" height="1000" aria-label="Your 3D book picture"></canvas></div>
+   <div class="row">
+    <button id="bg">Background: White</button>
+    <button id="save">⬇ Save My Picture</button>
+   </div>
+   <p id="msg" role="status"></p>
+  </div>
+ </div>
+</section>
+
+<section class="tab" id="guide">
+ <div class="card"><h2>Easy Guide</h2>
+  <ol>
+   <li>Tap <b>Make It</b>.</li>
+   <li>Type the name of your book.</li>
+   <li>Tap a colour you like.</li>
+   <li>Got a cover picture? Drop it in the box. No picture is fine too.</li>
+   <li>Press the big <b>MAKE MY BOOK</b> button and watch.</li>
+   <li>Press <b>Save My Picture</b>. Look in your Downloads folder.</li>
+  </ol>
+  <p><b>Want only the book, with nothing behind it?</b> Tap <b>Background</b> until it says <b>Clear</b>, then save.</p>
+  <p><b>Want your real PDF cover on the book?</b> Open your PDF, take a screenshot of page one, crop it to the page, and drop it in the box.</p>
+ </div>
+</section>
+
+<section class="tab" id="money">
+ <div class="card"><h2>Ideas for using your book picture</h2>
+  <p>These are ideas, not promises. Results vary.</p>
+  <ul>
+   <li><b>Show your own PDF</b> on the page or listing where you sell it.</li>
+   <li><b>Show your free gift</b> so people can see what they are getting.</li>
+   <li><b>Make a post</b> that says your new guide is ready.</li>
+   <li><b>Give a bonus a face.</b> If you add a free extra to your offer, show it as its own book.</li>
+  </ul>
+  <p>Only use titles and pictures that you own or have permission to use.</p>
+ </div>
+</section>
+
+<footer>
+ <div>No login, no API key, no subscription for this app. Your words and pictures stay on your device.</div>
+ <div>The picture is a mock-up of a digital product, not a printed book. Say so when you sell. Results vary.</div>
+ <div><a href="https://easysimplesystem.com/plr-license.html" target="_blank" rel="noopener">License</a></div>
+ <button id="rbToggle">Rebrand settings (PLR owner)</button>
+ <div class="card" id="rebrand">
+  <label for="rbName">App name</label><input type="text" id="rbName" maxlength="40">
+  <label for="rbTag">Tagline</label><input type="text" id="rbTag" maxlength="90">
+  <label for="rbColor">Accent color</label><input type="color" id="rbColor" value="#ff8a3d">
+  <div><button id="exportBtn">Download your branded app</button></div>
+ </div>
+</footer>
+</main>
+
+<script id="app">
+const SOURCE=document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
+});
+
+/* state */
+const COLORS=[['Sunset','#ff7a45','#b3245c'],['Ocean','#1fa2d6','#163a8a'],['Forest','#38b26b','#0d4a3c'],['Grape','#9b6bff','#3a1a7a'],['Night','#38415f','#0d1020'],['Candy','#ff6fa8','#8a2bb0']];
+let color=0,pic=null,clear=false,raf=0;
+const cover=document.createElement('canvas'),spine=document.createElement('canvas');
+
+COLORS.forEach((c,i)=>{
+ const b=document.createElement('button');b.title=c[0];b.setAttribute('aria-label',c[0]);
+ b.style.background=`linear-gradient(135deg,${c[1]},${c[2]})`;if(!i)b.className='on';
+ b.onclick=()=>{color=i;[...$('#dots').children].forEach(x=>x.classList.toggle('on',x===b));redraw()};
+ $('#dots').appendChild(b);
+});
+
+/* text fitting: biggest size where every line fits the box */
+function wrap(x,text,max){
+ const lines=[];let line='';
+ for(let w of text.split(/\s+/).filter(Boolean)){
+  const t=line?line+' '+w:w;
+  if(x.measureText(t).width<=max){line=t;continue}
+  if(line)lines.push(line);
+  line='';
+  for(const ch of w){if(x.measureText(line+ch).width>max){lines.push(line);line=''}line+=ch}
+ }
+ if(line)lines.push(line);return lines;
+}
+const font=(s,w=800)=>`${w} ${s}px "Segoe UI",system-ui,-apple-system,Roboto,sans-serif`;
+function fit(x,text,maxW,maxH){
+ for(let s=150;s>24;s-=4){
+  x.font=font(s);
+  const whole=text.split(/\s+/).every(w=>x.measureText(w).width<=maxW);
+  const l=wrap(x,text,maxW);
+  if((whole||s<=40)&&l.length*s*1.12<=maxH)return{s,l};
+ }
+ x.font=font(24);return{s:24,l:wrap(x,text,maxW)};
+}
+
+function average(img){
+ const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');
+ x.drawImage(img,0,0,Math.max(1,img.width*.08),img.height,0,0,1,1);
+ const d=x.getImageData(0,0,1,1).data;return`rgb(${d[0]*.75|0},${d[1]*.75|0},${d[2]*.75|0})`;
+}
+
+function paintCover(){
+ const title=$('#title').value.trim()||(pic?'':'My Puppy Training Plan'),who=$('#author').value.trim();
+ const W=900,H=pic?Math.round(W*Math.min(1.6,Math.max(1,pic.height/pic.width))):1280;
+ cover.width=W;cover.height=H;const x=cover.getContext('2d');
+ const [,a,b]=COLORS[color];let side=b;
+ if(pic){
+  const k=Math.max(W/pic.width,H/pic.height);
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.drawImage(pic,(W-pic.width*k)/2,(H-pic.height*k)/2,pic.width*k,pic.height*k);
+  side=average(pic);
+ }else{
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.13)';
+  for(const [cx,cy,r] of [[W*.92,H*.08,300],[W*.04,H*.94,370],[W*.86,H*.83,120]]){x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=5;x.strokeRect(46,46,W-92,H-92);
+  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';
+  const t=fit(x,title,W-200,H*.52),lh=t.s*1.12;x.font=font(t.s);
+  x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=18;x.shadowOffsetY=6;
+  t.l.forEach((l,i)=>x.fillText(l,W/2,H*.43+(i-(t.l.length-1)/2)*lh));
+  x.shadowColor='transparent';
+  x.fillRect(W/2-80,H*.76,160,9);
+  if(who){let s=50;x.font=font(s,600);while(x.measureText(who).width>W-180&&s>22)x.font=font(--s,600);x.fillText(who,W/2,H*.83)}
+ }
+ spine.width=160;spine.height=H;const y=spine.getContext('2d');
+ y.fillStyle=side;y.fillRect(0,0,160,H);
+ y.fillStyle='rgba(0,0,0,.18)';y.fillRect(0,0,160,H);
+ y.translate(80,H/2);y.rotate(Math.PI/2);y.fillStyle='#fff';y.textAlign='center';y.textBaseline='middle';
+ let s=62;y.font=font(s);while(y.measureText(title).width>H-140&&s>28)y.font=font(--s);
+ let st=title;while(y.measureText(st).width>H-140&&st.length>4)st=st.slice(0,-2).trim()+'…';
+ y.fillText(st,0,0);
+}
+
+/* 3D: camera looks straight ahead with a raised lens, so upright edges stay upright */
+function scene(ctx,size,p){
+ ctx.clearRect(0,0,size,size);
+ if(!clear){
+  const g=ctx.createRadialGradient(size*.5,size*.4,size*.05,size*.5,size*.5,size*.75);
+  g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dfe2ef');ctx.fillStyle=g;ctx.fillRect(0,0,size,size);
+ }
+ const e=1-Math.pow(1-p,3),th=e*.52,H=cover.height/cover.width,W=1,D=.02+.17*e;
+ const dist=4.6,camY=e*1.15,c=Math.cos(th),s=Math.sin(th);
+ const raw=(x,y,z)=>{const X=x*c-z*s,Z=dist+x*s+z*c;return{x:X/Z,y:(camY-y)/Z,z:Z}};
+ const pts=[];for(const x of[-W/2,W/2])for(const y of[-H/2,H/2])for(const z of[-D/2,D/2])pts.push(raw(x,y,z));
+ const xs=pts.map(q=>q.x),ys=pts.map(q=>q.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const k=Math.min(size*.72/(x1-x0),size*.80/(y1-y0));
+ const ox=size/2-k*(x0+x1)/2,oy=size/2-k*(y0+y1)/2;
+ const P=(x,y,z)=>{const q=raw(x,y,z);return{x:ox+k*q.x,y:oy+k*q.y,z:q.z}};
+ const F=-D/2,B=D/2,L=-W/2,R=W/2,T=H/2,U=-H/2;
+ const poly=(q,fill)=>{ctx.beginPath();q.forEach((a,i)=>i?ctx.lineTo(a.x,a.y):ctx.moveTo(a.x,a.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
+ /* shadow */
+ ctx.save();ctx.shadowColor=`rgba(20,22,50,${.42*e})`;ctx.shadowBlur=size*.045;ctx.shadowOffsetX=size*.035;ctx.shadowOffsetY=size*.018;
+ poly([P(L,T,F),P(L,T,B),P(R,T,B),P(R,T,F),P(R,U,F),P(L,U,F),P(L,U,B)],'#444a66');ctx.restore();
+ /* draw a picture on an upright face, one thin column at a time */
+ const face=(img,a,b,shade)=>{
+  const at=P(a[0],T,a[1]),ab=P(a[0],U,a[1]),bt=P(b[0],T,b[1]),bb=P(b[0],U,b[1]);
+  const w=bt.x-at.x;if(w<.5)return;
+  const n=Math.ceil(w);
+  for(let i=0;i<n;i++){
+   const t=i/w,t2=Math.min(1,(i+1)/w);
+   const uv=v=>v*at.z/((1-v)*bt.z+v*at.z);
+   const u=uv(t),u2=uv(t2),yt=at.y+(bt.y-at.y)*t,yb=ab.y+(bb.y-ab.y)*t;
+   ctx.drawImage(img,u*img.width,0,Math.max(.5,(u2-u)*img.width),img.height,at.x+i,yt,Math.min(1.6,w-i+.6),yb-yt);
+  }
+  if(shade)poly([at,bt,bb,ab],shade);
+ };
+ /* page edges on top */
+ const in_=.018;
+ poly([P(L,T,F),P(L,T,B),P(R,T,B),P(R,T,F)],'#c9c4b6');
+ poly([P(L+.01,T,F+in_*e),P(L+.01,T,B-in_*e),P(R-in_,T,B-in_*e),P(R-in_,T,F+in_*e)],'#fbf8ee');
+ ctx.strokeStyle='rgba(150,140,115,.45)';ctx.lineWidth=Math.max(.6,size/1400);
+ for(let i=1;i<9;i++){const z=F+in_+(D-2*in_)*i/9,a=P(L+.01,T,z),b=P(R-in_,T,z);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+ face(spine,[L,B],[L,F],`rgba(0,0,0,${.18*e})`);
+ face(cover,[L,F],[R,F]);
+ /* hinge line and light */
+ const front=[P(L,T,F),P(R,T,F),P(R,U,F),P(L,U,F)];
+ const gl=ctx.createLinearGradient(front[0].x,0,front[1].x,0);
+ gl.addColorStop(0,`rgba(255,255,255,${.22*e})`);gl.addColorStop(.035,`rgba(0,0,0,${.22*e})`);gl.addColorStop(.06,`rgba(255,255,255,${.12*e})`);
+ gl.addColorStop(.1,'rgba(255,255,255,0)');gl.addColorStop(1,`rgba(0,0,0,${.12*e})`);poly(front,gl);
+ if(p<1){ /* shine sweeping across while it folds */
+  const m=front[0].x+(front[1].x-front[0].x)*(p*1.6-.3),sh=ctx.createLinearGradient(m-size*.12,0,m+size*.12,size*.08);
+  sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.5)');sh.addColorStop(1,'rgba(255,255,255,0)');poly(front,sh);
+ }
+}
+
+const view=$('#view'),vctx=view.getContext('2d');
+function redraw(){cancelAnimationFrame(raf);paintCover();scene(vctx,view.width,1)}
+function play(){
+ cancelAnimationFrame(raf);paintCover();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){scene(vctx,view.width,1);done();return}
+ let t0;$('#msg').textContent='Folding your book…';
+ const step=t=>{t0??=t;const p=Math.max(0,Math.min(1,(t-t0-350)/1500));scene(vctx,view.width,p);if(p<1)raf=requestAnimationFrame(step);else done()};
+ raf=requestAnimationFrame(step);
+}
+function done(){$('#msg').textContent='Ta-da! Now press Save My Picture.'}
+$('#go').onclick=()=>{
+ if(!$('#title').value.trim()&&!pic){$('#msg').textContent='Type a book title first, or add a cover picture.';$('#title').focus();return}
+ if(innerWidth<=780)$('#stage').scrollIntoView({behavior:'smooth',block:'center'});
+ play();
+};
+$('#title').oninput=$('#author').oninput=redraw;
+$('#title').onkeydown=$('#author').onkeydown=e=>{if(e.key=='Enter')$('#go').click()};
+$('#bg').onclick=()=>{clear=!clear;$('#bg').textContent='Background: '+(clear?'Clear':'White');$('#stage').classList.toggle('clear',clear);redraw()};
+$('#save').onclick=()=>{
+ if(!$('#title').value.trim()&&!pic){$('#msg').textContent='Type a book title first, or add a cover picture.';$('#title').focus();return}
+ cancelAnimationFrame(raf);paintCover();scene(vctx,view.width,1);
+ const out=document.createElement('canvas');out.width=out.height=2000;scene(out.getContext('2d'),2000,1);
+ out.toBlob(b=>{
+  if(!b){$('#msg').textContent='Could not save. Please try a smaller cover picture.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=($('#title').value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'my')+'-book-picture.png';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('#msg').textContent='Saved! Look in your Downloads folder.';
+ });
+};
+
+/* cover picture */
+function load(f){
+ if(!f||!f.type.startsWith('image/')){$('#msg').textContent='That is not a picture. Use a PNG or JPG.';return}
+ const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{pic=im;$('#removePic').style.display='inline';play();URL.revokeObjectURL(url)};
+ im.onerror=()=>{$('#msg').textContent='That picture would not open. Try a PNG or JPG.';URL.revokeObjectURL(url)};
+ im.src=url;
+}
+$('#file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+const drop=$('#drop');
+['dragover','dragenter'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
+$('#removePic').onclick=()=>{pic=null;$('#removePic').style.display='none';redraw()};
+redraw();
+</script>
+<script id="rbjs">
+/* rebrand panel (master file only) */
+const rb={name:$('#rbName'),tag:$('#rbTag'),color:$('#rbColor')};
+rb.name.value=$('#appName').textContent;rb.tag.value=$('#appTag').textContent;
+const brand=d=>{
+ const n=rb.name.value.trim()||'PDF To Book Picture';
+ d.querySelector('#appName').textContent=n;d.querySelector('#appTag').textContent=rb.tag.value.trim();
+ d.title=n;d.documentElement.style.setProperty('--ui',rb.color.value);
+};
+Object.values(rb).forEach(x=>x.oninput=()=>brand(document));
+$('#rbToggle').onclick=()=>{const q=$('#rebrand');q.style.display=q.style.display=='block'?'none':'block'};
+$('#exportBtn').onclick=()=>{
+ const d=new DOMParser().parseFromString('<!DOCTYPE html>'+SOURCE,'text/html');
+ brand(d);
+ d.querySelectorAll('#rebrand,#rbToggle,#rbjs').forEach(x=>x.remove());
+ for(const n of[...d.head.childNodes])if(n.nodeType===8)n.remove();
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+d.documentElement.outerHTML],{type:'text/html'}));
+ a.download=(rb.name.value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'my-app')+'.html';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>
