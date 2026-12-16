@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Engine Creation Process</title>
+  <style>
+    :root {
+      --color-deep-forest: #26483c;
+      --color-vibrant-pink: #fa72dc;
+      --color-corporate-blue: #3582be;
+      --color-soft-lime: #d2da7e;
+      --color-sage-teal: #5d8d7f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(53, 130, 190, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(93, 141, 127, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(210, 218, 126, 0.14), transparent 60%),
+        linear-gradient(145deg, #dce6e3 0%, #eef4f2 50%, #d4e0dd 100%);
+      color: #1c2e28;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8f7 100%);
+      border-radius: 20px;
+      /* Deep 3D outer shadow + crisp inner bevel emboss */
+      box-shadow:
+        0 26px 55px rgba(24, 48, 39, 0.24),
+        0 8px 20px rgba(38, 72, 60, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(38, 72, 60, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid rgba(93, 141, 127, 0.35);
+      overflow: hidden;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(180deg, #335c4e 0%, var(--color-deep-forest) 48%, #183028 52%, #2b5244 100%);
+      color: #ffffff;
+      padding: 32px 24px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 4px solid var(--color-soft-lime);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(12, 26, 21, 0.6),
+        0 4px 12px rgba(24, 48, 39, 0.25);
+    }
+
+    /* High-gloss specular glass reflection across top half */
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -5%;
+      right: -5%;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 85%, rgba(255, 255, 255, 0) 100%);
+      border-bottom-left-radius: 50% 18px;
+      border-bottom-right-radius: 50% 18px;
+      pointer-events: none;
+    }
+
+    /* Glowing multi-color metallic trim bar */
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-corporate-blue), var(--color-vibrant-pink), var(--color-soft-lime), var(--color-sage-teal));
+      box-shadow: 0 -1px 6px rgba(250, 114, 220, 0.5);
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      /* Crisp 3D embossed lettering */
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 3px rgba(10, 22, 18, 0.85),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #f7faf9 0%, #edf3f1 100%);
+      padding: 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    tbody tr {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9f8 100%);
+      /* Embossed row ridge: light top highlight, shaded bottom groove */
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(93, 141, 127, 0.25);
+      transition: all 0.22s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: linear-gradient(180deg, #f9fbf3 0%, rgba(210, 218, 126, 0.18) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(93, 141, 127, 0.28);
+    }
+
+    tbody tr:last-child {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    tbody tr:hover {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(53, 130, 190, 0.09) 100%);
+      box-shadow:
+        inset 5px 0 0 var(--color-corporate-blue),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(53, 130, 190, 0.3),
+        0 4px 12px rgba(38, 72, 60, 0.08);
+      z-index: 2;
+    }
+
+    td {
+      padding: 16px 24px;
+      vertical-align: middle;
+    }
+
+    td.label {
+      font-weight: 700;
+      color: var(--color-deep-forest);
+      width: 32%;
+      white-space: nowrap;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      /* Subtle letterpress emboss on labels */
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* 3D Glossy Gem Sphere Bullet */
+    td.label::before {
+      content: "";
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--color-soft-lime) 30%, var(--color-sage-teal) 70%, var(--color-deep-forest) 100%);
+      margin-right: 11px;
+      vertical-align: middle;
+      box-shadow:
+        0 2px 4px rgba(38, 72, 60, 0.35),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.9);
+    }
+
+    td.link-cell {
+      width: 68%;
+      word-break: break-all;
+      overflow-wrap: break-word;
+    }
+
+    /* Glossy 3D Embossed Pill Button for Links */
+    a {
+      position: relative;
+      display: inline-block;
+      color: #1e5b8c;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #eef5fb 49%, #dfecf7 51%, #f4f9fd 100%);
+      border: 1px solid rgba(53, 130, 190, 0.38);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 3px 6px rgba(38, 72, 60, 0.12),
+        0 1px 2px rgba(53, 130, 190, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(53, 130, 190, 0.16);
+      transition: all 0.2s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, #569fd6 0%, var(--color-corporate-blue) 49%, #256496 51%, #3178b0 100%);
+      border-color: #1f5682;
+      text-shadow: 0 -1px 1px rgba(15, 42, 66, 0.65);
+      box-shadow:
+        0 6px 14px rgba(53, 130, 190, 0.38),
+        0 0 0 2px rgba(250, 114, 220, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 4px rgba(15, 45, 70, 0.45);
+      transform: translateY(-1.5px);
+      text-decoration: none;
+    }
+
+    a:active {
+      transform: translateY(1px);
+      box-shadow:
+        0 1px 2px rgba(38, 72, 60, 0.2),
+        inset 0 2px 4px rgba(15, 45, 70, 0.5);
+    }
+
+    /* Mobile Responsive Card-Style Table Layout */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px;
+        align-items: flex-start;
+      }
+
+      .container {
+        border-radius: 16px;
+      }
+
+      header {
+        padding: 22px 16px;
+      }
+
+      header h1 {
+        font-size: 1.32rem;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr {
+        padding: 16px;
+      }
+
+      tbody tr:hover {
+        box-shadow:
+          inset 4px 0 0 var(--color-vibrant-pink),
+          inset 0 1px 0 rgba(255, 255, 255, 1),
+          inset 0 -1px 0 rgba(93, 141, 127, 0.28);
+      }
+
+      td {
+        padding: 0;
+      }
+
+      td.label {
+        width: 100%;
+        white-space: normal;
+        margin-bottom: 9px;
+        font-size: 0.95rem;
+      }
+
+      td.link-cell {
+        width: 100%;
+        font-size: 0.88rem;
+      }
+
+      a {
+        display: block;
+        width: 100%;
+        padding: 9px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Traffic Engine Creation Process</h1>
+    </header>
+
+    <div class="table-wrapper">
+      <table>
+        <tbody>
+          <tr>
+            <td class="label">Source:</td>
+            <td class="link-cell"><a href="https://a.spmukherjee.co.in/aafg.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/aafg.html</a></td>
+          </tr>
+          <tr>
+            <td class="label">Project Instruction:</td>
+            <td class="link-cell"><a href="https://a.spmukherjee.co.in/traffic-engine-prompts.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/traffic-engine-prompts.html</a></td>
+          </tr>
+          <tr>
+            <td class="label">4 Details of A Group:</td>
+            <td class="link-cell"><a href="https://a.spmukherjee.co.in/aapg-details.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/aapg-details.html</a></td>
+          </tr>
+          <tr>
+            <td class="label">Hello Post:</td>
+            <td class="link-cell"><a href="https://a.spmukherjee.co.in/traffic-engine-prompts.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/traffic-engine-prompts.html</a></td>
+          </tr>
+          <tr>
+            <td class="label">List Line (groups to test):</td>
+            <td class="link-cell"><a href="https://a.spmukherjee.co.in/line-for-to-do.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/line-for-to-do.html</a></td>
+          </tr>
+          <tr>
+            <td class="label">List Line (groups to test):</td>
+            <td class="link-cell"><a href="https://a.spmukherjee.co.in/line-for-to-do-clean.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/line-for-to-do-clean.html</a></td>
+          </tr>
+          <tr>
+            <td class="label">Group Database:</td>
+            <td class="link-cell"><a href="https://app.notion.com/p/Primary-Traffic-Engine-43429ace4bfb80d3a327f3e849f09b66" target="_blank" rel="noopener noreferrer">https://app.notion.com/p/Primary-Traffic-Engine-43429ace4bfb80d3a327f3e849f09b66</a></td>
+          </tr>
+          <tr>
+            <td class="label">Groups to test:</td>
+            <td class="link-cell"><a href="https://app.notion.com/p/Clean-List-43829ace4bfb803ea726e1283781a508" target="_blank" rel="noopener noreferrer">https://app.notion.com/p/Clean-List-43829ace4bfb803ea726e1283781a508</a></td>
+          </tr>
+          <tr>
+            <td class="label">Clean List:</td>
+            <td class="link-cell"><a href="https://app.notion.com/p/Clean-List-43829ace4bfb803ea726e1283781a508" target="_blank" rel="noopener noreferrer">https://app.notion.com/p/Clean-List-43829ace4bfb803ea726e1283781a508</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
