@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Process Page Builder</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.input-card,.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-card{margin-bottom:28px}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.input-body{padding:24px 26px;background:#0b1220}
+.input-label{display:block;margin-bottom:10px;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.92rem;font-weight:700}
+.dynamic-textarea{width:100%;min-height:76px;padding:15px 17px;border:1px solid rgba(191,208,233,.22);border-radius:12px;color:var(--text);background:#080e1a;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.92rem;line-height:1.7;resize:none;overflow-y:hidden;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea::placeholder{color:var(--subtle);opacity:.8}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.75);box-shadow:0 0 0 3px rgba(217,189,131,.16)}
+.input-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;flex-wrap:wrap}
+.input-hint{color:var(--subtle);font-size:.78rem}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:1px solid rgba(191,208,233,.24);border-radius:10px;color:var(--text);background:rgba(255,255,255,.05);font:700 .84rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,background-color .18s,border-color .18s}
+.reset-btn:hover{transform:translateY(-1px);border-color:rgba(217,189,131,.55);background:rgba(217,189,131,.12);color:var(--gold-light)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.prompt-stack{display:grid;gap:24px}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.input-card{margin-bottom:20px;border-radius:16px}.input-body{padding:18px 17px}.input-actions{flex-direction:column;align-items:stretch}.input-hint{text-align:center}.reset-btn{width:100%;min-height:46px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Process Page Builder</h1>
+<p class="subtitle">(for recipe)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="input-card" aria-label="Dynamic input field">
+<div class="card-head">
+<span class="number">IN</span>
+<div>
+<h2 class="card-title">Input Field</h2>
+<span class="card-kicker">Dynamic multiline input for [Page Header]</span>
+</div>
+</div>
+<div class="input-body">
+<label class="input-label" for="pageHeaderInput">[Page Header]</label>
+<textarea class="dynamic-textarea" id="pageHeaderInput" rows="2" placeholder="Example: Gift PDF Creation Process">Gift PDF Creation Process</textarea>
+<div class="input-actions">
+<span class="input-hint">Example: Gift PDF Creation Process</span>
+<button class="reset-btn" type="button" id="resetPageHeaderBtn">Reset</button>
+</div>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Process Page Builder</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates={
+prompt1:`Please give me a 100% mobile responsive html page with 100% mobile responsive table with the TEXT below.
+
+RULE (MANDATORY)
+
+Please don't alter, edit, add, and remove anything from the answer in this html file. Keep the answer as it is.
+Every link must open in a new window.
+Page Header: [Page Header]
+Use the STYLE, provided below:
+
+  <style>
+    :root {
+      --color-deep-forest: #26483c;
+      --color-vibrant-pink: #fa72dc;
+      --color-corporate-blue: #3582be;
+      --color-soft-lime: #d2da7e;
+      --color-sage-teal: #5d8d7f;
+    }
+
+- {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(53, 130, 190, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(93, 141, 127, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(210, 218, 126, 0.14), transparent 60%),
+        linear-gradient(145deg, #dce6e3 0%, #eef4f2 50%, #d4e0dd 100%);
+      color: #1c2e28;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8f7 100%);
+      border-radius: 20px;
+      box-shadow:
+        0 26px 55px rgba(24, 48, 39, 0.24),
+        0 8px 20px rgba(38, 72, 60, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(38, 72, 60, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid rgba(93, 141, 127, 0.35);
+      overflow: hidden;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(180deg, #335c4e 0%, var(--color-deep-forest) 48%, #183028 52%, #2b5244 100%);
+      color: #ffffff;
+      padding: 32px 24px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 4px solid var(--color-soft-lime);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(12, 26, 21, 0.6),
+        0 4px 12px rgba(24, 48, 39, 0.25);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -5%;
+      right: -5%;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 85%, rgba(255, 255, 255, 0) 100%);
+      border-bottom-left-radius: 50% 18px;
+      border-bottom-right-radius: 50% 18px;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-corporate-blue), var(--color-vibrant-pink), var(--color-soft-lime), var(--color-sage-teal));
+      box-shadow: 0 -1px 6px rgba(250, 114, 220, 0.5);
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 3px rgba(10, 22, 18, 0.85),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #f7faf9 0%, #edf3f1 100%);
+      padding: 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    thead th {
+      background: linear-gradient(180deg, #edf4f2 0%, #dce7e4 100%);
+      color: var(--color-deep-forest);
+      font-weight: 800;
+      text-align: left;
+      padding: 15px 24px;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid rgba(93, 141, 127, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(38, 72, 60, 0.12);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    tbody tr {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9f8 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(93, 141, 127, 0.25);
+      transition: all 0.22s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: linear-gradient(180deg, #f9fbf3 0%, rgba(210, 218, 126, 0.18) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(93, 141, 127, 0.28);
+    }
+
+    tbody tr:last-child {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    tbody tr:hover {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(53, 130, 190, 0.09) 100%);
+      box-shadow:
+        inset 5px 0 0 var(--color-corporate-blue),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(53, 130, 190, 0.3),
+        0 4px 12px rgba(38, 72, 60, 0.08);
+      z-index: 2;
+    }
+
+    td {
+      padding: 16px 24px;
+      vertical-align: top;
+    }
+
+    td.label {
+      font-weight: 700;
+      color: var(--color-deep-forest);
+      width: 34%;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    td.label::before {
+      content: "";
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--color-soft-lime) 30%, var(--color-sage-teal) 70%, var(--color-deep-forest) 100%);
+      margin-right: 11px;
+      vertical-align: middle;
+      box-shadow:
+        0 2px 4px rgba(38, 72, 60, 0.35),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.9);
+    }
+
+    td.details-cell {
+      width: 66%;
+      color: #1c2e28;
+      font-weight: 500;
+      font-size: 0.95rem;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .detail-line {
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+
+    .detail-line:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      position: relative;
+      display: inline-block;
+      color: #1e5b8c;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #eef5fb 49%, #dfecf7 51%, #f4f9fd 100%);
+      border: 1px solid rgba(53, 130, 190, 0.38);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 3px 6px rgba(38, 72, 60, 0.12),
+        0 1px 2px rgba(53, 130, 190, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(53, 130, 190, 0.16);
+      transition: all 0.2s ease;
+      word-break: break-all;
+    }
+
+    a:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, #569fd6 0%, var(--color-corporate-blue) 49%, #256496 51%, #3178b0 100%);
+      border-color: #1f5682;
+      text-shadow: 0 -1px 1px rgba(15, 42, 66, 0.65);
+      box-shadow:
+        0 6px 14px rgba(53, 130, 190, 0.38),
+        0 0 0 2px rgba(250, 114, 220, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 4px rgba(15, 45, 70, 0.45);
+      transform: translateY(-1.5px);
+      text-decoration: none;
+    }
+
+    a:active {
+      transform: translateY(1px);
+      box-shadow:
+        0 1px 2px rgba(38, 72, 60, 0.2),
+        inset 0 2px 4px rgba(15, 45, 70, 0.5);
+    }
+
+    /* Mobile Responsive Card-Style Table Layout */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px;
+        align-items: flex-start;
+      }
+
+      .container {
+        border-radius: 16px;
+      }
+
+      header {
+        padding: 22px 16px;
+      }
+
+      header h1 {
+        font-size: 1.32rem;
+      }
+
+      thead {
+        display: none;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr {
+        padding: 16px;
+      }
+
+      tbody tr:hover {
+        box-shadow:
+          inset 4px 0 0 var(--color-vibrant-pink),
+          inset 0 1px 0 rgba(255, 255, 255, 1),
+          inset 0 -1px 0 rgba(93, 141, 127, 0.28);
+      }
+
+      td {
+        padding: 0;
+      }
+
+      td.label {
+        width: 100%;
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+      }
+
+      td.details-cell {
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      a {
+        display: inline-block;
+        max-width: 100%;
+        padding: 7px 11px;
+        margin-top: 2px;
+      }
+    }
+  </style>
+
+TEXT`
+};
+
+const pageHeaderInput=document.getElementById("pageHeaderInput");
+const resetPageHeaderBtn=document.getElementById("resetPageHeaderBtn");
+const prompt1El=document.getElementById("prompt1");
+
+function autoResizeTextarea(el){
+el.style.height="auto";
+el.style.height=Math.max(76,el.scrollHeight)+"px";
+}
+
+function refreshPrompts(){
+const val=pageHeaderInput.value;
+const replacement=val.trim()!==""?val:"[Page Header]";
+prompt1El.textContent=promptTemplates.prompt1.replace(/Page Header: \[Page Header\]/g,"Page Header: "+replacement);
+autoResizeTextarea(pageHeaderInput);
+}
+
+pageHeaderInput.addEventListener("input",refreshPrompts);
+resetPageHeaderBtn.addEventListener("click",()=>{
+pageHeaderInput.value="";
+refreshPrompts();
+pageHeaderInput.focus();
+});
+
+refreshPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
