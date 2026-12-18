@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visstory PDF Genie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  --ui:#3582be;
+  --ui-2:#5d8d7f;
+  --forest:#26483c;
+  --lime:#d2da7e;
+  --rose:#fa72dc;
+  --sage:#5d8d7f;
+}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Bengali",sans-serif,"Segoe UI Emoji","Noto Color Emoji";
+  background:radial-gradient(circle at 15% 10%, rgba(53,130,190,.22), transparent 42%),
+             radial-gradient(circle at 88% 12%, rgba(93,141,127,.22), transparent 40%),
+             linear-gradient(180deg, #0b1412 0%, #0e1917 55%, #09100f 100%);
+  color:#f2f6f4;
+  min-height:100vh;
+}
+header{
+  text-align:center;
+  padding:32px 16px 18px;
+  border-bottom:1px solid rgba(210,218,126,.14);
+  background:linear-gradient(180deg, rgba(38,72,60,.45) 0%, rgba(11,20,18,0) 100%);
+}
+header h1{
+  font-size:32px;
+  letter-spacing:-.4px;
+  font-weight:800;
+  background:linear-gradient(95deg, #ffffff 0%, #d2da7e 55%, #fa72dc 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+header p{color:#b7c9c2;margin-top:6px;font-size:14.5px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 64px}
+textarea,input[type="text"],input[type="url"],select{
+  width:100%;
+  background:rgba(16,29,25,.88);
+  color:#f2f6f4;
+  border:1px solid rgba(93,141,127,.38);
+  border-radius:12px;
+  padding:12px 14px;
+  font:15px/1.5 inherit;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+textarea{height:210px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--ui);border-color:transparent}
+.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.field label{display:block;font-size:13px;color:#d8e6e0;margin-bottom:5px;font-weight:600}
+.file-reset-row{display:flex;align-items:center;gap:8px}
+.file-reset-row input[type="file"]{flex:1;min-width:0;background:rgba(16,29,25,.88);color:#d8e6e0;border:1px solid rgba(93,141,127,.38);border-radius:12px;padding:9px 10px;font-size:13px}
+.reset-btn{padding:10px 12px;font-size:12.5px;font-weight:700;background:#26483c;color:#f2f6f4;border:1px solid rgba(210,218,126,.35);border-radius:10px;white-space:nowrap}
+.reset-btn:hover{background:#346151}
+.check-field{display:flex;align-items:center;gap:10px;background:rgba(16,29,25,.72);border:1px solid rgba(93,141,127,.32);border-radius:12px;padding:11px 14px;margin-top:2px}
+.check-field input[type="checkbox"]{width:18px;height:18px;accent-color:var(--ui);cursor:pointer;flex:0 0 auto}
+.check-field label{margin:0;cursor:pointer;font-size:13px;color:#e6f0ec;font-weight:600}
+.color-row{display:flex;align-items:center;gap:10px}
+.color-row input[type="color"]{width:52px;height:42px;border:1px solid rgba(93,141,127,.45);border-radius:10px;background:#101d19;padding:2px;cursor:pointer}
+.color-row span{font-size:13px;color:#a9bdb5}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;transition:transform .14s ease, box-shadow .18s ease}
+button:hover{box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#go{
+  width:100%;
+  margin-top:16px;
+  padding:18px;
+  font-size:19px;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(105deg, var(--forest) 0%, var(--ui) 52%, var(--sage) 100%);
+  border:1px solid rgba(210,218,126,.35);
+  box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+}
+#go:active{transform:scale(.99)}
+.small{background:none;color:#b7c9c2;text-decoration:underline;margin-top:10px;font-size:13px}
+#status{text-align:center;min-height:26px;margin:10px 0;color:#d2da7e;font-weight:600}
+#bar{
+  display:none;
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:rgba(11,20,18,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(93,141,127,.25);
+  padding:10px 12px;
+  border-radius:14px;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+}
+#bar button{padding:10px 16px;background:rgba(38,72,60,.55);color:#f2f6f4;border:1px solid rgba(93,141,127,.35)}
+#bar button.on{border-color:var(--lime);background:linear-gradient(135deg, var(--forest), var(--ui));color:#fff}
+#footRow{flex-basis:100%;text-align:left;font-size:13px;font-weight:600;color:#d8e6e0}
+#footText{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--ui);background:#101d19;color:#fff;font:15px inherit}
+.foot a{color:inherit}.foot{cursor:pointer}
+#bar #save{background:linear-gradient(135deg, #26483c 0%, #5d8d7f 100%);border:1px solid var(--lime);font-weight:700;color:#ffffff}
+#hint{display:none;text-align:center;color:#b7c9c2;font-size:13px;margin:10px 0 12px}
+#pagesWrap{width:100%;overflow-x:auto;padding-bottom:8px}
+#pages{
+  width:794px;
+  margin:0 auto;
+  --bg:#f9fbf9;
+  --ink:#1b2c25;
+  --head:#26483c;
+  --acc:#3582be;
+  --soft:#eaf2ee;
+  --cover-bg:#26483c;
+  --cover:linear-gradient(165deg, #5d8d7f 0%, #26483c 55%, #162b24 100%);
+  --cink:#f7faf8;
+  --hf:"Segoe UI",system-ui,sans-serif,"Noto Sans Bengali";
+  --bf:"Segoe UI",system-ui,sans-serif,"Noto Sans Bengali";
+}
+
+/* ---------- page ---------- */
+.page{width:794px;height:1120px;min-height:1120px;background-color:var(--bg);color:var(--ink);position:relative;overflow:hidden;margin-bottom:22px;box-shadow:0 14px 42px rgba(0,0,0,.55);font:15.5px/1.68 var(--bf),"Segoe UI Emoji","Noto Color Emoji"}
+.body{position:relative;padding:62px 72px 84px;height:1036px;overflow:hidden;display:flow-root}
+.foot{position:absolute;left:72px;right:72px;bottom:28px;display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--head);opacity:.78;border-top:1px solid var(--acc);padding-top:8px;white-space:nowrap}
+.foot span:first-child{overflow:hidden;text-overflow:ellipsis}
+.body>*{overflow-wrap:anywhere}
+h1.sec-h1,h2,h3{font-family:var(--hf);color:var(--head);line-height:1.25}
+h1.sec-h1{font-size:32px;padding:12px 0 14px;border-bottom:3px solid var(--acc);margin-bottom:14px}
+h2{font-size:27px;padding:14px 0 14px}
+h2::after{content:"";display:block;width:62px;height:5px;background:linear-gradient(90deg, var(--acc), var(--sage));border-radius:3px;margin-top:10px}
+h3{font-size:19px;padding:10px 0 8px;border-left:5px solid var(--acc);padding-left:12px;margin:8px 0 8px}
+p{padding-bottom:12px;color:var(--ink)}
+b,strong{color:var(--head)}
+a{color:var(--acc);font-weight:600}
+ul,ol{list-style:none;padding-bottom:12px}
+li{position:relative;padding:3px 0 3px 30px;color:var(--ink)}
+ul.dot li::before{content:"";position:absolute;left:7px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+li .em{position:absolute;left:0;top:3px}
+ol li{padding-left:40px;min-height:30px;margin-bottom:5px}
+ol li i{position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:var(--acc);color:#fff;font:700 13px/27px var(--hf);text-align:center}
+ul.check li{background:var(--soft);border:1px solid var(--acc);border-radius:8px;padding:8px 12px 8px 42px;margin-bottom:6px}
+ul.check li::before{content:"";position:absolute;left:14px;top:12px;width:15px;height:15px;border:2px solid var(--acc);border-radius:4px;background:var(--bg)}
+ul.check li.done::after{content:"✓";position:absolute;left:17px;top:6px;font-weight:800;color:var(--acc)}
+.call{background:var(--soft);border-left:6px solid var(--acc);border-radius:10px;padding:14px 18px;margin:4px 0 16px}
+.call em{display:block;font:800 12px var(--hf);letter-spacing:1.5px;text-transform:uppercase;color:var(--head);font-style:normal;margin-bottom:4px}
+blockquote{font:italic 20px/1.5 Georgia,serif;color:var(--head);text-align:center;padding:14px 30px 22px}
+
+/* Content Image Blocks */
+.img-block{margin:14px 0 18px;display:flex;flex-direction:column}
+.img-block.align-left{align-items:flex-start;text-align:left}
+.img-block.align-center{align-items:center;text-align:center}
+.img-block.align-right{align-items:flex-end;text-align:right}
+.img-block img{height:auto;max-height:460px;border-radius:12px;border:1px solid rgba(38,72,60,.22);box-shadow:0 8px 24px rgba(0,0,0,.14);object-fit:contain;background:#fff}
+.img-block.sz-25 img{width:25%}
+.img-block.sz-50 img{width:50%}
+.img-block.sz-75 img{width:75%}
+.img-block.sz-100 img{width:100%}
+.img-cap{margin-top:7px;font-size:13px;color:var(--head);opacity:.85;max-width:100%}
+
+.cta-box{background:var(--soft);border:1px solid var(--acc);border-left:6px solid var(--acc);border-radius:12px;padding:18px 22px;margin:18px 0 18px}
+.cta-box.last-cta{margin-top:28px;text-align:center;border:1px solid var(--acc);border-top:5px solid var(--acc);padding:26px 24px}
+.cta-context{font-size:15px;line-height:1.55;color:var(--head);padding-bottom:14px}
+.btnrow{padding:2px 0 4px}
+.btnrow a{position:relative;z-index:10;display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 28px;border-radius:10px;max-width:100%}
+
+/* Full-bleed Cover Page with zero white gap */
+.page.cover{width:794px;height:1120px;min-height:1120px;background-color:var(--cover-bg);background-image:var(--cover);color:var(--cink);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:44px 56px}
+.cover-badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(210,218,126,.55);color:#f7faf8;font:700 12px/1 var(--hf);letter-spacing:2.2px;text-transform:uppercase;padding:9px 18px;border-radius:999px;margin-bottom:18px}
+.cover h1{font:800 40px/1.22 var(--hf),"Segoe UI Emoji";color:#fff;max-width:680px;overflow-wrap:anywhere;outline:none;margin:0 0 12px;letter-spacing:-.3px;cursor:text}
+.cover h1:focus{outline:2px dashed rgba(255,255,255,.7);outline-offset:6px;border-radius:8px}
+.cover .sub{font-size:17px;line-height:1.55;color:#e7f1ec;max-width:620px;outline:none;padding:0;margin:0 auto 22px;cursor:text}
+.cover .sub:focus{outline:2px dashed rgba(255,255,255,.7);outline-offset:6px;border-radius:8px}
+.cover-pic-wrap{margin:2px auto 22px;max-width:420px;width:100%;display:flex;justify-content:center;background:transparent}
+.cover-pic-wrap img{max-width:410px;max-height:360px;width:auto;height:auto;border-radius:18px;border:3px solid rgba(255,255,255,.35);box-shadow:0 16px 36px rgba(0,0,0,.45);display:block;object-fit:contain;background:transparent}
+.cover-cta-wrap{position:relative;z-index:10;margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:520px}
+.cover-cta-btn{position:relative;z-index:10;display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:16.5px;padding:13px 34px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3)}
+.cover-author-credit{margin-top:8px;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(210,218,126,.45);color:#f7faf8;font-size:15px;font-weight:700;letter-spacing:.4px}
+
+/* Full-featured Editor Panel below preview */
+#editorPanel{
+  display:none;
+  margin-top:24px;
+  background:linear-gradient(160deg, rgba(38,72,60,.36) 0%, rgba(16,29,25,.92) 65%);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(93,141,127,.42);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.4);
+}
+#editorPanel h3{color:#fff;border:0;padding:0;margin:0 0 6px;font-size:19px}
+#editorPanel .subnote{color:#b7c9c2;font-size:13.5px;margin-bottom:14px}
+.cover-edit-box{background:rgba(10,19,17,.75);border:1px solid rgba(93,141,127,.3);border-radius:12px;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cover-edit-box .span-2{grid-column:1/-1}
+.add-row{display:grid;grid-template-columns:215px 1fr auto;gap:10px;margin-bottom:12px;align-items:center}
+.add-row button{padding:11px 16px;background:linear-gradient(135deg, var(--ui), var(--sage));color:#fff;font-weight:700}
+.new-img-row{display:none;grid-template-columns:1.3fr .7fr;gap:10px;margin-bottom:14px;background:rgba(10,19,17,.75);border:1px dashed rgba(210,218,126,.45);border-radius:12px;padding:12px}
+.new-img-row.show{display:grid}
+.block-list{display:flex;flex-direction:column;gap:10px;max-height:480px;overflow-y:auto;padding-right:4px}
+.blk-card{background:rgba(10,19,17,.8);border:1px solid rgba(93,141,127,.3);border-radius:12px;padding:12px}
+.blk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--lime);font-weight:700}
+.blk-actions{display:flex;gap:6px;flex-wrap:wrap}
+.blk-actions button{padding:5px 10px;font-size:12px;background:#26483c;color:#f2f6f4;border-radius:8px}
+.blk-actions button:disabled{opacity:.35;cursor:not-allowed}
+.blk-actions button.rst{background:#2d4f69;color:#e6f4ff}
+.blk-actions button.del{background:#6b233c;color:#ffd8e6}
+.blk-card textarea{height:76px;padding:10px;font-size:14px}
+.img-ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.img-ctrl-grid label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#d8e6e0}
+.img-ctrl-grid select,.img-ctrl-grid input[type="file"]{padding:7px 9px;font-size:12.5px;border-radius:8px}
+.img-mini-preview{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:#b7c9c2}
+.img-mini-preview img{width:64px;height:44px;object-fit:cover;border-radius:6px;border:1px solid rgba(93,141,127,.4)}
+.apply-bar{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#applyEdits{padding:12px 22px;background:linear-gradient(135deg, #26483c, #5d8d7f);border:1px solid var(--lime);color:#fff;font-weight:700}
+
+.tabs{display:flex;gap:8px;justify-content:center;margin:0 14px 16px;flex-wrap:wrap}
+.tabs button{padding:10px 18px;background:rgba(38,72,60,.45);border:1px solid rgba(93,141,127,.3);color:#d8e6e0;font-weight:600}
+.tabs button.on{background:linear-gradient(135deg, var(--ui), var(--forest));border-color:var(--lime);color:#fff}
+.tab{display:none}.tab.on{display:block}
+.card{
+  background:linear-gradient(155deg, rgba(38,72,60,.34) 0%, rgba(16,29,25,.88) 70%);
+  border:1px solid rgba(93,141,127,.35);
+  border-radius:16px;
+  padding:18px 20px;
+  margin-bottom:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.card h3{color:#fff;border:0;padding:0;margin:0 0 6px;font-size:18px}
+.card p{color:#c9d9d2;padding:0 0 6px}
+.card p b{color:#fff}
+.badge{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--ui);color:#fff;font:800 15px/30px system-ui;text-align:center;margin-right:10px}
+#smart{width:100%;margin-top:10px;padding:14px;background:rgba(38,72,60,.45);color:#fff;border:1.5px solid var(--ui);font-weight:700}
+#panel{display:none;margin-top:10px}
+#panel button{padding:12px 18px;background:var(--ui);color:#fff;font-weight:700;margin:6px 0 10px}
+#panel textarea{height:110px;font-size:12px;display:none}
+#tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:none;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw;background:#101d19;border:2px solid var(--ui);border-radius:16px;padding:10px;z-index:20;box-shadow:0 10px 40px #000a}
+#tip button{padding:9px 12px;background:#26483c;color:#fff}
+.body [data-i]{cursor:pointer}.body [data-i]:hover{outline:2px dashed var(--ui);outline-offset:2px}
+.body .sel{outline:3px solid var(--ui)!important;outline-offset:2px}
+footer{max-width:780px;margin:0 auto;padding:16px 16px 90px;text-align:center;color:#9cb3aa;font-size:12.5px;line-height:1.8}
+footer .copy-line{color:#e6f0ec;font-weight:600;margin-bottom:4px}
+footer a{color:#d2da7e}
+
+@media (max-width:600px){
+  .controls-grid,.cover-edit-box,.add-row,.new-img-row,.img-ctrl-grid{grid-template-columns:1fr}
+}
+
+@media print{
+ .tabs,#tip,#editorPanel,footer,#t-guide,#t-money,#t-make>:not(#pagesWrap){display:none!important}
+ #t-make{display:block!important}
+ .body [data-i]{outline:none!important}
+ @page{size:A4;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{background-color:var(--cover-bg)!important;min-height:0;margin:0;padding:0}
+ header{display:none!important}
+ main{max-width:none;padding:0;margin:0}
+ #pagesWrap{overflow:visible;padding:0;margin:0}
+ #pages{margin:0;width:210mm}
+ .page{margin:0;width:210mm;height:296.8mm;min-height:296.8mm;box-shadow:none;break-after:page;page-break-after:always;background-color:var(--bg)!important}
+ .page.cover{background-color:var(--cover-bg)!important;background-image:var(--cover)!important;width:210mm;height:296.8mm;min-height:296.8mm}
+ .page:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<header><h1 id="appName">Visstory PDF Genie</h1><p id="appTag">Any text in (English or বাংলা). A polished corporate PDF out.</p></header>
+<nav class="tabs">
+ <button class="on" data-tab="make">Make My PDF</button>
+ <button data-tab="guide">Easy Guide</button>
+ <button data-tab="money">Make Money</button>
+</nav>
+<main>
+<section class="tab on" id="t-make">
+<textarea id="txt" dir="auto" placeholder="Paste your English or বাংলা text here: notes, an article, a document, a messy list..."></textarea>
+
+<div class="controls-grid">
+  <div class="field">
+    <label for="coverBadge">Cover Badge (optional / উপরের ব্যাজ)</label>
+    <input id="coverBadge" type="text" maxlength="40" placeholder="e.g. EXECUTIVE GUIDE / ফ্রি গাইড">
+  </div>
+  <div class="field">
+    <label for="coverImg">Cover Image (below title / টাইটেলের নিচে ছবি)</label>
+    <div class="file-reset-row">
+      <input id="coverImg" type="file" accept="image/*">
+      <button type="button" class="reset-btn" id="resetCoverImg" title="Reset Cover Image">Reset</button>
+    </div>
+  </div>
+  <div class="field">
+    <label for="coverBgPick">Cover &amp; Body Theme Color (কাভার ও বডির রঙ)</label>
+    <div class="color-row">
+      <input id="coverBgPick" type="color" value="#26483c">
+      <span>Couleurs aléatoires 185 প্যালেটের সাথে মানানসই থিম</span>
+    </div>
+  </div>
+  <div class="field">
+    <label for="coverAuthor">Author / Brand Name (যখন কাভার বাটন বন্ধ থাকে)</label>
+    <input id="coverAuthor" type="text" maxlength="80" placeholder="e.g. Siva Prasad Mukherjee · পড়াশোনা.online">
+  </div>
+  <div class="field">
+    <label for="ctaUrl">Button Link (Last Page Mandatory / Cover Optional)</label>
+    <input id="ctaUrl" type="url" placeholder="https://example.com">
+  </div>
+  <div class="field">
+    <label for="ctaLabel">CTA Button Text (বাটনের লেখা)</label>
+    <input id="ctaLabel" type="text" maxlength="60" placeholder="e.g. সম্পূর্ণ প্যাক দেখুন / See Full Pack">
+  </div>
+  <div class="field" style="grid-column:1/-1">
+    <label for="ctaContext">Last Page CTA Box Text (শেষ পাতার বাধ্যতামূলক CTA বক্সের লেখা)</label>
+    <input id="ctaContext" type="text" maxlength="220" placeholder="e.g. পরবর্তী ধাপ বা মূল রিসোর্সটি এখান থেকে দেখুন">
+  </div>
+  <div class="check-field" style="grid-column:1/-1">
+    <input id="coverShowCta" type="checkbox" checked>
+    <label for="coverShowCta">Show clickable button on cover page (আনচেক করলে কাভারে Author / Brand Name দেখাবে; শেষ পাতায় CTA বাধ্যতামূলক)</label>
+  </div>
+</div>
+
+<button id="go" type="button">✨ Make My PDF Beautiful</button>
+<div style="text-align:center"><button type="button" class="small" id="sample">Try it with a Bengali + English example</button></div>
+<button type="button" id="smart">Messy text? Make it smarter with Claude</button>
+<div class="card" id="panel">
+ <h3>Let Claude organise your text</h3>
+ <p><span class="badge">1</span>Paste your text in the big box at the top. Then press the <b>"Open Claude"</b> button just below.</p>
+ <button type="button" id="openClaude">Open Claude (your text is copied too)</button>
+ <p><span class="badge">2</span><span id="claudeStep">In Claude, press send.</span></p>
+ <p><span class="badge">3</span>Press the copy icon on Claude's box of text.</p>
+ <p><span class="badge">4</span>Paste it over your old text in the big box, then press the <b>"✨ Make My PDF Beautiful"</b> button above.</p>
+ <textarea id="backup" readonly></textarea>
+</div>
+<div id="status"></div>
+<div id="bar">
+ <button type="button" data-look="bold" class="on">Corporate Gloss</button>
+ <button type="button" data-look="elegant">Executive Serif</button>
+ <button type="button" data-look="fresh">Cobalt Crisp</button>
+ <button type="button" id="save">⬇ Save as PDF</button>
+ <label id="footRow">Your footer on every page<input id="footText" maxlength="90" dir="auto" placeholder="e.g. Visstory PDF Genie | www.yourwebsite.com"></label>
+</div>
+<div id="hint">Click cover title/subtitle directly or edit them in the panel below. Tap any line on inside pages to change its style.</div>
+<div id="pagesWrap"><div id="pages"></div></div>
+
+<section id="editorPanel">
+  <h3>Edit Cover, CTA Text &amp; Blocks (বাংলা ও ইংরেজি)</h3>
+  <p class="subnote">কাভারের টাইটেল, Author/Brand Name, CTA টেক্সট ও ব্লকগুলো এখান থেকে সরাসরি এডিট করুন, তারপর <b>Apply &amp; Update PDF</b> চাপুন।</p>
+
+  <div class="cover-edit-box">
+    <div class="field span-2">
+      <label for="editCoverTitle">Cover Title (সম্পূর্ণ কাভার টাইটেল)</label>
+      <input id="editCoverTitle" type="text" dir="auto" placeholder="কাভারের সম্পূর্ণ টাইটেল লিখুন...">
+    </div>
+    <div class="field span-2">
+      <label for="editCoverSub">Cover Subtitle (কাভার সাবটাইটেল)</label>
+      <input id="editCoverSub" type="text" dir="auto" placeholder="কাভারের সাবটাইটেল লিখুন...">
+    </div>
+    <div class="field">
+      <label for="editCoverAuthor">Author / Brand Name (Cover fallback)</label>
+      <input id="editCoverAuthor" type="text" dir="auto" placeholder="লেখক বা ব্র্যান্ডের নাম">
+    </div>
+    <div class="field">
+      <label for="editCtaLabel">CTA Button Text (Edit CTA Text)</label>
+      <input id="editCtaLabel" type="text" dir="auto" placeholder="বাটনের লেখা এডিট করুন">
+    </div>
+    <div class="field span-2">
+      <label for="editCtaContext">Last Page CTA Box Text (Edit CTA Context)</label>
+      <input id="editCtaContext" type="text" dir="auto" placeholder="শেষ পাতার CTA বক্সের লেখা এডিট করুন">
+    </div>
+  </div>
+
+  <div class="add-row">
+    <select id="newBlkType">
+      <option value="p">Paragraph (টেক্সট)</option>
+      <option value="h1">Section Title — h1 (মূল সেকশন)</option>
+      <option value="h2">Big Heading — h2 (বড় হেডিং)</option>
+      <option value="h3">Small Heading — h3 (ছোট হেডিং)</option>
+      <option value="dot">Bullet (বুলেট)</option>
+      <option value="call">Tip Box (টিপ বক্স)</option>
+      <option value="img">Image (ছবি / স্ক্রিনশট)</option>
+    </select>
+    <input id="newBlkText" type="text" dir="auto" placeholder="নতুন সেকশন টাইটেল, হেডিং, টেক্সট বা ছবির ক্যাপশন লিখুন...">
+    <button type="button" id="addBlkBtn">+ Add</button>
+  </div>
+  <div id="newImgRow" class="new-img-row">
+    <div class="field">
+      <label for="newBlkFile">Upload Screenshot / Explainer Image</label>
+      <div class="file-reset-row">
+        <input id="newBlkFile" type="file" accept="image/*">
+        <button type="button" class="reset-btn" id="resetNewImg">Clear</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="newBlkSize">Initial Width</label>
+      <select id="newBlkSize">
+        <option value="100">Full (100%)</option>
+        <option value="75" selected>Large (75%)</option>
+        <option value="50">Medium (50%)</option>
+        <option value="25">Small (25%)</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="editorBlocks" class="block-list"></div>
+  <div class="apply-bar">
+    <button type="button" id="applyEdits">Apply &amp; Update PDF</button>
+  </div>
+</section>
+</section>
+
+<section class="tab" id="t-guide">
+ <div class="card"><h3><span class="badge">1</span>Paste</h3><p>Copy any English or Bengali words you have. Put them in the big box.</p></div>
+ <div class="card"><h3><span class="badge">2</span>Full Cover &amp; Matched Body</h3><p>The cover fills the entire page cleanly, and body headings, highlights, and buttons adapt to match the cover's color palette.</p></div>
+ <div class="card"><h3><span class="badge">3</span>Screenshots, Resize &amp; Reorder</h3><p>Add screenshot/explainer blocks, pick Left/Center/Right alignment and 25%–100% width, reset any image in one click, and move blocks with ↑ / ↓.</p></div>
+ <div class="card"><h3><span class="badge">4</span>Save</h3><p>Press "Save as PDF". In the window that opens, choose <b>Save as PDF</b> and press Save. Chrome works best.</p></div>
+</section>
+
+<section class="tab" id="t-money">
+ <div class="card"><h3>Sell small ebooks &amp; guides</h3><p>Create clear guides in English or বাংলা and publish them on Gumroad, Payhip, or Graphy.</p></div>
+ <div class="card"><h3>Sell printable checklists &amp; workbooks</h3><p>Use [ ] lines for checklists and build clean multi-page PDFs with your own footer and branding.</p></div>
+ <div class="card"><p>Sell only words you wrote or have permission to sell. Earnings are not guaranteed; results vary.</p></div>
+</section>
+</main>
+
+<div id="tip">
+ <button type="button" data-as="h1">Section h1</button>
+ <button type="button" data-as="h2">Big heading h2</button>
+ <button type="button" data-as="h3">Small heading h3</button>
+ <button type="button" data-as="p">Text</button>
+ <button type="button" data-as="dot">Bullets</button>
+ <button type="button" data-as="num">Steps</button>
+ <button type="button" data-as="check">Checklist</button>
+ <button type="button" data-as="call">Tip box</button>
+ <button type="button" data-as="del">Remove</button>
+ <button type="button" data-as="x">Close</button>
+</div>
+
+<footer>
+ <div class="copy-line">Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</div>
+ <div>Visstory PDF Genie · Supports English &amp; বাংলা (Noto Sans Bengali).</div>
+ <div>No login, no API key, no subscription for this app.</div>
+ <div>Independent tool. Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BUL = /^(?:[-*•●▪◦‣–—»→]\s+|[•●▪◦‣]\s*)(.+)$/;
+const NUM = /^(\d{1,3})[.)]\s+(.+)$/;
+const BOX = /^(?:[-*•]\s*)?(\[[ xX]?\]|☐|☑|✅|✔️?|□)\s*(.+)$/;
+const CHAP = /^(chapter|step|part|day|week|module|lesson|section)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/i;
+
+const LOOK_PRESETS = {
+ bold:    { base: '#26483c', accent: '#3582be', font: '"Segoe UI",system-ui,sans-serif,"Noto Sans Bengali"' },
+ elegant: { base: '#26483c', accent: '#5d8d7f', font: 'Georgia,"Times New Roman",serif,"Noto Sans Bengali"' },
+ fresh:   { base: '#3582be', accent: '#26483c', font: '"Trebuchet MS","Segoe UI",sans-serif,"Noto Sans Bengali"' }
+};
+
+function hexToRgb(hex) {
+ const cleanHex = String(hex || '').replace('#', '').trim();
+ if (!/^[0-9a-fA-F]{6}$/.test(cleanHex)) return { r: 38, g: 72, b: 60 };
+ return {
+  r: parseInt(cleanHex.slice(0, 2), 16),
+  g: parseInt(cleanHex.slice(2, 4), 16),
+  b: parseInt(cleanHex.slice(4, 6), 16)
+ };
+}
+
+function rgbToHex(r, g, b) {
+ const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+ return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+function mixHex(hexA, hexB, weightB) {
+ const a = hexToRgb(hexA);
+ const b = hexToRgb(hexB);
+ const w = Math.max(0, Math.min(1, weightB));
+ return rgbToHex(
+  a.r * (1 - w) + b.r * w,
+  a.g * (1 - w) + b.g * w,
+  a.b * (1 - w) + b.b * w
+ );
+}
+
+let look = 'bold';
+
+function applyCoordinatedPalette() {
+ const pickedHex = $('#coverBgPick').value || '#26483c';
+ const preset = LOOK_PRESETS[look] || LOOK_PRESETS.bold;
+ const lighterCover = mixHex(pickedHex, '#5d8d7f', 0.45);
+ const deeperCover = mixHex(pickedHex, '#0b1412', 0.42);
+ const bodyAcc = mixHex(pickedHex, preset.accent, 0.65);
+ const bodyHead = mixHex(pickedHex, '#12221c', 0.45);
+ const bodyInk = mixHex(pickedHex, '#0f1c17', 0.72);
+ const bodySoft = mixHex(pickedHex, '#ffffff', 0.92);
+ const bodyBg = mixHex(pickedHex, '#ffffff', 0.975);
+
+ const pagesEl = $('#pages');
+ const s = pagesEl.style;
+ s.setProperty('--cover-bg', pickedHex);
+ s.setProperty('--cover', `linear-gradient(165deg, ${lighterCover} 0%, ${pickedHex} 55%, ${deeperCover} 100%)`);
+ s.setProperty('--acc', bodyAcc);
+ s.setProperty('--head', bodyHead);
+ s.setProperty('--ink', bodyInk);
+ s.setProperty('--soft', bodySoft);
+ s.setProperty('--bg', bodyBg);
+ s.setProperty('--hf', preset.font);
+ s.setProperty('--bf', preset.font);
+}
+
+function inline(s, label) {
+ let h = esc(s)
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+  .replace(/(^|[\s(])((?:https?:\/\/|www\.)[^\s<]*[^\s<.,;:!?)])/g, (m, a, u) => a + '<a href="' + (u[0] === 'w' ? 'https://' : '') + u + '">' + u + '</a>')
+  .replace(/\*\*(.+?)\*\*|__(.+?)__/g, (m, a, b) => '<b>' + (a || b) + '</b>');
+ if (label && !h.startsWith('<')) {
+  h = h.replace(/^([^:<.!?।]{2,40}:)(\s)/, (m, a, sp) => a.trim().split(/\s+/).length <= 6 ? '<b>' + a + '</b>' + sp : m);
+ }
+ return h;
+}
+
+const clean = s => String(s || '').replace(/^#+\s*/, '').replace(/^\*\*(.+)\*\*:?$/, '$1').replace(/:$/, '').trim();
+const sentenceCase = s => s === s.toUpperCase() && /[A-Z]{3}/.test(s) ? s.toLowerCase().replace(/(^|\s)[A-Za-z]/g, c => c.toUpperCase()) : s;
+
+function isHeading(t, next) {
+ if (t.length > 85 || /[.,;!?।]$/.test(t) && !CHAP.test(t)) return false;
+ if (!next || /^https?:/.test(t) || /[|\t]/.test(t)) return false;
+ const words = t.trim().split(/\s+/).filter(Boolean).length;
+ if (t === t.toUpperCase() && /[A-Z]{3}/.test(t)) return words <= 12;
+ if (/^\*\*[^*]+\*\*:?$/.test(t) || CHAP.test(t)) return true;
+ if (t.endsWith(':')) return words <= 8;
+ return words <= 12 && !t.includes(': ');
+}
+
+function chunks(t) {
+ if (t.length < 420) return [t];
+ const s = t.match(/[^.!?।]+(?:[.!?।]+(?=\s|$)|[.!?।]+|$)\s*/g) || [t];
+ const out = [];
+ let cur = '';
+ for (const x of s) {
+  cur += x;
+  if (cur.length > 260 && /[.!?।]\s*$/.test(cur)) {
+   out.push(cur.trim());
+   cur = '';
+  }
+ }
+ if (cur.trim()) out.push(cur.trim());
+ return out;
+}
+
+function scrub(line) {
+ let t = String(line || '').replace(/&nbsp;/g, ' ').replace(/\\([#*_`>\[\]().!+\-|~])/g, '$1').trim();
+ if (!t) return '';
+ const h = t.match(/^(#{1,6})\s+(.*)$/);
+ if (h) {
+  return (h[1].length < 3 ? '## ' : '### ') + h[2].replace(/\*\*/g, '').trim();
+ }
+ return t.replace(/`+/g, '').replace(/~~/g, '').trim();
+}
+
+function normalizeUrl(raw) {
+ const v = String(raw || '').trim();
+ if (!v) return '';
+ const full = /^https?:\/\//i.test(v) ? v : 'https://' + v;
+ try {
+  const u = new URL(full);
+  return /^https?:$/.test(u.protocol) ? u.href : '';
+ } catch { return ''; }
+}
+
+function parse(raw) {
+ const meta = {};
+ raw = raw.replace(/^[ \t]*(SUBTITLE|TOPIC):[ \t]*(.+)$/gm, (x, k, v) => { meta[k] = scrub(v); return ''; });
+ const L = raw.replace(/\r/g, '').split('\n').map(scrub);
+ const B = [];
+ const list = (type, item) => {
+  const p = B[B.length - 1];
+  if (p && p.type === type) p.items.push(item);
+  else B.push({ type, items: [item] });
+ };
+ let blank = true;
+ for (let i = 0; i < L.length; i++) {
+  const t = L[i];
+  let m;
+  if (!t) { blank = true; continue; }
+  const next = L.slice(i + 1).find(x => x);
+  const prevBlank = blank;
+  blank = false;
+
+  if (m = t.match(/^(#{2,3})\s+(.+)/)) {
+   B.push({ type: m[1] === '##' ? 'h2' : 'h3', text: clean(m[2]) });
+  } else if (m = t.match(/^>\s*(.+)/)) {
+   B.push({ type: 'quote', text: m[1] });
+  } else if (m = t.match(BOX)) {
+   list('check', { text: m[2], done: /x|☑|✅|✔/i.test(m[1]) });
+  } else if (m = t.match(/^(?:[-*•]\s*)?(?:\*\*)?(pro tip|tip|note|warning|important|remember|bonus|action step|key takeaway|caution)(?:\*\*)?\s*[:\-–—!](?:\*\*)?\s*(.+)$/i)) {
+   B.push({ type: 'call', label: m[1], text: m[2] });
+  } else if (m = t.match(NUM)) {
+   list('num', { n: m[1], text: m[2] });
+  } else if (m = t.match(BUL)) {
+   list('dot', { text: m[1] });
+  } else if (/^(https?:\/\/|www\.)\S+$/.test(t)) {
+   const u = normalizeUrl(t);
+   if (u) B.push({ type: 'btn', url: u, label: '', context: '' });
+  } else if (isHeading(t, next)) {
+   const big = CHAP.test(t) || (prevBlank && !t.endsWith(':'));
+   B.push({ type: big ? 'h2' : 'h3', text: sentenceCase(clean(t)) });
+  } else {
+   chunks(t).forEach(c => B.push({ type: 'p', text: c }));
+  }
+ }
+
+ let title = '';
+ const firstNonEmpty = L.find(Boolean) || 'My Document';
+ if (B.length > 0 && (B[0].type === 'h2' || B[0].type === 'h3') && !CHAP.test(B[0].text)) {
+  title = B.shift().text.trim();
+ } else {
+  title = clean(firstNonEmpty);
+  if (B.length > 0 && B[0].type === 'p' && clean(B[0].text) === title) {
+   B.shift();
+  }
+ }
+ if (!title) title = 'My Complete Guide';
+
+ return { title, blocks: B, meta };
+}
+
+function el(html) {
+ const d = document.createElement('div');
+ d.innerHTML = html.trim();
+ return d.firstElementChild;
+}
+
+let uid = 0;
+function node(b, i) {
+ const n = build(b);
+ n.dataset.i = i;
+ if (n.matches('ul,ol')) [...n.children].forEach((li, k) => { li.dataset.k = k; });
+ return n;
+}
+
+function build(b) {
+ switch (b.type) {
+  case 'h1':
+   return el(`<h1 class="sec-h1" dir="auto" id="h${uid++}">${inline(b.text)}</h1>`);
+  case 'h2':
+  case 'h3':
+   return el(`<${b.type} dir="auto" id="h${uid++}">${inline(b.text)}</${b.type}>`);
+  case 'p':
+   return el(`<p dir="auto">${inline(b.text, true)}</p>`);
+  case 'call':
+   return el(`<div class="call" dir="auto"><em>${esc(b.label || 'Tip')}</em><span>${inline(b.text || '')}</span></div>`);
+  case 'quote':
+   return el(`<blockquote dir="auto">${inline(b.text)}</blockquote>`);
+  case 'img': {
+   const align = ['left', 'center', 'right'].includes(b.align) ? b.align : 'center';
+   const size = ['25', '50', '75', '100'].includes(String(b.size)) ? String(b.size) : '75';
+   const cap = b.caption ? `<div class="img-cap" dir="auto">${inline(b.caption)}</div>` : '';
+   return el(`<figure class="img-block align-${align} sz-${size}">${b.src ? `<img src="${b.src}" alt="${esc(b.caption || 'Document image')}">` : ''}${cap}</figure>`);
+  }
+  case 'btn': {
+   const host = b.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+   const lbl = clean($('#ctaLabel').value) || b.label || `Open ${host} →`;
+   const ctx = clean($('#ctaContext').value) || b.context || 'Explore this resource for additional details.';
+   return el(`<div class="cta-box" dir="auto"><div class="cta-context">${inline(ctx, true)}</div><div class="btnrow"><a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(lbl)}</a></div></div>`);
+  }
+  default: {
+   const tag = b.type === 'num' ? 'ol' : 'ul';
+   return el(`<${tag} class="${b.type}">` + b.items.map(it => `<li dir="auto"${it.done ? ' class="done"' : ''}>${it.n ? `<i>${it.n}</i>` : ''}${inline(it.text, true)}</li>`).join('') + `</${tag}>`);
+  }
+ }
+}
+
+const plain = s => String(s || '').replace(/\*\*|__|\[|\]\([^)]*\)/g, '').replace(/(https?:\/\/|www\.)\S+/g, '').trim();
+function subtitleOf(B, titleText) {
+ const normTitle = clean(titleText || '').toLowerCase();
+ for (const b of B) {
+  if (b.type === 'p') {
+   const sentences = plain(b.text).match(/[^.!?।]+[.!?।]?/g) || [];
+   for (const rawS of sentences) {
+    const s = clean(rawS);
+    if (!s || s.length < 12 || s.length > 180) continue;
+    if (s.toLowerCase() === normTitle) continue;
+    return s;
+   }
+  }
+ }
+ return 'A clear, practical guide in English and বাংলা.';
+}
+
+let uploadedCoverDataUrl = '';
+$('#coverImg').onchange = e => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) { uploadedCoverDataUrl = ''; if (doc) render(); return; }
+ const reader = new FileReader();
+ reader.onload = () => {
+  uploadedCoverDataUrl = String(reader.result || '');
+  if (doc) render();
+ };
+ reader.readAsDataURL(file);
+};
+$('#resetCoverImg').onclick = () => {
+ uploadedCoverDataUrl = '';
+ $('#coverImg').value = '';
+ if (doc) render();
+ $('#status').textContent = 'Cover image reset.';
+};
+
+let pendingNewImgSrc = '';
+$('#newBlkType').addEventListener('change', () => {
+ const isImg = $('#newBlkType').value === 'img';
+ $('#newImgRow').classList.toggle('show', isImg);
+ $('#newBlkText').placeholder = isImg
+  ? 'ছবির ক্যাপশন লিখুন (ঐচ্ছিক)...'
+  : 'নতুন সেকশন টাইটেল, হেডিং বা টেক্সট লিখুন...';
+});
+
+$('#newBlkFile').addEventListener('change', e => {
+ const file = e.target.files && e.target.files[0];
+ if (!file) { pendingNewImgSrc = ''; return; }
+ const reader = new FileReader();
+ reader.onload = () => { pendingNewImgSrc = String(reader.result || ''); };
+ reader.readAsDataURL(file);
+});
+$('#resetNewImg').onclick = () => {
+ pendingNewImgSrc = '';
+ $('#newBlkFile').value = '';
+ $('#status').textContent = 'Selected screenshot cleared.';
+};
+
+$('#coverBgPick').addEventListener('input', () => {
+ applyCoordinatedPalette();
+ if (doc) render();
+});
+
+['#coverBadge', '#ctaUrl', '#ctaLabel', '#ctaContext', '#coverAuthor'].forEach(sel => {
+ $(sel).oninput = () => {
+  if (sel === '#ctaLabel') $('#editCtaLabel').value = $(sel).value;
+  if (sel === '#ctaContext') $('#editCtaContext').value = $(sel).value;
+  if (sel === '#coverAuthor') $('#editCoverAuthor').value = $(sel).value;
+  if (doc) render();
+ };
+});
+$('#coverShowCta').addEventListener('change', () => {
+ if (doc) render();
+});
+
+function makeCover() {
+ const badgeText = clean($('#coverBadge').value) || 'VISSTORY PDF GENIE';
+ const showCoverCta = $('#coverShowCta').checked;
+ const ctaUrl = normalizeUrl($('#ctaUrl').value) || 'https://example.com';
+ const ctaLabel = clean($('#ctaLabel').value) || 'সম্পূর্ণ প্যাক দেখুন';
+ const authorCredit = clean($('#coverAuthor').value) || 'Siva Prasad Mukherjee';
+
+ return el(`<section class="page cover">
+  <span class="cover-badge">${esc(badgeText)}</span>
+  <h1 contenteditable="true" dir="auto"></h1>
+  <p class="sub" contenteditable="true" dir="auto"></p>
+  ${uploadedCoverDataUrl ? `<div class="cover-pic-wrap"><img src="${uploadedCoverDataUrl}" alt="Cover image"></div>` : ''}
+  ${showCoverCta
+   ? `<div class="cover-cta-wrap" dir="auto"><a class="cover-cta-btn" href="${esc(ctaUrl)}" target="_blank" rel="noopener noreferrer">${esc(ctaLabel)}</a></div>`
+   : `<div class="cover-author-credit" dir="auto">${esc(authorCredit)}</div>`
+  }
+ </section>`);
+}
+
+function makeLastCtaBox() {
+ const ctaUrl = normalizeUrl($('#ctaUrl').value) || 'https://example.com';
+ const ctaLabel = clean($('#ctaLabel').value) || 'সম্পূর্ণ প্যাক দেখুন';
+ const ctaContext = clean($('#ctaContext').value) || 'পরবর্তী ধাপ বা মূল রিসোর্সটি দেখতে নিচের বাটনে ক্লিক করুন।';
+ return el(`<div class="cta-box last-cta" dir="auto">
+  <div class="cta-context">${inline(ctaContext, true)}</div>
+  <div class="btnrow"><a href="${esc(ctaUrl)}" target="_blank" rel="noopener noreferrer">${esc(ctaLabel)}</a></div>
+ </div>`);
+}
+
+const linkify = t => esc(t).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+|((https?:\/\/)?(www\.)?[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[a-z]{2,}(\/[^\s|]*[^\s|.,;])?)/gi,
+ m => `<a href="${m.includes('@') && !m.includes('/') ? 'mailto:' : /^https?:/i.test(m) ? '' : 'https://'}${m}">${m}</a>`);
+
+function paintFoot() {
+ if (!doc) return;
+ const t = $('#footText').value.trim();
+ box.querySelectorAll('.foot span:first-child').forEach(x => { x.innerHTML = t ? linkify(t) : esc(doc.title); });
+}
+try { $('#footText').value = localStorage.getItem('ptp_footer') || ''; } catch (e) {}
+$('#footText').oninput = () => {
+ try { localStorage.setItem('ptp_footer', $('#footText').value); } catch (e) {}
+ paintFoot();
+};
+
+let doc;
+const box = $('#pages');
+
+function newContentPage() {
+ const p = el('<section class="page"><div class="body"></div><div class="foot"><span></span><span></span></div></section>');
+ box.appendChild(p);
+ return p.querySelector('.body');
+}
+
+function flow(nodes) {
+ if (!nodes.length) return;
+ let body = newContentPage();
+ let usedHeight = 0;
+ const maxBodyHeight = 890;
+ for (const n of nodes) {
+  body.appendChild(n);
+  const h = n.offsetHeight || 60;
+  if (usedHeight > 0 && usedHeight + h > maxBodyHeight) {
+   n.remove();
+   body = newContentPage();
+   body.appendChild(n);
+   usedHeight = n.offsetHeight || 60;
+  } else {
+   usedHeight += h;
+  }
+ }
+}
+
+function syncCoverInputsFromDoc() {
+ if (!doc) return;
+ $('#editCoverTitle').value = doc.title || '';
+ $('#editCoverSub').value = doc.sub || '';
+ $('#editCoverAuthor').value = $('#coverAuthor').value || '';
+ $('#editCtaLabel').value = $('#ctaLabel').value || '';
+ $('#editCtaContext').value = $('#ctaContext').value || '';
+}
+
+$('#editCoverTitle').oninput = () => {
+ if (!doc) return;
+ doc.title = $('#editCoverTitle').value;
+ const h1 = box.querySelector('.cover h1');
+ if (h1 && document.activeElement !== h1) h1.textContent = doc.title;
+ paintFoot();
+};
+
+$('#editCoverSub').oninput = () => {
+ if (!doc) return;
+ doc.sub = $('#editCoverSub').value;
+ const sub = box.querySelector('.cover .sub');
+ if (sub && document.activeElement !== sub) sub.textContent = doc.sub;
+};
+
+$('#editCoverAuthor').oninput = () => {
+ $('#coverAuthor').value = $('#editCoverAuthor').value;
+ if (doc) render();
+};
+
+$('#editCtaLabel').oninput = () => {
+ $('#ctaLabel').value = $('#editCtaLabel').value;
+ if (doc) render();
+};
+
+$('#editCtaContext').oninput = () => {
+ $('#ctaContext').value = $('#editCtaContext').value;
+ if (doc) render();
+};
+
+function renderEditorList() {
+ syncCoverInputsFromDoc();
+ const wrap = $('#editorBlocks');
+ if (!doc || !doc.blocks) { wrap.innerHTML = ''; return; }
+ wrap.innerHTML = '';
+ const total = doc.blocks.length;
+ doc.blocks.forEach((b, idx) => {
+  const isImg = b.type === 'img';
+  const card = el(`<div class="blk-card">
+   <div class="blk-head">
+    <span>#${idx + 1} · ${esc(b.type.toUpperCase())}</span>
+    <div class="blk-actions">
+     <button type="button" data-move="up" data-idx="${idx}" title="Move Up"${idx === 0 ? ' disabled' : ''}>↑</button>
+     <button type="button" data-move="down" data-idx="${idx}" title="Move Down"${idx === total - 1 ? ' disabled' : ''}>↓</button>
+     ${isImg ? `<button type="button" class="rst" data-reset-img="${idx}"${!b.src ? ' disabled' : ''}>Reset Image</button>` : ''}
+     <button type="button" class="del" data-del="${idx}">Delete</button>
+    </div>
+   </div>
+   ${isImg ? `
+    <input type="text" dir="auto" data-img-cap="${idx}" value="${esc(b.caption || '')}" placeholder="ছবির ক্যাপশন (ঐচ্ছিক)">
+    <div class="img-ctrl-grid">
+     <label>Replace Image
+      <input type="file" accept="image/*" data-img-file="${idx}">
+     </label>
+     <label>Align
+      <select data-img-align="${idx}">
+       <option value="left"${b.align === 'left' ? ' selected' : ''}>Left (বামে)</option>
+       <option value="center"${(!b.align || b.align === 'center') ? ' selected' : ''}>Center (মাঝে)</option>
+       <option value="right"${b.align === 'right' ? ' selected' : ''}>Right (ডানে)</option>
+      </select>
+     </label>
+     <label>Size
+      <select data-img-size="${idx}">
+       <option value="25"${String(b.size) === '25' ? ' selected' : ''}>Small (25%)</option>
+       <option value="50"${String(b.size) === '50' ? ' selected' : ''}>Medium (50%)</option>
+       <option value="75"${(!b.size || String(b.size) === '75') ? ' selected' : ''}>Large (75%)</option>
+       <option value="100"${String(b.size) === '100' ? ' selected' : ''}>Full (100%)</option>
+      </select>
+     </label>
+    </div>
+    ${b.src ? `<div class="img-mini-preview"><img src="${b.src}" alt="Preview"><span>${esc(b.align || 'center')} · ${esc(b.size || '75')}%</span></div>` : '<div class="img-mini-preview"><span>No image selected</span></div>'}
+   ` : `<textarea dir="auto" data-edit="${idx}"></textarea>`}
+  </div>`);
+  if (!isImg) {
+   const ta = card.querySelector('textarea');
+   if (b.items) {
+    ta.value = b.items.map(it => typeof it === 'string' ? it : (it.text || '')).join('\n');
+   } else if (b.type === 'btn') {
+    ta.value = `${b.context || ''} | ${b.label || ''} | ${b.url || ''}`;
+   } else {
+    ta.value = b.text || '';
+   }
+  }
+  wrap.appendChild(card);
+ });
+
+ wrap.querySelectorAll('[data-reset-img]').forEach(btn => {
+  btn.onclick = () => {
+   syncEditorToDoc();
+   const i = +btn.dataset.resetImg;
+   if (!doc.blocks[i]) return;
+   doc.blocks[i].src = '';
+   render();
+   renderEditorList();
+   $('#status').textContent = `Image reset on block #${i + 1}.`;
+  };
+ });
+
+ wrap.querySelectorAll('[data-img-file]').forEach(inp => {
+  inp.onchange = e => {
+   const file = e.target.files && e.target.files[0];
+   if (!file) return;
+   const i = +inp.dataset.imgFile;
+   const reader = new FileReader();
+   reader.onload = () => {
+    doc.blocks[i].src = String(reader.result || '');
+    render();
+    renderEditorList();
+   };
+   reader.readAsDataURL(file);
+  };
+ });
+
+ wrap.querySelectorAll('[data-img-align]').forEach(sel => {
+  sel.onchange = () => {
+   doc.blocks[+sel.dataset.imgAlign].align = sel.value;
+   render();
+   renderEditorList();
+  };
+ });
+
+ wrap.querySelectorAll('[data-img-size]').forEach(sel => {
+  sel.onchange = () => {
+   doc.blocks[+sel.dataset.imgSize].size = sel.value;
+   render();
+   renderEditorList();
+  };
+ });
+
+ wrap.querySelectorAll('[data-move]').forEach(btn => {
+  btn.onclick = () => {
+   syncEditorToDoc();
+   const i = +btn.dataset.idx;
+   const target = btn.dataset.move === 'up' ? i - 1 : i + 1;
+   if (target < 0 || target >= doc.blocks.length) return;
+   const [moved] = doc.blocks.splice(i, 1);
+   doc.blocks.splice(target, 0, moved);
+   render();
+   renderEditorList();
+   $('#status').textContent = `Block #${i + 1} moved to #${target + 1}.`;
+  };
+ });
+
+ wrap.querySelectorAll('[data-del]').forEach(btn => {
+  btn.onclick = () => {
+   syncEditorToDoc();
+   const i = +btn.dataset.del;
+   doc.blocks.splice(i, 1);
+   render();
+   renderEditorList();
+  };
+ });
+}
+
+function syncEditorToDoc() {
+ if (!doc) return;
+ doc.title = $('#editCoverTitle').value.trim() || doc.title || 'My Complete Guide';
+ doc.sub = $('#editCoverSub').value.trim();
+ $('#coverAuthor').value = $('#editCoverAuthor').value;
+ $('#ctaLabel').value = $('#editCtaLabel').value;
+ $('#ctaContext').value = $('#editCtaContext').value;
+
+ const wrap = $('#editorBlocks');
+ wrap.querySelectorAll('[data-edit]').forEach(ta => {
+  const i = +ta.dataset.edit;
+  const b = doc.blocks[i];
+  if (!b) return;
+  const val = ta.value;
+  if (b.items) {
+   const lines = val.split('\n').map(s => s.trim()).filter(Boolean);
+   if (b.type === 'num') b.items = lines.map((l, k) => ({ n: k + 1, text: l }));
+   else if (b.type === 'check') b.items = lines.map(l => ({ text: l, done: false }));
+   else b.items = lines.map(l => ({ text: l }));
+  } else if (b.type === 'btn') {
+   const parts = val.split('|').map(s => s.trim());
+   b.context = parts[0] || b.context;
+   b.label = parts[1] || b.label;
+   const u = normalizeUrl(parts[2] || b.url);
+   if (u) b.url = u;
+  } else {
+   b.text = val.trim();
+  }
+ });
+ wrap.querySelectorAll('[data-img-cap]').forEach(inp => {
+  const i = +inp.dataset.imgCap;
+  if (doc.blocks[i]) doc.blocks[i].caption = inp.value.trim();
+ });
+ doc.blocks = doc.blocks.filter(b => {
+  if (b.type === 'img') return Boolean(b.src || b.caption);
+  if (b.items) return b.items.length > 0;
+  return Boolean(String(b.text || b.url || '').trim());
+ });
+}
+
+$('#addBlkBtn').onclick = () => {
+ if (!doc) return;
+ syncEditorToDoc();
+ const t = $('#newBlkType').value;
+ const txt = $('#newBlkText').value.trim();
+ if (t === 'img') {
+  if (!pendingNewImgSrc) { $('#status').textContent = 'Please choose an image file first.'; return; }
+  doc.blocks.push({
+   type: 'img',
+   src: pendingNewImgSrc,
+   caption: txt,
+   align: 'center',
+   size: $('#newBlkSize').value || '75'
+  });
+  pendingNewImgSrc = '';
+  $('#newBlkFile').value = '';
+ } else {
+  if (!txt) return;
+  if (t === 'dot') doc.blocks.push({ type: 'dot', items: [{ text: txt }] });
+  else if (t === 'call') doc.blocks.push({ type: 'call', label: 'Tip', text: txt });
+  else doc.blocks.push({ type: t, text: txt });
+ }
+ $('#newBlkText').value = '';
+ render();
+ renderEditorList();
+ $('#status').textContent = `Added ${t.toUpperCase()} at #${doc.blocks.length}. Use ↑ / ↓ to place it where you want.`;
+};
+
+$('#applyEdits').onclick = () => {
+ if (!doc) return;
+ syncEditorToDoc();
+ render();
+ renderEditorList();
+ $('#status').textContent = 'Updated PDF preview with your edits.';
+};
+
+function render() {
+ applyCoordinatedPalette();
+ box.innerHTML = '';
+ uid = 0;
+
+ const cover = makeCover();
+ box.appendChild(cover);
+ const h1 = cover.querySelector('h1');
+ const sub = cover.querySelector('.sub');
+ h1.textContent = doc.title;
+ sub.textContent = doc.sub;
+
+ h1.addEventListener('input', () => {
+  doc.title = h1.textContent;
+  $('#editCoverTitle').value = doc.title;
+  paintFoot();
+ });
+ sub.addEventListener('input', () => {
+  doc.sub = sub.textContent;
+  $('#editCoverSub').value = doc.sub;
+ });
+
+ const contentNodes = doc.blocks.map(node);
+ const lastCta = makeLastCtaBox();
+ if (lastCta) contentNodes.push(lastCta);
+ flow(contentNodes);
+
+ [...box.children].forEach((p, i) => {
+  const f = p.querySelector('.foot');
+  if (f) f.children[1].textContent = i + 1;
+ });
+ paintFoot();
+}
+
+let picked = null;
+const closeTip = () => {
+ $('#tip').style.display = 'none';
+ box.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+ picked = null;
+};
+
+box.addEventListener('click', e => {
+ if (e.target.closest('a')) return;
+ if (e.target.closest('.cover h1, .cover .sub')) return;
+ if (e.target.closest('.foot')) { e.preventDefault(); $('#footText').focus(); return; }
+ const n = e.target.closest('.body [data-i]');
+ if (!n) return;
+ const b = doc.blocks[n.dataset.i];
+ if (!b) return;
+ const li = e.target.closest('li');
+ closeTip();
+ (li || n).classList.add('sel');
+ picked = { i: +n.dataset.i, k: li ? +li.dataset.k : 0 };
+ $('#tip').style.display = 'flex';
+});
+
+function change(as) {
+ const { i, k } = picked;
+ const b = doc.blocks[i];
+ const isList = x => ['dot', 'num', 'check'].includes(x);
+ let out;
+ if (as === 'del') {
+  out = b.items ? [{ ...b, items: b.items.filter((x, j) => j !== k) }].filter(x => x.items.length) : [];
+ } else if (isList(as)) {
+  const texts = b.items ? b.items.map(x => ({ text: x.text })) : [{ text: b.text || b.context || b.caption || '' }];
+  out = [{ type: as, items: texts.map((x, j) => as === 'num' ? { ...x, n: j + 1 } : x) }];
+ } else {
+  const baseText = b.text || b.context || b.caption || '';
+  const make = text => as === 'call' ? { type: as, label: 'Tip', text } : { type: as, text };
+  if (b.items) {
+   const part = a => a.length ? [{ ...b, items: a }] : [];
+   out = [...part(b.items.slice(0, k)), make(b.items[k].text), ...part(b.items.slice(k + 1))];
+  } else {
+   out = [make(baseText)];
+  }
+ }
+ doc.blocks.splice(i, 1, ...out);
+ const y = scrollY;
+ closeTip();
+ render();
+ renderEditorList();
+ scrollTo(0, y);
+}
+
+document.querySelectorAll('#tip button').forEach(x => {
+ x.onclick = () => x.dataset.as === 'x' ? closeTip() : change(x.dataset.as);
+});
+
+$('#go').onclick = () => {
+ try {
+  let raw = $('#txt').value.trim();
+  if (!raw) {
+   $('#sample').click();
+   raw = $('#txt').value.trim();
+  }
+  closeTip();
+  doc = parse(raw);
+  doc.sub = doc.meta.SUBTITLE || subtitleOf(doc.blocks, doc.title);
+  $('#bar').style.display = 'flex';
+  $('#hint').style.display = 'block';
+  $('#editorPanel').style.display = 'block';
+  render();
+  renderEditorList();
+  $('#status').textContent = `Done! ${box.children.length} designed pages.`;
+  $('#bar').scrollIntoView({ behavior: 'smooth' });
+ } catch (err) {
+  $('#status').textContent = 'Error: ' + (err && err.message ? err.message : 'Unable to generate preview.');
+ }
+};
+
+document.querySelectorAll('[data-look]').forEach(b => {
+ b.onclick = () => {
+  look = b.dataset.look;
+  const preset = LOOK_PRESETS[look];
+  if (preset && $('#coverBgPick').value === '#26483c') {
+   $('#coverBgPick').value = preset.base;
+  }
+  document.querySelectorAll('[data-look]').forEach(x => x.classList.toggle('on', x === b));
+  applyCoordinatedPalette();
+  if (doc) { render(); renderEditorList(); }
+ };
+});
+
+$('#save').onclick = () => {
+ if (!doc) return;
+ applyCoordinatedPalette();
+ const t = document.title;
+ document.title = doc.title;
+ print();
+ document.title = t;
+};
+
+const ASK = `You are my document editor. Organise the text below so it becomes a beautiful PDF in English or Bengali.
+Rules: keep my meaning, facts and wording. Do not invent facts, numbers, links or claims.
+Reply with ONE code block and nothing else:
+# Title
+SUBTITLE: one short sentence
+## Big heading
+### Small heading
+- bullet
+1. step
+[ ] checklist item
+TIP: helpful line
+
+MY TEXT:
+`;
+$('#smart').onclick = () => {
+ const q = $('#panel');
+ q.style.display = q.style.display === 'block' ? 'none' : 'block';
+};
+function copy(t) {
+ const b = $('#backup');
+ b.value = t;
+ const old = () => { b.style.display = 'block'; b.select(); try { document.execCommand('copy'); } catch (e) {} };
+ navigator.clipboard ? navigator.clipboard.writeText(t).catch(old) : old();
+}
+$('#openClaude').onclick = () => {
+ const text = $('#txt').value.trim();
+ if (!text) { $('#status').textContent = 'Paste your text in the big box first'; return; }
+ const full = ASK + text;
+ const whole = encodeURIComponent(full).length < 6000;
+ copy(full);
+ $('#claudeStep').textContent = whole ? 'In Claude, press send.' : 'Your text is long, so click in Claude\'s box, paste (Ctrl+V), then press send.';
+ open('https://claude.ai/new' + (whole ? '?q=' + encodeURIComponent(full) : ''), '_blank', 'noopener');
+};
+
+document.querySelectorAll('[data-tab]').forEach(b => {
+ b.onclick = () => {
+  closeTip();
+  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === 't-' + b.dataset.tab));
+ };
+});
+
+$('#sample').onclick = () => {
+ $('#txt').value = `কুইক কনটেন্ট ও প্রম্পট স্টার্টার প্যাক
+
+সেলফ-স্টাডি লার্নার ও নতুন ক্রিয়েটরদের দ্রুত গোছানো কনটেন্ট ও আইডিয়া তৈরির সহজ গাইড। বাংলা ও ইংরেজি দুটো ভাষার লেখাই এখানে পরিষ্কারভাবে সাজানো হবে।
+
+## কেন এই ফরম্যাট কাজ করে
+- উপরে ছোট ব্যাজ, টাইটেল ও সাবটাইটেল থাকে
+- মাঝখানে আপলোড করা ছবি সুন্দর ফ্রেমে বসে
+- ছবির নিচে কেন্দ্রে ক্লিকেবল বাটন যুক্ত করা যায়
+
+## Key Steps in English
+1. Paste your draft text in the main box
+2. Upload your cover image and add optional button link and text
+3. Edit, add, or delete blocks below the preview whenever needed`;
+};
+applyCoordinatedPalette();
+</script>
+</body>
+</html>
