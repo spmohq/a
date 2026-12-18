@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Creation &amp; Promotion Process</title>
+  <link rel="icon" href="spm.ico">
+  <style>
+    :root {
+      --color-deep-forest: #26483c;
+      --color-vibrant-pink: #fa72dc;
+      --color-corporate-blue: #3582be;
+      --color-soft-lime: #d2da7e;
+      --color-sage-teal: #5d8d7f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(53, 130, 190, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(93, 141, 127, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(210, 218, 126, 0.14), transparent 60%),
+        linear-gradient(145deg, #dce6e3 0%, #eef4f2 50%, #d4e0dd 100%);
+      color: #1c2e28;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8f7 100%);
+      border-radius: 20px;
+      box-shadow:
+        0 26px 55px rgba(24, 48, 39, 0.24),
+        0 8px 20px rgba(38, 72, 60, 0.14),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(38, 72, 60, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid rgba(93, 141, 127, 0.35);
+      overflow: hidden;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(180deg, #335c4e 0%, var(--color-deep-forest) 48%, #183028 52%, #2b5244 100%);
+      color: #ffffff;
+      padding: 32px 24px;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 4px solid var(--color-soft-lime);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(12, 26, 21, 0.6),
+        0 4px 12px rgba(24, 48, 39, 0.25);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -5%;
+      right: -5%;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 85%, rgba(255, 255, 255, 0) 100%);
+      border-bottom-left-radius: 50% 18px;
+      border-bottom-right-radius: 50% 18px;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-corporate-blue), var(--color-vibrant-pink), var(--color-soft-lime), var(--color-sage-teal));
+      box-shadow: 0 -1px 6px rgba(250, 114, 220, 0.5);
+    }
+
+    header h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-shadow:
+        0 -1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 3px rgba(10, 22, 18, 0.85),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #f7faf9 0%, #edf3f1 100%);
+      padding: 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    thead th {
+      background: linear-gradient(180deg, #edf4f2 0%, #dce7e4 100%);
+      color: var(--color-deep-forest);
+      font-weight: 800;
+      text-align: left;
+      padding: 15px 24px;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid rgba(93, 141, 127, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(38, 72, 60, 0.12);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    tbody tr {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9f8 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(93, 141, 127, 0.25);
+      transition: all 0.22s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: linear-gradient(180deg, #f9fbf3 0%, rgba(210, 218, 126, 0.18) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(93, 141, 127, 0.28);
+    }
+
+    tbody tr:last-child {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    tbody tr:hover {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(53, 130, 190, 0.09) 100%);
+      box-shadow:
+        inset 5px 0 0 var(--color-corporate-blue),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(53, 130, 190, 0.3),
+        0 4px 12px rgba(38, 72, 60, 0.08);
+      z-index: 2;
+    }
+
+    td {
+      padding: 16px 24px;
+      vertical-align: top;
+    }
+
+    td.label {
+      font-weight: 700;
+      color: var(--color-deep-forest);
+      width: 34%;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    td.label::before {
+      content: "";
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--color-soft-lime) 30%, var(--color-sage-teal) 70%, var(--color-deep-forest) 100%);
+      margin-right: 11px;
+      vertical-align: middle;
+      box-shadow:
+        0 2px 4px rgba(38, 72, 60, 0.35),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.9);
+    }
+
+    td.details-cell {
+      width: 66%;
+      color: #1c2e28;
+      font-weight: 500;
+      font-size: 0.95rem;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .detail-line {
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+
+    .detail-line:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      position: relative;
+      display: inline-block;
+      color: #1e5b8c;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #eef5fb 49%, #dfecf7 51%, #f4f9fd 100%);
+      border: 1px solid rgba(53, 130, 190, 0.38);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 3px 6px rgba(38, 72, 60, 0.12),
+        0 1px 2px rgba(53, 130, 190, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(53, 130, 190, 0.16);
+      transition: all 0.2s ease;
+      word-break: break-all;
+    }
+
+    a:hover {
+      color: #ffffff;
+      background: linear-gradient(180deg, #569fd6 0%, var(--color-corporate-blue) 49%, #256496 51%, #3178b0 100%);
+      border-color: #1f5682;
+      text-shadow: 0 -1px 1px rgba(15, 42, 66, 0.65);
+      box-shadow:
+        0 6px 14px rgba(53, 130, 190, 0.38),
+        0 0 0 2px rgba(250, 114, 220, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 4px rgba(15, 45, 70, 0.45);
+      transform: translateY(-1.5px);
+      text-decoration: none;
+    }
+
+    a:active {
+      transform: translateY(1px);
+      box-shadow:
+        0 1px 2px rgba(38, 72, 60, 0.2),
+        inset 0 2px 4px rgba(15, 45, 70, 0.5);
+    }
+
+    /* Mobile Responsive Card-Style Table Layout */
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 12px;
+        align-items: flex-start;
+      }
+
+      .container {
+        border-radius: 16px;
+      }
+
+      header {
+        padding: 22px 16px;
+      }
+
+      header h1 {
+        font-size: 1.32rem;
+      }
+
+      thead {
+        display: none;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr {
+        padding: 16px;
+      }
+
+      tbody tr:hover {
+        box-shadow:
+          inset 4px 0 0 var(--color-vibrant-pink),
+          inset 0 1px 0 rgba(255, 255, 255, 1),
+          inset 0 -1px 0 rgba(93, 141, 127, 0.28);
+      }
+
+      td {
+        padding: 0;
+      }
+
+      td.label {
+        width: 100%;
+        margin-bottom: 10px;
+        font-size: 0.96rem;
+      }
+
+      td.details-cell {
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      a {
+        display: inline-block;
+        max-width: 100%;
+        padding: 7px 11px;
+        margin-top: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Content Creation &amp; Promotion Process</h1>
+    </header>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label">PRIMARY PLAN</td>
+            <td class="details-cell">
+              <div class="detail-line">1, কি বলতে হবে / বলার কি আছে?</div>
+              <div class="detail-line">2, বলার ফরম্যাট বা স্ট্রাকচার</div>
+              <div class="detail-line">3, পিডিএফ</div>
+              <div class="detail-line">4, পিডিএফ-ডিটেইলস অ্যাসেটস</div>
+              <div class="detail-line">5, সোস্যাল মিডিয়া পোস্ট অ্যাসেটস</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">কি বলতে হবে / বলার কি আছে?</td>
+            <td class="details-cell">
+              <div class="detail-line">[1] Audience</div>
+              <div class="detail-line">[2] Present state</div>
+              <div class="detail-line">[3] Desire</div>
+              <div class="detail-line">[4] Challenge</div>
+              <div class="detail-line">[5] Solution method</div>
+              <div class="detail-line">[6] Method’s process</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">ANNEX</td>
+            <td class="details-cell">
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/method-and-sbs-process-development.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/method-and-sbs-process-development.html</a></div>
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/updated-parash-pathar.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/updated-parash-pathar.html</a></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">বলার ফরম্যাট বা স্ট্রাকচার</td>
+            <td class="details-cell">
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/my-content-format.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/my-content-format.html</a></div>
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/my-own-e-book-style.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/my-own-e-book-style.html</a></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">Project Plan</td>
+            <td class="details-cell">
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/project-plan.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/project-plan.html</a></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">ESSENTIAL TOOLS</td>
+            <td class="details-cell">
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/my-internal-system.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/my-internal-system.html</a></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">PDF CREATION</td>
+            <td class="details-cell">
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/manuscript-to-markdown.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/manuscript-to-markdown.html</a></div>
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/my-pdf-planner.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/my-pdf-planner.html</a></div>
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/visstory-pdf-genie-v2.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/visstory-pdf-genie-v2.html</a></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label">SOCIAL MEDIA MESSAGE IMAGE</td>
+            <td class="details-cell">
+              <div class="detail-line"><a href="https://a.spmukherjee.co.in/pdf-to-post-pictures.html" target="_blank" rel="noopener noreferrer">https://a.spmukherjee.co.in/pdf-to-post-pictures.html</a></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
