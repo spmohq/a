@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Greeting Card Studio</title>
+<link rel="icon" href="spm.ico">
+<!-- Google Fonts: Inter & Noto Sans Bengali for crisp English and Bengali rendering -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Couleurs aléatoires 185 palette */
+    --forest: #26483c;
+    --pink: #fa72dc;
+    --ocean: #3582be;
+    --lime: #d2da7e;
+    --teal: #5d8d7f;
+
+    /* UI Theme Tokens */
+    --bg-deep: #13251f;
+    --bg-card: #1c352c;
+    --bg-input: #10201a;
+    --border-ui: #2f5447;
+    --text-main: #f4f7f5;
+    --text-muted: #b5c9c1;
+    --accent: #fa72dc;
+    --accent-dark: #26483c;
+    --accent-gold: #d2da7e;
+    --accent-blue: #3582be;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1000px 600px at 85% -5%, rgba(53, 130, 190, 0.25), transparent 65%),
+      radial-gradient(900px 550px at 10% 10%, rgba(250, 114, 220, 0.14), transparent 60%),
+      linear-gradient(180deg, #1b342b 0%, var(--bg-deep) 100%);
+    color: var(--text-main);
+    font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--lime), #ffffff 45%, var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* Navigation Tabs */
+  nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 22px;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border-ui);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  nav button:hover {
+    border-color: var(--teal);
+    color: var(--text-main);
+  }
+
+  nav button.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1c0b18;
+    font-weight: 800;
+    box-shadow: 0 6px 20px -6px rgba(250, 114, 220, 0.7);
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  .dropzone:focus-within {
+    outline: 3px solid var(--lime);
+    outline-offset: 2px;
+  }
+
+  .tab {
+    display: none;
+  }
+
+  .tab.on {
+    display: block;
+  }
+
+  /* Main 2-Column Responsive Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lime);
+    margin: 14px 0 8px;
+  }
+
+  .section-label:first-child {
+    margin-top: 0;
+  }
+
+  /* Occasion Preset Pills */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-ui);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .pill:hover {
+    border-color: var(--pink);
+    transform: translateY(-1px);
+  }
+
+  .pill.on {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: #fff;
+    box-shadow: 0 4px 12px -4px rgba(53, 130, 190, 0.8);
+  }
+
+  /* Dynamic Inputs with Individual Reset Buttons */
+  .field-group {
+    margin-top: 12px;
+  }
+
+  .field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .field-head label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
+  }
+
+  .field-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .char-count {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .btn-reset {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-ui);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-reset:hover {
+    color: #fff;
+    border-color: var(--pink);
+    background: rgba(250, 114, 220, 0.15);
+  }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-ui);
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+  }
+
+  input[type="text"]:hover,
+  textarea:hover {
+    border-color: var(--teal);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 82px;
+    line-height: 1.45;
+  }
+
+  /* Segmented Toggles (Size, Style, Photo Mode) */
+  .seg-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .seg-row.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 440px) {
+    .seg-row.three {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .seg-btn {
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--text-main);
+    border-color: var(--teal);
+  }
+
+  .seg-btn.on {
+    background: var(--teal);
+    border-color: var(--lime);
+    color: #091712;
+    font-weight: 800;
+  }
+
+  /* Color Theme Dots */
+  .dots {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .dot:hover {
+    transform: scale(1.08);
+  }
+
+  .dot.on {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--lime), 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Photo Upload Dropzone */
+  .dropzone {
+    display: block;
+    border: 2px dashed var(--teal);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    text-align: center;
+    color: var(--text-muted);
+    background: rgba(16, 32, 26, 0.65);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .dropzone.over,
+  .dropzone:hover {
+    border-color: var(--pink);
+    background: rgba(250, 114, 220, 0.08);
+    color: var(--text-main);
+  }
+
+  .dropzone input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .photo-controls {
+    display: none;
+    margin-top: 10px;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .photo-controls.show {
+    display: flex;
+  }
+
+  .btn-remove-photo {
+    align-self: flex-start;
+    background: transparent;
+    border: 0;
+    color: #ffb3e9;
+    text-decoration: underline;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+
+  /* Overlay Controls Panel */
+  .overlay-controls {
+    display: none;
+    margin-top: 4px;
+    padding: 12px;
+    background: rgba(16, 32, 26, 0.85);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-md);
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .overlay-controls.show {
+    display: flex;
+  }
+
+  .overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--lime);
+  }
+
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .val-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #15261e;
+    background: var(--lime);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+
+  /* Primary Generate Button */
+  #generateBtn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--pink) 0%, #e04ec0 100%);
+    color: #1f0619;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 26px -10px rgba(250, 114, 220, 0.85);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  #generateBtn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  #generateBtn:active {
+    transform: translateY(0);
+  }
+
+  /* Right Sticky Preview Column */
+  .preview-wrap {
+    position: sticky;
+    top: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .preview-wrap {
+      position: static;
+    }
+  }
+
+  .stage {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #0d1a15;
+    border: 1px solid var(--border-ui);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  #cardCanvas {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .action-row button {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .action-row button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+
+  #downloadBtn {
+    background: var(--lime);
+    border: 1px solid var(--lime);
+    color: #15261e;
+  }
+
+  #copyBtn {
+    background: var(--ocean);
+    border: 1px solid var(--ocean);
+    color: #ffffff;
+  }
+
+  #statusMsg {
+    min-height: 24px;
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lime);
+  }
+
+  /* Quick Guide Styling */
+  .guide-card {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .guide-card h2 {
+    margin-top: 0;
+    color: var(--lime);
+    font-size: 22px;
+  }
+
+  .guide-card ol {
+    padding-left: 20px;
+  }
+
+  .guide-card li {
+    margin-bottom: 10px;
+    color: var(--text-main);
+  }
+
+  .guide-tip {
+    background: rgba(53, 130, 190, 0.14);
+    border-left: 4px solid var(--ocean);
+    padding: 12px 14px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-top: 14px;
+    color: var(--text-main);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(93, 141, 127, 0.25);
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Social Greeting Card Studio</h1>
+    <p>Design crisp English &amp; Bengali greeting cards for WhatsApp, posts, and stories.</p>
+  </header>
+
+  <nav role="tablist" aria-label="App views">
+    <button type="button" class="on" data-tab="create" role="tab" aria-selected="true">Create Card</button>
+    <button type="button" data-tab="guide" role="tab" aria-selected="false">Quick Guide</button>
+  </nav>
+
+  <!-- Create Card Tab -->
+  <section class="tab on" id="tab-create">
+    <div class="grid">
+      <!-- Left Controls Panel -->
+      <div class="panel">
+        <div class="section-label">1. Occasion Preset</div>
+        <div class="pills" id="presetPills"></div>
+
+        <div class="section-label" style="margin-top:18px;">2. Card Text</div>
+
+        <!-- Headline -->
+        <div class="field-group">
+          <div class="field-head">
+            <label for="headline">Headline</label>
+            <div class="field-meta">
+              <button type="button" class="btn-reset" data-reset="headline" aria-label="Reset headline">Reset</button>
+            </div>
+          </div>
+          <input type="text" id="headline" maxlength="70" placeholder="Thank You So Much!">
+        </div>
+
+        <!-- Recipient -->
+        <div class="field-group">
+          <div class="field-head">
+            <label for="recipient">Recipient Name (optional)</label>
+            <div class="field-meta">
+              <button type="button" class="btn-reset" data-reset="recipient" aria-label="Reset recipient">Reset</button>
+            </div>
+          </div>
+          <input type="text" id="recipient" maxlength="60" placeholder="Dear Ananya">
+        </div>
+
+        <!-- Message -->
+        <div class="field-group">
+          <div class="field-head">
+            <label for="message">Message</label>
+            <div class="field-meta">
+              <span class="char-count" id="msgCount">0 / 240</span>
+              <button type="button" class="btn-reset" data-reset="message" aria-label="Reset message">Reset</button>
+            </div>
+          </div>
+          <textarea id="message" maxlength="240" placeholder="Write your heartfelt wish in English or বাংলা..."></textarea>
+        </div>
+
+        <!-- Sender -->
+        <div class="field-group">
+          <div class="field-head">
+            <label for="sender">Sender / From</label>
+            <div class="field-meta">
+              <button type="button" class="btn-reset" data-reset="sender" aria-label="Reset sender">Reset</button>
+            </div>
+          </div>
+          <input type="text" id="sender" maxlength="70" placeholder="With warm regards, Siva Prasad Mukherjee">
+        </div>
+
+        <!-- Card Size -->
+        <div class="section-label" style="margin-top:18px;">3. Card Size</div>
+        <div class="seg-row" id="sizeToggle">
+          <button type="button" class="seg-btn on" data-size="square">Square 1080×1080<br><small style="font-weight:400;">Posts / WhatsApp</small></button>
+          <button type="button" class="seg-btn" data-size="portrait">Portrait 1080×1350<br><small style="font-weight:400;">Stories / Status</small></button>
+        </div>
+
+        <!-- Style Selector -->
+        <div class="section-label" style="margin-top:18px;">4. Visual Style</div>
+        <div class="seg-row three" id="styleToggle">
+          <button type="button" class="seg-btn on" data-style="classic">Classic Frame</button>
+          <button type="button" class="seg-btn" data-style="festive">Festive Sparkle</button>
+          <button type="button" class="seg-btn" data-style="minimal">Minimal Modern</button>
+        </div>
+
+        <!-- Color Themes -->
+        <div class="section-label" style="margin-top:18px;">5. Color Theme</div>
+        <div class="dots" id="themeDots" role="radiogroup" aria-label="Color theme"></div>
+
+        <!-- Optional Image Upload -->
+        <div class="section-label" style="margin-top:18px;">6. Photo (Optional)</div>
+        <label class="dropzone" id="dropzone">
+          <span>📎 Drop a photo here, or click to upload</span>
+          <input type="file" id="photoInput" accept="image/*">
+        </label>
+        <div class="photo-controls" id="photoControls">
+          <div class="seg-row" id="photoModeToggle">
+            <button type="button" class="seg-btn on" data-mode="circle">Circular Portrait Frame</button>
+            <button type="button" class="seg-btn" data-mode="bg">Soft Background Overlay</button>
+          </div>
+          <div class="overlay-controls" id="overlayControls">
+            <div class="overlay-header">
+              <span>Overlay Controls</span>
+              <button type="button" class="btn-reset" id="resetOverlayBtn" aria-label="Reset overlay controls">Reset</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="overlayDimmer">Overlay Darkness / Dimmer</label>
+                <span class="val-badge" id="dimmerVal">35%</span>
+              </div>
+              <input type="range" id="overlayDimmer" min="0" max="85" step="1" value="35">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>Overlay Tint</span>
+              </div>
+              <div class="seg-row three" id="overlayTintToggle">
+                <button type="button" class="seg-btn on" data-tint="theme">Theme Tint</button>
+                <button type="button" class="seg-btn" data-tint="dark">Soft Dark</button>
+                <button type="button" class="seg-btn" data-tint="light">Soft Light</button>
+              </div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="overlayBlur">Photo Blur</label>
+                <span class="val-badge" id="blurVal">0px</span>
+              </div>
+              <input type="range" id="overlayBlur" min="0" max="12" step="1" value="0">
+            </div>
+          </div>
+          <button type="button" class="btn-remove-photo" id="removePhotoBtn">Remove Photo</button>
+        </div>
+
+        <button type="button" id="generateBtn">✨ Generate Card</button>
+      </div>
+
+      <!-- Right Sticky Preview Panel -->
+      <div class="preview-wrap">
+        <div class="stage">
+          <canvas id="cardCanvas" width="1080" height="1080" aria-label="Live greeting card preview"></canvas>
+        </div>
+        <div class="action-row">
+          <button type="button" id="downloadBtn">⬇ Download PNG</button>
+          <button type="button" id="copyBtn">📋 Copy Image</button>
+        </div>
+        <p id="statusMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Guide Tab -->
+  <section class="tab" id="tab-guide">
+    <div class="panel guide-card">
+      <h2>Quick Guide</h2>
+      <ol>
+        <li><strong>Choose an Occasion:</strong> Tap any preset pill (like <em>Thank You</em> or <em>Happy Birthday</em>) to auto-fill a warm headline, badge emoji, and starter message.</li>
+        <li><strong>Personalize Your Text:</strong> Type in English, Bengali (বাংলা), or both! Each field has its own <strong>Reset</strong> button so you can clear just one box anytime.</li>
+        <li><strong>Pick Size, Style &amp; Theme:</strong> Switch between <strong>Square (1080×1080)</strong> for posts/WhatsApp or <strong>Portrait (1080×1350)</strong> for stories/status, then pick a layout style and color palette.</li>
+        <li><strong>Add a Photo (Optional):</strong> Drag &amp; drop or upload a photo. Display it inside a crisp <strong>Circular Portrait Frame</strong> or as a <strong>Soft Background Overlay</strong>.</li>
+        <li><strong>Generate &amp; Share:</strong> Click <strong>✨ Generate Card</strong> to replay the subtle reveal animation, then click <strong>⬇ Download PNG</strong> or <strong>Copy Image</strong> to share directly.</li>
+      </ol>
+      <div class="guide-tip">
+        <strong>Privacy First:</strong> Everything runs 100% inside your browser. No login, no API keys, and your photos and text never leave your device.
+      </div>
+    </div>
+  </section>
+
+  <footer id="footerText"></footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ===== Helper ===== */
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+  /* ===== Footer Copyright ===== */
+  const year = new Date().getFullYear();
+  $('#footerText').textContent = `© ${year} Siva Prasad Mukherjee. All content stays on your device.`;
+
+  /* ===== Tabs ===== */
+  $$('nav button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('nav button').forEach((b) => {
+        b.classList.remove('on');
+        b.setAttribute('aria-selected', 'false');
+      });
+      $$('.tab').forEach((t) => t.classList.remove('on'));
+      btn.classList.add('on');
+      btn.setAttribute('aria-selected', 'true');
+      $('#tab-' + btn.dataset.tab).classList.add('on');
+    });
+  });
+
+  /* ===== Occasion Presets ===== */
+  const PRESETS = [
+    {
+      id: 'thankyou',
+      label: 'Thank You',
+      emoji: '🙏',
+      headline: 'Thank You So Much!',
+      message: 'Your kindness and thoughtful support truly mean the world to me. Wishing you continued joy and success!'
+    },
+    {
+      id: 'birthday',
+      label: 'Happy Birthday',
+      emoji: '🎂',
+      headline: 'Happy Birthday!',
+      message: 'Wishing you a wonderful year ahead filled with good health, laughter, peace, and unforgettable moments.'
+    },
+    {
+      id: 'congrats',
+      label: 'Congratulations',
+      emoji: '🎉',
+      headline: 'Congratulations!',
+      message: 'So proud of your amazing achievement! May this milestone open the door to even greater success ahead.'
+    },
+    {
+      id: 'welcome',
+      label: 'Welcome',
+      emoji: '🌟',
+      headline: 'Warm Welcome!',
+      message: 'We are delighted to have you with us. Looking forward to a wonderful journey of learning and sharing together!'
+    },
+    {
+      id: 'bestwishes',
+      label: 'Best Wishes',
+      emoji: '💐',
+      headline: 'Best Wishes Always',
+      message: 'Sending heartfelt wishes for happiness, prosperity, and bright days ahead for you and your family.'
+    },
+    {
+      id: 'custom',
+      label: 'Custom',
+      emoji: '✨',
+      headline: 'Warm Greetings!',
+      message: 'Thinking of you and sending warm wishes today.'
+    }
+  ];
+
+  /* ===== Color Themes (Couleurs aléatoires 185 + Sunset/Plum) ===== */
+  const THEMES = [
+    { name: 'Deep Forest', c1: '#26483c', c2: '#132820', accent: '#d2da7e', badgeBg: 'rgba(210,218,126,0.2)', text: '#ffffff', sub: '#e2ece7' },
+    { name: 'Ocean Blue', c1: '#3582be', c2: '#174066', accent: '#d2da7e', badgeBg: 'rgba(255,255,255,0.18)', text: '#ffffff', sub: '#e6f2fb' },
+    { name: 'Vibrant Pink', c1: '#fa72dc', c2: '#7a226c', accent: '#d2da7e', badgeBg: 'rgba(255,255,255,0.22)', text: '#ffffff', sub: '#ffe8fa' },
+    { name: 'Muted Teal', c1: '#5d8d7f', c2: '#26483c', accent: '#fa72dc', badgeBg: 'rgba(250,114,220,0.2)', text: '#ffffff', sub: '#e8f4f0' },
+    { name: 'Soft Lime Gold', c1: '#d2da7e', c2: '#5d8d7f', accent: '#26483c', badgeBg: 'rgba(38,72,60,0.15)', text: '#162b23', sub: '#203c31' },
+    { name: 'Sunset Plum', c1: '#ff7b54', c2: '#4d194d', accent: '#d2da7e', badgeBg: 'rgba(210,218,126,0.22)', text: '#ffffff', sub: '#ffede6' }
+  ];
+
+  /* ===== State ===== */
+  const state = {
+    preset: 'thankyou',
+    emoji: '🙏',
+    size: 'square',     // 'square' | 'portrait'
+    style: 'classic',   // 'classic' | 'festive' | 'minimal'
+    themeIndex: 0,
+    photo: null,
+    photoMode: 'circle', // 'circle' | 'bg'
+    overlayDimmer: 35,   // 0..85 (%)
+    overlayTint: 'theme', // 'theme' | 'dark' | 'light'
+    overlayBlur: 0       // 0..12 (px)
+  };
+
+  let rafId = 0;
+
+  /* ===== DOM Refs ===== */
+  const canvas = $('#cardCanvas');
+  const ctx = canvas.getContext('2d');
+  const headlineEl = $('#headline');
+  const recipientEl = $('#recipient');
+  const messageEl = $('#message');
+  const senderEl = $('#sender');
+  const msgCountEl = $('#msgCount');
+  const statusEl = $('#statusMsg');
+  const photoInput = $('#photoInput');
+  const dropzone = $('#dropzone');
+  const photoControls = $('#photoControls');
+  const overlayControls = $('#overlayControls');
+  const overlayDimmerEl = $('#overlayDimmer');
+  const dimmerValEl = $('#dimmerVal');
+  const overlayBlurEl = $('#overlayBlur');
+  const blurValEl = $('#blurVal');
+  const resetOverlayBtn = $('#resetOverlayBtn');
+
+  /* ===== Initialize Preset Pills ===== */
+  const presetPills = $('#presetPills');
+  PRESETS.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill' + (i === 0 ? ' on' : '');
+    btn.textContent = `${p.emoji} ${p.label}`;
+    btn.addEventListener('click', () => {
+      state.preset = p.id;
+      state.emoji = p.emoji;
+      $$('#presetPills .pill').forEach((el) => el.classList.toggle('on', el === btn));
+      headlineEl.value = p.headline;
+      messageEl.value = p.message;
+      updateCharCount();
+      renderCard(1);
+      setStatus(`Preset applied: ${p.label}`);
+    });
+    presetPills.appendChild(btn);
+  });
+
+  /* Set initial default values */
+  headlineEl.value = PRESETS[0].headline;
+  recipientEl.value = 'Dear Ananya';
+  messageEl.value = PRESETS[0].message;
+  senderEl.value = 'With warm regards, Siva Prasad Mukherjee';
+  updateCharCount();
+
+  /* ===== Initialize Theme Dots ===== */
+  const themeDots = $('#themeDots');
+  THEMES.forEach((t, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot' + (i === 0 ? ' on' : '');
+    dot.title = t.name;
+    dot.setAttribute('aria-label', t.name);
+    dot.style.background = `linear-gradient(135deg, ${t.c1}, ${t.c2})`;
+    dot.addEventListener('click', () => {
+      state.themeIndex = i;
+      $$('#themeDots .dot').forEach((d) => d.classList.toggle('on', d === dot));
+      renderCard(1);
+    });
+    themeDots.appendChild(dot);
+  });
+
+  /* ===== Reset Buttons ===== */
+  $$('.btn-reset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.reset;
+      const el = $('#' + targetId);
+      if (el) {
+        el.value = '';
+        el.focus();
+        updateCharCount();
+        renderCard(1);
+        setStatus(`Cleared ${targetId} field.`);
+      }
+    });
+  });
+
+  /* ===== Live Inputs ===== */
+  [headlineEl, recipientEl, messageEl, senderEl].forEach((el) => {
+    el.addEventListener('input', () => {
+      updateCharCount();
+      renderCard(1);
+    });
+  });
+
+  function updateCharCount() {
+    msgCountEl.textContent = `${messageEl.value.length} / 240`;
+  }
+
+  /* ===== Size, Style & Photo Mode Toggles ===== */
+  $$('#sizeToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.size = btn.dataset.size;
+      $$('#sizeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      canvas.width = 1080;
+      canvas.height = state.size === 'square' ? 1080 : 1350;
+      renderCard(1);
+    });
+  });
+
+  $$('#styleToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.style = btn.dataset.style;
+      $$('#styleToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      renderCard(1);
+    });
+  });
+
+  $$('#photoModeToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.photoMode = btn.dataset.mode;
+      $$('#photoModeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      overlayControls.classList.toggle('show', Boolean(state.photo && state.photoMode === 'bg'));
+      renderCard(1);
+    });
+  });
+
+  /* ===== Overlay Controls ===== */
+  overlayDimmerEl.addEventListener('input', () => {
+    state.overlayDimmer = Number(overlayDimmerEl.value);
+    dimmerValEl.textContent = `${state.overlayDimmer}%`;
+    renderCard(1);
+  });
+
+  $$('#overlayTintToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.overlayTint = btn.dataset.tint;
+      $$('#overlayTintToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      renderCard(1);
+    });
+  });
+
+  overlayBlurEl.addEventListener('input', () => {
+    state.overlayBlur = Number(overlayBlurEl.value);
+    blurValEl.textContent = `${state.overlayBlur}px`;
+    renderCard(1);
+  });
+
+  resetOverlayBtn.addEventListener('click', () => {
+    state.overlayDimmer = 35;
+    state.overlayTint = 'theme';
+    state.overlayBlur = 0;
+    overlayDimmerEl.value = 35;
+    dimmerValEl.textContent = '35%';
+    overlayBlurEl.value = 0;
+    blurValEl.textContent = '0px';
+    $$('#overlayTintToggle .seg-btn').forEach((b) => b.classList.toggle('on', b.dataset.tint === 'theme'));
+    renderCard(1);
+    setStatus('Overlay controls reset to defaults.');
+  });
+
+  /* ===== Photo Upload ===== */
+  function loadPhoto(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      setStatus('Please select a valid PNG, JPG, or WebP image.');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      state.photo = img;
+      photoControls.classList.add('show');
+      overlayControls.classList.toggle('show', state.photoMode === 'bg');
+      playReveal();
+      setStatus('Photo added! Switch between Portrait Frame or Soft Background.');
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => {
+      setStatus('Could not load that image. Please try another file.');
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  photoInput.addEventListener('change', (e) => {
+    loadPhoto(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  ['dragover', 'dragenter'].forEach((ev) => {
+    dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('over');
+    });
+  });
+  ['dragleave', 'drop'].forEach((ev) => {
+    dropzone.addEventListener(ev, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('over');
+    });
+  });
+  dropzone.addEventListener('drop', (e) => {
+    loadPhoto(e.dataTransfer.files[0]);
+  });
+
+  $('#removePhotoBtn').addEventListener('click', () => {
+    state.photo = null;
+    photoControls.classList.remove('show');
+    overlayControls.classList.remove('show');
+    renderCard(1);
+    setStatus('Photo removed.');
+  });
+
+  /* ===== Smart Text Wrapping & Auto-Fit (English + Bengali Unicode) ===== */
+  const FONT_FAMILY = '"Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif';
+
+  function wrapText(context, text, maxWidth) {
+    const paragraphs = text.split('\n');
+    const allLines = [];
+
+    for (const para of paragraphs) {
+      const trimmed = para.trim();
+      if (!trimmed) {
+        allLines.push('');
+        continue;
+      }
+      const words = trimmed.split(/\s+/);
+      let line = '';
+
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (context.measureText(test).width <= maxWidth) {
+          line = test;
+        } else {
+          if (line) allLines.push(line);
+          if (context.measureText(word).width <= maxWidth) {
+            line = word;
+          } else {
+            // Break very long words gracefully
+            let chunk = '';
+            for (const ch of Array.from(word)) {
+              if (context.measureText(chunk + ch).width > maxWidth && chunk) {
+                allLines.push(chunk);
+                chunk = ch;
+              } else {
+                chunk += ch;
+              }
+            }
+            line = chunk;
+          }
+        }
+      }
+      if (line) allLines.push(line);
+    }
+    return allLines;
+  }
+
+  function fitBlock(context, text, maxWidth, maxHeight, startSize, minSize, weight, lineHeightRatio) {
+    for (let size = startSize; size >= minSize; size -= 2) {
+      context.font = `${weight} ${size}px ${FONT_FAMILY}`;
+      const lines = wrapText(context, text, maxWidth);
+      const totalHeight = lines.length * size * lineHeightRatio;
+      if (totalHeight <= maxHeight) {
+        return { size, lines, lineHeight: size * lineHeightRatio };
+      }
+    }
+    context.font = `${weight} ${minSize}px ${FONT_FAMILY}`;
+    return {
+      size: minSize,
+      lines: wrapText(context, text, maxWidth),
+      lineHeight: minSize * lineHeightRatio
+    };
+  }
+
+  function drawCoverImage(context, img, x, y, w, h) {
+    const scale = Math.max(w / img.width, h / img.height);
+    const sw = w / scale;
+    const sh = h / scale;
+    const sx = (img.width - sw) / 2;
+    const sy = (img.height - sh) / 2;
+    context.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  /* ===== Canvas Renderer ===== */
+  function renderCard(progress = 1) {
+    const W = canvas.width;
+    const H = canvas.height;
+    const t = THEMES[state.themeIndex];
+    const ease = 1 - Math.pow(1 - progress, 3);
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+
+    /* 1. Gradient Background */
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, t.c1);
+    bgGrad.addColorStop(1, t.c2);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Determine effective colors (Soft Light switches to high-contrast dark ink) */
+    const hasBgPhoto = Boolean(state.photo && state.photoMode === 'bg');
+    const isLightOverlay = hasBgPhoto && state.overlayTint === 'light';
+    const textColor = isLightOverlay ? '#162b23' : t.text;
+    const subColor = isLightOverlay ? '#203c31' : t.sub;
+    const accentColor = isLightOverlay ? '#26483c' : t.accent;
+    const badgeBgColor = isLightOverlay ? 'rgba(38,72,60,0.12)' : t.badgeBg;
+
+    /* 2. Optional Soft Background Photo Overlay */
+    if (hasBgPhoto) {
+      ctx.save();
+      if (state.overlayBlur > 0 && 'filter' in ctx) {
+        ctx.filter = `blur(${state.overlayBlur}px)`;
+      }
+      // Slight bleed when blurred so edges never show hard borders
+      const pad = state.overlayBlur > 0 ? state.overlayBlur * 2.5 : 0;
+      drawCoverImage(ctx, state.photo, -pad, -pad, W + pad * 2, H + pad * 2);
+      ctx.restore();
+
+      const alpha = Math.max(0, Math.min(0.85, state.overlayDimmer / 100));
+      if (alpha > 0) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (state.overlayTint === 'theme') {
+          ctx.fillStyle = bgGrad;
+        } else if (state.overlayTint === 'dark') {
+          ctx.fillStyle = '#0f172a';
+        } else {
+          ctx.fillStyle = '#ffffff';
+        }
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+    }
+
+    /* 3. Decorative Style Layer */
+    if (state.style === 'classic') {
+      // Soft glowing corner orbs
+      ctx.fillStyle = isLightOverlay ? 'rgba(38,72,60,0.06)' : 'rgba(255,255,255,0.06)';
+      ctx.beginPath();
+      ctx.arc(W * 0.9, H * 0.1, 240, 0, Math.PI * 2);
+      ctx.arc(W * 0.1, H * 0.92, 290, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Double classic border frame
+      ctx.strokeStyle = accentColor;
+      ctx.globalAlpha = 0.72 * ease;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      ctx.strokeStyle = textColor;
+      ctx.globalAlpha = 0.26 * ease;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(66, 66, W - 132, H - 132);
+      ctx.globalAlpha = 1;
+    } else if (state.style === 'festive') {
+      // Festive radial sparkle bursts & confetti dots
+      const sparkleCoords = [
+        [0.12, 0.14, 22], [0.88, 0.16, 26], [0.18, 0.84, 18], [0.84, 0.82, 24],
+        [0.09, 0.48, 14], [0.91, 0.52, 16], [0.28, 0.08, 12], [0.74, 0.91, 15],
+        [0.42, 0.11, 10], [0.62, 0.89, 12], [0.22, 0.28, 9], [0.79, 0.3, 10]
+      ];
+      ctx.save();
+      ctx.globalAlpha = ease;
+      sparkleCoords.forEach(([px, py, r], i) => {
+        const cx = W * px;
+        const cy = H * py;
+        ctx.fillStyle = i % 2 === 0 ? accentColor : (isLightOverlay ? 'rgba(38,72,60,0.35)' : 'rgba(255,255,255,0.65)');
+        if (i < 6) {
+          // 4-point star sparkle
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const ang = (k * Math.PI) / 4;
+            const rad = k % 2 === 0 ? r : r * 0.28;
+            const sx = cx + Math.cos(ang) * rad;
+            const sy = cy + Math.sin(ang) * rad;
+            if (k === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      ctx.restore();
+    } else if (state.style === 'minimal') {
+      // Crisp minimal top and bottom accent bars
+      ctx.fillStyle = accentColor;
+      ctx.globalAlpha = ease;
+      ctx.fillRect(W * 0.38, 76, W * 0.24, 6);
+      ctx.fillRect(W * 0.38, H - 82, W * 0.24, 6);
+      ctx.globalAlpha = 1;
+    }
+
+    /* 4. Content Layout (Centered Stack) */
+    ctx.save();
+    ctx.globalAlpha = ease;
+    const lift = (1 - ease) * 28;
+    ctx.translate(0, lift);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    const hasCirclePhoto = Boolean(state.photo && state.photoMode === 'circle');
+    let cursorY = hasCirclePhoto ? (H === 1350 ? 235 : 195) : (H === 1350 ? 260 : 210);
+
+    // Optional Circular Portrait Frame or Emoji Badge
+    if (hasCirclePhoto) {
+      const r = H === 1350 ? 115 : 102;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, cursorY, r + 9, 0, Math.PI * 2);
+      ctx.fillStyle = accentColor;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(W / 2, cursorY, r, 0, Math.PI * 2);
+      ctx.clip();
+      drawCoverImage(ctx, state.photo, W / 2 - r, cursorY - r, r * 2, r * 2);
+      ctx.restore();
+      cursorY += r + (H === 1350 ? 92 : 76);
+    } else {
+      const badgeR = 66;
+      ctx.fillStyle = badgeBgColor;
+      ctx.beginPath();
+      ctx.arc(W / 2, cursorY, badgeR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.font = `700 64px ${FONT_FAMILY}`;
+      ctx.fillText(state.emoji, W / 2, cursorY + 4);
+      cursorY += badgeR + (H === 1350 ? 88 : 74);
+    }
+
+    const contentMaxW = W - 200;
+
+    // Headline
+    const headlineText = headlineEl.value.trim() || 'Warm Greetings!';
+    const hFit = fitBlock(ctx, headlineText, contentMaxW, H === 1350 ? 190 : 160, 76, 34, 800, 1.15);
+    ctx.font = `800 ${hFit.size}px ${FONT_FAMILY}`;
+    ctx.fillStyle = textColor;
+    ctx.shadowColor = isLightOverlay ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.28)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 4;
+    hFit.lines.forEach((line, idx) => {
+      ctx.fillText(line, W / 2, cursorY + idx * hFit.lineHeight);
+    });
+    ctx.shadowColor = 'transparent';
+    cursorY += hFit.lines.length * hFit.lineHeight + 20;
+
+    // Recipient (optional)
+    const recipientText = recipientEl.value.trim();
+    if (recipientText) {
+      const rFit = fitBlock(ctx, recipientText, contentMaxW, 80, 42, 24, 700, 1.2);
+      ctx.font = `700 ${rFit.size}px ${FONT_FAMILY}`;
+      ctx.fillStyle = accentColor;
+      rFit.lines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, cursorY + idx * rFit.lineHeight);
+      });
+      cursorY += rFit.lines.length * rFit.lineHeight + 22;
+    }
+
+    // Subtle Accent Divider
+    ctx.fillStyle = accentColor;
+    ctx.globalAlpha = ease * 0.75;
+    ctx.fillRect(W / 2 - 64, cursorY - 6, 128, 4);
+    ctx.globalAlpha = ease;
+    cursorY += 46;
+
+    // Message Body
+    const msgText = messageEl.value.trim();
+    if (msgText) {
+      const maxMsgH = H - cursorY - (H === 1350 ? 220 : 185);
+      const mFit = fitBlock(ctx, msgText, contentMaxW - 24, Math.max(120, maxMsgH), 38, 22, 400, 1.48);
+      ctx.font = `400 ${mFit.size}px ${FONT_FAMILY}`;
+      ctx.fillStyle = subColor;
+      mFit.lines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, cursorY + idx * mFit.lineHeight);
+      });
+    }
+
+    // Sender / From (anchored cleanly near bottom)
+    const senderText = senderEl.value.trim();
+    if (senderText) {
+      const senderY = H - (H === 1350 ? 150 : 126);
+      const sFit = fitBlock(ctx, senderText, contentMaxW, 76, 30, 20, 600, 1.25);
+      ctx.font = `600 ${sFit.size}px ${FONT_FAMILY}`;
+      ctx.fillStyle = textColor;
+      sFit.lines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, senderY + idx * sFit.lineHeight);
+      });
+    }
+
+    ctx.restore(); // end content alpha/translate
+    ctx.restore(); // end main
+  }
+
+  /* ===== Reveal Animation ===== */
+  function playReveal() {
+    cancelAnimationFrame(rafId);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      renderCard(1);
+      return;
+    }
+    let start = null;
+    const duration = 520;
+    const step = (ts) => {
+      if (start === null) start = ts;
+      const p = Math.min(1, (ts - start) / duration);
+      renderCard(p);
+      if (p < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+    rafId = requestAnimationFrame(step);
+  }
+
+  $('#generateBtn').addEventListener('click', () => {
+    playReveal();
+    setStatus('✨ Card refreshed! Ready to download or copy.');
+    if (window.innerWidth <= 860) {
+      canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ===== Export Filename Builder ===== */
+  function buildFilename() {
+    const raw = [state.preset, recipientEl.value.trim() || 'greeting']
+      .join('-')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '-')
+      .replace(/^-+|-+$/g, '');
+    return `${raw || 'greeting-card'}-${state.size}.png`;
+  }
+
+  /* ===== Download PNG ===== */
+  $('#downloadBtn').addEventListener('click', () => {
+    cancelAnimationFrame(rafId);
+    renderCard(1);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setStatus('Could not generate PNG. Please try again.');
+        return;
+      }
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = buildFilename();
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      setStatus(`Saved ${a.download} to your Downloads folder.`);
+    }, 'image/png');
+  });
+
+  /* ===== Copy Image to Clipboard ===== */
+  $('#copyBtn').addEventListener('click', () => {
+    cancelAnimationFrame(rafId);
+    renderCard(1);
+    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      setStatus('Copy Image is not supported in this browser. Please use Download PNG.');
+      return;
+    }
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+        setStatus('Could not prepare image for copying.');
+        return;
+      }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        setStatus('📋 Image copied! Paste it directly into WhatsApp or social media.');
+      } catch (err) {
+        setStatus('Clipboard permission blocked. Please use Download PNG instead.');
+      }
+    }, 'image/png');
+  });
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+  }
+
+  /* Initial render + re-render once Google Fonts finish loading */
+  renderCard(1);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => renderCard(1));
+  }
+})();
+</script>
+</body>
+</html>
