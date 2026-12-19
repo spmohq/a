@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DraftPress: Paste Your Sales Copy. Format It Yourself.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&family=Manrope:wght@500;700;800&family=Lato:wght@400;700&family=Raleway:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@400;700;800&family=Merriweather:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --topbar:#1B1F3B; --gold:#C89B3C; --gold-dark:#A67F2C; --white:#FFFFFF; --font-body:'Inter', 'Noto Sans Bengali', sans-serif; --font-mono:'IBM Plex Mono', 'Noto Sans Bengali', monospace; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;font-family:var(--font-body);background:#0F1226;color:#23262B;}
+  .app{display:flex;flex-direction:column;height:100vh;position:relative;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--topbar);color:var(--white);border-bottom:1px solid rgba(255,255,255,0.08);flex:0 0 auto;flex-wrap:wrap;gap:10px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{width:24px;height:24px;flex:0 0 auto;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:18px;}
+  .brand-tag{font-family:var(--font-mono);font-size:10.5px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-left:8px;opacity:0.85;}
+  .edition-badge{font-family:var(--font-mono);font-size:10px;font-weight:600;color:#1B1F3B;background:var(--gold);letter-spacing:0.6px;text-transform:uppercase;margin-left:9px;padding:3px 8px;border-radius:999px;}
+  .topbar-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .btn{font-family:var(--font-body);font-weight:600;font-size:13px;border:none;border-radius:8px;padding:8px 15px;cursor:pointer;white-space:nowrap;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--gold);color:#241a04;}
+  .btn-primary:hover{background:var(--gold-dark);}
+  .btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.25);}
+  .btn-ghost:hover{border-color:rgba(255,255,255,0.5);}
+
+  .toolbar{display:flex;gap:10px;align-items:center;padding:8px 20px;background:#0E1024;border-bottom:1px solid rgba(255,255,255,0.06);flex:0 0 auto;flex-wrap:wrap;row-gap:8px;}
+  .tool-group{display:flex;gap:6px;align-items:center;}
+  .tool-btn{font-family:var(--font-mono);font-size:12.5px;font-weight:600;background:rgba(255,255,255,0.06);color:#C9CCE0;border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:6px 11px;cursor:pointer;white-space:nowrap;}
+  .tool-btn:hover{background:rgba(255,255,255,0.12);color:#fff;}
+  .tool-btn.active{background:var(--gold);color:#241a04;border-color:var(--gold);}
+  .tool-divider{width:1px;height:20px;background:rgba(255,255,255,0.12);}
+  .tool-select{font-family:var(--font-body);font-size:12px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:5px 7px;cursor:pointer;max-width:170px;}
+  .tool-select option{color:#111;}
+  .tool-label{font-family:var(--font-mono);font-size:10.5px;color:rgba(255,255,255,0.4);margin-right:2px;}
+
+  .style-row{display:flex;gap:14px;align-items:center;padding:8px 20px;background:#0B0D1E;border-bottom:1px solid rgba(255,255,255,0.06);flex:0 0 auto;flex-wrap:wrap;}
+  .style-control{display:flex;gap:6px;align-items:center;font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.55);}
+  .style-control input[type="color"]{width:26px;height:26px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:0;background:none;cursor:pointer;}
+  .style-control select,.style-control input[type="text"]{font-family:var(--font-body);font-size:12.5px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:5px 8px;}
+  .style-control select{cursor:pointer;}
+  .style-control select option{color:#111;}
+  .style-control input[type="text"]{min-width:180px;}
+  .style-control input[type="text"]::placeholder{color:rgba(255,255,255,0.35);}
+
+  .mode-toggle{display:inline-flex;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:7px;overflow:hidden;}
+  .mode-btn{font-family:var(--font-body);font-size:12px;font-weight:600;padding:5px 11px;border:none;background:transparent;color:#C9CCE0;cursor:pointer;white-space:nowrap;}
+  .mode-btn:hover{color:#fff;}
+  .mode-btn.active{background:var(--gold);color:#241a04;}
+
+  .split{flex:1 1 auto;display:flex;min-height:0;}
+  .pane{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;}
+  .pane-editor{background:#12152B;border-right:1px solid rgba(255,255,255,0.06);}
+  .pane-head{padding:9px 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.45);flex:0 0 auto;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;}
+  .pane-preview .pane-head{color:#5B5E68;border-bottom:1px solid #E7DFCF;background:#F3F1EA;}
+  textarea#raw-input{flex:1 1 auto;width:100%;border:none;outline:none;resize:none;background:#12152B;color:#E7E9F5;font-family:'IBM Plex Mono', 'Noto Sans Bengali', monospace;font-size:13.5px;line-height:1.7;padding:20px 22px;}
+  textarea#raw-input.bn-mode{font-family:'Noto Sans Bengali', 'IBM Plex Mono', sans-serif;font-size:15px;line-height:1.8;}
+  textarea#raw-input::placeholder{color:rgba(255,255,255,0.28);}
+  .pane-preview{background:#F3F1EA;}
+  .preview-scroll{flex:1 1 auto;overflow-y:auto;background:#fff;}
+  iframe#preview-frame{width:100%;border:none;background:#fff;display:block;transition:height 0.15s ease;}
+
+  /* Modals */
+  .cf-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;}
+  .cf-modal-overlay[hidden]{display:none;}
+  .cf-modal{background:#181B33;border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px 26px;width:100%;max-width:340px;color:#fff;font-family:var(--font-body);}
+  .cf-modal h3{margin:0 0 16px;font-family:'Fraunces',serif;font-size:18px;}
+  .cf-modal label{display:block;font-size:12px;color:rgba(255,255,255,0.6);margin:0 0 5px;font-family:var(--font-mono);}
+  .cf-modal input[type="text"],.cf-modal input[type="datetime-local"]{width:100%;background:#0E1024;border:1px solid rgba(255,255,255,0.15);border-radius:7px;color:#fff;padding:9px 10px;font-size:13.5px;margin-bottom:14px;font-family:var(--font-body);}
+  .cf-modal-color-row{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .cf-modal-color-row input[type="color"]{width:44px;height:34px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:0;background:none;cursor:pointer;}
+  .cf-modal-actions{display:flex;justify-content:flex-end;gap:8px;}
+
+  @media (max-width: 900px){
+    .split{flex-direction:column;}
+    .pane-editor{border-right:none;border-bottom:1px solid rgba(255,255,255,0.06);}
+    .pane{flex:1 1 50%;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="12" height="28" rx="2" fill="#C89B3C"/>
+        <rect x="18" y="2" width="12" height="28" rx="2" fill="none" stroke="#FAF6EF" stroke-width="2"/>
+        <path d="M20 10h8M20 16h8M20 22h5" stroke="#FAF6EF" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name" id="brand-name-display">DraftPress</span>
+      <span class="edition-badge">Flagship + বাংলা</span>
+      <span class="brand-tag" id="brand-tag-display" style="display:none;"></span>
+    </div>
+    <div class="topbar-actions">
+      <button id="rebrand-gear-btn" class="btn btn-ghost" title="Rebrand this app (PLR)">&#9881;</button>
+      <button id="load-bn-example-btn" class="btn btn-ghost" title="Switch to Bengali Site Creation and load Bengali sample">বাংলা উদাহরণ</button>
+      <button id="reset-btn" class="btn btn-ghost">Load Example</button>
+      <button id="download-btn" class="btn btn-primary">Download HTML</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tool-group">
+      <button class="tool-btn" id="bold-tool" title="Bold selected text">B</button>
+      <button class="tool-btn" id="italic-tool" title="Italicize selected text"><i>I</i></button>
+      <button class="tool-btn" id="underline-tool" title="Underline selected text"><u>U</u></button>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Headline</span>
+      <button class="tool-btn" id="h1-tool" title="Large headline">H1</button>
+      <button class="tool-btn" id="h2-tool" title="Medium headline">H2</button>
+      <button class="tool-btn" id="h3-tool" title="Small headline">H3</button>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Align</span>
+      <button class="tool-btn" id="align-left-tool" title="Align left">&#8676;</button>
+      <button class="tool-btn" id="align-center-tool" title="Align center">&#8644;</button>
+      <button class="tool-btn" id="align-right-tool" title="Align right">&#8677;</button>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Font (this text)</span>
+      <select class="tool-select" id="block-font-select">
+        <option value="">Use page font</option>
+      </select>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Size (this text)</span>
+      <select class="tool-select" id="block-size-select">
+        <option value="">Default size</option>
+      </select>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Color (this text)</span>
+      <input type="color" id="block-color-input" style="width:26px;height:26px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:0;background:none;cursor:pointer;">
+      <button class="tool-btn" id="block-color-reset" title="Use page default text color">Reset</button>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Weight (this text)</span>
+      <select class="tool-select" id="block-weight-select">
+        <option value="">Default</option>
+        <option value="300">Light</option>
+        <option value="400">Regular</option>
+        <option value="500">Medium</option>
+        <option value="600">Semibold</option>
+        <option value="700">Bold</option>
+        <option value="800">Black</option>
+      </select>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Case (this text)</span>
+      <select class="tool-select" id="block-case-select">
+        <option value="">Normal</option>
+        <option value="uppercase">UPPERCASE</option>
+        <option value="capitalize">Capitalize</option>
+      </select>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Highlight</span>
+      <input type="color" id="highlight-tool" value="#FFF59D" style="width:26px;height:26px;border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:0;background:none;cursor:pointer;" title="Highlight selected text">
+      <button class="tool-btn" id="highlight-remove" title="Remove highlight from selected text">Remove</button>
+    </div>
+    <div class="tool-divider"></div>
+    <button class="tool-btn" id="callout-tool" title="Turn this paragraph into a callout box">Callout Box</button>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Bullets</span>
+      <select class="tool-select" id="block-bullet-select">
+        <option value="">Default</option>
+        <option value="check">Checkmarks</option>
+        <option value="arrow">Arrows</option>
+        <option value="star">Stars</option>
+      </select>
+    </div>
+    <div class="tool-divider"></div>
+    <div class="tool-group">
+      <span class="tool-label">Image Width</span>
+      <select class="tool-select" id="block-imgwidth-select">
+        <option value="">Full width</option>
+        <option value="25">25%</option>
+        <option value="50">50%</option>
+        <option value="75">75%</option>
+      </select>
+    </div>
+    <div class="tool-divider"></div>
+    <button class="tool-btn" id="button-tool" title="Insert or edit a button">+ Button</button>
+    <div class="tool-divider"></div>
+    <button class="tool-btn" id="image-tool" title="Insert an image, embedded directly in the file">+ Image</button>
+    <button class="tool-btn" id="countdown-tool" title="Insert a real countdown timer">+ Countdown</button>
+    <button class="tool-btn" id="table-tool" title="Insert a comparison or pricing table">+ Table</button>
+    <button class="tool-btn" id="faq-tool" title="Insert an FAQ accordion">+ FAQ</button>
+    <button class="tool-btn" id="stickybar-tool" title="Add a sticky floating CTA bar">+ Sticky Bar</button>
+    <input type="file" id="image-file-input" accept="image/*" style="display:none;">
+  </div>
+
+  <div class="style-row">
+    <div class="style-control">
+      <span>Site Mode</span>
+      <div class="mode-toggle" role="group" aria-label="Site language mode">
+        <button type="button" class="mode-btn active" id="mode-en-btn">English</button>
+        <button type="button" class="mode-btn" id="mode-bn-btn">বাংলা (Bengali)</button>
+      </div>
+    </div>
+    <div class="style-control">
+      <span>Page Title</span>
+      <input type="text" id="page-title-input" placeholder="Auto from H1 headline">
+    </div>
+    <div class="style-control"><span>Page Background</span><input type="color" id="bg-color" value="#FDFBF7"></div>
+    <div class="style-control"><span>Page Text</span><input type="color" id="text-color" value="#1F2430"></div>
+    <div class="style-control">
+      <span>Default Font</span>
+      <select id="font-select"></select>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="pane pane-editor">
+      <div class="pane-head">
+        <span>Your raw copy: edit here, right side updates live</span>
+        <span id="lang-indicator" style="color:var(--gold);">LANG: EN</span>
+      </div>
+      <textarea id="raw-input" spellcheck="false" placeholder="Paste your sales page text here..."></textarea>
+    </div>
+    <div class="pane pane-preview">
+      <div class="pane-head">
+        <span>Live preview: exactly what gets downloaded</span>
+        <span id="preview-lang-indicator">lang="en"</span>
+      </div>
+      <div class="preview-scroll" id="preview-scroll">
+        <iframe id="preview-frame" title="Sales page preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-modal-overlay" id="button-modal" hidden>
+    <div class="cf-modal">
+      <h3>Button</h3>
+      <label for="btn-label-input">Button text</label>
+      <input type="text" id="btn-label-input">
+      <label for="btn-url-input">Link (where it goes)</label>
+      <input type="text" id="btn-url-input">
+      <div class="cf-modal-color-row">
+        <input type="color" id="btn-color-input">
+        <label style="margin:0;">Button color: click the swatch</label>
+      </div>
+      <label for="btn-size-select">Button size</label>
+      <select id="btn-size-select" style="width:100%;background:#0E1024;border:1px solid rgba(255,255,255,0.15);border-radius:7px;color:#fff;padding:9px 10px;font-size:13.5px;margin-bottom:18px;font-family:var(--font-body);">
+        <option value="small">Small</option>
+        <option value="medium" selected>Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <label for="btn-textsize-select">Text size</label>
+      <select id="btn-textsize-select" style="width:100%;background:#0E1024;border:1px solid rgba(255,255,255,0.15);border-radius:7px;color:#fff;padding:9px 10px;font-size:13.5px;margin-bottom:18px;font-family:var(--font-body);">
+        <option value="">Default for this button size</option>
+        <option value="12">12px</option>
+        <option value="14">14px</option>
+        <option value="16">16px</option>
+        <option value="18">18px</option>
+        <option value="20">20px</option>
+        <option value="22">22px</option>
+        <option value="24">24px</option>
+        <option value="28">28px</option>
+      </select>
+      <div class="cf-modal-actions">
+        <button class="tool-btn" id="btn-cancel">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm">Insert Button</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-modal-overlay" id="rebrand-modal" hidden>
+    <div class="cf-modal" style="max-width:380px;">
+      <h3>Rebrand This App</h3>
+      <label for="app-name-input">App name</label>
+      <input type="text" id="app-name-input">
+      <label for="app-tagline-input">Tagline (optional)</label>
+      <input type="text" id="app-tagline-input">
+      <div class="cf-modal-color-row">
+        <input type="color" id="app-accent-input">
+        <label style="margin:0;">Accent color: click the swatch</label>
+      </div>
+      <p style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.45);margin:0 0 16px;">Changes apply live above. Download to get a standalone copy with your branding baked in and this panel removed, ready to hand to your buyers.</p>
+      <div class="cf-modal-actions">
+        <button class="tool-btn" id="rebrand-close">Close</button>
+        <button class="btn btn-primary" id="rebrand-download-btn">Download Branded App</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-modal-overlay" id="countdown-modal" hidden>
+    <div class="cf-modal">
+      <h3>Countdown Timer</h3>
+      <label for="cd-mode-select">Type</label>
+      <select id="cd-mode-select" style="width:100%;background:#0E1024;border:1px solid rgba(255,255,255,0.15);border-radius:7px;color:#fff;padding:9px 10px;font-size:13.5px;margin-bottom:16px;font-family:var(--font-body);">
+        <option value="fixed">Fixed deadline (same for everyone)</option>
+        <option value="evergreen">Evergreen (resets per visitor)</option>
+      </select>
+      <div id="cd-fixed-row">
+        <label for="cd-datetime-input">Deadline</label>
+        <input type="datetime-local" id="cd-datetime-input">
+      </div>
+      <div id="cd-evergreen-row" style="display:none;">
+        <label for="cd-hours-input">Hours from each visitor's first view</label>
+        <input type="text" id="cd-hours-input" placeholder="24">
+      </div>
+      <div class="cf-modal-actions">
+        <button class="tool-btn" id="cd-cancel">Cancel</button>
+        <button class="btn btn-primary" id="cd-confirm">Insert Countdown</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-modal-overlay" id="table-modal" hidden>
+    <div class="cf-modal" style="max-width:520px;">
+      <h3>Comparison / Pricing Table</h3>
+      <div id="table-grid" style="margin-bottom:14px;max-height:320px;overflow-y:auto;"></div>
+      <div class="cf-modal-actions" style="justify-content:flex-start;margin-bottom:16px;">
+        <button class="tool-btn" id="table-add-row">+ Row</button>
+        <button class="tool-btn" id="table-add-col">+ Column</button>
+      </div>
+      <div class="cf-modal-actions">
+        <button class="tool-btn" id="table-cancel">Cancel</button>
+        <button class="btn btn-primary" id="table-confirm">Insert Table</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-modal-overlay" id="faq-modal" hidden>
+    <div class="cf-modal" style="max-width:480px;">
+      <h3>FAQ Accordion</h3>
+      <div id="faq-pairs" style="margin-bottom:14px;max-height:320px;overflow-y:auto;"></div>
+      <div class="cf-modal-actions" style="justify-content:flex-start;margin-bottom:16px;">
+        <button class="tool-btn" id="faq-add-pair">+ Question</button>
+      </div>
+      <div class="cf-modal-actions">
+        <button class="tool-btn" id="faq-cancel">Cancel</button>
+        <button class="btn btn-primary" id="faq-confirm">Insert FAQ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cf-modal-overlay" id="stickybar-modal" hidden>
+    <div class="cf-modal">
+      <h3>Sticky Floating CTA Bar</h3>
+      <label for="sb-text-input">Bar text</label>
+      <input type="text" id="sb-text-input" placeholder="Limited-time offer ends soon">
+      <label for="sb-label-input">Button text</label>
+      <input type="text" id="sb-label-input" placeholder="Get Access Now">
+      <label for="sb-url-input">Link</label>
+      <input type="text" id="sb-url-input" placeholder="https://your-link.com">
+      <div class="cf-modal-color-row">
+        <input type="color" id="sb-color-input" value="#C89B3C">
+        <label style="margin:0;">Button color: click the swatch</label>
+      </div>
+      <p style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.45);margin:0 0 16px;">Appears after visitors scroll past your headline. One per page: adding a new one replaces the old.</p>
+      <div class="cf-modal-actions">
+        <button class="tool-btn" id="sb-remove" style="display:none;">Remove Sticky Bar</button>
+        <button class="tool-btn" id="sb-cancel">Cancel</button>
+        <button class="btn btn-primary" id="sb-confirm">Add Sticky Bar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================================
+   FONT LIBRARY — includes Noto Sans Bengali for crisp Bengali typography.
+   ========================================================================= */
+const FONTS = [
+  { name: 'Inter', label: 'Inter (Clean Sans)', fallback: 'sans-serif' },
+  { name: 'Noto Sans Bengali', label: 'Noto Sans Bengali (বাংলা)', fallback: 'sans-serif' },
+  { name: 'Roboto', label: 'Roboto (Neutral Sans)', fallback: 'sans-serif' },
+  { name: 'Montserrat', label: 'Montserrat (Geometric Sans)', fallback: 'sans-serif' },
+  { name: 'Poppins', label: 'Poppins (Rounded Sans)', fallback: 'sans-serif' },
+  { name: 'Manrope', label: 'Manrope (Bold Sans)', fallback: 'sans-serif' },
+  { name: 'Lato', label: 'Lato (Friendly Sans)', fallback: 'sans-serif' },
+  { name: 'Raleway', label: 'Raleway (Elegant Sans)', fallback: 'sans-serif' },
+  { name: 'Nunito', label: 'Nunito (Soft Rounded)', fallback: 'sans-serif' },
+  { name: 'Oswald', label: 'Oswald (Condensed Display)', fallback: 'sans-serif' },
+  { name: 'Playfair Display', label: 'Playfair Display (Dramatic Serif)', fallback: 'serif' },
+  { name: 'Merriweather', label: 'Merriweather (Warm Serif)', fallback: 'serif' },
+  { name: 'Fraunces', label: 'Fraunces (Editorial Serif)', fallback: 'serif' },
+  { name: 'Georgia', label: 'Georgia (Classic Serif)', fallback: 'serif' },
+  { name: 'IBM Plex Mono', label: 'Plex Mono (Technical)', fallback: 'monospace' }
+];
+function fontStackFor(name) {
+  const f = FONTS.find(x => x.name === name);
+  if (!f) return "'Inter', 'Noto Sans Bengali', sans-serif";
+  if (f.name === 'Georgia') return "Georgia, 'Times New Roman', serif";
+  return `'${f.name}', 'Noto Sans Bengali', ${f.fallback}`;
+}
+
+/* =========================================================================
+   PARSING ENGINE
+   ========================================================================= */
+const BTN_RE = /\[\[button:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)\s*(?:\|\s*([^|\]]+?)\s*)?(?:\|\s*([^|\]]+?)\s*)?(?:\|\s*([^\]]+?)\s*)?\]\]/i;
+const BTN_RE_G = new RegExp(BTN_RE.source, 'gi');
+const IMAGE_RE = /^\[\[image:\s*([^\]]+?)\s*\]\]$/i;
+const COUNTDOWN_RE = /^\[\[countdown:\s*(fixed|evergreen)\s*\|\s*([^\]]+?)\s*\]\]$/i;
+const STICKYBAR_RE = /\[\[stickybar:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)\s*\|\s*([^|\]]+?)\s*\|\s*([^\]]+?)\s*\]\]/i;
+const STYLE_TAG_RE = /^\[\[style:\s*(.*?)\]\]$/i;
+const SPAN_OPEN_RE = /\[\[span:([^\]]+?)\]\]/;
+
+function resolveSpans(html) {
+  const innerRe = new RegExp(SPAN_OPEN_RE.source + '((?:(?!\\[\\[span:)[\\s\\S])*?)\\[\\[/span\\]\\]', 'i');
+  let result = html;
+  let iterations = 0;
+  let prev;
+  do {
+    prev = result;
+    result = result.replace(innerRe, (m, attrStr, inner) => {
+      const attrs = {};
+      attrStr.split(',').forEach(pair => {
+        const parts = pair.split('=');
+        const k = parts[0] && parts[0].trim();
+        const v = parts[1] && parts[1].trim();
+        if (k && v) attrs[k] = v;
+      });
+      let style = '';
+      if (attrs.color) style += `color:${attrs.color};`;
+      if (attrs.font) style += `font-family:${fontStackFor(attrs.font)};`;
+      if (attrs.size) style += `font-size:${attrs.size}px;`;
+      if (attrs.weight) style += `font-weight:${attrs.weight};`;
+      if (attrs.case) style += `text-transform:${attrs.case};`;
+      if (attrs.highlight) style += `background:${attrs.highlight};padding:0 3px;border-radius:3px;`;
+      return `<span style="${style}">${inner}</span>`;
+    });
+    iterations++;
+  } while (result !== prev && iterations < 20);
+  return result;
+}
+
+function isPureButtonLine(line) {
+  return new RegExp('^' + BTN_RE.source + '$', 'i').test(line.trim());
+}
+function parseStyleTag(line) {
+  const m = line.match(STYLE_TAG_RE);
+  if (!m) return null;
+  const attrs = {};
+  m[1].split(',').forEach(pair => {
+    const parts = pair.split('=');
+    const k = parts[0] && parts[0].trim();
+    const v = parts[1] && parts[1].trim();
+    if (k && v) attrs[k] = v;
+  });
+  return attrs;
+}
+
+function escHtml(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function stripInlineMarkup(s) {
+  return (s || '')
+    .replace(/\[\[span:[^\]]+\]\]/gi, '')
+    .replace(/\[\[\/span\]\]/gi, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/\+\+(.+?)\+\+/g, '$1')
+    .replace(/_(.+?)_/g, '$1')
+    .trim();
+}
+function inlineFormat(raw, defaultBtnColor, defaultBtnTextColor) {
+  let s = escHtml(raw || '');
+  s = s.replace(/\n/g, '<br>');
+  const placeholders = [];
+  s = s.replace(BTN_RE_G, (m, label, url, color) => {
+    const bg = (color || defaultBtnColor || '#1F2430').trim();
+    const fg = defaultBtnTextColor || '#ffffff';
+    const html = `<a href="${escHtml(url.trim())}" class="cf-inline-btn" style="background:${escHtml(bg)};color:${fg};">${escHtml(label.trim())}</a>`;
+    placeholders.push(html);
+    return `@@CFBTN${placeholders.length - 1}@@`;
+  });
+  s = resolveSpans(s);
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\+\+(.+?)\+\+/g, '<u>$1</u>');
+  s = s.replace(/_(.+?)_/g, '<em>$1</em>');
+  s = s.replace(/@@CFBTN(\d+)@@/g, (m, i) => placeholders[+i]);
+  return s;
+}
+function buttonSizeCss(size) {
+  if (size === 'small') return 'padding:9px 20px;font-size:13.5px;';
+  if (size === 'large') return 'padding:20px 44px;font-size:19px;';
+  return 'padding:15px 32px;font-size:16px;';
+}
+function standaloneButtonHtml(line, defaultBtnColor, defaultBtnTextColor) {
+  const m = line.trim().match(new RegExp('^' + BTN_RE.source + '$', 'i'));
+  if (!m) return '';
+  const label = m[1].trim(), url = m[2].trim(), color = (m[3] || defaultBtnColor || '#1F2430').trim();
+  let sizeCss = buttonSizeCss((m[4] || 'medium').trim().toLowerCase());
+  const textSize = (m[5] || '').trim();
+  if (/^\d+$/.test(textSize)) sizeCss = sizeCss.replace(/font-size:[^;]+;/, `font-size:${textSize}px;`);
+  return `<a href="${escHtml(url)}" class="cf-block-btn" style="background:${escHtml(color)};color:${defaultBtnTextColor || '#fff'};${sizeCss}">${escHtml(label)}</a>`;
+}
+
+const BULLET_LINE_RE = /^([-*•▪])\s+/;
+const NUM_LINE_RE = /^(\d+)[.)]\s+/;
+
+function parseCopy(raw) {
+  let text = (raw || '').replace(/\r\n/g, '\n').trim();
+  if (!text) return [];
+
+  let stickyBar = null;
+  const stickyMatch = text.match(STICKYBAR_RE);
+  if (stickyMatch) {
+    stickyBar = { text: stickyMatch[1].trim(), label: stickyMatch[2].trim(), url: stickyMatch[3].trim(), color: stickyMatch[4].trim() };
+    text = (text.slice(0, stickyMatch.index) + text.slice(stickyMatch.index + stickyMatch[0].length)).trim();
+  }
+  if (!text) return stickyBar ? [{ type: 'stickybar', bar: stickyBar, attrs: {} }] : [];
+
+  const rawBlocks = text.split(/\n\s*\n/).map(b => b.split('\n').map(l => l.trim()).filter(Boolean)).filter(b => b.length);
+  const bulletRe = BULLET_LINE_RE;
+  const numRe = NUM_LINE_RE;
+
+  const items = [];
+  if (stickyBar) items.push({ type: 'stickybar', bar: stickyBar, attrs: {} });
+  rawBlocks.forEach(rawBlock => {
+    let attrs = {};
+    let block = rawBlock;
+    const tagAttrs = parseStyleTag(block[0]);
+    if (tagAttrs) {
+      attrs = tagAttrs;
+      block = block.slice(1);
+      if (!block.length) return;
+    }
+
+    const headMatch = block[0].match(/^(#{1,3})\s+(.*)$/);
+    if (headMatch) {
+      items.push({ type: 'headline', level: headMatch[1].length, text: headMatch[2], attrs });
+      if (block.length > 1) items.push({ type: 'text', text: block.slice(1).join('\n'), attrs });
+      return;
+    }
+
+    if (block.length === 1 && isPureButtonLine(block[0])) {
+      items.push({ type: 'button', raw: block[0], attrs });
+      return;
+    }
+    if (block.length === 1 && IMAGE_RE.test(block[0])) {
+      items.push({ type: 'image', id: block[0].match(IMAGE_RE)[1].trim(), attrs });
+      return;
+    }
+    if (block.length === 1 && COUNTDOWN_RE.test(block[0])) {
+      const cm = block[0].match(COUNTDOWN_RE);
+      items.push({ type: 'countdown', mode: cm[1].trim(), value: cm[2].trim(), attrs });
+      return;
+    }
+    if (block[0].trim() === '[[table]]' && block[block.length - 1].trim() === '[[/table]]') {
+      const rows = block.slice(1, -1).map(l => l.split('|').map(c => c.trim()).filter((c, i, arr) => !(c === '' && (i === 0 || i === arr.length - 1))));
+      if (rows.length) {
+        items.push({ type: 'table', headers: rows[0], rows: rows.slice(1), attrs });
+        return;
+      }
+    }
+    if (block[0].trim() === '[[faq]]' && block[block.length - 1].trim() === '[[/faq]]') {
+      const faqLines = block.slice(1, -1);
+      const pairs = [];
+      for (let i = 0; i < faqLines.length; i++) {
+        if (/^Q:/i.test(faqLines[i]) && faqLines[i + 1] && /^A:/i.test(faqLines[i + 1])) {
+          pairs.push({ q: faqLines[i].replace(/^Q:\s*/i, ''), a: faqLines[i + 1].replace(/^A:\s*/i, '') });
+          i++;
+        }
+      }
+      if (pairs.length) {
+        items.push({ type: 'faq', pairs, attrs });
+        return;
+      }
+    }
+
+    const bulletLines = block.filter(l => bulletRe.test(l));
+    const numLines = block.filter(l => numRe.test(l));
+
+    if (bulletLines.length >= Math.ceil(block.length * 0.6) && bulletLines.length >= 1) {
+      items.push({ type: 'bullets', lines: bulletLines.map(l => l.replace(bulletRe, '')), attrs });
+      const leftover = block.filter(l => !bulletRe.test(l));
+      if (leftover.length) items.push({ type: 'text', text: leftover.join('\n'), attrs });
+      return;
+    }
+    if (numLines.length >= Math.ceil(block.length * 0.6) && numLines.length >= 1) {
+      items.push({ type: 'numbered', lines: numLines.map(l => l.replace(numRe, '')), attrs });
+      const leftover = block.filter(l => !numRe.test(l));
+      if (leftover.length) items.push({ type: 'text', text: leftover.join('\n'), attrs });
+      return;
+    }
+
+    items.push({ type: 'text', text: block.join('\n'), attrs });
+  });
+
+  return items;
+}
+
+/* ---- Render ---- */
+function styleAttrCss(attrs) {
+  const align = (attrs && attrs.align) || 'left';
+  let css = `text-align:${align};`;
+  if (attrs && attrs.font) css += `font-family:${fontStackFor(attrs.font)};`;
+  if (attrs && attrs.color) css += `color:${attrs.color};`;
+  if (attrs && attrs.size) css += `font-size:${attrs.size}px;`;
+  if (attrs && attrs.weight) css += `font-weight:${attrs.weight};`;
+  if (attrs && attrs.case) css += `text-transform:${attrs.case};`;
+  return css;
+}
+const BULLET_MARKERS = { check: '\\2713', arrow: '\\2192', star: '\\2605' };
+function calloutWrap(html, attrs) {
+  if (!attrs || attrs.box !== 'on') return html;
+  return `<div class="cf-callout">${html}</div>`;
+}
+function renderImage(item, imageStore) {
+  const src = imageStore && imageStore[item.id] ? imageStore[item.id] : '';
+  if (!src) return '';
+  const rawWidth = item.attrs && item.attrs.width ? parseInt(item.attrs.width, 10) : 100;
+  const width = (!isNaN(rawWidth) && rawWidth > 0 && rawWidth <= 100) ? rawWidth : 100;
+  return `<img src="${src}" class="cf-image" style="width:${width}%;" alt="">`;
+}
+function sanitizeDateStr(s) { return /^[0-9T:\-.Z]+$/.test(s || '') ? s : ''; }
+function sanitizeHours(s) { const n = parseFloat(s); return isNaN(n) || n <= 0 ? 24 : n; }
+function renderCountdown(item, idx, lang) {
+  const id = 'cf-countdown-' + idx;
+  const isBn = lang === 'bn';
+  const lblDays = isBn ? 'দিন' : 'Days';
+  const lblHours = isBn ? 'ঘণ্টা' : 'Hours';
+  const lblMin = isBn ? 'মিনিট' : 'Min';
+  const lblSec = isBn ? 'সেকেন্ড' : 'Sec';
+
+  let setupJs;
+  if (item.mode === 'fixed') {
+    const safeDate = sanitizeDateStr(item.value);
+    setupJs = `var target = new Date("${safeDate}").getTime(); if (isNaN(target)) { target = Date.now() + 86400000; }`;
+  } else {
+    const hours = sanitizeHours(item.value);
+    setupJs = `var key = "cfEvergreen_${id}"; var start; try { var stored = localStorage.getItem(key); start = stored ? parseInt(stored, 10) : Date.now(); if (!stored) { localStorage.setItem(key, String(start)); } } catch (e) { start = Date.now(); } var target = start + ${hours} * 3600000;`;
+  }
+  return `<div class="cf-countdown" id="${id}">
+    <div class="cf-countdown-units">
+      <div class="cf-cd-unit"><span class="cf-cd-num" id="${id}-d">00</span><span class="cf-cd-label">${lblDays}</span></div>
+      <div class="cf-cd-unit"><span class="cf-cd-num" id="${id}-h">00</span><span class="cf-cd-label">${lblHours}</span></div>
+      <div class="cf-cd-unit"><span class="cf-cd-num" id="${id}-m">00</span><span class="cf-cd-label">${lblMin}</span></div>
+      <div class="cf-cd-unit"><span class="cf-cd-num" id="${id}-s">00</span><span class="cf-cd-label">${lblSec}</span></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    ${setupJs}
+    function pad(n){ return String(n).padStart(2,"0"); }
+    function tick(){
+      var diff = Math.max(0, target - Date.now());
+      var d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+      var elD=document.getElementById("${id}-d"), elH=document.getElementById("${id}-h"), elM=document.getElementById("${id}-m"), elS=document.getElementById("${id}-s");
+      if (elD) elD.textContent = pad(d); if (elH) elH.textContent = pad(h); if (elM) elM.textContent = pad(m); if (elS) elS.textContent = pad(s);
+      if (diff > 0) setTimeout(tick, 1000);
+    }
+    tick();
+  })();
+  <\/script>`;
+}
+function renderTableHtml(item, accentColor, btnTextColor) {
+  const headerRow = `<tr>${item.headers.map(h => `<th>${inlineFormat(h, accentColor, btnTextColor)}</th>`).join('')}</tr>`;
+  const bodyRows = item.rows.map(r => `<tr>${r.map(c => `<td>${inlineFormat(c, accentColor, btnTextColor)}</td>`).join('')}</tr>`).join('');
+  return `<div class="cf-table-wrap"><table class="cf-table">${headerRow}${bodyRows}</table></div>`;
+}
+function renderFaqHtml(item, accentColor, btnTextColor) {
+  return `<div class="cf-faq">${item.pairs.map(p => `
+    <div class="cf-faq-item">
+      <button class="cf-faq-q" onclick="this.parentElement.classList.toggle('cf-faq-open')"><span>${inlineFormat(p.q, accentColor, btnTextColor)}</span><span class="cf-faq-icon">+</span></button>
+      <div class="cf-faq-a"><p>${inlineFormat(p.a, accentColor, btnTextColor)}</p></div>
+    </div>`).join('')}</div>`;
+}
+function renderStickyBar(bar) {
+  if (!bar) return '';
+  return `<div class="cf-sticky-bar" id="cf-sticky-bar">
+    <div class="cf-sticky-bar-inner">
+      <span class="cf-sticky-text">${escHtml(bar.text)}</span>
+      <a href="${escHtml(bar.url)}" class="cf-sticky-btn" style="background:${escHtml(bar.color)};">${escHtml(bar.label)}</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var bar = document.getElementById("cf-sticky-bar");
+    function onScroll(){ if (window.scrollY > 400) { bar.classList.add("show"); } else { bar.classList.remove("show"); } }
+    window.addEventListener("scroll", onScroll);
+    onScroll();
+  })();
+  <\/script>`;
+}
+function renderBody(items, accentColor, btnTextColor, imageStore, forPreview, lang) {
+  return items.filter(item => item.type !== 'stickybar').map((item, idx) => {
+    const css = styleAttrCss(item.attrs);
+    let html;
+    if (item.type === 'headline') {
+      const tag = 'h' + Math.min(item.level, 3);
+      const cls = 'cf-h' + Math.min(item.level, 3);
+      html = `<${tag} class="${cls}" style="${css}">${inlineFormat(item.text, accentColor, btnTextColor)}</${tag}>`;
+    } else if (item.type === 'bullets') {
+      const bulletClass = item.attrs && item.attrs.bullet ? ` cf-bullet-${item.attrs.bullet}` : '';
+      html = `<ul class="cf-list${bulletClass}" style="${css}">${item.lines.map(l => `<li>${inlineFormat(l, accentColor, btnTextColor)}</li>`).join('')}</ul>`;
+    } else if (item.type === 'numbered') {
+      html = `<ol class="cf-list" style="${css}">${item.lines.map(l => `<li>${inlineFormat(l, accentColor, btnTextColor)}</li>`).join('')}</ol>`;
+    } else if (item.type === 'button') {
+      return `<div class="cf-block-btn-wrap" style="text-align:${(item.attrs && item.attrs.align) || 'left'};">${standaloneButtonHtml(item.raw, accentColor, btnTextColor)}</div>`;
+    } else if (item.type === 'image') {
+      html = `<div style="text-align:${(item.attrs && item.attrs.align) || 'left'};">${renderImage(item, imageStore)}</div>`;
+    } else if (item.type === 'countdown') {
+      return renderCountdown(item, idx, lang);
+    } else if (item.type === 'table') {
+      html = `<div style="text-align:${(item.attrs && item.attrs.align) || 'left'};">${renderTableHtml(item, accentColor, btnTextColor)}</div>`;
+    } else if (item.type === 'faq') {
+      html = `<div style="text-align:${(item.attrs && item.attrs.align) || 'left'};">${renderFaqHtml(item, accentColor, btnTextColor)}</div>`;
+    } else {
+      html = `<p class="cf-para" style="${css}">${inlineFormat(item.text, accentColor, btnTextColor)}</p>`;
+    }
+    return calloutWrap(html, item.attrs);
+  }).join('\n');
+}
+
+function derivePageTitle(items, customTitle, lang) {
+  if (customTitle && customTitle.trim()) return customTitle.trim();
+  const h1 = items.find(i => i.type === 'headline' && i.level === 1);
+  if (h1 && h1.text) return stripInlineMarkup(h1.text);
+  return lang === 'bn' ? 'আপনার সেলস পেজ' : 'Your Sales Page';
+}
+
+function renderPage(items, style, forPreview, imageStore) {
+  const bg = style.bg || '#FDFBF7';
+  const text = style.text || '#1F2430';
+  const lang = style.lang || 'en';
+  const isBn = lang === 'bn';
+  const fontStack = fontStackFor(style.font || (isBn ? 'Noto Sans Bengali' : 'Inter'));
+  const lineHeight = isBn ? '1.8' : '1.7';
+  const bodySize = isBn ? '17px' : '16.5px';
+  const pageTitle = derivePageTitle(items, style.title, lang);
+  const bodyHtml = renderBody(items, text, bg, imageStore, forPreview, lang);
+  const stickyItem = items.find(i => i.type === 'stickybar');
+  const stickyHtml = stickyItem ? renderStickyBar(stickyItem.bar) : '';
+
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escHtml(pageTitle)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&family=Manrope:wght@500;700;800&family=Lato:wght@400;700&family=Raleway:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@400;700;800&family=Merriweather:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:${bg};color:${text};font-family:${fontStack};line-height:${lineHeight};}
+  .cf-wrap{max-width:700px;margin:0 auto;padding:28px 28px;}
+  .cf-wrap > *:last-child{margin-bottom:0;}
+  .cf-h1{font-weight:700;font-size:clamp(28px,4.4vw,42px);line-height:${isBn ? '1.35' : '1.2'};margin:0 0 20px;color:${text};}
+  .cf-h2{font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:${isBn ? '1.38' : '1.25'};margin:0 0 18px;color:${text};}
+  .cf-h3{font-weight:700;font-size:clamp(18px,2.4vw,22px);line-height:${isBn ? '1.4' : '1.3'};margin:0 0 14px;color:${text};}
+  .cf-para{font-size:${bodySize};margin:0 0 20px;color:${text};}
+  .cf-list{margin:0 0 20px;padding-left:26px;}
+  .cf-list li{font-size:${bodySize};margin-bottom:10px;color:${text};}
+  .cf-inline-btn{display:inline-block;font-weight:700;text-decoration:none;border-radius:6px;padding:2px 9px;}
+  .cf-block-btn-wrap{margin:26px 0;}
+  .cf-block-btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:8px;padding:15px 32px;}
+  .cf-callout{border-left:4px solid #C89B3C;background:rgba(0,0,0,0.035);border-radius:8px;padding:18px 22px;margin:0 0 20px;}
+  .cf-callout > *{margin-bottom:0;}
+  .cf-bullet-check li, .cf-bullet-arrow li, .cf-bullet-star li{list-style:none;position:relative;padding-left:4px;}
+  .cf-bullet-check li::before{content:"${BULLET_MARKERS.check}";margin-right:8px;}
+  .cf-bullet-arrow li::before{content:"${BULLET_MARKERS.arrow}";margin-right:8px;}
+  .cf-bullet-star li::before{content:"${BULLET_MARKERS.star}";margin-right:8px;}
+  .cf-image{display:inline-block;max-width:100%;height:auto;border-radius:8px;margin:0 0 20px;}
+  .cf-countdown{margin:0 0 20px;text-align:center;}
+  .cf-countdown-units{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .cf-cd-unit{display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,#1B1F3B,#2A2F55);border-radius:12px;padding:14px 18px;min-width:74px;box-shadow:0 8px 20px -8px rgba(27,31,59,0.35);}
+  .cf-cd-num{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:28px;line-height:1;color:#C89B3C;}
+  .cf-cd-label{font-family:${isBn ? "'Noto Sans Bengali', sans-serif" : "'IBM Plex Mono', monospace"};font-size:${isBn ? '12px' : '10px'};letter-spacing:${isBn ? '0.2px' : '1px'};text-transform:${isBn ? 'none' : 'uppercase'};color:rgba(255,255,255,0.75);margin-top:6px;}
+  .cf-table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:10px;box-shadow:0 4px 18px -6px rgba(0,0,0,0.15);}
+  .cf-table{width:100%;border-collapse:collapse;font-size:15px;}
+  .cf-table th, .cf-table td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(0,0,0,0.08);}
+  .cf-table th{font-weight:700;background:#1B1F3B;color:#fff;letter-spacing:0.3px;}
+  .cf-table tr:nth-child(even) td{background:rgba(200,155,60,0.06);}
+  .cf-table tr:last-child td{border-bottom:none;}
+  .cf-faq{margin:0 0 20px;}
+  .cf-faq-item{border-bottom:1px solid rgba(0,0,0,0.1);}
+  .cf-faq-q{width:100%;background:none;border:none;text-align:left;padding:16px 4px;font-weight:600;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:inherit;font-family:inherit;}
+  .cf-faq-icon{font-size:18px;transition:transform 0.2s ease;flex:0 0 auto;margin-left:12px;}
+  .cf-faq-item.cf-faq-open .cf-faq-icon{transform:rotate(45deg);}
+  .cf-faq-a{max-height:0;overflow:hidden;transition:max-height 0.25s ease;}
+  .cf-faq-item.cf-faq-open .cf-faq-a{max-height:300px;}
+  .cf-faq-a p{font-size:15px;opacity:0.88;margin:0 4px 16px;}
+  .cf-sticky-bar{position:fixed;left:0;right:0;bottom:0;background:#1B1F3B;padding:14px 20px;transform:translateY(100%);transition:transform 0.3s ease;z-index:100;}
+  .cf-sticky-bar.show{transform:translateY(0);}
+  .cf-sticky-bar-inner{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .cf-sticky-text{color:#fff;font-size:14.5px;font-weight:600;}
+  .cf-sticky-btn{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;border-radius:7px;padding:10px 20px;white-space:nowrap;}
+</style>
+</head>
+<body>
+  <div class="cf-wrap">
+${bodyHtml}
+  </div>
+${stickyHtml}
+${forPreview ? '<script>document.addEventListener("click", function(e){ var a = e.target.closest("a"); if (a) e.preventDefault(); }, true);<\/script>' : ''}
+</body>
+</html>`;
+}
+
+/* =========================================================================
+   BLOCK-RANGE HELPERS
+   ========================================================================= */
+function getBlockRanges(value) {
+  const seps = [];
+  const re = /\n[ \t]*\n/g;
+  let m;
+  while ((m = re.exec(value))) seps.push({ start: m.index, end: m.index + m[0].length });
+  const ranges = [];
+  let cursor = 0;
+  seps.forEach(sep => { ranges.push({ start: cursor, end: sep.start }); cursor = sep.end; });
+  ranges.push({ start: cursor, end: value.length });
+  return ranges;
+}
+function findBlockRange(value, pos) {
+  const ranges = getBlockRanges(value);
+  const hasContent = (r) => !!value.slice(r.start, r.end).trim();
+  for (let i = 0; i < ranges.length; i++) {
+    const r = ranges[i];
+    if (pos >= r.start && pos <= r.end) {
+      if (hasContent(r)) return r;
+      for (let j = i - 1; j >= 0; j--) if (hasContent(ranges[j])) return ranges[j];
+      for (let j = i + 1; j < ranges.length; j++) if (hasContent(ranges[j])) return ranges[j];
+      break;
+    }
+  }
+  let closest = ranges.find(hasContent) || ranges[0] || { start: 0, end: value.length };
+  let bestDist = Infinity;
+  for (const r of ranges) {
+    if (!hasContent(r)) continue;
+    const dist = pos < r.start ? r.start - pos : pos - r.end;
+    if (dist < bestDist) { bestDist = dist; closest = r; }
+  }
+  return closest;
+}
+function getBlockAttrs(value, pos) {
+  const range = findBlockRange(value, pos);
+  const block = value.slice(range.start, range.end);
+  const firstLine = block.split('\n')[0] || '';
+  return parseStyleTag(firstLine) || {};
+}
+function setBlockAttr(key, value, toggle) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const pos = lastCursorPos;
+  const range = findBlockRange(val, pos);
+  const block = val.slice(range.start, range.end);
+  const lines = block.split('\n');
+  let attrs = {}, contentLines = lines;
+  const existing = parseStyleTag(lines[0]);
+  if (existing) { attrs = existing; contentLines = lines.slice(1); }
+  if (toggle && attrs[key] === value) delete attrs[key]; else attrs[key] = value;
+  const attrStr = Object.entries(attrs).map(([k, v]) => k + '=' + v).join(', ');
+  const newBlock = (attrStr ? '[[style: ' + attrStr + ']]\n' : '') + contentLines.join('\n');
+  rawInput.value = val.slice(0, range.start) + newBlock + val.slice(range.end);
+  const newPos = range.start + newBlock.length;
+  rawInput.focus();
+  rawInput.selectionStart = rawInput.selectionEnd = newPos;
+  lastCursorPos = newPos;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+  syncToolbarState();
+}
+
+/* =========================================================================
+   APP WIRING
+   ========================================================================= */
+const rawInput = document.getElementById('raw-input');
+const previewFrame = document.getElementById('preview-frame');
+const previewScroll = document.getElementById('preview-scroll');
+const downloadBtn = document.getElementById('download-btn');
+const resetBtn = document.getElementById('reset-btn');
+const loadBnExampleBtn = document.getElementById('load-bn-example-btn');
+const modeEnBtn = document.getElementById('mode-en-btn');
+const modeBnBtn = document.getElementById('mode-bn-btn');
+const pageTitleInput = document.getElementById('page-title-input');
+const langIndicator = document.getElementById('lang-indicator');
+const previewLangIndicator = document.getElementById('preview-lang-indicator');
+
+const rebrandGearBtn = document.getElementById('rebrand-gear-btn');
+const rebrandModal = document.getElementById('rebrand-modal');
+const rebrandClose = document.getElementById('rebrand-close');
+const rebrandDownloadBtn = document.getElementById('rebrand-download-btn');
+const appNameInput = document.getElementById('app-name-input');
+const appTaglineInput = document.getElementById('app-tagline-input');
+const appAccentInput = document.getElementById('app-accent-input');
+const brandNameDisplay = document.getElementById('brand-name-display');
+const brandTagDisplay = document.getElementById('brand-tag-display');
+const bgColorInput = document.getElementById('bg-color');
+const textColorInput = document.getElementById('text-color');
+const fontSelect = document.getElementById('font-select');
+const blockFontSelect = document.getElementById('block-font-select');
+const blockSizeSelect = document.getElementById('block-size-select');
+const blockColorInput = document.getElementById('block-color-input');
+const blockColorReset = document.getElementById('block-color-reset');
+const blockWeightSelect = document.getElementById('block-weight-select');
+const blockCaseSelect = document.getElementById('block-case-select');
+const highlightTool = document.getElementById('highlight-tool');
+const highlightRemove = document.getElementById('highlight-remove');
+const calloutTool = document.getElementById('callout-tool');
+const blockBulletSelect = document.getElementById('block-bullet-select');
+const blockImgWidthSelect = document.getElementById('block-imgwidth-select');
+const boldTool = document.getElementById('bold-tool');
+const italicTool = document.getElementById('italic-tool');
+const underlineTool = document.getElementById('underline-tool');
+const h1Tool = document.getElementById('h1-tool');
+const h2Tool = document.getElementById('h2-tool');
+const h3Tool = document.getElementById('h3-tool');
+const alignLeftTool = document.getElementById('align-left-tool');
+const alignCenterTool = document.getElementById('align-center-tool');
+const alignRightTool = document.getElementById('align-right-tool');
+const buttonTool = document.getElementById('button-tool');
+const buttonModal = document.getElementById('button-modal');
+const btnLabelInput = document.getElementById('btn-label-input');
+const btnUrlInput = document.getElementById('btn-url-input');
+const btnColorInput = document.getElementById('btn-color-input');
+const btnSizeSelect = document.getElementById('btn-size-select');
+const btnTextSizeSelect = document.getElementById('btn-textsize-select');
+const btnCancel = document.getElementById('btn-cancel');
+const btnConfirm = document.getElementById('btn-confirm');
+const imageTool = document.getElementById('image-tool');
+const imageFileInput = document.getElementById('image-file-input');
+const countdownTool = document.getElementById('countdown-tool');
+const countdownModal = document.getElementById('countdown-modal');
+const cdModeSelect = document.getElementById('cd-mode-select');
+const cdFixedRow = document.getElementById('cd-fixed-row');
+const cdEvergreenRow = document.getElementById('cd-evergreen-row');
+const cdDatetimeInput = document.getElementById('cd-datetime-input');
+const cdHoursInput = document.getElementById('cd-hours-input');
+const cdCancel = document.getElementById('cd-cancel');
+const cdConfirm = document.getElementById('cd-confirm');
+const tableTool = document.getElementById('table-tool');
+const tableModal = document.getElementById('table-modal');
+const tableGrid = document.getElementById('table-grid');
+const tableAddRow = document.getElementById('table-add-row');
+const tableAddCol = document.getElementById('table-add-col');
+const tableCancel = document.getElementById('table-cancel');
+const tableConfirm = document.getElementById('table-confirm');
+const faqTool = document.getElementById('faq-tool');
+const faqModal = document.getElementById('faq-modal');
+const faqPairsEl = document.getElementById('faq-pairs');
+const faqAddPair = document.getElementById('faq-add-pair');
+const faqCancel = document.getElementById('faq-cancel');
+const faqConfirm = document.getElementById('faq-confirm');
+const stickybarTool = document.getElementById('stickybar-tool');
+const stickybarModal = document.getElementById('stickybar-modal');
+const sbTextInput = document.getElementById('sb-text-input');
+const sbLabelInput = document.getElementById('sb-label-input');
+const sbUrlInput = document.getElementById('sb-url-input');
+const sbColorInput = document.getElementById('sb-color-input');
+const sbCancel = document.getElementById('sb-cancel');
+const sbConfirm = document.getElementById('sb-confirm');
+const sbRemove = document.getElementById('sb-remove');
+
+let imageStore = {};
+let imageCounter = 0;
+let siteLang = 'en';
+
+FONTS.forEach(f => {
+  fontSelect.appendChild(new Option(f.label, f.name));
+  blockFontSelect.appendChild(new Option(f.label, f.name));
+});
+fontSelect.value = 'Inter';
+
+const FONT_SIZES = [10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 40, 48];
+FONT_SIZES.forEach(sz => blockSizeSelect.appendChild(new Option(sz + 'px', String(sz))));
+
+function setSiteMode(lang, loadExampleIfEmpty) {
+  siteLang = lang === 'bn' ? 'bn' : 'en';
+  const isBn = siteLang === 'bn';
+  modeEnBtn.classList.toggle('active', !isBn);
+  modeBnBtn.classList.toggle('active', isBn);
+  langIndicator.textContent = isBn ? 'LANG: BN (বাংলা)' : 'LANG: EN';
+  previewLangIndicator.textContent = `lang="${siteLang}"`;
+  rawInput.classList.toggle('bn-mode', isBn);
+  rawInput.placeholder = isBn
+    ? 'এখানে আপনার বাংলা সেলস পেজের লেখা পেস্ট করুন...'
+    : 'Paste your sales page text here...';
+  pageTitleInput.placeholder = isBn
+    ? 'স্বয়ংক্রিয় (প্রথম H1 থেকে)'
+    : 'Auto from H1 headline';
+
+  if (isBn && fontSelect.value === 'Inter') {
+    fontSelect.value = 'Noto Sans Bengali';
+  } else if (!isBn && fontSelect.value === 'Noto Sans Bengali') {
+    fontSelect.value = 'Inter';
+  }
+  if (loadExampleIfEmpty && !rawInput.value.trim()) {
+    rawInput.value = isBn ? exampleCopyBn : exampleCopy;
+  }
+  updatePreview();
+}
+
+modeEnBtn.addEventListener('click', () => setSiteMode('en', false));
+modeBnBtn.addEventListener('click', () => setSiteMode('bn', false));
+
+function currentStyle() {
+  return {
+    bg: bgColorInput.value,
+    text: textColorInput.value,
+    font: fontSelect.value,
+    lang: siteLang,
+    title: pageTitleInput.value
+  };
+}
+function currentHtml(forPreview) {
+  const items = parseCopy(rawInput.value);
+  return renderPage(items, currentStyle(), forPreview, imageStore);
+}
+
+let lastCursorPos = 0;
+let lastSelectionStart = 0;
+let lastSelectionEnd = 0;
+function trackCursor() {
+  liveWrapState = null;
+  lastCursorPos = rawInput.selectionStart;
+  lastSelectionStart = rawInput.selectionStart;
+  lastSelectionEnd = rawInput.selectionEnd;
+  syncToolbarState();
+}
+let liveWrapState = null;
+function beginOrUpdateLiveSpan(key, value) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  if (liveWrapState && liveWrapState.key === key) {
+    const newOpenTag = `[[span:${key}=${value}]]`;
+    const oldOpenLen = liveWrapState.openTagEnd - liveWrapState.openTagStart;
+    rawInput.value = val.slice(0, liveWrapState.openTagStart) + newOpenTag + val.slice(liveWrapState.openTagEnd);
+    const delta = newOpenTag.length - oldOpenLen;
+    liveWrapState.openTagEnd += delta;
+    liveWrapState.closeStart += delta;
+    liveWrapState.closeEnd += delta;
+    rawInput.scrollTop = scrollTop;
+    scheduleUpdate();
+    return;
+  }
+  const clamped = clampSelectionOutsideTags(val, lastSelectionStart, lastSelectionEnd);
+  const start = clamped.start, end = clamped.end;
+  const selected = val.slice(start, end) || 'text';
+  const openTag = `[[span:${key}=${value}]]`;
+  const closeTag = '[[/span]]';
+  rawInput.value = val.slice(0, start) + openTag + selected + closeTag + val.slice(end);
+  const newStart = start + openTag.length;
+  const newEnd = newStart + selected.length;
+  rawInput.focus();
+  rawInput.selectionStart = newStart;
+  rawInput.selectionEnd = newEnd;
+  lastCursorPos = newEnd; lastSelectionStart = newStart; lastSelectionEnd = newEnd;
+  rawInput.scrollTop = scrollTop;
+  liveWrapState = { key, openTagStart: start, openTagEnd: newStart, closeStart: newEnd, closeEnd: newEnd + closeTag.length };
+  scheduleUpdate();
+}
+function endLiveWrap() { liveWrapState = null; }
+function hasRealSelection() { return lastSelectionEnd > lastSelectionStart; }
+let debounceTimer = null;
+function updatePreview() {
+  const scrollTop = previewScroll.scrollTop;
+  previewFrame.onload = () => {
+    try {
+      const doc = previewFrame.contentDocument;
+      const newHeight = doc.documentElement.scrollHeight + 'px';
+      if (previewFrame.style.height !== newHeight) previewFrame.style.height = newHeight;
+    } catch (e) {}
+    previewScroll.scrollTop = scrollTop;
+  };
+  previewFrame.srcdoc = currentHtml(true);
+}
+function scheduleUpdate() { clearTimeout(debounceTimer); debounceTimer = setTimeout(updatePreview, 350); }
+
+rawInput.addEventListener('input', scheduleUpdate);
+rawInput.addEventListener('click', trackCursor);
+rawInput.addEventListener('keyup', trackCursor);
+bgColorInput.addEventListener('input', updatePreview);
+textColorInput.addEventListener('input', updatePreview);
+fontSelect.addEventListener('change', updatePreview);
+pageTitleInput.addEventListener('input', scheduleUpdate);
+
+downloadBtn.addEventListener('click', () => {
+  const html = currentHtml(false);
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = siteLang === 'bn' ? 'bengali-sales-page.html' : 'sales-page.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+function clampSelectionOutsideTags(val, start, end) {
+  const tagRe = /\[\[[^\]]*\]\]/g;
+  let m;
+  while ((m = tagRe.exec(val))) {
+    const tagStart = m.index;
+    let tagEnd = m.index + m[0].length;
+    if (val[tagEnd] === '\n') tagEnd += 1;
+    if (start > tagStart && start < tagEnd) start = tagEnd;
+    if (end > tagStart && end < tagEnd) end = tagStart;
+  }
+  if (end < start) end = start;
+  return { start, end };
+}
+
+function wrapSelection(marker) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const clamped = clampSelectionOutsideTags(val, rawInput.selectionStart, rawInput.selectionEnd);
+  const start = clamped.start, end = clamped.end;
+  const mLen = marker.length;
+  const selected = val.slice(start, end);
+
+  if (selected.length >= mLen * 2 && selected.startsWith(marker) && selected.endsWith(marker)) {
+    const inner = selected.slice(mLen, selected.length - mLen);
+    rawInput.value = val.slice(0, start) + inner + val.slice(end);
+    rawInput.focus();
+    rawInput.selectionStart = start;
+    rawInput.selectionEnd = start + inner.length;
+    rawInput.scrollTop = scrollTop;
+    scheduleUpdate();
+    return;
+  }
+
+  const before = val.slice(Math.max(0, start - mLen), start);
+  const after = val.slice(end, end + mLen);
+  if (selected && before === marker && after === marker) {
+    const newStart = start - mLen;
+    rawInput.value = val.slice(0, newStart) + selected + val.slice(end + mLen);
+    rawInput.focus();
+    rawInput.selectionStart = newStart;
+    rawInput.selectionEnd = newStart + selected.length;
+    rawInput.scrollTop = scrollTop;
+    scheduleUpdate();
+    return;
+  }
+
+  const toWrap = selected || 'text';
+  rawInput.value = val.slice(0, start) + marker + toWrap + marker + val.slice(end);
+  rawInput.focus();
+  rawInput.selectionStart = start + mLen;
+  rawInput.selectionEnd = start + mLen + toWrap.length;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+}
+boldTool.addEventListener('click', () => wrapSelection('**'));
+italicTool.addEventListener('click', () => wrapSelection('_'));
+underlineTool.addEventListener('click', () => wrapSelection('++'));
+
+function wrapSelectionAsSpan(key, value) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const clamped = clampSelectionOutsideTags(val, lastSelectionStart, lastSelectionEnd);
+  const start = clamped.start, end = clamped.end;
+  const selected = val.slice(start, end) || 'text';
+  const openTag = `[[span:${key}=${value}]]`;
+  const closeTag = '[[/span]]';
+  rawInput.value = val.slice(0, start) + openTag + selected + closeTag + val.slice(end);
+  rawInput.focus();
+  const newStart = start + openTag.length;
+  const newEnd = newStart + selected.length;
+  rawInput.selectionStart = newStart;
+  rawInput.selectionEnd = newEnd;
+  lastCursorPos = newEnd;
+  lastSelectionStart = newStart;
+  lastSelectionEnd = newEnd;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+}
+
+function setHeadingLevel(level) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const pos = lastCursorPos;
+  const lineStart = val.lastIndexOf('\n', pos - 1) + 1;
+  let lineEnd = val.indexOf('\n', pos); if (lineEnd === -1) lineEnd = val.length;
+  const line = val.slice(lineStart, lineEnd);
+  const m = line.match(/^(#{1,3})\s+(.*)$/);
+  const marker = '#'.repeat(level) + ' ';
+  let newLine;
+  if (m && m[1].length === level) newLine = m[2];
+  else if (m) newLine = marker + m[2];
+  else newLine = marker + line;
+  rawInput.value = val.slice(0, lineStart) + newLine + val.slice(lineEnd);
+  rawInput.focus();
+  rawInput.selectionStart = rawInput.selectionEnd = lineStart + newLine.length;
+  lastCursorPos = lineStart + newLine.length;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+  syncToolbarState();
+}
+h1Tool.addEventListener('click', () => setHeadingLevel(1));
+h2Tool.addEventListener('click', () => setHeadingLevel(2));
+h3Tool.addEventListener('click', () => setHeadingLevel(3));
+
+alignLeftTool.addEventListener('click', () => setBlockAttr('align', 'left', true));
+alignCenterTool.addEventListener('click', () => setBlockAttr('align', 'center', true));
+alignRightTool.addEventListener('click', () => setBlockAttr('align', 'right', true));
+
+function clearBlockAttr(key) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value, pos = lastCursorPos;
+  const range = findBlockRange(val, pos);
+  const lines = val.slice(range.start, range.end).split('\n');
+  const existing = parseStyleTag(lines[0]);
+  if (existing && existing[key] !== undefined) {
+    delete existing[key];
+    const contentLines = lines.slice(1);
+    const attrStr = Object.entries(existing).map(([k, v]) => k + '=' + v).join(', ');
+    const newBlock = (attrStr ? '[[style: ' + attrStr + ']]\n' : '') + contentLines.join('\n');
+    rawInput.value = val.slice(0, range.start) + newBlock + val.slice(range.end);
+    const newPos = range.start + newBlock.length;
+    rawInput.focus();
+    rawInput.selectionStart = rawInput.selectionEnd = newPos;
+    lastCursorPos = newPos;
+    rawInput.scrollTop = scrollTop;
+    scheduleUpdate();
+    syncToolbarState();
+  }
+}
+
+function findEnclosingSpan(val, pos, key) {
+  const tagRe = /\[\[span:([^\]]+?)\]\]|\[\[\/span\]\]/g;
+  const stack = [];
+  const pairs = [];
+  let m;
+  while ((m = tagRe.exec(val))) {
+    if (m[0].indexOf('[[span:') === 0) {
+      stack.push({ openStart: m.index, openEnd: m.index + m[0].length, attrs: m[1] });
+    } else {
+      const open = stack.pop();
+      if (open) pairs.push({ openStart: open.openStart, openEnd: open.openEnd, closeStart: m.index, closeEnd: m.index + m[0].length, attrs: open.attrs });
+    }
+  }
+  let best = null;
+  for (const p of pairs) {
+    const hasKey = p.attrs.split(',').some(kv => kv.trim().indexOf(key + '=') === 0);
+    if (hasKey && pos >= p.openEnd && pos <= p.closeStart) {
+      if (!best || (p.closeStart - p.openEnd) < (best.closeStart - best.openEnd)) best = p;
+    }
+  }
+  return best;
+}
+function findSpanInBlockFallback(val, pos, key) {
+  const range = findBlockRange(val, pos);
+  const tagRe = /\[\[span:([^\]]+?)\]\]|\[\[\/span\]\]/g;
+  const stack = [];
+  const pairs = [];
+  let m;
+  while ((m = tagRe.exec(val))) {
+    if (m.index < range.start || m.index > range.end) continue;
+    if (m[0].indexOf('[[span:') === 0) {
+      stack.push({ openStart: m.index, openEnd: m.index + m[0].length, attrs: m[1] });
+    } else {
+      const open = stack.pop();
+      if (open) pairs.push({ openStart: open.openStart, openEnd: open.openEnd, closeStart: m.index, closeEnd: m.index + m[0].length, attrs: open.attrs });
+    }
+  }
+  const matching = pairs.filter(p => p.attrs.split(',').some(kv => kv.trim().indexOf(key + '=') === 0));
+  if (!matching.length) return null;
+  let best = matching[0], bestDist = Infinity;
+  for (const p of matching) {
+    const dist = pos < p.openStart ? p.openStart - pos : (pos > p.closeEnd ? pos - p.closeEnd : 0);
+    if (dist < bestDist) { bestDist = dist; best = p; }
+  }
+  return best;
+}
+function findSpanAnywhereFallback(val, pos, key) {
+  const tagRe = /\[\[span:([^\]]+?)\]\]|\[\[\/span\]\]/g;
+  const stack = [];
+  const pairs = [];
+  let m;
+  while ((m = tagRe.exec(val))) {
+    if (m[0].indexOf('[[span:') === 0) {
+      stack.push({ openStart: m.index, openEnd: m.index + m[0].length, attrs: m[1] });
+    } else {
+      const open = stack.pop();
+      if (open) pairs.push({ openStart: open.openStart, openEnd: open.openEnd, closeStart: m.index, closeEnd: m.index + m[0].length, attrs: open.attrs });
+    }
+  }
+  const matching = pairs.filter(p => p.attrs.split(',').some(kv => kv.trim().indexOf(key + '=') === 0));
+  if (!matching.length) return null;
+  let best = matching[0], bestDist = Infinity;
+  for (const p of matching) {
+    const dist = pos < p.openStart ? p.openStart - pos : (pos > p.closeEnd ? pos - p.closeEnd : 0);
+    if (dist < bestDist) { bestDist = dist; best = p; }
+  }
+  return best;
+}
+function clearInlineSpan(key) {
+  const val = rawInput.value;
+  const pos = hasRealSelection() ? Math.floor((lastSelectionStart + lastSelectionEnd) / 2) : lastCursorPos;
+  const span = findEnclosingSpan(val, pos, key) || findSpanInBlockFallback(val, pos, key) || findSpanAnywhereFallback(val, pos, key);
+  if (!span) return false;
+  const scrollTop = rawInput.scrollTop;
+  const inner = val.slice(span.openEnd, span.closeStart);
+  const newVal = val.slice(0, span.openStart) + inner + val.slice(span.closeEnd);
+  rawInput.value = newVal;
+  rawInput.focus();
+  const newPos = span.openStart + inner.length;
+  rawInput.selectionStart = rawInput.selectionEnd = newPos;
+  lastCursorPos = newPos; lastSelectionStart = newPos; lastSelectionEnd = newPos;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+  syncToolbarState();
+  return true;
+}
+function clearAttr(key) {
+  if (!clearInlineSpan(key)) clearBlockAttr(key);
+}
+
+blockFontSelect.addEventListener('change', () => {
+  if (!blockFontSelect.value) { clearAttr('font'); return; }
+  if (hasRealSelection()) wrapSelectionAsSpan('font', blockFontSelect.value);
+  else setBlockAttr('font', blockFontSelect.value);
+});
+blockSizeSelect.addEventListener('change', () => {
+  if (!blockSizeSelect.value) { clearAttr('size'); return; }
+  if (hasRealSelection()) wrapSelectionAsSpan('size', blockSizeSelect.value);
+  else setBlockAttr('size', blockSizeSelect.value);
+});
+blockColorInput.addEventListener('input', () => {
+  if (hasRealSelection()) beginOrUpdateLiveSpan('color', blockColorInput.value);
+  else setBlockAttr('color', blockColorInput.value);
+});
+blockColorInput.addEventListener('change', endLiveWrap);
+blockColorReset.addEventListener('click', () => clearAttr('color'));
+
+blockWeightSelect.addEventListener('change', () => {
+  if (!blockWeightSelect.value) { clearAttr('weight'); return; }
+  if (hasRealSelection()) wrapSelectionAsSpan('weight', blockWeightSelect.value);
+  else setBlockAttr('weight', blockWeightSelect.value);
+});
+blockCaseSelect.addEventListener('change', () => {
+  if (!blockCaseSelect.value) { clearAttr('case'); return; }
+  if (hasRealSelection()) wrapSelectionAsSpan('case', blockCaseSelect.value);
+  else setBlockAttr('case', blockCaseSelect.value);
+});
+highlightTool.addEventListener('input', () => beginOrUpdateLiveSpan('highlight', highlightTool.value));
+highlightTool.addEventListener('change', endLiveWrap);
+highlightRemove.addEventListener('click', () => clearAttr('highlight'));
+calloutTool.addEventListener('click', () => setBlockAttr('box', 'on', true));
+
+function convertBlockToBullets(style) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const pos = lastCursorPos;
+  const range = findBlockRange(val, pos);
+  const block = val.slice(range.start, range.end);
+  const lines = block.split('\n');
+  let attrs = {}, contentLines = lines;
+  const existing = parseStyleTag(lines[0]);
+  if (existing) { attrs = existing; contentLines = lines.slice(1); }
+  const bulletLines = contentLines.map(l => BULLET_LINE_RE.test(l) ? l.replace(BULLET_LINE_RE, '- ') : '- ' + l.replace(NUM_LINE_RE, ''));
+  attrs.bullet = style;
+  const attrStr = Object.entries(attrs).map(([k, v]) => k + '=' + v).join(', ');
+  const newBlock = '[[style: ' + attrStr + ']]\n' + bulletLines.join('\n');
+  rawInput.value = val.slice(0, range.start) + newBlock + val.slice(range.end);
+  const newPos = range.start + newBlock.length;
+  rawInput.focus();
+  rawInput.selectionStart = rawInput.selectionEnd = newPos;
+  lastCursorPos = newPos;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+  syncToolbarState();
+}
+blockBulletSelect.addEventListener('change', () => {
+  if (blockBulletSelect.value) convertBlockToBullets(blockBulletSelect.value);
+  else clearBlockAttr('bullet');
+});
+blockImgWidthSelect.addEventListener('change', () => {
+  if (blockImgWidthSelect.value) setBlockAttr('width', blockImgWidthSelect.value);
+  else clearBlockAttr('width');
+});
+
+function syncToolbarState() {
+  const attrs = getBlockAttrs(rawInput.value, lastCursorPos);
+  [alignLeftTool, alignCenterTool, alignRightTool].forEach(b => b.classList.remove('active'));
+  const align = attrs.align || 'left';
+  if (align === 'left') alignLeftTool.classList.add('active');
+  if (align === 'center') alignCenterTool.classList.add('active');
+  if (align === 'right') alignRightTool.classList.add('active');
+  blockFontSelect.value = attrs.font || '';
+  blockSizeSelect.value = attrs.size || '';
+  blockColorInput.value = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(attrs.color || '') ? attrs.color : textColorInput.value;
+  blockWeightSelect.value = attrs.weight || '';
+  blockCaseSelect.value = attrs.case || '';
+  calloutTool.classList.toggle('active', attrs.box === 'on');
+  blockBulletSelect.value = attrs.bullet || '';
+  blockImgWidthSelect.value = attrs.width || '';
+}
+
+/* ---- Button modal ---- */
+let editingButtonRange = null;
+buttonTool.addEventListener('click', () => {
+  const val = rawInput.value;
+  const pos = lastCursorPos;
+  const lineStart = val.lastIndexOf('\n', pos - 1) + 1;
+  let lineEnd = val.indexOf('\n', pos); if (lineEnd === -1) lineEnd = val.length;
+  const line = val.slice(lineStart, lineEnd);
+  const m = line.trim().match(new RegExp('^' + BTN_RE.source + '$', 'i'));
+  if (m) {
+    editingButtonRange = { start: lineStart, end: lineEnd };
+    btnLabelInput.value = m[1].trim();
+    btnUrlInput.value = m[2].trim();
+    btnColorInput.value = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test((m[3] || '').trim()) ? m[3].trim() : '#C89B3C';
+    const existingSize = (m[4] || 'medium').trim().toLowerCase();
+    btnSizeSelect.value = ['small', 'medium', 'large'].includes(existingSize) ? existingSize : 'medium';
+    const existingTextSize = (m[5] || '').trim();
+    btnTextSizeSelect.value = /^\d+$/.test(existingTextSize) ? existingTextSize : '';
+  } else {
+    editingButtonRange = null;
+    btnLabelInput.value = siteLang === 'bn' ? 'এখনই সংগ্রহ করুন' : 'Your Button Text';
+    btnUrlInput.value = 'https://your-link.com';
+    btnColorInput.value = '#C89B3C';
+    btnSizeSelect.value = 'medium';
+    btnTextSizeSelect.value = '';
+  }
+  buttonModal.hidden = false;
+  btnLabelInput.focus();
+});
+btnCancel.addEventListener('click', () => { buttonModal.hidden = true; rawInput.focus(); });
+btnConfirm.addEventListener('click', () => {
+  const label = btnLabelInput.value.trim() || 'Button';
+  const url = normalizeUrl(btnUrlInput.value.trim()) || 'https://your-link.com';
+  const color = btnColorInput.value;
+  const size = btnSizeSelect.value;
+  const textSize = btnTextSizeSelect.value;
+  const snippet = textSize
+    ? `[[button: ${label} | ${url} | ${color} | ${size} | ${textSize}]]`
+    : `[[button: ${label} | ${url} | ${color} | ${size}]]`;
+  buttonModal.hidden = true;
+  if (editingButtonRange) {
+    const scrollTop = rawInput.scrollTop;
+    const val = rawInput.value;
+    rawInput.value = val.slice(0, editingButtonRange.start) + snippet + val.slice(editingButtonRange.end);
+    const newPos = editingButtonRange.start + snippet.length;
+    rawInput.focus();
+    rawInput.selectionStart = rawInput.selectionEnd = newPos;
+    lastCursorPos = newPos;
+    rawInput.scrollTop = scrollTop;
+    scheduleUpdate();
+  } else {
+    insertStandaloneSnippet(snippet);
+  }
+});
+
+function insertStandaloneSnippet(snippet) {
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const clamped = clampSelectionOutsideTags(val, lastCursorPos, lastCursorPos);
+  const pos = clamped.start;
+  const before = val.slice(0, pos);
+  const hasBlankLineBefore = pos === 0 || /\n[ \t]*\n[ \t]*$/.test(before) || /^\s*$/.test(before);
+  const insert = (hasBlankLineBefore ? '' : '\n\n') + snippet + '\n\n';
+  rawInput.value = val.slice(0, pos) + insert + val.slice(pos);
+  const newPos = pos + insert.length;
+  rawInput.focus();
+  rawInput.selectionStart = rawInput.selectionEnd = newPos;
+  lastCursorPos = newPos;
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+}
+function normalizeUrl(url) {
+  const trimmed = (url || '').trim();
+  if (!trimmed) return trimmed;
+  if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(trimmed)) return trimmed;
+  return 'https://' + trimmed;
+}
+function upsertStickyBar(snippet) {
+  const scrollTop = rawInput.scrollTop;
+  let val = rawInput.value;
+  const existing = val.match(STICKYBAR_RE);
+  if (existing) val = (val.slice(0, existing.index) + val.slice(existing.index + existing[0].length)).trim();
+  rawInput.value = snippet + (val ? '\n\n' + val : '');
+  rawInput.focus();
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+}
+
+/* ---- Image ---- */
+imageTool.addEventListener('click', () => imageFileInput.click());
+imageFileInput.addEventListener('change', () => {
+  const file = imageFileInput.files[0];
+  if (!file) return;
+  const val = rawInput.value;
+  const pos = lastCursorPos;
+  const lineStart = val.lastIndexOf('\n', pos - 1) + 1;
+  let lineEnd = val.indexOf('\n', pos); if (lineEnd === -1) lineEnd = val.length;
+  const line = val.slice(lineStart, lineEnd);
+  const existingMatch = line.trim().match(IMAGE_RE);
+  const editingId = existingMatch ? existingMatch[1].trim() : null;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 900;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      if (editingId) {
+        imageStore[editingId] = dataUrl;
+        scheduleUpdate();
+      } else {
+        imageCounter++;
+        const id = 'img' + imageCounter;
+        imageStore[id] = dataUrl;
+        insertStandaloneSnippet(`[[image: ${id}]]`);
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  imageFileInput.value = '';
+});
+
+/* ---- Countdown ---- */
+countdownTool.addEventListener('click', () => {
+  cdModeSelect.value = 'fixed';
+  cdFixedRow.style.display = '';
+  cdEvergreenRow.style.display = 'none';
+  cdDatetimeInput.value = '';
+  cdHoursInput.value = '24';
+  countdownModal.hidden = false;
+});
+cdModeSelect.addEventListener('change', () => {
+  const isFixed = cdModeSelect.value === 'fixed';
+  cdFixedRow.style.display = isFixed ? '' : 'none';
+  cdEvergreenRow.style.display = isFixed ? 'none' : '';
+});
+cdCancel.addEventListener('click', () => { countdownModal.hidden = true; rawInput.focus(); });
+cdConfirm.addEventListener('click', () => {
+  countdownModal.hidden = true;
+  rawInput.focus();
+  if (cdModeSelect.value === 'fixed') {
+    const val2 = cdDatetimeInput.value;
+    if (!val2) return;
+    insertStandaloneSnippet(`[[countdown: fixed | ${val2}:00]]`);
+  } else {
+    const hours = cdHoursInput.value.trim() || '24';
+    insertStandaloneSnippet(`[[countdown: evergreen | ${hours}]]`);
+  }
+});
+
+/* ---- Table ---- */
+let tableData = { headers: ['Feature', 'Basic', 'Pro'], rows: [['', '', '']] };
+function tableCellInput(value, onChange, bold) {
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.value = value;
+  input.style.width = '100%';
+  input.style.background = '#0E1024';
+  input.style.border = '1px solid rgba(255,255,255,0.15)';
+  input.style.borderRadius = '5px';
+  input.style.color = '#fff';
+  input.style.padding = '6px 8px';
+  input.style.fontSize = '12.5px';
+  if (bold) input.style.fontWeight = '700';
+  input.addEventListener('input', () => onChange(input.value));
+  return input;
+}
+function renderTableGrid() {
+  tableGrid.innerHTML = '';
+  const table = document.createElement('table');
+  table.style.width = '100%';
+  table.style.borderCollapse = 'collapse';
+  const headRow = document.createElement('tr');
+  tableData.headers.forEach((h, ci) => {
+    const td = document.createElement('td');
+    td.style.padding = '3px';
+    td.appendChild(tableCellInput(h, (v) => { tableData.headers[ci] = v; }, true));
+    headRow.appendChild(td);
+  });
+  table.appendChild(headRow);
+  tableData.rows.forEach((row, ri) => {
+    const tr = document.createElement('tr');
+    row.forEach((cell, ci) => {
+      const td = document.createElement('td');
+      td.style.padding = '3px';
+      td.appendChild(tableCellInput(cell, (v) => { tableData.rows[ri][ci] = v; }, false));
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  tableGrid.appendChild(table);
+}
+tableTool.addEventListener('click', () => {
+  tableData = siteLang === 'bn'
+    ? { headers: ['সুবিধা', 'বেসিক', 'প্রো'], rows: [['', '', ''], ['', '', '']] }
+    : { headers: ['Feature', 'Basic', 'Pro'], rows: [['', '', ''], ['', '', '']] };
+  renderTableGrid();
+  tableModal.hidden = false;
+});
+tableAddRow.addEventListener('click', () => { tableData.rows.push(tableData.headers.map(() => '')); renderTableGrid(); });
+tableAddCol.addEventListener('click', () => { tableData.headers.push(siteLang === 'bn' ? 'কলাম' : 'Column'); tableData.rows.forEach(r => r.push('')); renderTableGrid(); });
+tableCancel.addEventListener('click', () => { tableModal.hidden = true; rawInput.focus(); });
+tableConfirm.addEventListener('click', () => {
+  tableModal.hidden = true;
+  rawInput.focus();
+  const lines = ['[[table]]'];
+  lines.push('| ' + tableData.headers.join(' | ') + ' |');
+  tableData.rows.forEach(r => lines.push('| ' + r.join(' | ') + ' |'));
+  lines.push('[[/table]]');
+  insertStandaloneSnippet(lines.join('\n'));
+});
+
+/* ---- FAQ ---- */
+let faqData = [{ q: '', a: '' }, { q: '', a: '' }];
+function faqRowInput(value, placeholder, onChange, marginBottom) {
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.placeholder = placeholder;
+  input.value = value;
+  input.style.width = '100%';
+  if (marginBottom) input.style.marginBottom = '6px';
+  input.style.background = '#0E1024';
+  input.style.border = '1px solid rgba(255,255,255,0.15)';
+  input.style.borderRadius = '5px';
+  input.style.color = '#fff';
+  input.style.padding = '7px 9px';
+  input.style.fontSize = '13px';
+  input.addEventListener('input', () => onChange(input.value));
+  return input;
+}
+function renderFaqPairs() {
+  faqPairsEl.innerHTML = '';
+  faqData.forEach((pair, i) => {
+    const wrap = document.createElement('div');
+    wrap.style.marginBottom = '10px';
+    wrap.style.padding = '8px';
+    wrap.style.border = '1px solid rgba(255,255,255,0.1)';
+    wrap.style.borderRadius = '7px';
+    wrap.appendChild(faqRowInput(pair.q, siteLang === 'bn' ? 'প্রশ্ন' : 'Question', (v) => { faqData[i].q = v; }, true));
+    wrap.appendChild(faqRowInput(pair.a, siteLang === 'bn' ? 'উত্তর' : 'Answer', (v) => { faqData[i].a = v; }, false));
+    faqPairsEl.appendChild(wrap);
+  });
+}
+faqTool.addEventListener('click', () => {
+  faqData = [{ q: '', a: '' }, { q: '', a: '' }];
+  renderFaqPairs();
+  faqModal.hidden = false;
+});
+faqAddPair.addEventListener('click', () => { faqData.push({ q: '', a: '' }); renderFaqPairs(); });
+faqCancel.addEventListener('click', () => { faqModal.hidden = true; rawInput.focus(); });
+faqConfirm.addEventListener('click', () => {
+  faqModal.hidden = true;
+  rawInput.focus();
+  const validPairs = faqData.filter(p => p.q.trim() && p.a.trim());
+  if (!validPairs.length) return;
+  const lines = ['[[faq]]'];
+  validPairs.forEach(p => { lines.push('Q: ' + p.q.trim()); lines.push('A: ' + p.a.trim()); });
+  lines.push('[[/faq]]');
+  insertStandaloneSnippet(lines.join('\n'));
+});
+
+/* ---- Sticky Bar ---- */
+stickybarTool.addEventListener('click', () => {
+  const existing = rawInput.value.match(STICKYBAR_RE);
+  if (existing) {
+    sbTextInput.value = existing[1].trim();
+    sbLabelInput.value = existing[2].trim();
+    sbUrlInput.value = existing[3].trim();
+    sbColorInput.value = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(existing[4].trim()) ? existing[4].trim() : '#C89B3C';
+    sbRemove.style.display = '';
+  } else {
+    sbTextInput.value = siteLang === 'bn' ? 'সীমিত সময়ের অফার শেষ হচ্ছে শীঘ্রই' : 'Limited-time offer ends soon';
+    sbLabelInput.value = siteLang === 'bn' ? 'এখনই অ্যাক্সেস নিন' : 'Get Access Now';
+    sbUrlInput.value = 'https://your-link.com';
+    sbColorInput.value = '#C89B3C';
+    sbRemove.style.display = 'none';
+  }
+  stickybarModal.hidden = false;
+});
+sbCancel.addEventListener('click', () => { stickybarModal.hidden = true; rawInput.focus(); });
+sbRemove.addEventListener('click', () => {
+  stickybarModal.hidden = true;
+  const scrollTop = rawInput.scrollTop;
+  const val = rawInput.value;
+  const existing = val.match(STICKYBAR_RE);
+  if (existing) {
+    rawInput.value = (val.slice(0, existing.index) + val.slice(existing.index + existing[0].length)).trim();
+  }
+  rawInput.focus();
+  rawInput.scrollTop = scrollTop;
+  scheduleUpdate();
+});
+sbConfirm.addEventListener('click', () => {
+  stickybarModal.hidden = true;
+  rawInput.focus();
+  const text = sbTextInput.value.trim() || (siteLang === 'bn' ? 'সীমিত সময়ের অফার' : 'Limited-time offer');
+  const label = sbLabelInput.value.trim() || (siteLang === 'bn' ? 'এখনই শুরু করুন' : 'Get Access Now');
+  const url = normalizeUrl(sbUrlInput.value.trim()) || 'https://your-link.com';
+  const color = sbColorInput.value;
+  upsertStickyBar(`[[stickybar: ${text} | ${label} | ${url} | ${color}]]`);
+});
+
+/* =========================================================================
+   PLR REBRAND PANEL
+   ========================================================================= */
+function darkenHex(hex, amount) {
+  const m = hex.replace('#', '');
+  const num = parseInt(m.length === 3 ? m.split('').map(c => c + c).join('') : m, 16);
+  let r = (num >> 16) - amount, g = ((num >> 8) & 0xff) - amount, b = (num & 0xff) - amount;
+  r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
+  return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function applyBranding() {
+  const name = appNameInput.value.trim() || 'DraftPress';
+  const tagline = appTaglineInput.value.trim();
+  const accent = appAccentInput.value;
+  brandNameDisplay.textContent = name;
+  document.title = name + ': Paste Your Sales Copy. Format It Yourself.';
+  if (tagline) { brandTagDisplay.textContent = tagline; brandTagDisplay.style.display = 'inline'; }
+  else { brandTagDisplay.style.display = 'none'; }
+  document.documentElement.style.setProperty('--gold', accent);
+  document.documentElement.style.setProperty('--gold-dark', darkenHex(accent, 28));
+}
+rebrandGearBtn.addEventListener('click', () => {
+  appNameInput.value = brandNameDisplay.textContent;
+  appTaglineInput.value = brandTagDisplay.textContent || '';
+  const currentGold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#C89B3C';
+  appAccentInput.value = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(currentGold) ? currentGold : '#C89B3C';
+  rebrandModal.hidden = false;
+});
+rebrandClose.addEventListener('click', () => { rebrandModal.hidden = true; });
+appNameInput.addEventListener('input', applyBranding);
+appTaglineInput.addEventListener('input', applyBranding);
+appAccentInput.addEventListener('input', applyBranding);
+
+rebrandDownloadBtn.addEventListener('click', () => {
+  applyBranding();
+  const clone = document.documentElement.cloneNode(true);
+  const gearInClone = clone.querySelector('#rebrand-gear-btn');
+  const modalInClone = clone.querySelector('#rebrand-modal');
+  if (gearInClone) gearInClone.remove();
+  if (modalInClone) modalInClone.remove();
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = (appNameInput.value.trim() || 'draftpress').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  a.href = url; a.download = (slug || 'draftpress') + '.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+});
+
+/* =========================================================================
+   EXAMPLE COPY — English & Bengali (বাংলা)
+   ========================================================================= */
+const exampleCopy = `# Stop Losing Sales To A Page Nobody Finishes Reading
+
+Most creators write a great offer and then bury it in a wall of [[span:color=#C89B3C]]gray text[[/span]]. Paste your draft on the left, format exactly what you want with the toolbar above.
+
+## Here's what changes once you use it
+
+[[style: bullet=check]]
+- Highlight just one word and give it its own color, font, or size
+- Use the highlighter to make a [[span:highlight=#FFF59D]]specific phrase[[/span]] pop without touching the rest of the line
+- Turn any paragraph into a callout box for bonuses or guarantees
+
+[[style: box=on]]
+Bonus: this whole paragraph became a callout box with one click. Great for guarantees, bonuses, or anything you want to visually set apart from the rest of the page.
+
+[[button: See It In Action | https://example.com | #C89B3C]]
+
+1. Paste your draft
+2. Format what you want, your way
+3. Download the finished HTML
+
+That's the base tool. Here's what the flagship upgrade adds:
+
+[[countdown: evergreen | 24]]
+
+[[table]]
+| Feature | Basic | Flagship |
+| Word-level formatting | - | Yes |
+| Images and countdown timers | - | Yes |
+| Comparison tables and FAQ | - | Yes |
+| Sticky CTA bar | - | Yes |
+[[/table]]
+
+[[faq]]
+Q: Does this really work with no server or database?
+A: Yes. Images embed as real data directly in the file, and the countdown and sticky bar run on pure browser code.
+Q: Can I still use everything from the base tool?
+A: Everything carries over exactly as it was.
+[[/faq]]
+
+[[stickybar: This is a real, working sticky bar | See It In Action | https://example.com | #C89B3C]]`;
+
+const exampleCopyBn = `# আর কোনো সেলস হারাবেন না অপরিচ্ছন্ন পেজের কারণে
+
+অনেক ক্রিয়েটর দারুণ অফার লিখলেও সেটি [[span:color=#C89B3C]]একঘেয়ে সাধারণ টেক্সটের[[/span]] নিচে চাপা পড়ে যায়। বাম পাশে আপনার বাংলা লেখা পেস্ট করুন আর উপরের টুলবার দিয়ে মুহূর্তেই সুন্দরভাবে সাজিয়ে নিন।
+
+## DraftPress দিয়ে বাংলা ওয়েব পেজ বানানো এখন আরও সহজ
+
+[[style: bullet=check]]
+- যেকোনো একটি শব্দ বা বাক্যাংশে আলাদা রঙ, ফন্ট বা সাইজ দিন
+- হাইলাইটার ব্যবহার করে [[span:highlight=#FFF59D]]গুরুত্বপূর্ণ কথাগুলো[[/span]] আলাদা করে ফুটিয়ে তুলুন
+- এক ক্লিকেই যেকোনো অনুচ্ছেদকে বোনাস বা গ্যারান্টির কলআউট বক্স বানান
+
+[[style: box=on]]
+বোনাস: পুরো এই অনুচ্ছেদটি এক ক্লিকে একটি সুন্দর কলআউট বক্সে পরিণত হয়েছে। গ্যারান্টি, বোনাস বা বিশেষ ঘোষণার জন্য এটি দারুণ কার্যকর।
+
+[[button: এখনই শুরু করুন | https://example.com | #C89B3C | large]]
+
+1. আপনার বাংলা কপি বাম পাশে পেস্ট করুন
+2. উপরের টুলবার থেকে নিজের মতো ফরম্যাট করুন
+3. প্রস্তুত হওয়া HTML ফাইলটি ডাউনলোড করুন
+
+এবার দেখে নিন ফ্ল্যাগশিপ বাংলা আপগ্রেডের বিশেষ ফিচারগুলো:
+
+[[countdown: evergreen | 24]]
+
+[[table]]
+| সুবিধা | বেসিক | ফ্ল্যাগশিপ |
+| Noto Sans Bengali ফন্ট | হ্যাঁ | হ্যাঁ |
+| শব্দভিত্তিক ফরম্যাটিং | - | হ্যাঁ |
+| কাউন্টডাউন ও তুলনা টেবিল | - | হ্যাঁ |
+| FAQ এবং স্টিকি CTA বার | - | হ্যাঁ |
+[[/table]]
+
+[[faq]]
+Q: এটি কি কোনো সার্ভার বা ডাটাবেস ছাড়াই কাজ করে?
+A: হ্যাঁ। ছবি সরাসরি ফাইলের ভেতরে এমবেড হয়ে যায় এবং কাউন্টডাউন ও স্টিকি বার সরাসরি ব্রাউজারে চলে।
+Q: বাংলা ফন্ট কি ডাউনলোড করা ফাইলেও ঠিকভাবে দেখাবে?
+A: অবশ্যই। ডাউনলোড করা HTML ফাইলে স্বয়ংক্রিয়ভাবে Google Fonts থেকে Noto Sans Bengali যুক্ত থাকে।
+[[/faq]]
+
+[[stickybar: সীমিত সময়ের বাংলা ওয়েবসাইট অফার | এখনই অ্যাক্সেস নিন | https://example.com | #C89B3C]]`;
+
+resetBtn.addEventListener('click', () => {
+  rawInput.value = siteLang === 'bn' ? exampleCopyBn : exampleCopy;
+  updatePreview();
+});
+
+loadBnExampleBtn.addEventListener('click', () => {
+  siteLang = 'bn';
+  modeEnBtn.classList.remove('active');
+  modeBnBtn.classList.add('active');
+  langIndicator.textContent = 'LANG: BN (বাংলা)';
+  previewLangIndicator.textContent = 'lang="bn"';
+  rawInput.classList.add('bn-mode');
+  fontSelect.value = 'Noto Sans Bengali';
+  rawInput.value = exampleCopyBn;
+  updatePreview();
+});
+
+rawInput.value = exampleCopy;
+updatePreview();
+</script>
+</body>
+</html>
