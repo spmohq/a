@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Prompt Box</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Prompt Box</h1>
+<p class="subtitle">(for DraftPress Page)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">css</h2><span class="card-kicker">CSS Paste inside &lt;style&gt;...&lt;/style&gt;</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this snippet to use it in your DraftPress page.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">html</h2><span class="card-kicker">Paste inside &lt;body&gt;...&lt;/body&gt; where you want the prompts</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this snippet to use it in your DraftPress page.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">CSS</h2><span class="card-kicker">Paste right before &lt;/body&gt;</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this snippet to use it in your DraftPress page.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #3</span></button></div>
+</article>
+
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`/* Scoped AI Prompt Box + Copy, Expand/Collapse & Edit/Reset */
+.spm-prompt-section {
+  margin: 24px 0;
+  font-family: inherit;
+}
+
+.spm-prompt-card {
+  background: #f8faf9;
+  border: 1px solid #d5e0dc;
+  border-left: 4px solid #26483c;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.spm-prompt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.spm-prompt-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #26483c;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.spm-prompt-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spm-toggle-btn,
+.spm-edit-btn,
+.spm-reset-btn {
+  background: transparent;
+  color: #26483c;
+  border: 1px solid #5d8d7f;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.spm-toggle-btn:hover,
+.spm-edit-btn:hover,
+.spm-reset-btn:hover {
+  background: #e8f0ed;
+}
+
+.spm-edit-btn.is-editing {
+  background: #3582be;
+  color: #ffffff;
+  border-color: #3582be;
+}
+
+.spm-reset-btn {
+  display: none;
+  color: #8a2c2c;
+  border-color: #c99a9a;
+}
+
+.spm-reset-btn:hover {
+  background: #faeaea;
+}
+
+.spm-reset-btn.is-visible {
+  display: inline-block;
+}
+
+.spm-copy-btn {
+  background: #26483c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.spm-copy-btn:hover {
+  background: #5d8d7f;
+}
+
+.spm-copy-btn:active {
+  transform: scale(0.97);
+}
+
+.spm-copy-btn.is-copied {
+  background: #3582be;
+}
+
+.spm-prompt-body {
+  position: relative;
+}
+
+.spm-prompt-text {
+  margin: 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8e5;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1f2933;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: hidden;
+  transition: max-height 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spm-prompt-text[contenteditable="true"] {
+  outline: none;
+  border-color: #3582be;
+  box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.15);
+  background: #fcfdff;
+  max-height: none;
+}
+
+/* Collapsed state for long prompts */
+.spm-prompt-card.is-collapsed .spm-prompt-text {
+  max-height: 110px;
+}
+
+.spm-prompt-card.is-collapsed .spm-prompt-body::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+  border-radius: 0 0 6px 6px;
+  pointer-events: none;
+}`,
+prompt2:`<div class="spm-prompt-section">
+  <!-- Prompt 1: Collapsed by default -->
+  <div class="spm-prompt-card is-collapsed">
+    <div class="spm-prompt-header">
+      <span class="spm-prompt-label">AI Prompt 1 — Full Affiliate Outreach</span>
+      <div class="spm-prompt-actions">
+        <button type="button" class="spm-toggle-btn" onclick="spmTogglePrompt(this)" aria-expanded="false">Expand</button>
+        <button type="button" class="spm-edit-btn" onclick="spmToggleEdit(this)">Edit</button>
+        <button type="button" class="spm-reset-btn" onclick="spmResetPrompt(this)">Reset</button>
+        <button type="button" class="spm-copy-btn" onclick="spmCopyPrompt(this)">Copy Prompt</button>
+      </div>
+    </div>
+    <div class="spm-prompt-body">
+      <pre class="spm-prompt-text" contenteditable="false" oninput="spmMarkDirty(this)">Act as a B2B outreach editor. Rewrite this WarriorPlus affiliate request in 4 short sentences for a digital product vendor:
+- Product: "Turn ONE Product Photo Into An Impossible CGI-Style Ad"
+- Applicant: [Your Name]
+- Audience: Indian entrepreneurs and small business owners using social media creatives
+- Traffic plan: Bridge page + targeted social placements
+- Tone: Confident, respectful, and free of filler
+
+Also generate two polite follow-up reminders:
+1. First follow-up after 3–4 business days.
+2. Final reminder after another 5–7 business days.
+Keep all three messages concise and easy to skim.</pre>
+    </div>
+  </div>
+
+  <!-- Prompt 2: Open by default (Delete this entire card when using only one prompt) -->
+  <div class="spm-prompt-card">
+    <div class="spm-prompt-header">
+      <span class="spm-prompt-label">AI Prompt 2 — Bridge Page Angles</span>
+      <div class="spm-prompt-actions">
+        <button type="button" class="spm-toggle-btn" onclick="spmTogglePrompt(this)" aria-expanded="true">Collapse</button>
+        <button type="button" class="spm-edit-btn" onclick="spmToggleEdit(this)">Edit</button>
+        <button type="button" class="spm-reset-btn" onclick="spmResetPrompt(this)">Reset</button>
+        <button type="button" class="spm-copy-btn" onclick="spmCopyPrompt(this)">Copy Prompt</button>
+      </div>
+    </div>
+    <div class="spm-prompt-body">
+      <pre class="spm-prompt-text" contenteditable="false" oninput="spmMarkDirty(this)">Write 5 concise headlines and 3 bullet points for a bridge page introducing "Turn ONE Product Photo Into An Impossible CGI-Style Ad" to D2C founders and local retailers in India. Focus on scroll-stopping visuals, faster ad testing, and clear next steps.</pre>
+    </div>
+  </div>
+</div>`,
+prompt3:`<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.spm-prompt-text').forEach(function (el) {
+    el.dataset.original = el.innerText;
+  });
+});
+
+function spmTogglePrompt(button) {
+  var card = button.closest('.spm-prompt-card');
+  if (!card) return;
+
+  var isCollapsed = card.classList.toggle('is-collapsed');
+  button.textContent = isCollapsed ? 'Expand' : 'Collapse';
+  button.setAttribute('aria-expanded', String(!isCollapsed));
+}
+
+function spmToggleEdit(button) {
+  var card = button.closest('.spm-prompt-card');
+  if (!card) return;
+  var promptEl = card.querySelector('.spm-prompt-text');
+  var toggleBtn = card.querySelector('.spm-toggle-btn');
+  if (!promptEl) return;
+
+  if (typeof promptEl.dataset.original === 'undefined') {
+    promptEl.dataset.original = promptEl.innerText;
+  }
+
+  var isEditing = promptEl.getAttribute('contenteditable') === 'true';
+
+  if (isEditing) {
+    promptEl.setAttribute('contenteditable', 'false');
+    button.textContent = 'Edit';
+    button.classList.remove('is-editing');
+  } else {
+    if (card.classList.contains('is-collapsed')) {
+      card.classList.remove('is-collapsed');
+      if (toggleBtn) {
+        toggleBtn.textContent = 'Collapse';
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+    promptEl.setAttribute('contenteditable', 'true');
+    promptEl.focus();
+    button.textContent = 'Done';
+    button.classList.add('is-editing');
+  }
+}
+
+function spmMarkDirty(promptEl) {
+  var card = promptEl.closest('.spm-prompt-card');
+  if (!card) return;
+  var resetBtn = card.querySelector('.spm-reset-btn');
+  if (!resetBtn) return;
+
+  var isModified = promptEl.innerText !== (promptEl.dataset.original || '');
+  resetBtn.classList.toggle('is-visible', isModified);
+}
+
+function spmResetPrompt(button) {
+  var card = button.closest('.spm-prompt-card');
+  if (!card) return;
+  var promptEl = card.querySelector('.spm-prompt-text');
+  if (!promptEl || typeof promptEl.dataset.original === 'undefined') return;
+
+  promptEl.innerText = promptEl.dataset.original;
+  button.classList.remove('is-visible');
+}
+
+function spmCopyPrompt(button) {
+  var card = button.closest('.spm-prompt-card');
+  if (!card) return;
+  var promptEl = card.querySelector('.spm-prompt-text');
+  if (!promptEl) return;
+
+  var text = promptEl.innerText.trim();
+  var originalLabel = button.dataset.label || button.textContent;
+  button.dataset.label = originalLabel;
+
+  function showCopied() {
+    button.textContent = 'Copied!';
+    button.classList.add('is-copied');
+    setTimeout(function () {
+      button.textContent = originalLabel;
+      button.classList.remove('is-copied');
+    }, 1800);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+      fallbackCopy(text, showCopied);
+    });
+  } else {
+    fallbackCopy(text, showCopied);
+  }
+
+  function fallbackCopy(str, done) {
+    var temp = document.createElement('textarea');
+    temp.value = str;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.top = '-9999px';
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand('copy');
+      done();
+    } catch (e) {
+      button.textContent = 'Copy Failed';
+      setTimeout(function () {
+        button.textContent = originalLabel;
+      }, 1800);
+    }
+    document.body.removeChild(temp);
+  }
+}
+<\/script>`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+document.getElementById("prompt2").textContent=promptText.prompt2;
+document.getElementById("prompt3").textContent=promptText.prompt3;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
