@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteCard Studio - Testimonial Post Generator</title>
+
+  <!-- Google Fonts (optional when online; system fonts used automatically offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Complete self-contained offline-ready CSS */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      width: 100%;
+    }
+    .brand-bar { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: #01695D; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(1, 105, 93, 0.3);
+    }
+    .brand-bar h1 { margin: 0; font-size: 1rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    .brand-bar p { margin: 1px 0 0; font-size: 0.72rem; color: #64748b; font-weight: 500; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Main Workspace Layout */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      width: 100%;
+    }
+    aside {
+      width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    section.studio-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      min-height: 400px;
+      width: 100%;
+      overflow: auto;
+      background-color: #eef2f6;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Desktop side-by-side layout */
+    @media (min-width: 1024px) {
+      main { flex-direction: row; flex-wrap: nowrap; }
+      aside {
+        width: 400px;
+        max-width: 400px;
+        border-bottom: 0;
+        border-right: 1px solid #e2e8f0;
+        height: calc(100vh - 61px);
+        overflow-y: auto;
+      }
+      section.studio-grid {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: calc(100vh - 61px);
+        padding: 24px 32px;
+      }
+    }
+    @media (min-width: 1280px) {
+      aside { width: 420px; max-width: 420px; }
+    }
+
+    /* Sidebar Sections */
+    .control-section { display: flex; flex-direction: column; gap: 10px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+    }
+    hr { border: 0; border-top: 1px solid #f1f5f9; margin: 2px 0; }
+
+    /* Grids & Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hidden { display: none !important; }
+
+    /* Inputs */
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; background: transparent; border: 0; color: inherit; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.875rem;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: #01695D;
+      box-shadow: 0 0 0 3px rgba(1, 105, 93, 0.15);
+    }
+    textarea { resize: vertical; line-height: 1.45; }
+
+    input[type="color"] {
+      width: 28px; height: 28px; border: 0; padding: 0;
+      background: transparent; cursor: pointer; border-radius: 6px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #01695D; border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #01695D; border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    /* Buttons & Badges */
+    .btn-primary {
+      background-color: #01695D;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(1, 105, 93, 0.28);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background-color: #01544a; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e293b;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .btn-link {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .btn-link:hover { color: #01695D; }
+
+    .btn-highlight {
+      background: #01695D;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .btn-highlight:hover { background: #01544a; }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #01695D;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .btn-upload:hover { background: #d1fae5; }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #01695D;
+    }
+
+    .format-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .format-btn.active {
+      border-color: #01695D;
+      background: #ecfdf5;
+      color: #01695D;
+    }
+
+    .toolbar-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .color-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: #f8fafc;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .color-card span.title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .color-card .hex {
+      font-size: 0.68rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .preset-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #1e293b;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .preset-btn:hover { border-color: #94a3b8; }
+    .swatch-dot {
+      width: 13px; height: 13px; border-radius: 999px;
+      display: inline-block; border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* Stage Elements */
+    .stage-topbar {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stage-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    #statusToast {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    #statusToast.show { opacity: 1; }
+
+    .canvas-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 0;
+    }
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+    @media (max-width: 1023px) {
+      #previewCanvas {
+        max-height: 62vh;
+        max-width: calc(100vw - 32px);
+      }
+    }
+    @media (max-width: 480px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-format-toggle { display: none; }
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding-top: 12px;
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Thin scrollbar for sidebar */
+    aside::-webkit-scrollbar { width: 6px; }
+    aside::-webkit-scrollbar-track { background: transparent; }
+    aside::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    svg { display: block; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="brand-bar">
+      <div class="brand-icon">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path d="M5 7h10v3h4v7H9v3H5V7z" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div>
+        <h1>QuoteCard Studio</h1>
+        <p>Stepped Testimonial Card Generator &middot; 1:1 &amp; 9:16</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="exportFormatToggle" type="button" class="btn-secondary header-format-toggle" style="padding: 7px 12px;">
+        Format: <span id="exportFormatLabel" style="color: #01695D;">PNG</span>
+      </button>
+      <button id="downloadTopBtn" type="button" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        <span>Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    <!-- LEFT SIDEBAR: Controls -->
+    <aside>
+
+      <!-- 1. Format Switcher -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>1. Choose Format</h2>
+          <span id="dimensionsBadge" class="badge">1080 × 1080 px</span>
+        </div>
+        <div class="grid-2">
+          <button type="button" data-format="1:1" class="format-btn active">
+            <span style="width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:inline-block;"></span>
+            1:1 Square
+          </button>
+          <button type="button" data-format="9:16" class="format-btn">
+            <span style="width:11px;height:16px;border:2px solid currentColor;border-radius:3px;display:inline-block;"></span>
+            9:16 Vertical
+          </button>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- 2. Brand Logo & Name -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>2. Brand Logo &amp; Name</h2>
+          <button id="resetBrandBtn" type="button" class="btn-link">Reset</button>
+        </div>
+        <input id="brandInput" type="text" value="grammarly" placeholder="Brand name (e.g. grammarly)" />
+        <div class="row">
+          <label class="btn-upload">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0-12L8 7m4-4l4 4" />
+            </svg>
+            <span>Upload Logo</span>
+            <input id="logoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="clearLogoBtn" type="button" class="btn-link hidden" style="color:#e11d48;">Remove Logo</button>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- 3. Quote Text -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>3. Quote Text</h2>
+          <button id="resetQuoteBtn" type="button" class="btn-link">Reset</button>
+        </div>
+        <textarea id="quoteInput" rows="4" placeholder="Enter your testimonial or quote...">I’ve tried ChatGPT and Gemini, but Grammarly is the one that consistently improves my writing in real time.”</textarea>
+
+        <div class="toolbar-box">
+          <button id="wrapHighlightBtn" type="button" class="btn-highlight">*Highlight* Selected</button>
+          <span style="font-size:0.7rem;color:#64748b;">Use <strong>*asterisks*</strong> for accent color</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="slider-label"><span>Font Size</span><span id="fontSizeVal">56px</span></div>
+            <input id="fontSize" type="range" min="34" max="82" value="56" />
+          </div>
+          <div>
+            <div class="slider-label"><span>Line Height</span><span id="lineHeightVal">1.30</span></div>
+            <input id="lineHeight" type="range" min="1.05" max="1.65" step="0.02" value="1.30" />
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <!-- 4. Author / Attribution -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>4. Author / Role</h2>
+          <button id="resetAuthorBtn" type="button" class="btn-link">Reset</button>
+        </div>
+        <textarea id="authorInput" rows="2" placeholder="Name or title...">CEO and Sustainable
+Energy Engineer</textarea>
+      </section>
+
+      <hr />
+
+      <!-- 5. CTA Button -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>5. CTA Pill Button</h2>
+          <button id="resetCtaBtn" type="button" class="btn-link">Reset</button>
+        </div>
+        <input id="ctaInput" type="text" value="Get Grammarly today" placeholder="Leave empty to hide button" />
+      </section>
+
+      <hr />
+
+      <!-- 6. Font Family -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>6. Font Family</h2>
+        </div>
+        <select id="fontSelect">
+          <option value="Inter" selected>Inter (Clean Modern)</option>
+          <option value="Montserrat">Montserrat (Bold Geometric)</option>
+          <option value="Poppins">Poppins (Friendly Rounded)</option>
+          <option value="Playfair Display">Playfair Display (Editorial Serif)</option>
+          <option value="Roboto">Roboto (Classic Sans)</option>
+          <option value="Noto Sans Bengali">Noto Sans Bengali (বাংলা সাপোর্ট)</option>
+        </select>
+      </section>
+
+      <hr />
+
+      <!-- 7. Colors & Presets -->
+      <section class="control-section">
+        <div class="section-head">
+          <h2>7. Color Palette</h2>
+        </div>
+        <div class="row">
+          <button type="button" class="preset-btn" data-bg="#01695D" data-card="#FFFFFF" data-text="#0E1B1A" data-accent="#01695D" data-cta="#03483F" data-ctatext="#FFFFFF">
+            <span class="swatch-dot" style="background:#01695D"></span>
+            <span class="swatch-dot" style="background:#03483F"></span>
+            Deep Teal
+          </button>
+          <button type="button" class="preset-btn" data-bg="#0A5EC4" data-card="#FFFFFF" data-text="#0F172A" data-accent="#0A5EC4" data-cta="#073E82" data-ctatext="#FFFFFF">
+            <span class="swatch-dot" style="background:#0A5EC4"></span>
+            <span class="swatch-dot" style="background:#073E82"></span>
+            Cobalt
+          </button>
+          <button type="button" class="preset-btn" data-bg="#1E293B" data-card="#FFFFFF" data-text="#0F172A" data-accent="#2563EB" data-cta="#0F172A" data-ctatext="#FFFFFF">
+            <span class="swatch-dot" style="background:#1E293B"></span>
+            <span class="swatch-dot" style="background:#2563EB"></span>
+            Slate Dark
+          </button>
+          <button type="button" class="preset-btn" data-bg="#4C1D95" data-card="#FFFFFF" data-text="#1E1B4B" data-accent="#6D28D9" data-cta="#2E1065" data-ctatext="#FFFFFF">
+            <span class="swatch-dot" style="background:#4C1D95"></span>
+            <span class="swatch-dot" style="background:#2E1065"></span>
+            Royal Violet
+          </button>
+        </div>
+
+        <div class="grid-3">
+          <label class="color-card">
+            <span class="title">Backdrop</span>
+            <div class="row" style="gap:6px;">
+              <input id="bgColor" type="color" value="#01695D" />
+              <span id="bgColorHex" class="hex">#01695D</span>
+            </div>
+          </label>
+          <label class="color-card">
+            <span class="title">Card</span>
+            <div class="row" style="gap:6px;">
+              <input id="cardColor" type="color" value="#FFFFFF" />
+              <span id="cardColorHex" class="hex">#FFFFFF</span>
+            </div>
+          </label>
+          <label class="color-card">
+            <span class="title">Text</span>
+            <div class="row" style="gap:6px;">
+              <input id="textColor" type="color" value="#0E1B1A" />
+              <span id="textColorHex" class="hex">#0E1B1A</span>
+            </div>
+          </label>
+          <label class="color-card">
+            <span class="title">Accent</span>
+            <div class="row" style="gap:6px;">
+              <input id="accentColor" type="color" value="#01695D" />
+              <span id="accentColorHex" class="hex">#01695D</span>
+            </div>
+          </label>
+          <label class="color-card">
+            <span class="title">CTA Bg</span>
+            <div class="row" style="gap:6px;">
+              <input id="ctaBgColor" type="color" value="#03483F" />
+              <span id="ctaBgColorHex" class="hex">#03483F</span>
+            </div>
+          </label>
+          <label class="color-card">
+            <span class="title">CTA Text</span>
+            <div class="row" style="gap:6px;">
+              <input id="ctaTextColor" type="color" value="#FFFFFF" />
+              <span id="ctaTextColorHex" class="hex">#FFFFFF</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Download Actions -->
+      <div style="display:flex;gap:8px;padding-top:4px;">
+        <button id="downloadMainBtn" type="button" class="btn-primary" style="flex:1;padding:12px 16px;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Download <span id="downloadBtnExt">PNG</span>
+        </button>
+        <button id="downloadJpgBtn" type="button" class="btn-secondary">JPG</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT STAGE: Live Preview -->
+    <section class="studio-grid">
+      <div class="stage-topbar">
+        <span class="stage-pill">Live Preview &middot; <span id="stageFormatLabel">1:1 Square (1080×1080)</span></span>
+        <span id="statusToast">Design exported!</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <footer>
+        &copy; <span id="currentYear"></span> QuoteCard Studio. All rights reserved.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      const DEFAULTS = {
+        format: '1:1',
+        brand: 'grammarly',
+        quote: 'I’ve tried ChatGPT and Gemini, but Grammarly is the one that consistently improves my writing in real time.”',
+        author: 'CEO and Sustainable\nEnergy Engineer',
+        cta: 'Get Grammarly today',
+        font: 'Inter',
+        fontSize: 56,
+        lineHeight: 1.30,
+        bgColor: '#01695D',
+        cardColor: '#FFFFFF',
+        textColor: '#0E1B1A',
+        accentColor: '#01695D',
+        ctaBgColor: '#03483F',
+        ctaTextColor: '#FFFFFF',
+        exportFormat: 'png'
+      };
+
+      const state = {
+        ...DEFAULTS,
+        logoImage: null
+      };
+
+      const canvas = document.getElementById('previewCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const formatBtns = document.querySelectorAll('.format-btn');
+      const dimensionsBadge = document.getElementById('dimensionsBadge');
+      const stageFormatLabel = document.getElementById('stageFormatLabel');
+
+      const brandInput = document.getElementById('brandInput');
+      const resetBrandBtn = document.getElementById('resetBrandBtn');
+      const logoInput = document.getElementById('logoInput');
+      const clearLogoBtn = document.getElementById('clearLogoBtn');
+
+      const quoteInput = document.getElementById('quoteInput');
+      const resetQuoteBtn = document.getElementById('resetQuoteBtn');
+      const wrapHighlightBtn = document.getElementById('wrapHighlightBtn');
+      const fontSize = document.getElementById('fontSize');
+      const lineHeight = document.getElementById('lineHeight');
+
+      const authorInput = document.getElementById('authorInput');
+      const resetAuthorBtn = document.getElementById('resetAuthorBtn');
+
+      const ctaInput = document.getElementById('ctaInput');
+      const resetCtaBtn = document.getElementById('resetCtaBtn');
+
+      const fontSelect = document.getElementById('fontSelect');
+
+      const bgColor = document.getElementById('bgColor');
+      const cardColor = document.getElementById('cardColor');
+      const textColor = document.getElementById('textColor');
+      const accentColor = document.getElementById('accentColor');
+      const ctaBgColor = document.getElementById('ctaBgColor');
+      const ctaTextColor = document.getElementById('ctaTextColor');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      const exportFormatToggle = document.getElementById('exportFormatToggle');
+      const exportFormatLabel = document.getElementById('exportFormatLabel');
+      const downloadBtnExt = document.getElementById('downloadBtnExt');
+      const downloadTopBtn = document.getElementById('downloadTopBtn');
+      const downloadMainBtn = document.getElementById('downloadMainBtn');
+      const downloadJpgBtn = document.getElementById('downloadJpgBtn');
+      const statusToast = document.getElementById('statusToast');
+
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.classList.add('show');
+        setTimeout(() => statusToast.classList.remove('show'), 2200);
+      }
+
+      // Smooth RAF render scheduler
+      let rafPending = false;
+      function scheduleRender() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          renderCanvas();
+        });
+      }
+
+      // Format switcher
+      formatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.format = btn.dataset.format;
+          formatBtns.forEach((b) => b.classList.toggle('active', b.dataset.format === state.format));
+          const isSq = state.format === '1:1';
+          dimensionsBadge.textContent = isSq ? '1080 × 1080 px' : '1080 × 1920 px';
+          stageFormatLabel.textContent = isSq ? '1:1 Square (1080×1080)' : '9:16 Vertical (1080×1920)';
+          scheduleRender();
+        });
+      });
+
+      // Brand & Logo
+      brandInput.addEventListener('input', () => { state.brand = brandInput.value; scheduleRender(); });
+      resetBrandBtn.addEventListener('click', () => {
+        state.brand = DEFAULTS.brand;
+        brandInput.value = DEFAULTS.brand;
+        state.logoImage = null;
+        logoInput.value = '';
+        clearLogoBtn.classList.add('hidden');
+        scheduleRender();
+      });
+
+      logoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.logoImage = img;
+            clearLogoBtn.classList.remove('hidden');
+            scheduleRender();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearLogoBtn.addEventListener('click', () => {
+        state.logoImage = null;
+        logoInput.value = '';
+        clearLogoBtn.classList.add('hidden');
+        scheduleRender();
+      });
+
+      // Quote controls
+      quoteInput.addEventListener('input', () => { state.quote = quoteInput.value; scheduleRender(); });
+      resetQuoteBtn.addEventListener('click', () => { state.quote = DEFAULTS.quote; quoteInput.value = DEFAULTS.quote; scheduleRender(); });
+      wrapHighlightBtn.addEventListener('click', () => {
+        const start = quoteInput.selectionStart;
+        const end = quoteInput.selectionEnd;
+        const val = quoteInput.value;
+        const sel = val.slice(start, end) || 'highlight';
+        const wrapped = sel.startsWith('*') && sel.endsWith('*') && sel.length > 2 ? sel.slice(1, -1) : `*${sel}*`;
+        quoteInput.value = val.slice(0, start) + wrapped + val.slice(end);
+        state.quote = quoteInput.value;
+        quoteInput.focus();
+        scheduleRender();
+      });
+
+      fontSize.addEventListener('input', () => {
+        state.fontSize = parseFloat(fontSize.value);
+        document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
+        scheduleRender();
+      });
+      lineHeight.addEventListener('input', () => {
+        state.lineHeight = parseFloat(lineHeight.value);
+        document.getElementById('lineHeightVal').textContent = state.lineHeight.toFixed(2);
+        scheduleRender();
+      });
+
+      // Author & CTA
+      authorInput.addEventListener('input', () => { state.author = authorInput.value; scheduleRender(); });
+      resetAuthorBtn.addEventListener('click', () => { state.author = DEFAULTS.author; authorInput.value = DEFAULTS.author; scheduleRender(); });
+
+      ctaInput.addEventListener('input', () => { state.cta = ctaInput.value; scheduleRender(); });
+      resetCtaBtn.addEventListener('click', () => { state.cta = DEFAULTS.cta; ctaInput.value = DEFAULTS.cta; scheduleRender(); });
+
+      // Font family
+      fontSelect.addEventListener('change', async () => {
+        state.font = fontSelect.value;
+        if (document.fonts && document.fonts.load) {
+          try { await document.fonts.load(`600 ${state.fontSize}px "${state.font}"`); } catch (_) {}
+        }
+        scheduleRender();
+      });
+
+      // Colors
+      function syncColors() {
+        bgColor.value = state.bgColor; document.getElementById('bgColorHex').textContent = state.bgColor.toUpperCase();
+        cardColor.value = state.cardColor; document.getElementById('cardColorHex').textContent = state.cardColor.toUpperCase();
+        textColor.value = state.textColor; document.getElementById('textColorHex').textContent = state.textColor.toUpperCase();
+        accentColor.value = state.accentColor; document.getElementById('accentColorHex').textContent = state.accentColor.toUpperCase();
+        ctaBgColor.value = state.ctaBgColor; document.getElementById('ctaBgColorHex').textContent = state.ctaBgColor.toUpperCase();
+        ctaTextColor.value = state.ctaTextColor; document.getElementById('ctaTextColorHex').textContent = state.ctaTextColor.toUpperCase();
+        scheduleRender();
+      }
+
+      bgColor.addEventListener('input', () => { state.bgColor = bgColor.value; syncColors(); });
+      cardColor.addEventListener('input', () => { state.cardColor = cardColor.value; syncColors(); });
+      textColor.addEventListener('input', () => { state.textColor = textColor.value; syncColors(); });
+      accentColor.addEventListener('input', () => { state.accentColor = accentColor.value; syncColors(); });
+      ctaBgColor.addEventListener('input', () => { state.ctaBgColor = ctaBgColor.value; syncColors(); });
+      ctaTextColor.addEventListener('input', () => { state.ctaTextColor = ctaTextColor.value; syncColors(); });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.bgColor = btn.dataset.bg;
+          state.cardColor = btn.dataset.card;
+          state.textColor = btn.dataset.text;
+          state.accentColor = btn.dataset.accent;
+          state.ctaBgColor = btn.dataset.cta;
+          state.ctaTextColor = btn.dataset.ctatext;
+          syncColors();
+        });
+      });
+
+      // Helper: Rounded rect
+      function roundRectPath(c, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + rad, y);
+        c.arcTo(x + w, y, x + w, y + h, rad);
+        c.arcTo(x + w, y + h, x, y + h, rad);
+        c.arcTo(x, y + h, x, y, rad);
+        c.arcTo(x, y, x + w, y, rad);
+        c.closePath();
+      }
+
+      // Draw the stepped testimonial card with smooth concave inner corners
+      function drawSteppedCard(x, y, w, h, topNotchX, topNotchH, botNotchX, botNotchH, r) {
+        ctx.save();
+        ctx.fillStyle = state.cardColor;
+        ctx.beginPath();
+        // Start on left edge below top-left corner
+        ctx.moveTo(x, y + topNotchH + r);
+        // Top-left convex corner
+        ctx.arcTo(x, y + topNotchH, x + r, y + topNotchH, r);
+        // Go right to concave notch corner
+        ctx.lineTo(topNotchX - r, y + topNotchH);
+        // Concave inner corner turning UP
+        ctx.arcTo(topNotchX, y + topNotchH, topNotchX, y + topNotchH - r, r);
+        // Go UP to top edge
+        ctx.lineTo(topNotchX, y + r);
+        // Top-right tab convex left corner
+        ctx.arcTo(topNotchX, y, topNotchX + r, y, r);
+        // Go RIGHT to card right edge
+        ctx.lineTo(x + w - r, y);
+        // Top-right convex corner
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        // Go DOWN right edge to bottom cutout
+        ctx.lineTo(x + w, y + h - botNotchH - r);
+        // Bottom-right convex corner of upper section
+        ctx.arcTo(x + w, y + h - botNotchH, x + w - r, y + h - botNotchH, r);
+        // Go LEFT to bottom concave notch corner
+        ctx.lineTo(botNotchX + r, y + h - botNotchH);
+        // Concave inner corner turning DOWN
+        ctx.arcTo(botNotchX, y + h - botNotchH, botNotchX, y + h - botNotchH + r, r);
+        // Go DOWN to bottom edge
+        ctx.lineTo(botNotchX, y + h - r);
+        // Bottom-right convex corner of lower left tab
+        ctx.arcTo(botNotchX, y + h, botNotchX - r, y + h, r);
+        // Go LEFT to bottom-left corner
+        ctx.lineTo(x + r, y + h);
+        // Bottom-left convex corner
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        // Close back to start
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Wrap styled text lines supporting *highlight* emphasis
+      function wrapStyledLines(rawText, maxWidth, fontStr) {
+        ctx.save();
+        ctx.font = fontStr;
+        const result = [];
+        const paragraphs = rawText.split('\n');
+
+        paragraphs.forEach((para) => {
+          if (!para.trim()) { result.push([]); return; }
+          const tokens = [];
+          const regex = /(\*[^*]+\*|[^*]+)/g;
+          let match;
+          while ((match = regex.exec(para)) !== null) {
+            const chunk = match[0];
+            const isHighlight = chunk.startsWith('*') && chunk.endsWith('*') && chunk.length > 2;
+            const clean = isHighlight ? chunk.slice(1, -1) : chunk;
+            clean.split(/(\s+)/).forEach((w) => {
+              if (w) tokens.push({ text: w, highlight: isHighlight });
+            });
+          }
+
+          let curLine = [];
+          let curW = 0;
+          tokens.forEach((tok) => {
+            const tw = ctx.measureText(tok.text).width;
+            if (curLine.length > 0 && curW + tw > maxWidth && tok.text.trim() !== '') {
+              result.push(curLine);
+              curLine = [];
+              curW = 0;
+              if (tok.text.trim() === '') return;
+            }
+            curLine.push(tok);
+            curW += tw;
+          });
+          if (curLine.length) result.push(curLine);
+        });
+
+        ctx.restore();
+        return result;
+      }
+
+      // Draw bold geometric opening quote mark ("“")
+      function drawQuoteMark(x, y, size) {
+        ctx.save();
+        ctx.fillStyle = state.textColor;
+        const r = size * 0.24;
+        const gap = size * 0.62;
+        [0, gap].forEach((offsetX) => {
+          const cx = x + offsetX + r;
+          const cy = y + size * 0.56;
+          // Main dot
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+          // Swept tail curving up-right
+          ctx.beginPath();
+          ctx.arc(cx + r * 0.35, cy - r * 0.5, r * 1.15, Math.PI * 0.72, Math.PI * 1.38);
+          ctx.lineTo(cx + r * 0.22, cy - r * 0.25);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // Draw brand logo + name inside top-right notch
+      function drawTopBrand(areaX, areaY, areaW, areaH) {
+        const brand = (state.brand || '').trim();
+        ctx.save();
+        const centerY = areaY + areaH / 2;
+
+        if (state.logoImage && brand) {
+          const maxLogoH = areaH * 0.58;
+          const scale = Math.min(maxLogoH / state.logoImage.height, 140 / state.logoImage.width);
+          const lw = state.logoImage.width * scale;
+          const lh = state.logoImage.height * scale;
+          ctx.font = `600 44px "${state.font}", system-ui, sans-serif`;
+          const textW = ctx.measureText(brand).width;
+          const gap = 16;
+          const totalW = lw + gap + textW;
+          const startX = areaX + (areaW - totalW) / 2;
+
+          ctx.drawImage(state.logoImage, startX, centerY - lh / 2, lw, lh);
+          ctx.fillStyle = state.textColor;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(brand, startX + lw + gap, centerY + 2);
+        } else if (state.logoImage) {
+          const maxLogoH = areaH * 0.65;
+          const scale = Math.min(maxLogoH / state.logoImage.height, (areaW - 60) / state.logoImage.width);
+          const lw = state.logoImage.width * scale;
+          const lh = state.logoImage.height * scale;
+          ctx.drawImage(state.logoImage, areaX + (areaW - lw) / 2, centerY - lh / 2, lw, lh);
+        } else if (brand) {
+          // Drawn circular emblem using first letter + brand text
+          const iconSize = 68;
+          ctx.font = `600 44px "${state.font}", system-ui, sans-serif`;
+          const textW = ctx.measureText(brand).width;
+          const gap = 18;
+          const totalW = iconSize + gap + textW;
+          const startX = areaX + (areaW - totalW) / 2;
+
+          ctx.fillStyle = state.accentColor;
+          ctx.beginPath();
+          ctx.arc(startX + iconSize / 2, centerY, iconSize / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(startX, centerY);
+          ctx.lineTo(startX, centerY + iconSize / 2);
+          ctx.lineTo(startX + iconSize / 2, centerY + iconSize / 2);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 40px "${state.font}", system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(brand.charAt(0).toUpperCase(), startX + iconSize / 2, centerY + 2);
+
+          ctx.fillStyle = state.textColor;
+          ctx.font = `600 44px "${state.font}", system-ui, sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.fillText(brand, startX + iconSize + gap, centerY + 2);
+        }
+
+        ctx.restore();
+      }
+
+      // Main Canvas Renderer
+      function renderCanvas() {
+        const isSquare = state.format === '1:1';
+        const W = 1080;
+        const H = isSquare ? 1080 : 1920;
+
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+
+        // Outer backdrop
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, W, H);
+
+        // Card geometry
+        const padX = 76;
+        const padY = isSquare ? 78 : 220;
+        const cardX = padX;
+        const cardY = padY;
+        const cardW = W - padX * 2;
+        const cardH = H - padY * 2;
+
+        const topNotchH = isSquare ? 128 : 160;
+        const topNotchX = cardX + cardW * 0.48;
+        const botNotchH = isSquare ? 148 : 185;
+        const botNotchX = cardX + cardW * 0.49;
+        const cornerR = 38;
+
+        // Draw stepped card
+        drawSteppedCard(cardX, cardY, cardW, cardH, topNotchX, topNotchH, botNotchX, botNotchH, cornerR);
+
+        // Top-right logo & brand name
+        drawTopBrand(topNotchX + 10, cardY + 6, cardX + cardW - topNotchX - 20, topNotchH);
+
+        // Opening quote mark
+        const innerPadX = 68;
+        const qMarkY = cardY + topNotchH + (isSquare ? 76 : 110);
+        drawQuoteMark(cardX + innerPadX, qMarkY, isSquare ? 76 : 92);
+
+        // Quote text
+        const textX = cardX + innerPadX;
+        const textMaxW = cardW - innerPadX * 2;
+        const fSize = state.fontSize * (isSquare ? 1 : 1.18);
+        const fontStr = `500 ${fSize}px "${state.font}", system-ui, sans-serif`;
+        const lines = wrapStyledLines(state.quote, textMaxW, fontStr);
+        const step = fSize * state.lineHeight;
+        let curY = qMarkY + (isSquare ? 146 : 200);
+
+        ctx.save();
+        ctx.font = fontStr;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        lines.forEach((tokens) => {
+          let curX = textX;
+          tokens.forEach((tok) => {
+            ctx.fillStyle = tok.highlight ? state.accentColor : state.textColor;
+            ctx.fillText(tok.text, curX, curY);
+            curX += ctx.measureText(tok.text).width;
+          });
+          curY += step;
+        });
+        ctx.restore();
+
+        // Author / role in bottom-left tab
+        const authorLines = (state.author || '').split('\n').filter((l) => l.trim().length > 0);
+        if (authorLines.length) {
+          ctx.save();
+          const aSize = isSquare ? 28 : 34;
+          ctx.font = `600 ${aSize}px "${state.font}", system-ui, sans-serif`;
+          ctx.fillStyle = state.textColor;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          const aStep = aSize * 1.28;
+          const aTotalH = authorLines.length * aStep;
+          let ay = cardY + cardH - 52 - aTotalH;
+          authorLines.forEach((line) => {
+            ctx.fillText(line.trim(), textX, ay);
+            ay += aStep;
+          });
+          ctx.restore();
+        }
+
+        // Bottom-right CTA pill button tucked in the stepped cutout
+        const ctaText = (state.cta || '').trim();
+        if (ctaText) {
+          ctx.save();
+          const btnAreaX = botNotchX + 28;
+          const btnAreaW = (cardX + cardW) - btnAreaX;
+          const btnH = isSquare ? 94 : 112;
+          const btnY = cardY + cardH - botNotchH + (botNotchH - btnH) / 2 + 8;
+
+          ctx.font = `500 ${isSquare ? 31 : 36}px "${state.font}", system-ui, sans-serif`;
+          const textW = ctx.measureText(ctaText).width;
+          const btnW = Math.min(Math.max(textW + 76, btnAreaW * 0.78), btnAreaW);
+          const btnX = cardX + cardW - btnW;
+
+          roundRectPath(ctx, btnX, btnY, btnW, btnH, btnH / 2);
+          ctx.fillStyle = state.ctaBgColor;
+          ctx.fill();
+
+          ctx.fillStyle = state.ctaTextColor;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ctaText, btnX + btnW / 2, btnY + btnH / 2 + 1, btnW - 40);
+          ctx.restore();
+        }
+      }
+
+      // Export image
+      async function exportImage(fmt = state.exportFormat) {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        renderCanvas();
+        const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
+        const dataUrl = canvas.toDataURL(mime, 0.96);
+        const link = document.createElement('a');
+        const ratio = state.format === '1:1' ? '1x1' : '9x16';
+        link.download = `quotecard-${ratio}-${Date.now()}.${fmt}`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast(`Exported ${fmt.toUpperCase()} (${canvas.width}×${canvas.height})`);
+      }
+
+      exportFormatToggle.addEventListener('click', () => {
+        state.exportFormat = state.exportFormat === 'png' ? 'jpg' : 'png';
+        const upper = state.exportFormat.toUpperCase();
+        exportFormatLabel.textContent = upper;
+        downloadBtnExt.textContent = upper;
+      });
+      downloadTopBtn.addEventListener('click', () => exportImage());
+      downloadMainBtn.addEventListener('click', () => exportImage());
+      downloadJpgBtn.addEventListener('click', () => exportImage('jpg'));
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderCanvas());
+      } else {
+        window.addEventListener('load', renderCanvas);
+      }
+      renderCanvas();
+    })();
+  </script>
+</body>
+</html>
