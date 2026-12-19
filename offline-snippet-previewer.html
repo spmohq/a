@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Snippet Previewer</title>
+  <style>
+    /* ============================================
+       Design Tokens & Theme Variables (100% Offline)
+       ============================================ */
+    :root {
+      --bg-app: #0f172a;
+      --bg-toolbar: #1e293b;
+      --bg-panel: #0f172a;
+      --bg-panel-header: #172033;
+      --bg-editor: #0b1120;
+      --bg-stage: #1e293b;
+      --bg-stage-dot: #334155;
+      --bg-btn: #334155;
+      --bg-btn-hover: #475569;
+      --bg-btn-active: #2563eb;
+      --border-color: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-editor: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --shadow-frame: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --divider-bg: #1e293b;
+      --divider-hover: #3b82f6;
+    }
+
+    body.light-theme {
+      --bg-app: #f1f5f9;
+      --bg-toolbar: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-panel-header: #f1f5f9;
+      --bg-editor: #ffffff;
+      --bg-stage: #e2e8f0;
+      --bg-stage-dot: #cbd5e1;
+      --bg-btn: #f1f5f9;
+      --bg-btn-hover: #e2e8f0;
+      --bg-btn-active: #2563eb;
+      --border-color: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-editor: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --shadow-frame: 0 18px 40px rgba(15, 23, 42, 0.16);
+      --divider-bg: #e2e8f0;
+      --divider-hover: #2563eb;
+    }
+
+    /* ============================================
+       Reset & Base Layout
+       ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ============================================
+       Top Toolbar
+       ============================================ */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background-color: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: var(--bg-btn);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-btn-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .segmented .btn {
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      padding: 5px 10px;
+      color: var(--text-secondary);
+    }
+
+    .segmented .btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-btn-hover);
+    }
+
+    .segmented .btn.active {
+      background-color: var(--bg-btn-active);
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-success {
+      background-color: var(--success) !important;
+      border-color: var(--success) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-danger-outline {
+      color: #f87171;
+    }
+
+    body.light-theme .btn-danger-outline {
+      color: #dc2626;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Auto-update toggle */
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ============================================
+       Split-Pane Workspace
+       ============================================ */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 180px;
+      min-height: 0;
+      height: 100%;
+      background-color: var(--bg-panel);
+    }
+
+    .editor-pane {
+      width: 45%;
+    }
+
+    .preview-pane {
+      flex: 1;
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background-color: var(--bg-panel-header);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      background-color: var(--bg-btn);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #22c55e;
+    }
+
+    /* Editor Textarea */
+    .code-editor {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 16px;
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      tab-size: 2;
+      background-color: var(--bg-editor);
+      color: var(--text-editor);
+      white-space: pre;
+      overflow: auto;
+    }
+
+    .pane-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background-color: var(--bg-panel-header);
+      border-top: 1px solid var(--border-color);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Resizable Divider */
+    .divider {
+      width: 8px;
+      background-color: var(--divider-bg);
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+      touch-action: none;
+    }
+
+    .divider::after {
+      content: "";
+      width: 2px;
+      height: 36px;
+      border-radius: 2px;
+      background-color: var(--text-secondary);
+      opacity: 0.6;
+    }
+
+    .divider:hover,
+    .divider.dragging {
+      background-color: var(--divider-hover);
+    }
+
+    .divider:hover::after,
+    .divider.dragging::after {
+      background-color: #ffffff;
+      opacity: 1;
+    }
+
+    /* Preview Stage & Responsive Frame */
+    .preview-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+      padding: 0;
+      background-color: var(--bg-stage);
+      background-image: radial-gradient(var(--bg-stage-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      transition: padding 0.2s ease;
+    }
+
+    .preview-stage.framed {
+      padding: 20px;
+    }
+
+    .frame-wrapper {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.25s ease, border-radius 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .preview-stage.framed .frame-wrapper {
+      border-radius: 14px;
+      box-shadow: var(--shadow-frame);
+      border: 1px solid var(--border-color);
+      height: calc(100% - 2px);
+      min-height: 420px;
+    }
+
+    iframe#previewFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #ffffff;
+      display: block;
+    }
+
+    /* Overlay shown while dragging divider so iframe doesn't swallow mouse events */
+    .drag-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      cursor: col-resize;
+      display: none;
+    }
+
+    .drag-overlay.active {
+      display: block;
+    }
+
+    /* Status Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile stacking for small screens */
+    @media (max-width: 820px) {
+      .workspace {
+        flex-direction: column;
+      }
+      .editor-pane {
+        width: 100% !important;
+        height: 42%;
+        min-height: 180px;
+      }
+      .divider {
+        width: 100%;
+        height: 8px;
+        cursor: row-resize;
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+      .divider::after {
+        width: 36px;
+        height: 2px;
+      }
+      .preview-pane {
+        width: 100%;
+        height: 58%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Toolbar -->
+    <header class="toolbar">
+      <div class="brand">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span>Offline Snippet Previewer</span>
+      </div>
+
+      <div class="toolbar-group" role="group" aria-label="Viewport size switcher">
+        <div class="segmented" id="viewportControls">
+          <button type="button" class="btn active" data-width="100%" data-label="Desktop · 100%">Desktop</button>
+          <button type="button" class="btn" data-width="768px" data-label="Tablet · 768px">Tablet</button>
+          <button type="button" class="btn" data-width="390px" data-label="Mobile · 390px">Mobile</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <label class="toggle-label" title="Automatically refresh preview as you type">
+          <input type="checkbox" id="autoUpdateToggle" checked />
+          Auto-update
+        </label>
+        <button type="button" class="btn btn-primary" id="runBtn" title="Run / Refresh preview (Ctrl+Enter)">Run</button>
+        <button type="button" class="btn" id="copyBtn">Copy Code</button>
+        <button type="button" class="btn" id="downloadBtn">Download HTML</button>
+        <button type="button" class="btn" id="resetBtn">Reset Sample</button>
+        <button type="button" class="btn btn-danger-outline" id="clearBtn">Clear</button>
+        <button type="button" class="btn" id="themeBtn" title="Toggle Dark / Light theme">Light UI</button>
+      </div>
+    </header>
+
+    <!-- Main Split-Pane Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Left Pane: Code Editor -->
+      <section class="pane editor-pane" id="editorPane">
+        <div class="pane-header">
+          <span>HTML / CSS Editor</span>
+          <span class="badge" id="saveStatus">Saved offline</span>
+        </div>
+        <textarea
+          id="codeEditor"
+          class="code-editor"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="Paste your HTML / CSS snippet here..."
+        ></textarea>
+        <div class="pane-footer">
+          <span id="cursorStats">Lines: 0 · Chars: 0</span>
+          <span>Tab to indent · Ctrl+Enter to run</span>
+        </div>
+      </section>
+
+      <!-- Resizable Divider -->
+      <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize editor and preview panes"></div>
+
+      <!-- Right Pane: Live Preview -->
+      <section class="pane preview-pane" id="previewPane">
+        <div class="pane-header">
+          <span>Live Preview</span>
+          <span class="badge">
+            <span class="badge-dot"></span>
+            <span id="widthBadge">Desktop · 100%</span>
+          </span>
+        </div>
+        <div class="preview-stage" id="previewStage">
+          <div class="frame-wrapper" id="frameWrapper">
+            <iframe
+              id="previewFrame"
+              title="HTML/CSS Snippet Live Preview"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drag-overlay" id="dragOverlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Default Sample Snippet stored safely in a non-executable template script -->
+  <script type="text/plain" id="defaultSnippet"><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+.gsite-embed-wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  background-color: #f4f7fb;
+  color: #1e293b;
+  line-height: 1.7;
+  padding: 24px 16px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.gsite-embed-wrap *,
+.gsite-embed-wrap *::before,
+.gsite-embed-wrap *::after {
+  box-sizing: border-box;
+}
+
+.gsite-embed-wrap .ssc-wrapper {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+
+.gsite-embed-wrap .ssc-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.gsite-embed-wrap .ssc-hero {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+  color: #ffffff;
+  padding: 36px 28px;
+  text-align: center;
+}
+
+.gsite-embed-wrap .ssc-hero h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gsite-embed-wrap .ssc-hero p {
+  margin: 0;
+  font-size: 16px;
+  color: #dbeafe;
+}
+
+.gsite-embed-wrap .ssc-body {
+  padding: 32px 28px;
+}
+
+.gsite-embed-wrap .ssc-intro {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.gsite-embed-wrap .ssc-step-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.gsite-embed-wrap .ssc-step-badge {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.gsite-embed-wrap .ssc-step-card h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: #0f172a;
+}
+
+.gsite-embed-wrap .ssc-step-card p {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  color: #334155;
+}
+
+.gsite-embed-wrap .ssc-step-card p:last-child {
+  margin-bottom: 0;
+}
+
+.gsite-embed-wrap .ssc-group-box {
+  background-color: #ffffff;
+  border: 1px dashed #93c5fd;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.gsite-embed-wrap .ssc-group-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e40af;
+  margin: 4px 0 12px;
+}
+
+.gsite-embed-wrap .ssc-btn {
+  display: inline-block;
+  max-width: 100%;
+  background-color: #2563eb;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.gsite-embed-wrap .ssc-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.gsite-embed-wrap .ssc-feature-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.gsite-embed-wrap .ssc-feature-list li {
+  margin-bottom: 8px;
+  font-size: 15.5px;
+  color: #334155;
+}
+
+.gsite-embed-wrap .ssc-notes-box {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-top: 28px;
+}
+
+.gsite-embed-wrap .ssc-notes-box h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  color: #92400e;
+}
+
+.gsite-embed-wrap .ssc-notes-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.gsite-embed-wrap .ssc-notes-list li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #451a03;
+}
+
+.gsite-embed-wrap .ssc-notes-list li:last-child {
+  margin-bottom: 0;
+}
+
+.gsite-embed-wrap .ssc-closing {
+  margin-top: 30px;
+  padding: 24px;
+  background-color: #eff6ff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.gsite-embed-wrap .ssc-closing-lead {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0 0 10px;
+}
+
+.gsite-embed-wrap .ssc-closing p {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  color: #1e293b;
+}
+
+.gsite-embed-wrap .ssc-closing-highlight {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 14px 0 0 !important;
+}
+
+.gsite-embed-wrap .ssc-signoff {
+  margin-top: 24px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: #475569;
+}
+
+.gsite-embed-wrap .ssc-support-box {
+  margin-top: 28px;
+  padding: 22px 20px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.gsite-embed-wrap .ssc-support-box h3 {
+  margin: 0 0 8px;
+  font-size: 17.5px;
+  color: #166534;
+}
+
+.gsite-embed-wrap .ssc-support-box p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #15803d;
+}
+
+.gsite-embed-wrap .ssc-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  background-color: #16a34a;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.gsite-embed-wrap .ssc-wa-btn:hover {
+  background-color: #15803d;
+  transform: translateY(-1px);
+}
+
+.gsite-embed-wrap .ssc-wa-btn svg {
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.gsite-embed-wrap .ssc-footer {
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 18px 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.gsite-embed-wrap .ssc-footer p {
+  margin: 4px 0;
+}
+
+@media (max-width: 480px) {
+  .gsite-embed-wrap {
+    padding: 12px 8px;
+  }
+
+  .gsite-embed-wrap .ssc-hero {
+    padding: 28px 18px;
+  }
+
+  .gsite-embed-wrap .ssc-hero h1 {
+    font-size: 21px;
+  }
+
+  .gsite-embed-wrap .ssc-body {
+    padding: 24px 16px;
+  }
+
+  .gsite-embed-wrap .ssc-step-card {
+    padding: 16px;
+  }
+
+  .gsite-embed-wrap .ssc-notes-box {
+    padding: 18px 16px;
+  }
+
+  .gsite-embed-wrap .ssc-closing {
+    padding: 20px 16px;
+  }
+
+  .gsite-embed-wrap .ssc-wa-btn {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .gsite-embed-wrap .ssc-btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+</style>
+
+<div class="gsite-embed-wrap">
+  <div class="ssc-wrapper">
+    <div class="ssc-container">
+
+      <div class="ssc-hero">
+        <h1>আমাদের Self-Study Community-তে আপনাকে অনেক স্বাগত!</h1>
+        <p>Lifetime Membership নেওয়ার জন্য অসংখ্য ধন্যবাদ।</p>
+      </div>
+
+      <div class="ssc-body">
+
+        <p class="ssc-intro">এবার আমাদের Private Facebook Group-এ জয়েন করার পালা&mdash;</p>
+
+        <div class="ssc-step-card">
+          <span class="ssc-step-badge">ধাপ ১</span>
+          <h2>Facebook Group-এ যান</h2>
+          <p>আমাদের Private Facebook Group-এর নাম:</p>
+
+          <div class="ssc-group-box">
+            <div class="ssc-group-name">ছাত্রছাত্রীদের জন্য</div>
+            <a class="ssc-btn" href="[এখানে আপনার Facebook Group-এর আসল লিঙ্ক বসান]" rel="noopener noreferrer" target="_blank">Facebook Group-এ যান &rarr;</a>
+          </div>
+        </div>
+
+        <div class="ssc-step-card">
+          <span class="ssc-step-badge">ধাপ ২</span>
+          <h2>Join Group Request পাঠান</h2>
+          <p>লিঙ্কে ক্লিক করে গ্রুপটা খুলুন, আর <strong>Join Group</strong> বাটনে চাপ দিন।</p>
+          <p>এরপর যে Membership Questions-গুলো আসবে, সেগুলোর উত্তর দিন।</p>
+          <p>খেয়াল রাখবেন, আপনার উত্তরগুলো যেন Graphy-তে দেওয়া তথ্যের সঙ্গে একদম মিলে যায়।</p>
+        </div>
+
+        <div class="ssc-step-card">
+          <span class="ssc-step-badge">ধাপ ৩</span>
+          <h2>মেম্বারশিপ ভেরিফিকেশন</h2>
+          <p>আপনার দেওয়া তথ্য আর Graphy-র পেমেন্ট রেকর্ড মিলিয়ে আমরা রিকোয়েস্টটা দেখে নেব।</p>
+          <p>সবকিছু ঠিকঠাক থাকলে আপনার রিকোয়েস্ট অ্যাপ্রুভ করে দেওয়া হবে।</p>
+          <p>সাধারণত ২৪ থেকে ৪৮ ঘণ্টার মধ্যেই আমরা রিকোয়েস্টগুলো অ্যাপ্রুভ করার চেষ্টা করি।</p>
+        </div>
+
+        <div class="ssc-step-card">
+          <span class="ssc-step-badge">ধাপ ৪</span>
+          <h2>পড়াশোনা শুরু করুন</h2>
+          <p>গ্রুপে অ্যাপ্রুভাল পেয়ে গেলেই আপনি ভেতরের সমস্ত Study Resources দেখতে পাবেন।</p>
+          <p>সেখানে যা যা থাকছে:</p>
+
+          <ul class="ssc-feature-list">
+            <li>পড়াশোনার নানা রকম সহজ গাইড (How-to Articles)</li>
+            <li>সাবজেক্ট অনুযায়ী কাজের AI Prompt</li>
+            <li>ChatGPT কাজে লাগিয়ে বিষয়গুলো বুঝে পড়ার সহজ উপায়</li>
+            <li>নিজে নিজে প্র্যাকটিস করা আর নিজের ভুল নিজেই শুধরে নেওয়ার কৌশল</li>
+          </ul>
+        </div>
+
+        <div class="ssc-notes-box">
+          <h2>কয়েকটা জরুরি কথা একটু মাথায় রাখবেন</h2>
+
+          <ol class="ssc-notes-list">
+            <li>রিকোয়েস্ট পাঠানোর সময় Graphy-তে যে Facebook প্রোফাইলের নাম বা লিঙ্ক দিয়েছেন, সেই অ্যাকাউন্ট থেকেই রিকোয়েস্ট পাঠাবেন।</li>
+            <li>আপনার Order ID আর পেমেন্টের ডিটেইলসটা নিজের কাছে যত্ন করে রেখে দেবেন।</li>
+            <li>একটা মেম্বারশিপের জন্য একাধিক Facebook অ্যাকাউন্ট থেকে রিকোয়েস্ট পাঠাবেন না।</li>
+            <li>এই মেম্বারশিপটা শুধুমাত্র আপনার নিজের জন্য। দয়া করে অন্য কারও সঙ্গে শেয়ার করবেন না।</li>
+            <li>গ্রুপে জয়েন করার পর গ্রুপের নিয়মকানুনগুলো একটু মেনে চলবেন।</li>
+          </ol>
+        </div>
+
+        <div class="ssc-closing">
+          <p class="ssc-closing-lead">আপনার শেখার নতুন সফর শুরু হোক আজ থেকেই।</p>
+          <p>প্রাইভেট টিউশন ছাড়াই নিজের পড়া নিজে বুঝে তৈরি করুন।</p>
+          <p>ChatGPT-কে সঙ্গে নিয়ে বিষয়গুলো ভালো করে বুঝুন, নিজে প্র্যাকটিস করুন আর নিজের ওপর ভরসা রাখুন।</p>
+          <p class="ssc-closing-highlight">কারণ, নিজের পড়া নিজে পারার আনন্দটাই একদম আলাদা।</p>
+        </div>
+
+        <div class="ssc-signoff">&mdash; Community Admin</div>
+
+        <div class="ssc-support-box">
+          <h3>গ্রুপে জয়েন করতে কোনো অসুবিধা হচ্ছে?</h3>
+          <p>যেকোনো প্রশ্ন বা সাহায্যের জন্য সরাসরি আমাদের WhatsApp-এ মেসেজ করতে পারেন।</p>
+
+          <a class="ssc-wa-btn" href="https://wa.me/919564787946?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Self-Study%20Community-%E0%A6%B0%20Private%20Facebook%20Group-%E0%A6%8F%20%E0%A6%9C%E0%A7%9F%E0%A7%87%E0%A6%A8%20%E0%A6%95%E0%A6%B0%E0%A6%BE%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A7%81%20%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A6%9B%E0%A6%BF%E0%A5%A4" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" fill="currentColor" height="20" viewBox="0 0 24 24" width="20">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.072.419-.1.824zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path>
+            </svg>
+            WhatsApp-এ যোগাযোগ করুন
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Storage keys for offline persistence
+      const STORAGE_CODE_KEY = "offline_snippet_previewer_code_v1";
+      const STORAGE_THEME_KEY = "offline_snippet_previewer_theme_v1";
+
+      // DOM elements
+      const codeEditor = document.getElementById("codeEditor");
+      const previewFrame = document.getElementById("previewFrame");
+      const previewStage = document.getElementById("previewStage");
+      const frameWrapper = document.getElementById("frameWrapper");
+      const widthBadge = document.getElementById("widthBadge");
+      const autoUpdateToggle = document.getElementById("autoUpdateToggle");
+      const runBtn = document.getElementById("runBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const viewportControls = document.getElementById("viewportControls");
+      const cursorStats = document.getElementById("cursorStats");
+      const saveStatus = document.getElementById("saveStatus");
+      const divider = document.getElementById("divider");
+      const editorPane = document.getElementById("editorPane");
+      const workspace = document.getElementById("workspace");
+      const dragOverlay = document.getElementById("dragOverlay");
+      const toast = document.getElementById("toast");
+
+      // Load default sample verbatim from the template script tag
+      const defaultSnippet = document.getElementById("defaultSnippet").textContent.trim();
+
+      let debounceTimer = null;
+      let toastTimer = null;
+
+      /**
+       * Show brief non-blocking status toast
+       */
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2000);
+      }
+
+      /**
+       * Wraps any HTML/CSS snippet in a clean, full HTML5 document
+       */
+      function buildFullDocument(snippet) {
+        return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+  </style>
+</head>
+<body>
+${snippet}
+</body>
+</html>`;
+      }
+
+      /**
+       * Render current editor content inside the isolated iframe via srcdoc
+       */
+      function renderPreview() {
+        try {
+          previewFrame.srcdoc = buildFullDocument(codeEditor.value);
+        } catch (err) {
+          console.error("Preview render error:", err);
+        }
+      }
+
+      /**
+       * Update line and character counters in the editor footer
+       */
+      function updateStats() {
+        const val = codeEditor.value;
+        const lines = val.length === 0 ? 0 : val.split("\n").length;
+        cursorStats.textContent = `Lines: ${lines} · Chars: ${val.length.toLocaleString()}`;
+      }
+
+      /**
+       * Persist editor code in localStorage
+       */
+      function saveCode() {
+        try {
+          localStorage.setItem(STORAGE_CODE_KEY, codeEditor.value);
+          saveStatus.textContent = "Saved offline";
+        } catch (err) {
+          saveStatus.textContent = "Local save unavailable";
+        }
+      }
+
+      /**
+       * Restore editor code from localStorage or fall back to default sample
+       */
+      function loadInitialCode() {
+        try {
+          const saved = localStorage.getItem(STORAGE_CODE_KEY);
+          if (saved !== null) {
+            codeEditor.value = saved;
+            return;
+          }
+        } catch (err) {
+          // Ignore storage errors in restricted environments
+        }
+        codeEditor.value = defaultSnippet;
+      }
+
+      /**
+       * Apply saved or selected UI theme
+       */
+      function applyTheme(theme) {
+        const isLight = theme === "light";
+        document.body.classList.toggle("light-theme", isLight);
+        themeBtn.textContent = isLight ? "Dark UI" : "Light UI";
+        try {
+          localStorage.setItem(STORAGE_THEME_KEY, isLight ? "light" : "dark");
+        } catch (err) {}
+      }
+
+      // Initialize theme
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+        applyTheme(savedTheme === "light" ? "light" : "dark");
+      } catch (err) {
+        applyTheme("dark");
+      }
+
+      // Initialize editor content & render
+      loadInitialCode();
+      updateStats();
+      renderPreview();
+
+      // Editor input handler with debounced auto-update and save
+      codeEditor.addEventListener("input", () => {
+        updateStats();
+        saveStatus.textContent = "Saving...";
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          saveCode();
+          if (autoUpdateToggle.checked) {
+            renderPreview();
+          }
+        }, 180);
+      });
+
+      // Smooth Tab key indentation + Ctrl/Cmd+Enter manual run
+      codeEditor.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = codeEditor.selectionStart;
+          const end = codeEditor.selectionEnd;
+          const val = codeEditor.value;
+
+          if (start === end) {
+            // Insert two spaces at cursor
+            codeEditor.value = val.substring(0, start) + "  " + val.substring(end);
+            codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+          } else {
+            // Multi-line indent
+            const before = val.substring(0, start);
+            const selected = val.substring(start, end);
+            const after = val.substring(end);
+            const indented = selected
+              .split("\n")
+              .map((line) => "  " + line)
+              .join("\n");
+            codeEditor.value = before + indented + after;
+            codeEditor.selectionStart = start;
+            codeEditor.selectionEnd = start + indented.length;
+          }
+          codeEditor.dispatchEvent(new Event("input"));
+        } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          renderPreview();
+          showToast("Preview updated");
+        }
+      });
+
+      // Manual Run button
+      runBtn.addEventListener("click", () => {
+        saveCode();
+        renderPreview();
+        showToast("Preview updated");
+      });
+
+      // Viewport size switcher (Desktop / Tablet / Mobile)
+      viewportControls.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-width]");
+        if (!btn) return;
+
+        viewportControls.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const targetWidth = btn.getAttribute("data-width");
+        const label = btn.getAttribute("data-label");
+
+        widthBadge.textContent = label;
+        frameWrapper.style.width = targetWidth;
+
+        if (targetWidth === "100%") {
+          previewStage.classList.remove("framed");
+        } else {
+          previewStage.classList.add("framed");
+        }
+      });
+
+      // Copy Code button (uses execCommand fallback for maximum offline/iframe compatibility)
+      copyBtn.addEventListener("click", () => {
+        const prevStart = codeEditor.selectionStart;
+        const prevEnd = codeEditor.selectionEnd;
+        const prevScroll = codeEditor.scrollTop;
+
+        let copied = false;
+        try {
+          codeEditor.focus();
+          codeEditor.select();
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+
+        // Restore selection & scroll
+        codeEditor.setSelectionRange(prevStart, prevEnd);
+        codeEditor.scrollTop = prevScroll;
+
+        if (copied) {
+          const originalText = copyBtn.textContent;
+          copyBtn.textContent = "Copied!";
+          copyBtn.classList.add("btn-success");
+          showToast("Snippet copied to clipboard");
+          setTimeout(() => {
+            copyBtn.textContent = originalText;
+            copyBtn.classList.remove("btn-success");
+          }, 1500);
+        } else {
+          showToast("Select code and press Ctrl+C");
+        }
+      });
+
+      // Download HTML button (exports wrapped full HTML5 file)
+      downloadBtn.addEventListener("click", () => {
+        const fullHtml = buildFullDocument(codeEditor.value);
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "snippet-preview.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded snippet-preview.html");
+      });
+
+      // Reset Sample button
+      resetBtn.addEventListener("click", () => {
+        codeEditor.value = defaultSnippet;
+        updateStats();
+        saveCode();
+        renderPreview();
+        showToast("Sample snippet restored");
+      });
+
+      // Clear button
+      clearBtn.addEventListener("click", () => {
+        codeEditor.value = "";
+        updateStats();
+        saveCode();
+        renderPreview();
+        codeEditor.focus();
+        showToast("Editor cleared");
+      });
+
+      // Theme toggle button
+      themeBtn.addEventListener("click", () => {
+        const isCurrentlyLight = document.body.classList.contains("light-theme");
+        applyTheme(isCurrentlyLight ? "dark" : "light");
+      });
+
+      // ============================================
+      // Resizable Split Divider Logic (Mouse + Touch)
+      // ============================================
+      let isDragging = false;
+
+      function startDrag(e) {
+        isDragging = true;
+        divider.classList.add("dragging");
+        dragOverlay.classList.add("active");
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function onDrag(clientX, clientY) {
+        if (!isDragging) return;
+        const rect = workspace.getBoundingClientRect();
+        const isStacked = window.matchMedia("(max-width: 820px)").matches;
+
+        if (isStacked) {
+          const offsetY = clientY - rect.top;
+          const pct = Math.min(80, Math.max(20, (offsetY / rect.height) * 100));
+          editorPane.style.height = pct + "%";
+        } else {
+          const offsetX = clientX - rect.left;
+          const pct = Math.min(80, Math.max(18, (offsetX / rect.width) * 100));
+          editorPane.style.width = pct + "%";
+        }
+      }
+
+      function stopDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        divider.classList.remove("dragging");
+        dragOverlay.classList.remove("active");
+      }
+
+      divider.addEventListener("mousedown", startDrag);
+      window.addEventListener("mousemove", (e) => onDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", stopDrag);
+
+      divider.addEventListener("touchstart", startDrag, { passive: false });
+      window.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+        const touch = e.touches[0];
+        if (touch) onDrag(touch.clientX, touch.clientY);
+      }, { passive: false });
+      window.addEventListener("touchend", stopDrag);
+    })();
+  </script>
+</body>
+</html>

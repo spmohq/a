@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline HTML to Embed Snippet Converter</title>
+  <style>
+    /* ============================================================
+       Design Tokens & Theme Variables (100% Offline, No External Fonts)
+       ============================================================ */
+    :root {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-toolbar: #161f33;
+      --bg-editor: #090e1a;
+      --bg-input: #0f172a;
+      --bg-stage: #1e293b;
+      --bg-stage-dot: #334155;
+      --bg-btn: #1f2937;
+      --bg-btn-hover: #334155;
+      --border: #26334a;
+      --border-strong: #3b4c6b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --text-code: #e2e8f0;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.18);
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --shadow-frame: 0 20px 45px rgba(0, 0, 0, 0.45);
+      --divider-bg: #161f33;
+    }
+
+    body.light-theme {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-toolbar: #ffffff;
+      --bg-editor: #ffffff;
+      --bg-input: #f8fafc;
+      --bg-stage: #e2e8f0;
+      --bg-stage-dot: #cbd5e1;
+      --bg-btn: #f1f5f9;
+      --bg-btn-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-code: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --shadow-frame: 0 18px 40px rgba(15, 23, 42, 0.15);
+      --divider-bg: #e2e8f0;
+    }
+
+    /* ============================================================
+       Reset & Base Layout
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ============================================================
+       Top Header Bar
+       ============================================================ */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      background-color: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: var(--bg-btn);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-btn-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-success {
+      background-color: var(--success) !important;
+      border-color: var(--success) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-danger-outline {
+      color: #f87171;
+    }
+
+    body.light-theme .btn-danger-outline {
+      color: #dc2626;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       Conversion Options Toolbar (Collapsible)
+       ============================================================ */
+    .options-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 9px 16px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    .options-bar.collapsed {
+      display: none;
+    }
+
+    .field-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .text-input {
+      width: 170px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .check-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .check-pill input {
+      margin: 0;
+      width: 13px;
+      height: 13px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       Split-Pane Workspace
+       ============================================================ */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 220px;
+      min-height: 0;
+      height: 100%;
+      background-color: var(--bg-surface);
+    }
+
+    .input-pane {
+      width: 48%;
+    }
+
+    .output-pane {
+      flex: 1;
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background-color: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .pane-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .pane-tools {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Editors */
+    .code-area {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 14px 16px;
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      tab-size: 2;
+      background-color: var(--bg-editor);
+      color: var(--text-code);
+      white-space: pre;
+      overflow: auto;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Viewport switcher inside Live Preview */
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .vp-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .vp-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .vp-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .vp-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .preview-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+      padding: 0;
+      background-color: var(--bg-stage);
+      background-image: radial-gradient(var(--bg-stage-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .preview-stage.framed {
+      padding: 18px;
+    }
+
+    .frame-wrapper {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      background-color: #ffffff;
+      overflow: hidden;
+      transition: width 0.22s ease, border-radius 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .preview-stage.framed .frame-wrapper {
+      border-radius: 12px;
+      box-shadow: var(--shadow-frame);
+      border: 1px solid var(--border-strong);
+      min-height: 400px;
+      height: calc(100% - 2px);
+    }
+
+    iframe#previewFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background-color: #ffffff;
+    }
+
+    /* Resizable Divider */
+    .divider {
+      width: 8px;
+      background-color: var(--divider-bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      touch-action: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .divider::after {
+      content: "";
+      width: 2px;
+      height: 36px;
+      border-radius: 2px;
+      background-color: var(--text-muted);
+    }
+
+    .divider:hover,
+    .divider.dragging {
+      background-color: var(--accent);
+    }
+
+    .divider:hover::after,
+    .divider.dragging::after {
+      background-color: #ffffff;
+    }
+
+    .drag-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      cursor: col-resize;
+      display: none;
+    }
+
+    .drag-overlay.active {
+      display: block;
+    }
+
+    /* Bottom Status Bar */
+    .statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 16px;
+      background-color: var(--bg-toolbar);
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #22c55e;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 42px;
+      right: 18px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid #334155;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Mobile/Tablet Stacking */
+    @media (max-width: 860px) {
+      .workspace {
+        flex-direction: column;
+      }
+      .input-pane {
+        width: 100% !important;
+        height: 44%;
+        min-height: 170px;
+      }
+      .divider {
+        width: 100%;
+        height: 8px;
+        cursor: row-resize;
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .divider::after {
+        width: 36px;
+        height: 2px;
+      }
+      .output-pane {
+        width: 100%;
+        height: 56%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div class="brand-text">
+          <h1>Offline HTML to Embed Snippet Converter</h1>
+          <span>100% offline · Scope CSS for Google Sites, WordPress &amp; Graphy</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="toggleOptionsBtn">Hide Options</button>
+        <button type="button" class="btn btn-primary" id="convertBtn">Convert Now</button>
+        <button type="button" class="btn" id="themeBtn">Light UI</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Conversion Options Toolbar -->
+    <section class="options-bar" id="optionsBar" aria-label="Conversion Options">
+      <label class="field-group">
+        <span>Wrapper class:</span>
+        <input
+          type="text"
+          id="wrapperClassInput"
+          class="text-input"
+          value="gsite-embed-wrap"
+          placeholder="gsite-embed-wrap"
+          spellcheck="false"
+        />
+      </label>
+
+      <label class="check-pill" title="Prefix CSS selectors with the wrapper class">
+        <input type="checkbox" id="optScopeCss" checked />
+        <span>Scope CSS rules</span>
+      </label>
+
+      <label class="check-pill" title="Add scoped box-sizing: border-box reset">
+        <input type="checkbox" id="optBoxSizing" checked />
+        <span>Box-sizing reset</span>
+      </label>
+
+      <label class="check-pill" title="Convert Google Fonts &lt;link&gt; tags into @import url(...) inside &lt;style&gt;">
+        <input type="checkbox" id="optExtractFonts" checked />
+        <span>Extract Google Fonts</span>
+      </label>
+
+      <label class="check-pill" title="Compact generated CSS onto minimal whitespace">
+        <input type="checkbox" id="optMinifyCss" />
+        <span>Minify CSS</span>
+      </label>
+
+      <label class="check-pill" title="Automatically convert whenever input or options change">
+        <input type="checkbox" id="optAutoConvert" checked />
+        <span>Auto-convert</span>
+      </label>
+    </section>
+
+    <!-- Main Split-Pane Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Left Pane: Raw HTML Input -->
+      <section class="pane input-pane" id="inputPane">
+        <div class="pane-header">
+          <span class="pane-title">Full HTML Input</span>
+          <div class="pane-tools">
+            <button type="button" class="btn" id="pasteBtn">Paste</button>
+            <button type="button" class="btn" id="sampleBtn">Load Sample</button>
+            <button type="button" class="btn btn-danger-outline" id="clearBtn">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="htmlInput"
+          class="code-area"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste a full HTML page here (<!DOCTYPE html>, <html>, <head>, <style>, <body>...)..."
+        ></textarea>
+      </section>
+
+      <!-- Resizable Divider -->
+      <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize input and output panes"></div>
+
+      <!-- Right Pane: Tabbed Output (Snippet Code / Live Preview) -->
+      <section class="pane output-pane" id="outputPane">
+        <div class="pane-header">
+          <div class="tabs" role="tablist" aria-label="Output view tabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="codeTab">Snippet Code</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="previewTab">Live Preview</button>
+          </div>
+          <div class="pane-tools">
+            <button type="button" class="btn" id="copyBtn">Copy Code</button>
+            <button type="button" class="btn" id="downloadBtn">Download .html</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Generated Snippet Code -->
+        <div class="tab-panel active" id="codeTab" role="tabpanel">
+          <textarea
+            id="snippetOutput"
+            class="code-area"
+            readonly
+            spellcheck="false"
+            placeholder="Your scoped embed snippet will appear here..."
+          ></textarea>
+        </div>
+
+        <!-- Tab 2: Sandboxed Live Preview -->
+        <div class="tab-panel" id="previewTab" role="tabpanel">
+          <div class="preview-toolbar">
+            <div class="segmented" id="viewportControls">
+              <button type="button" class="vp-btn active" data-width="100%" data-label="Desktop · 100%">Desktop</button>
+              <button type="button" class="vp-btn" data-width="768px" data-label="Tablet · 768px">Tablet</button>
+              <button type="button" class="vp-btn" data-width="390px" data-label="Mobile · 390px">Mobile</button>
+            </div>
+            <span class="vp-badge" id="vpBadge">Desktop · 100%</span>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <div class="frame-wrapper" id="frameWrapper">
+              <iframe
+                id="previewFrame"
+                title="Scoped Embed Snippet Live Preview"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer class="statusbar">
+      <div class="status-group">
+        <span class="status-pill"><span class="dot-green"></span> Offline Ready</span>
+        <span id="statInput">Input: 0 chars</span>
+        <span id="statOutput">Output: 0 chars</span>
+        <span id="statRules">CSS rules scoped: 0</span>
+        <span id="statFonts">Fonts extracted: 0</span>
+      </div>
+      <div>Ctrl+Enter to convert · Works completely offline</div>
+    </footer>
+  </div>
+
+  <div class="drag-overlay" id="dragOverlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Built-in Realistic Sample HTML Page -->
+  <script type="text/plain" id="sampleHtml"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Our Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.65;
+      padding: 24px 16px;
+    }
+
+    .card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 15.5px;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .step {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .step h2 {
+      font-size: 17px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 14.5px;
+      color: #334155;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px 24px;
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      margin-right: 6px;
+      animation: pulseDot 2s infinite;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px 8px;
+      }
+      .hero {
+        padding: 26px 18px;
+      }
+      .hero h1 {
+        font-size: 20px;
+      }
+      .content {
+        padding: 20px 16px;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <h1>Welcome to the Self-Study Hub</h1>
+      <p>Follow these quick steps to activate your membership.</p>
+    </div>
+
+    <div class="content">
+      <div class="step">
+        <h2>Step 1: Join the Private Group</h2>
+        <p>Click the button below to open our members-only community page and send a join request.</p>
+        <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="btn">Open Community &rarr;</a>
+      </div>
+
+      <div class="step">
+        <h2>Step 2: Verify Your Enrollment</h2>
+        <p>Match your email address or Order ID with your signup details so admins can approve you quickly.</p>
+      </div>
+
+      <div class="step">
+        <h2>Step 3: Start Learning</h2>
+        <p><span class="status-dot"></span>All guides, templates, and practice prompts unlock immediately after approval.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Need help? Contact support anytime.</p>
+    </div>
+  </div>
+</body>
+</html></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const THEME_KEY = "html_to_embed_theme_v1";
+
+      // DOM References
+      const htmlInput = document.getElementById("htmlInput");
+      const snippetOutput = document.getElementById("snippetOutput");
+      const wrapperClassInput = document.getElementById("wrapperClassInput");
+      const optScopeCss = document.getElementById("optScopeCss");
+      const optBoxSizing = document.getElementById("optBoxSizing");
+      const optExtractFonts = document.getElementById("optExtractFonts");
+      const optMinifyCss = document.getElementById("optMinifyCss");
+      const optAutoConvert = document.getElementById("optAutoConvert");
+
+      const convertBtn = document.getElementById("convertBtn");
+      const toggleOptionsBtn = document.getElementById("toggleOptionsBtn");
+      const optionsBar = document.getElementById("optionsBar");
+      const themeBtn = document.getElementById("themeBtn");
+      const pasteBtn = document.getElementById("pasteBtn");
+      const sampleBtn = document.getElementById("sampleBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const viewportControls = document.getElementById("viewportControls");
+      const previewStage = document.getElementById("previewStage");
+      const frameWrapper = document.getElementById("frameWrapper");
+      const previewFrame = document.getElementById("previewFrame");
+      const vpBadge = document.getElementById("vpBadge");
+
+      const statInput = document.getElementById("statInput");
+      const statOutput = document.getElementById("statOutput");
+      const statRules = document.getElementById("statRules");
+      const statFonts = document.getElementById("statFonts");
+
+      const divider = document.getElementById("divider");
+      const inputPane = document.getElementById("inputPane");
+      const workspace = document.getElementById("workspace");
+      const dragOverlay = document.getElementById("dragOverlay");
+      const toast = document.getElementById("toast");
+
+      const sampleHtml = document.getElementById("sampleHtml").textContent.trim();
+
+      let debounceTimer = null;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      /**
+       * Sanitize wrapper class name so it is always a valid CSS class identifier
+       */
+      function getWrapperClass() {
+        const raw = wrapperClassInput.value.trim().replace(/^\.+/, "");
+        const cleaned = raw.replace(/[^a-zA-Z0-9_-]/g, "");
+        return cleaned || "gsite-embed-wrap";
+      }
+
+      /**
+       * Remove CSS comments while preserving content inside quotes
+       */
+      function stripCssComments(css) {
+        return css.replace(/\/\*[\s\S]*?\*\//g, "");
+      }
+
+      /**
+       * Split a comma-separated selector list respecting parentheses & quotes
+       */
+      function splitSelectors(selectorStr) {
+        const result = [];
+        let current = "";
+        let parenDepth = 0;
+        let bracketDepth = 0;
+        let inQuote = null;
+
+        for (let i = 0; i < selectorStr.length; i++) {
+          const ch = selectorStr[i];
+          if (inQuote) {
+            current += ch;
+            if (ch === inQuote && selectorStr[i - 1] !== "\\") {
+              inQuote = null;
+            }
+            continue;
+          }
+          if (ch === '"' || ch === "'") {
+            inQuote = ch;
+            current += ch;
+            continue;
+          }
+          if (ch === "(") parenDepth++;
+          else if (ch === ")") parenDepth = Math.max(0, parenDepth - 1);
+          else if (ch === "[") bracketDepth++;
+          else if (ch === "]") bracketDepth = Math.max(0, bracketDepth - 1);
+
+          if (ch === "," && parenDepth === 0 && bracketDepth === 0) {
+            if (current.trim()) result.push(current.trim());
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        if (current.trim()) result.push(current.trim());
+        return result;
+      }
+
+      /**
+       * Rewrite a single selector list to be scoped under .<wrapperClass>
+       */
+      function scopeSelectorList(selectorText, wrapperSelector) {
+        const selectors = splitSelectors(selectorText);
+        const scoped = selectors.map((sel) => {
+          const trimmed = sel.trim();
+          if (!trimmed) return "";
+
+          // Already scoped
+          if (trimmed === wrapperSelector || trimmed.startsWith(wrapperSelector + " ") || trimmed.startsWith(wrapperSelector + ">") || trimmed.startsWith(wrapperSelector + ":") || trimmed.startsWith(wrapperSelector + ".")) {
+            return trimmed;
+          }
+
+          // Replace root-level html / body / :root selectors with wrapperSelector
+          if (/^(html|body|:root)$/i.test(trimmed)) {
+            return wrapperSelector;
+          }
+
+          // Handle leading "html body", "body ", "html ", ":root "
+          const leadingRootReplaced = trimmed.replace(/^(html\s+body|html|body|:root)(?=\s|>|\+|~|:|\.|#|\[|$)/i, wrapperSelector);
+          if (leadingRootReplaced !== trimmed) {
+            return leadingRootReplaced;
+          }
+
+          return `${wrapperSelector} ${trimmed}`;
+        }).filter(Boolean);
+
+        return scoped.join(", ");
+      }
+
+      /**
+       * Parse and scope a CSS string recursively, preserving @media, @supports,
+       * @keyframes, @font-face, and @import rules.
+       */
+      function scopeCssBlock(css, wrapperSelector, counterObj) {
+        let output = "";
+        let i = 0;
+        const len = css.length;
+
+        while (i < len) {
+          // Skip whitespace
+          while (i < len && /\s/.test(css[i])) i++;
+          if (i >= len) break;
+
+          // Read prelude until '{' or ';'
+          let start = i;
+          let inQuote = null;
+          while (i < len) {
+            const ch = css[i];
+            if (inQuote) {
+              if (ch === inQuote && css[i - 1] !== "\\") inQuote = null;
+              i++;
+              continue;
+            }
+            if (ch === '"' || ch === "'") {
+              inQuote = ch;
+              i++;
+              continue;
+            }
+            if (ch === "{" || ch === ";") break;
+            i++;
+          }
+
+          const prelude = css.slice(start, i).trim();
+
+          // Semicolon statement (e.g. @import, @charset, @namespace)
+          if (i < len && css[i] === ";") {
+            if (prelude) {
+              output += prelude + ";\n";
+            }
+            i++;
+            continue;
+          }
+
+          // Block rule '{ ... }'
+          if (i < len && css[i] === "{") {
+            i++; // skip '{'
+            const bodyStart = i;
+            let depth = 1;
+            inQuote = null;
+
+            while (i < len && depth > 0) {
+              const ch = css[i];
+              if (inQuote) {
+                if (ch === inQuote && css[i - 1] !== "\\") inQuote = null;
+                i++;
+                continue;
+              }
+              if (ch === '"' || ch === "'") {
+                inQuote = ch;
+                i++;
+                continue;
+              }
+              if (ch === "{") depth++;
+              else if (ch === "}") depth--;
+              i++;
+            }
+
+            const body = css.slice(bodyStart, i - 1);
+
+            if (prelude.startsWith("@")) {
+              const lowerPrelude = prelude.toLowerCase();
+              // Preserve @keyframes and @font-face bodies untouched
+              if (
+                lowerPrelude.startsWith("@keyframes") ||
+                lowerPrelude.startsWith("@-webkit-keyframes") ||
+                lowerPrelude.startsWith("@font-face")
+              ) {
+                output += `${prelude} {\n${body.trim()}\n}\n\n`;
+              } else {
+                // Recurse into @media, @supports, @container, @layer, etc.
+                const innerScoped = scopeCssBlock(body, wrapperSelector, counterObj);
+                output += `${prelude} {\n${innerScoped.trim()}\n}\n\n`;
+              }
+            } else {
+              // Normal CSS rule
+              const scopedSel = scopeSelectorList(prelude, wrapperSelector);
+              counterObj.count += 1;
+              const formattedBody = body.trim();
+              output += `${scopedSel} {\n  ${formattedBody}\n}\n\n`;
+            }
+          }
+        }
+
+        return output;
+      }
+
+      /**
+       * Light, safe CSS minifier
+       */
+      function minifyCss(css) {
+        return css
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .replace(/\s+/g, " ")
+          .replace(/\s*([{}:;,>+~])\s*/g, "$1")
+          .replace(/;}/g, "}")
+          .trim();
+      }
+
+      /**
+       * Format CSS nicely when not minified
+       */
+      function formatCss(css) {
+        return css
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      /**
+       * Main conversion pipeline: Full HTML -> Scoped Embed Snippet
+       */
+      function convertHtmlToSnippet() {
+        const rawHtml = htmlInput.value;
+        const wrapperClass = getWrapperClass();
+        const wrapperSelector = `.${wrapperClass}`;
+
+        if (!rawHtml.trim()) {
+          snippetOutput.value = "";
+          previewFrame.srcdoc = "";
+          statInput.textContent = "Input: 0 chars";
+          statOutput.textContent = "Output: 0 chars";
+          statRules.textContent = "CSS rules scoped: 0";
+          statFonts.textContent = "Fonts extracted: 0";
+          return;
+        }
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(rawHtml, "text/html");
+
+        const imports = [];
+        const rawCssBlocks = [];
+
+        // 1. Extract Google Fonts <link> tags as @import url(...)
+        if (optExtractFonts.checked) {
+          const links = doc.querySelectorAll('link[rel="stylesheet"], link[href*="fonts.googleapis.com"]');
+          links.forEach((link) => {
+            const href = (link.getAttribute("href") || "").trim();
+            if (href && href.includes("fonts.googleapis.com")) {
+              const importRule = `@import url('${href}');`;
+              if (!imports.includes(importRule)) {
+                imports.push(importRule);
+              }
+            }
+          });
+        }
+
+        // 2. Collect all <style> tags from both <head> and <body>
+        const styleTags = doc.querySelectorAll("style");
+        styleTags.forEach((tag) => {
+          const text = stripCssComments(tag.textContent || "");
+          // Pull out existing @import lines to hoist them to the top
+          const withoutImports = text.replace(/@import\s+(?:url\([^)]+\)|['"][^'"]+['"])[^;]*;/gi, (match) => {
+            const trimmedMatch = match.trim();
+            if (!imports.includes(trimmedMatch)) {
+              imports.push(trimmedMatch);
+            }
+            return "";
+          });
+          if (withoutImports.trim()) {
+            rawCssBlocks.push(withoutImports.trim());
+          }
+          tag.remove();
+        });
+
+        // 3. Collect inline <script> tags inside body if any
+        const bodyScripts = [];
+        doc.body.querySelectorAll("script").forEach((s) => {
+          bodyScripts.push(s.outerHTML);
+          s.remove();
+        });
+
+        // 4. Build combined CSS
+        const counterObj = { count: 0 };
+        let combinedCss = "";
+
+        if (imports.length > 0) {
+          combinedCss += imports.join("\n") + "\n\n";
+        }
+
+        if (optBoxSizing.checked) {
+          combinedCss += `${wrapperSelector}, ${wrapperSelector} *, ${wrapperSelector} *::before, ${wrapperSelector} *::after {\n  box-sizing: border-box;\n}\n\n`;
+        }
+
+        const joinedRawCss = rawCssBlocks.join("\n\n");
+        if (joinedRawCss.trim()) {
+          if (optScopeCss.checked) {
+            combinedCss += scopeCssBlock(joinedRawCss, wrapperSelector, counterObj);
+          } else {
+            combinedCss += joinedRawCss;
+          }
+        }
+
+        const finalCss = optMinifyCss.checked ? minifyCss(combinedCss) : formatCss(combinedCss);
+
+        // 5. Extract clean body markup
+        const bodyHtml = doc.body ? doc.body.innerHTML.trim() : rawHtml.trim();
+        const scriptsSuffix = bodyScripts.length ? "\n\n" + bodyScripts.join("\n") : "";
+
+        // 6. Assemble final embed snippet
+        const parts = [];
+        if (finalCss) {
+          parts.push(`<style>\n${finalCss}\n</style>`);
+        }
+        parts.push(`<div class="${wrapperClass}">\n  ${bodyHtml.replace(/\n/g, "\n  ")}\n</div>${scriptsSuffix}`);
+
+        const finalSnippet = parts.join("\n\n");
+        snippetOutput.value = finalSnippet;
+
+        // Update preview iframe
+        previewFrame.srcdoc = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<style>html,body{margin:0;padding:0;}</style>\n</head>\n<body>\n${finalSnippet}\n</body>\n</html>`;
+
+        // Update status metrics
+        statInput.textContent = `Input: ${rawHtml.length.toLocaleString()} chars`;
+        statOutput.textContent = `Output: ${finalSnippet.length.toLocaleString()} chars`;
+        statRules.textContent = `CSS rules scoped: ${optScopeCss.checked ? counterObj.count : 0}`;
+        statFonts.textContent = `Fonts extracted: ${imports.length}`;
+      }
+
+      function scheduleConvert() {
+        if (!optAutoConvert.checked) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(convertHtmlToSnippet, 180);
+      }
+
+      // Theme Persistence
+      function applyTheme(theme) {
+        const isLight = theme === "light";
+        document.body.classList.toggle("light-theme", isLight);
+        themeBtn.textContent = isLight ? "Dark UI" : "Light UI";
+        try {
+          localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+        } catch (err) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        applyTheme(savedTheme === "light" ? "light" : "dark");
+      } catch (err) {
+        applyTheme("dark");
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const isLight = document.body.classList.contains("light-theme");
+        applyTheme(isLight ? "dark" : "light");
+      });
+
+      // Collapsible options toolbar
+      toggleOptionsBtn.addEventListener("click", () => {
+        const collapsed = optionsBar.classList.toggle("collapsed");
+        toggleOptionsBtn.textContent = collapsed ? "Show Options" : "Hide Options";
+      });
+
+      // Input & Options Listeners
+      htmlInput.addEventListener("input", scheduleConvert);
+      wrapperClassInput.addEventListener("input", scheduleConvert);
+      optScopeCss.addEventListener("change", convertHtmlToSnippet);
+      optBoxSizing.addEventListener("change", convertHtmlToSnippet);
+      optExtractFonts.addEventListener("change", convertHtmlToSnippet);
+      optMinifyCss.addEventListener("change", convertHtmlToSnippet);
+
+      htmlInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          convertHtmlToSnippet();
+          showToast("Snippet converted");
+        }
+      });
+
+      convertBtn.addEventListener("click", () => {
+        convertHtmlToSnippet();
+        showToast("Snippet converted");
+      });
+
+      // Sample / Clear / Paste Buttons
+      sampleBtn.addEventListener("click", () => {
+        htmlInput.value = sampleHtml;
+        convertHtmlToSnippet();
+        showToast("Sample HTML loaded");
+      });
+
+      clearBtn.addEventListener("click", () => {
+        htmlInput.value = "";
+        convertHtmlToSnippet();
+        htmlInput.focus();
+        showToast("Input cleared");
+      });
+
+      pasteBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+              htmlInput.value = text;
+              convertHtmlToSnippet();
+              showToast("Pasted from clipboard");
+              return;
+            }
+          }
+        } catch (err) {
+          // Fallback to focusing editor for manual paste
+        }
+        htmlInput.focus();
+        showToast("Press Ctrl+V to paste HTML");
+      });
+
+      // Copy Generated Snippet (execCommand fallback for offline/iframe reliability)
+      copyBtn.addEventListener("click", () => {
+        if (!snippetOutput.value) {
+          showToast("Nothing to copy yet");
+          return;
+        }
+        let copied = false;
+        const wasHidden = !document.getElementById("codeTab").classList.contains("active");
+
+        if (wasHidden) {
+          const temp = document.createElement("textarea");
+          temp.value = snippetOutput.value;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          try { copied = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(temp);
+        } else {
+          snippetOutput.focus();
+          snippetOutput.select();
+          try { copied = document.execCommand("copy"); } catch (e) {}
+        }
+
+        if (copied) {
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "Copied!";
+          copyBtn.classList.add("btn-success");
+          showToast("Snippet copied to clipboard");
+          setTimeout(() => {
+            copyBtn.textContent = orig;
+            copyBtn.classList.remove("btn-success");
+          }, 1500);
+        } else {
+          showToast("Select code and press Ctrl+C");
+        }
+      });
+
+      // Download Generated Snippet as .html
+      downloadBtn.addEventListener("click", () => {
+        if (!snippetOutput.value) {
+          showToast("Nothing to download yet");
+          return;
+        }
+        const fileName = `${getWrapperClass()}-snippet.html`;
+        const blob = new Blob([snippetOutput.value], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded ${fileName}`);
+      });
+
+      // Tab Switching (Snippet Code / Live Preview)
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-tab");
+          tabBtns.forEach((b) => {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle("active", panel.id === targetId);
+          });
+        });
+      });
+
+      // Responsive Preview Viewport Toggle
+      viewportControls.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-width]");
+        if (!btn) return;
+        viewportControls.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const width = btn.getAttribute("data-width");
+        vpBadge.textContent = btn.getAttribute("data-label");
+        frameWrapper.style.width = width;
+        previewStage.classList.toggle("framed", width !== "100%");
+      });
+
+      // Resizable Split Divider (Mouse + Touch)
+      let isDragging = false;
+
+      function startDrag(e) {
+        isDragging = true;
+        divider.classList.add("dragging");
+        dragOverlay.classList.add("active");
+        if (e.cancelable) e.preventDefault();
+      }
+
+      function onDrag(clientX, clientY) {
+        if (!isDragging) return;
+        const rect = workspace.getBoundingClientRect();
+        const isStacked = window.matchMedia("(max-width: 860px)").matches;
+        if (isStacked) {
+          const pct = Math.min(80, Math.max(20, ((clientY - rect.top) / rect.height) * 100));
+          inputPane.style.height = `${pct}%`;
+        } else {
+          const pct = Math.min(78, Math.max(22, ((clientX - rect.left) / rect.width) * 100));
+          inputPane.style.width = `${pct}%`;
+        }
+      }
+
+      function stopDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        divider.classList.remove("dragging");
+        dragOverlay.classList.remove("active");
+      }
+
+      divider.addEventListener("mousedown", startDrag);
+      window.addEventListener("mousemove", (e) => onDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", stopDrag);
+
+      divider.addEventListener("touchstart", startDrag, { passive: false });
+      window.addEventListener("touchmove", (e) => {
+        if (!isDragging || !e.touches[0]) return;
+        onDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+      window.addEventListener("touchend", stopDrag);
+
+      // Load built-in sample and run initial conversion
+      htmlInput.value = sampleHtml;
+      convertHtmlToSnippet();
+    })();
+  </script>
+</body>
+</html>
