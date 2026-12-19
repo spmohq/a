@@ -1,0 +1,1389 @@
+<!-- Tailwind CSS (with offline fallback styles below) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts (optional when online; system fonts used offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+Bengali:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Complete offline-ready CSS so the interface never scatters without Tailwind CDN */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
+
+    /* Core Layout */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      width: 100%;
+    }
+    header h1 { margin: 0; font-size: 0.98rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    header p { margin: 2px 0 0; font-size: 0.7rem; color: #64748b; font-weight: 500; }
+    main { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: 100%; }
+    aside {
+      width: 100%;
+      max-width: 100%;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    aside section { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
+    aside h2 { margin: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+    section.studio-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      min-height: 360px;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    @media (min-width: 640px) {
+      header { padding: 12px 20px; }
+      header h1 { font-size: 1.05rem; }
+      header p { font-size: 0.72rem; }
+      aside { padding: 18px; gap: 18px; }
+      section.studio-grid { padding: 20px; min-height: 460px; }
+    }
+    @media (min-width: 1024px) {
+      main { flex-direction: row !important; flex-wrap: nowrap !important; }
+      aside {
+        width: 400px !important;
+        max-width: 400px !important;
+        border-bottom: 0;
+        border-right: 1px solid #e2e8f0;
+        height: calc(100vh - 61px);
+        overflow-y: auto;
+      }
+      section.studio-grid {
+        flex: 1 1 auto !important;
+        min-width: 0;
+        height: calc(100vh - 61px);
+        padding: 24px 32px;
+      }
+    }
+    @media (min-width: 1280px) {
+      aside {
+        width: 430px !important;
+        max-width: 430px !important;
+      }
+    }
+
+    /* Typography & Helpers */
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; background: transparent; border: 0; color: inherit; }
+    hr { border: 0; border-top: 1px solid #f1f5f9; margin: 2px 0; }
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .opacity-0 { opacity: 0; }
+    .opacity-60 { opacity: 0.6; }
+    .pointer-events-none { pointer-events: none; }
+    .object-cover { object-fit: cover; }
+
+    /* Gaps & Grids */
+    .gap-1 { gap: 4px; } .gap-1\.5 { gap: 6px; } .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; } .gap-3 { gap: 12px; } .gap-3\.5 { gap: 14px; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+
+    /* Fixed SVG & Icon Sizing */
+    svg { display: block; flex-shrink: 0; }
+    .w-3\.5 { width: 14px; } .h-3\.5 { height: 14px; }
+    .w-4 { width: 16px; } .h-4 { height: 16px; }
+    .w-5 { width: 20px; } .h-5 { height: 20px; }
+    .w-7 { width: 28px; } .h-7 { height: 28px; }
+    .w-9 { width: 36px; } .h-9 { height: 36px; }
+    .w-14 { width: 56px; } .h-14 { height: 56px; }
+
+    /* Inputs, Buttons & Badges */
+    input[type="text"], textarea, select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: #0A5EC4;
+      box-shadow: 0 0 0 3px rgba(10, 94, 196, 0.14);
+    }
+    input[type="color"] {
+      width: 28px; height: 28px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 6px;
+    }
+    #downloadTopBtn, #downloadMainBtn {
+      background-color: #0A5EC4;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(10, 94, 196, 0.28);
+    }
+    #downloadMainBtn { width: 100%; padding: 12px 16px; }
+    #downloadJpgBtn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    #exportFormatToggle {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #dimensionsBadge {
+      font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: #eff6ff; color: #0A5EC4;
+    }
+    #dropzone {
+      position: relative;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    #uploadThumb {
+      width: 56px; height: 56px; border-radius: 12px; background: #e2e8f0;
+      border: 1px solid #cbd5e1; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .format-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; border: 2px solid #e2e8f0;
+      background: #ffffff; color: #475569; font-size: 0.85rem; font-weight: 700;
+    }
+    .format-btn.border-\[\#0A5EC4\] {
+      border-color: #0A5EC4; background: rgba(239, 246, 255, 0.85); color: #0A5EC4;
+    }
+    .fit-mode-btn {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: #475569;
+    }
+    .fit-mode-btn.bg-white { background: #ffffff; color: #0A5EC4; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .preset-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff;
+      font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .preset-btn span { width: 14px; height: 14px; border-radius: 999px; display: inline-block; border: 1px solid rgba(0,0,0,0.08); }
+    #wrapHighlightBtn {
+      background: #FFD700; color: #0f172a; font-size: 0.75rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px; display: inline-flex; align-items: center;
+    }
+    #stageFormatLabel {
+      font-size: 0.75rem; font-weight: 700; color: #475569; background: rgba(255,255,255,0.92);
+      border: 1px solid #e2e8f0; border-radius: 999px; padding: 6px 12px;
+    }
+    #statusToast {
+      font-size: 0.75rem; font-weight: 600; color: #047857; background: #ecfdf5;
+      border: 1px solid #a7f3d0; border-radius: 999px; padding: 4px 12px;
+      transition: opacity 0.3s ease;
+    }
+    /* Toggle Switch */
+    #showCtaToggle + span {
+      display: inline-block; width: 40px; height: 20px; border-radius: 999px;
+      background: #cbd5e1; position: relative; transition: background 0.2s;
+    }
+    #showCtaToggle + span::after {
+      content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+      border-radius: 999px; background: #ffffff; transition: transform 0.2s;
+    }
+    #showCtaToggle:checked + span { background: #0A5EC4; }
+    #showCtaToggle:checked + span::after { transform: translateX(20px); }
+
+    /* Brand Header Icon Box */
+    header .bg-\[\#0A5EC4\] { background-color: #0A5EC4; border-radius: 12px; }
+    header .text-\[\#FFD700\] { color: #FFD700; }
+
+    /* Subtle dot-grid studio canvas stage */
+    .studio-grid {
+      background-color: #eef2f6;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0A5EC4;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0A5EC4;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    /* Preview Canvas Responsive Frame */
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      will-change: transform;
+    }
+    @media (max-width: 1024px) {
+      #previewCanvas {
+        max-height: 60vh;
+        max-width: calc(100vw - 28px);
+      }
+      .grid-cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      .grid-cols-2, .grid-cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2 {
+        grid-column: span 1 / span 1;
+      }
+      .format-btn {
+        padding: 10px 8px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Dropzone active state */
+    .dropzone-active {
+      border-color: #0A5EC4 !important;
+      background-color: #eff6ff !important;
+    }
+
+    /* Thin scrollbar for sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between sticky top-0 z-30 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-[#0A5EC4] flex items-center justify-center shadow-sm">
+        <svg class="w-5 h-5 text-[#FFD700]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <path d="M12 3v18" />
+          <path d="M6 8h3M6 12h3M6 16h2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">CardCraft Studio</h1>
+        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Visual Post Generator &middot; 1:1 &amp; 9:16 Export</p>
+      </div>
+    </div>
+
+    <!-- Right quick actions -->
+    <div class="flex items-center gap-2">
+      <button id="exportFormatToggle" type="button" title="Toggle export file format"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+        Format: <span id="exportFormatLabel" class="text-[#0A5EC4] font-bold">PNG</span>
+      </button>
+      <button id="downloadTopBtn" type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0A5EC4] hover:bg-[#084ea3] active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        <span>Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row min-h-0">
+
+    <!-- LEFT SIDEBAR: Controls -->
+    <aside class="w-full lg:w-[400px] xl:w-[430px] bg-white border-b lg:border-b-0 lg:border-r border-slate-200 lg:h-[calc(100vh-61px)] lg:overflow-y-auto sidebar-scroll p-4 sm:p-5 space-y-5 shrink-0">
+
+      <!-- 1. Format Switcher -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Choose Format</h2>
+          <span id="dimensionsBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#0A5EC4]">1080 × 1080 px</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-format="1:1"
+            class="format-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 border-[#0A5EC4] bg-blue-50/70 text-[#0A5EC4] text-sm font-bold transition cursor-pointer">
+            <span class="w-4 h-4 rounded-sm border-2 border-current inline-block"></span>
+            1:1 Square
+          </button>
+          <button type="button" data-format="9:16"
+            class="format-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-sm font-bold transition cursor-pointer">
+            <span class="w-3 h-4.5 h-5 rounded-sm border-2 border-current inline-block"></span>
+            9:16 Vertical
+          </button>
+        </div>
+      </section>
+
+      <hr class="border-slate-100" />
+
+      <!-- 2. Image Upload & Positioning -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Upload Image</h2>
+          <button id="resetImageBtn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-[#0A5EC4] transition cursor-pointer">Reset Photo</button>
+        </div>
+
+        <div id="dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-[#0A5EC4] bg-slate-50 rounded-2xl p-3.5 transition cursor-pointer text-center">
+          <input id="imageInput" type="file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          <div class="flex items-center gap-3.5 text-left pointer-events-none">
+            <div id="uploadThumb" class="w-14 h-14 rounded-xl bg-slate-200 overflow-hidden shrink-0 flex items-center justify-center border border-slate-300">
+              <svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="uploadLabel" class="text-sm font-bold text-slate-800 truncate">Upload or drop an image</p>
+              <p class="text-xs text-slate-500">PNG, JPG, WebP &middot; Rendered locally</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Fit, Position & Corner Radius -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="col-span-2 flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-bold text-slate-600">Image Fit Mode</span>
+            <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 gap-0.5">
+              <button type="button" data-fit="cover" class="fit-mode-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-white text-[#0A5EC4] shadow-sm transition cursor-pointer">Fill / Crop</button>
+              <button type="button" data-fit="contain" class="fit-mode-btn px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">Fit Full (9:16)</button>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Zoom</span><span id="imgZoomVal">100%</span>
+            </div>
+            <input id="imgZoom" type="range" min="100" max="250" value="100" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Corner Radius</span><span id="imgRadiusVal">36px</span>
+            </div>
+            <input id="imgRadius" type="range" min="0" max="90" value="36" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Horizontal (X)</span><span id="imgPosXVal">50%</span>
+            </div>
+            <input id="imgPosX" type="range" min="0" max="100" value="50" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Vertical (Y)</span><span id="imgPosYVal">50%</span>
+            </div>
+            <input id="imgPosY" type="range" min="0" max="100" value="50" class="w-full" />
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-slate-100" />
+
+      <!-- 3. Quote Text Input -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Quote Text</h2>
+          <button id="resetQuoteBtn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-[#0A5EC4] transition cursor-pointer">Reset</button>
+        </div>
+
+        <textarea id="quoteInput" rows="4"
+          class="w-full rounded-xl border border-slate-300 focus:border-[#0A5EC4] focus:ring-2 focus:ring-blue-100 p-3 text-sm font-medium text-slate-800 outline-none resize-y transition"
+          placeholder="Type your headline or quote...">See
+*who’s*
+*hiring*
+on
+LinkedIn</textarea>
+
+        <!-- Highlight helper toolbar -->
+        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+          <button id="wrapHighlightBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFD700] hover:bg-yellow-400 text-slate-900 text-xs font-bold shadow-sm transition cursor-pointer">
+            <span>*Highlight* Selected</span>
+          </button>
+          <span class="text-[11px] text-slate-500">Wrap words in <code class="font-bold text-slate-700">*asterisks*</code></span>
+        </div>
+
+        <!-- Font size & Line height -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Font Size</span><span id="fontSizeVal">102px</span>
+            </div>
+            <input id="fontSize" type="range" min="48" max="150" value="102" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Line Height</span><span id="lineHeightVal">1.12</span>
+            </div>
+            <input id="lineHeight" type="range" min="0.95" max="1.6" step="0.02" value="1.12" class="w-full" />
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-slate-100" />
+
+      <!-- 4. Brand Name & Logo -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">4. Brand Name / Logo</h2>
+          <button id="resetBrandBtn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-[#0A5EC4] transition cursor-pointer">Reset</button>
+        </div>
+
+        <input id="brandInput" type="text" value="LinkedIn"
+          class="w-full rounded-xl border border-slate-300 focus:border-[#0A5EC4] focus:ring-2 focus:ring-blue-100 px-3 py-2 text-sm font-semibold text-slate-800 outline-none transition"
+          placeholder="Your brand name" />
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-slate-100">
+            <input id="brandStyleBadge" type="checkbox" checked class="rounded text-[#0A5EC4]" />
+            <span>Badge Style</span>
+          </label>
+
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A5EC4] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-blue-100 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0-12L8 7m4-4l4 4" />
+            </svg>
+            <span>Upload Logo</span>
+            <input id="logoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <button id="clearLogoBtn" type="button" class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Remove Logo</button>
+        </div>
+      </section>
+
+      <hr class="border-slate-100" />
+
+      <!-- 5. Font Selection -->
+      <section class="space-y-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">5. Font Family</h2>
+        <select id="fontSelect"
+          class="w-full rounded-xl border border-slate-300 focus:border-[#0A5EC4] focus:ring-2 focus:ring-blue-100 px-3 py-2.5 text-sm font-semibold text-slate-800 bg-white outline-none transition cursor-pointer">
+          <option value="Montserrat" selected>Montserrat (Default Bold)</option>
+          <option value="Inter">Inter (Modern Clean)</option>
+          <option value="Poppins">Poppins (Geometric)</option>
+          <option value="Playfair Display">Playfair Display (Editorial Serif)</option>
+          <option value="Roboto">Roboto (Classic Sans)</option>
+          <option value="Noto Sans Bengali">Noto Sans Bengali (বাংলা সাপোর্ট)</option>
+        </select>
+      </section>
+
+      <hr class="border-slate-100" />
+
+      <!-- 6. Colors & Presets -->
+      <section class="space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">6. Color Palette</h2>
+
+        <!-- Preset Swatches -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-bg="#0A5EC4" data-text="#FFFFFF" data-accent="#FFD700"
+            class="preset-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-[#0A5EC4] text-[11px] font-bold flex items-center gap-1.5 bg-white shadow-sm cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#0A5EC4] inline-block border border-black/10"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#FFD700] inline-block border border-black/10"></span>
+            Cobalt Poster
+          </button>
+          <button type="button" data-bg="#26483c" data-text="#FFFFFF" data-accent="#d2da7e"
+            class="preset-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-400 text-[11px] font-bold flex items-center gap-1.5 bg-white shadow-sm cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#26483c] inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#d2da7e] inline-block"></span>
+            Forest Lime
+          </button>
+          <button type="button" data-bg="#26483c" data-text="#FFFFFF" data-accent="#fa72dc"
+            class="preset-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-400 text-[11px] font-bold flex items-center gap-1.5 bg-white shadow-sm cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#26483c] inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#fa72dc] inline-block"></span>
+            Forest Pink
+          </button>
+          <button type="button" data-bg="#3582be" data-text="#FFFFFF" data-accent="#d2da7e"
+            class="preset-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-400 text-[11px] font-bold flex items-center gap-1.5 bg-white shadow-sm cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#3582be] inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#d2da7e] inline-block"></span>
+            Cerulean
+          </button>
+          <button type="button" data-bg="#5d8d7f" data-text="#FFFFFF" data-accent="#d2da7e"
+            class="preset-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-400 text-[11px] font-bold flex items-center gap-1.5 bg-white shadow-sm cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#5d8d7f] inline-block"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#d2da7e] inline-block"></span>
+            Sage 185
+          </button>
+        </div>
+
+        <!-- Custom Pickers -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <label class="flex flex-col gap-1 bg-slate-50 p-2 rounded-xl border border-slate-200 cursor-pointer">
+            <span class="text-[10px] font-bold uppercase text-slate-500">Background</span>
+            <div class="flex items-center gap-1.5">
+              <input id="bgColor" type="color" value="#0A5EC4" class="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent" />
+              <span id="bgColorHex" class="text-[11px] font-mono font-semibold text-slate-700">#0A5EC4</span>
+            </div>
+          </label>
+          <label class="flex flex-col gap-1 bg-slate-50 p-2 rounded-xl border border-slate-200 cursor-pointer">
+            <span class="text-[10px] font-bold uppercase text-slate-500">Text</span>
+            <div class="flex items-center gap-1.5">
+              <input id="textColor" type="color" value="#FFFFFF" class="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent" />
+              <span id="textColorHex" class="text-[11px] font-mono font-semibold text-slate-700">#FFFFFF</span>
+            </div>
+          </label>
+          <label class="flex flex-col gap-1 bg-slate-50 p-2 rounded-xl border border-slate-200 cursor-pointer">
+            <span class="text-[10px] font-bold uppercase text-slate-500">Highlight</span>
+            <div class="flex items-center gap-1.5">
+              <input id="accentColor" type="color" value="#FFD700" class="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent" />
+              <span id="accentColorHex" class="text-[11px] font-mono font-semibold text-slate-700">#FFD700</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <hr class="border-slate-100" />
+
+      <!-- 7. Optional Bottom CTA Button / Site Link -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">7. Bottom CTA Button <span class="normal-case font-medium text-slate-400">(Optional)</span></h2>
+          <button id="resetCtaBtn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-[#0A5EC4] transition cursor-pointer">Reset</button>
+        </div>
+
+        <label class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-slate-100 transition">
+          <span class="text-xs font-bold text-slate-700">Show bottom site link button</span>
+          <span class="relative inline-flex items-center">
+            <input id="showCtaToggle" type="checkbox" class="sr-only peer" />
+            <span class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:bg-[#0A5EC4] transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></span>
+          </span>
+        </label>
+
+        <div id="ctaControls" class="space-y-2.5 opacity-60 transition-opacity">
+          <input id="ctaTextInput" type="text"
+            class="w-full rounded-xl border border-slate-300 focus:border-[#0A5EC4] focus:ring-2 focus:ring-blue-100 px-3 py-2 text-sm font-semibold text-slate-800 outline-none transition"
+            placeholder="Visit: digicreationtips.blogspot.com" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex flex-col gap-1 bg-slate-50 p-2 rounded-xl border border-slate-200 cursor-pointer">
+              <span class="text-[10px] font-bold uppercase text-slate-500">Button Bg</span>
+              <div class="flex items-center gap-1.5">
+                <input id="ctaBgColor" type="color" value="#FFD700" class="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent" />
+                <span id="ctaBgColorHex" class="text-[11px] font-mono font-semibold text-slate-700">#FFD700</span>
+              </div>
+            </label>
+            <label class="flex flex-col gap-1 bg-slate-50 p-2 rounded-xl border border-slate-200 cursor-pointer">
+              <span class="text-[10px] font-bold uppercase text-slate-500">Button Text</span>
+              <div class="flex items-center gap-1.5">
+                <input id="ctaTextColor" type="color" value="#0A2540" class="w-7 h-7 rounded cursor-pointer border-0 p-0 bg-transparent" />
+                <span id="ctaTextColorHex" class="text-[11px] font-mono font-semibold text-slate-700">#0A2540</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download CTA -->
+      <div class="pt-2 flex gap-2">
+        <button id="downloadMainBtn" type="button"
+          class="flex-1 py-3 px-4 rounded-xl bg-[#0A5EC4] hover:bg-[#084ea3] active:scale-[0.98] text-white text-sm font-bold shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Download High-Res <span id="downloadBtnExt">PNG</span>
+        </button>
+        <button id="downloadJpgBtn" type="button"
+          class="py-3 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition cursor-pointer">
+          JPG
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT STAGE: Live Preview Canvas -->
+    <section class="flex-1 studio-grid flex flex-col items-center justify-between p-4 sm:p-8 min-h-[460px] lg:h-[calc(100vh-61px)] overflow-auto">
+      <div class="w-full max-w-4xl flex items-center justify-between mb-3">
+        <span class="text-xs font-bold text-slate-600 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
+          Live Preview &middot; <span id="stageFormatLabel">1:1 Square (1080×1080)</span>
+        </span>
+        <span id="statusToast" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full opacity-0 transition-opacity duration-300">
+          Design exported!
+        </span>
+      </div>
+
+      <!-- Canvas Wrapper -->
+      <div class="flex-1 flex items-center justify-center w-full py-2">
+        <canvas id="previewCanvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <!-- Footer -->
+      <footer class="w-full text-center pt-4 text-xs text-slate-500 font-medium">
+        &copy; <span id="currentYear"></span> Siva Prasad Mukherjee. All rights reserved.
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Set dynamic copyright year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Default values
+      const DEFAULTS = {
+        format: '1:1',
+        quote: "See\n*who’s*\n*hiring*\non\nLinkedIn",
+        brand: 'LinkedIn',
+        badge: true,
+        font: 'Montserrat',
+        fontSize: 102,
+        lineHeight: 1.12,
+        bgColor: '#0A5EC4',
+        textColor: '#FFFFFF',
+        accentColor: '#FFD700',
+        imgZoom: 100,
+        imgRadius: 36,
+        imgPosX: 50,
+        imgPosY: 50,
+        imgFit: 'cover',
+        showCta: false,
+        ctaText: '',
+        ctaBgColor: '#FFD700',
+        ctaTextColor: '#0A2540',
+        exportFormat: 'png'
+      };
+
+      // App state
+      const state = {
+        ...DEFAULTS,
+        userImage: null,
+        logoImage: null
+      };
+
+      // DOM elements
+      const canvas = document.getElementById('previewCanvas');
+      const ctx = canvas.getContext('2d');
+      const formatBtns = document.querySelectorAll('.format-btn');
+      const dimensionsBadge = document.getElementById('dimensionsBadge');
+      const stageFormatLabel = document.getElementById('stageFormatLabel');
+
+      const dropzone = document.getElementById('dropzone');
+      const imageInput = document.getElementById('imageInput');
+      const uploadThumb = document.getElementById('uploadThumb');
+      const uploadLabel = document.getElementById('uploadLabel');
+      const resetImageBtn = document.getElementById('resetImageBtn');
+
+      const imgZoom = document.getElementById('imgZoom');
+      const imgRadius = document.getElementById('imgRadius');
+      const imgPosX = document.getElementById('imgPosX');
+      const imgPosY = document.getElementById('imgPosY');
+      const fitModeBtns = document.querySelectorAll('.fit-mode-btn');
+
+      const quoteInput = document.getElementById('quoteInput');
+      const resetQuoteBtn = document.getElementById('resetQuoteBtn');
+      const wrapHighlightBtn = document.getElementById('wrapHighlightBtn');
+      const fontSize = document.getElementById('fontSize');
+      const lineHeight = document.getElementById('lineHeight');
+
+      const brandInput = document.getElementById('brandInput');
+      const resetBrandBtn = document.getElementById('resetBrandBtn');
+      const brandStyleBadge = document.getElementById('brandStyleBadge');
+      const logoInput = document.getElementById('logoInput');
+      const clearLogoBtn = document.getElementById('clearLogoBtn');
+
+      const fontSelect = document.getElementById('fontSelect');
+      const bgColor = document.getElementById('bgColor');
+      const textColor = document.getElementById('textColor');
+      const accentColor = document.getElementById('accentColor');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      const showCtaToggle = document.getElementById('showCtaToggle');
+      const ctaControls = document.getElementById('ctaControls');
+      const ctaTextInput = document.getElementById('ctaTextInput');
+      const ctaBgColor = document.getElementById('ctaBgColor');
+      const ctaTextColor = document.getElementById('ctaTextColor');
+      const resetCtaBtn = document.getElementById('resetCtaBtn');
+
+      const downloadTopBtn = document.getElementById('downloadTopBtn');
+      const downloadMainBtn = document.getElementById('downloadMainBtn');
+      const downloadJpgBtn = document.getElementById('downloadJpgBtn');
+      const exportFormatToggle = document.getElementById('exportFormatToggle');
+      const exportFormatLabel = document.getElementById('exportFormatLabel');
+      const downloadBtnExt = document.getElementById('downloadBtnExt');
+      const statusToast = document.getElementById('statusToast');
+
+      // Show brief non-blocking toast message
+      function showToast(msg) {
+        statusToast.textContent = msg;
+        statusToast.classList.remove('opacity-0');
+        setTimeout(() => statusToast.classList.add('opacity-0'), 2200);
+      }
+
+      // Smooth RAF-throttled render scheduler so sliders, typing, and color drags never lag
+      let renderScheduled = false;
+      function scheduleRender() {
+        if (renderScheduled) return;
+        renderScheduled = true;
+        requestAnimationFrame(() => {
+          renderScheduled = false;
+          renderCanvas();
+        });
+      }
+
+      // Fit mode button styling sync
+      function syncFitModeButtons() {
+        fitModeBtns.forEach((btn) => {
+          const isActive = btn.dataset.fit === state.imgFit;
+          btn.classList.toggle('bg-white', isActive);
+          btn.classList.toggle('text-[#0A5EC4]', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('text-slate-600', !isActive);
+        });
+      }
+
+      // Reusable slider binder
+      function bindSlider(el, stateKey, valElId, suffix = '', formatFn = (v) => v) {
+        el.addEventListener('input', () => {
+          state[stateKey] = parseFloat(el.value);
+          document.getElementById(valElId).textContent = formatFn(el.value) + suffix;
+          scheduleRender();
+        });
+      }
+
+      bindSlider(imgZoom, 'imgZoom', 'imgZoomVal', '%');
+      bindSlider(imgRadius, 'imgRadius', 'imgRadiusVal', 'px');
+      bindSlider(imgPosX, 'imgPosX', 'imgPosXVal', '%');
+      bindSlider(imgPosY, 'imgPosY', 'imgPosYVal', '%');
+      bindSlider(fontSize, 'fontSize', 'fontSizeVal', 'px');
+      bindSlider(lineHeight, 'lineHeight', 'lineHeightVal', '', (v) => parseFloat(v).toFixed(2));
+
+      fitModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.imgFit = btn.dataset.fit;
+          syncFitModeButtons();
+          scheduleRender();
+        });
+      });
+
+      // Format switcher (1:1 vs 9:16)
+      formatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.format = btn.dataset.format;
+          formatBtns.forEach((b) => {
+            const active = b.dataset.format === state.format;
+            b.classList.toggle('border-[#0A5EC4]', active);
+            b.classList.toggle('bg-blue-50/70', active);
+            b.classList.toggle('text-[#0A5EC4]', active);
+            b.classList.toggle('border-slate-200', !active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-600', !active);
+          });
+          const label = state.format === '1:1' ? '1080 × 1080 px' : '1080 × 1920 px';
+          dimensionsBadge.textContent = label;
+          stageFormatLabel.textContent = state.format === '1:1' ? '1:1 Square (1080×1080)' : '9:16 Vertical (1080×1920)';
+          scheduleRender();
+        });
+      });
+
+      // Image upload & drag-drop handling
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.userImage = img;
+            uploadLabel.textContent = file.name;
+            uploadThumb.innerHTML = `<img src="${ev.target.result}" alt="Preview" class="w-full h-full object-cover" />`;
+            // Auto-switch to Fit Full for tall portrait (9:16) images
+            const ratio = img.width / img.height;
+            if (ratio <= 0.72) {
+              state.imgFit = 'contain';
+              syncFitModeButtons();
+            }
+            scheduleRender();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      imageInput.addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dropzone-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dropzone-active');
+        });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer && e.dataTransfer.files[0]) {
+          handleImageFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      resetImageBtn.addEventListener('click', () => {
+        state.userImage = null;
+        state.imgZoom = DEFAULTS.imgZoom;
+        state.imgRadius = DEFAULTS.imgRadius;
+        state.imgPosX = DEFAULTS.imgPosX;
+        state.imgPosY = DEFAULTS.imgPosY;
+        state.imgFit = DEFAULTS.imgFit;
+        imageInput.value = '';
+        uploadLabel.textContent = 'Upload or drop an image';
+        uploadThumb.innerHTML = `<svg class="w-7 h-7 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" /></svg>`;
+        imgZoom.value = DEFAULTS.imgZoom; document.getElementById('imgZoomVal').textContent = '100%';
+        imgRadius.value = DEFAULTS.imgRadius; document.getElementById('imgRadiusVal').textContent = '36px';
+        imgPosX.value = DEFAULTS.imgPosX; document.getElementById('imgPosXVal').textContent = '50%';
+        imgPosY.value = DEFAULTS.imgPosY; document.getElementById('imgPosYVal').textContent = '50%';
+        syncFitModeButtons();
+        scheduleRender();
+      });
+
+      // Quote controls
+      quoteInput.addEventListener('input', () => {
+        state.quote = quoteInput.value;
+        scheduleRender();
+      });
+      resetQuoteBtn.addEventListener('click', () => {
+        state.quote = DEFAULTS.quote;
+        quoteInput.value = DEFAULTS.quote;
+        scheduleRender();
+      });
+
+      wrapHighlightBtn.addEventListener('click', () => {
+        const start = quoteInput.selectionStart;
+        const end = quoteInput.selectionEnd;
+        const val = quoteInput.value;
+        const selected = val.slice(start, end) || 'highlight';
+        const wrapped = selected.startsWith('*') && selected.endsWith('*') && selected.length > 2
+          ? selected.slice(1, -1)
+          : `*${selected}*`;
+        quoteInput.value = val.slice(0, start) + wrapped + val.slice(end);
+        state.quote = quoteInput.value;
+        quoteInput.focus();
+        scheduleRender();
+      });
+
+      // Brand controls
+      brandInput.addEventListener('input', () => {
+        state.brand = brandInput.value;
+        scheduleRender();
+      });
+      resetBrandBtn.addEventListener('click', () => {
+        state.brand = DEFAULTS.brand;
+        brandInput.value = DEFAULTS.brand;
+        state.badge = DEFAULTS.badge;
+        brandStyleBadge.checked = DEFAULTS.badge;
+        scheduleRender();
+      });
+      brandStyleBadge.addEventListener('change', () => {
+        state.badge = brandStyleBadge.checked;
+        scheduleRender();
+      });
+
+      logoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.logoImage = img;
+            clearLogoBtn.classList.remove('hidden');
+            scheduleRender();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearLogoBtn.addEventListener('click', () => {
+        state.logoImage = null;
+        logoInput.value = '';
+        clearLogoBtn.classList.add('hidden');
+        scheduleRender();
+      });
+
+      // Font selection with document.fonts loading
+      fontSelect.addEventListener('change', async () => {
+        state.font = fontSelect.value;
+        if (document.fonts && document.fonts.load) {
+          try {
+            await document.fonts.load(`800 ${state.fontSize}px "${state.font}"`);
+          } catch (_) {}
+        }
+        scheduleRender();
+      });
+
+      // Color controls
+      function applyColors(bg, text, accent) {
+        state.bgColor = bg; bgColor.value = bg; document.getElementById('bgColorHex').textContent = bg.toUpperCase();
+        state.textColor = text; textColor.value = text; document.getElementById('textColorHex').textContent = text.toUpperCase();
+        state.accentColor = accent; accentColor.value = accent; document.getElementById('accentColorHex').textContent = accent.toUpperCase();
+        scheduleRender();
+      }
+      bgColor.addEventListener('input', () => applyColors(bgColor.value, state.textColor, state.accentColor));
+      textColor.addEventListener('input', () => applyColors(state.bgColor, textColor.value, state.accentColor));
+      accentColor.addEventListener('input', () => applyColors(state.bgColor, state.textColor, accentColor.value));
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyColors(btn.dataset.bg, btn.dataset.text, btn.dataset.accent));
+      });
+
+      // Optional Bottom CTA Button controls
+      function syncCtaControlsOpacity() {
+        ctaControls.classList.toggle('opacity-60', !state.showCta);
+      }
+      showCtaToggle.addEventListener('change', () => {
+        state.showCta = showCtaToggle.checked;
+        syncCtaControlsOpacity();
+        scheduleRender();
+      });
+      ctaTextInput.addEventListener('input', () => {
+        state.ctaText = ctaTextInput.value;
+        if (state.ctaText.trim() && !state.showCta) {
+          state.showCta = true;
+          showCtaToggle.checked = true;
+          syncCtaControlsOpacity();
+        }
+        scheduleRender();
+      });
+      ctaBgColor.addEventListener('input', () => {
+        state.ctaBgColor = ctaBgColor.value;
+        document.getElementById('ctaBgColorHex').textContent = ctaBgColor.value.toUpperCase();
+        scheduleRender();
+      });
+      ctaTextColor.addEventListener('input', () => {
+        state.ctaTextColor = ctaTextColor.value;
+        document.getElementById('ctaTextColorHex').textContent = ctaTextColor.value.toUpperCase();
+        scheduleRender();
+      });
+      resetCtaBtn.addEventListener('click', () => {
+        state.showCta = DEFAULTS.showCta;
+        state.ctaText = DEFAULTS.ctaText;
+        state.ctaBgColor = DEFAULTS.ctaBgColor;
+        state.ctaTextColor = DEFAULTS.ctaTextColor;
+        showCtaToggle.checked = DEFAULTS.showCta;
+        ctaTextInput.value = DEFAULTS.ctaText;
+        ctaBgColor.value = DEFAULTS.ctaBgColor;
+        ctaTextColor.value = DEFAULTS.ctaTextColor;
+        document.getElementById('ctaBgColorHex').textContent = DEFAULTS.ctaBgColor;
+        document.getElementById('ctaTextColorHex').textContent = DEFAULTS.ctaTextColor;
+        syncCtaControlsOpacity();
+        scheduleRender();
+      });
+
+      // Canvas helper: Rounded rectangle path
+      function roundRectPath(c, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + radius, y);
+        c.arcTo(x + w, y, x + w, y + h, radius);
+        c.arcTo(x + w, y + h, x, y + h, radius);
+        c.arcTo(x, y + h, x, y, radius);
+        c.arcTo(x, y, x + w, y, radius);
+        c.closePath();
+      }
+
+      // Draw brand header (uploaded logo, LinkedIn-style badge, or plain text)
+      function drawBrandHeader(x, y, maxW) {
+        if (state.logoImage) {
+          const maxH = 58;
+          const scale = Math.min(maxW / state.logoImage.width, maxH / state.logoImage.height, 1);
+          const lw = state.logoImage.width * scale;
+          const lh = state.logoImage.height * scale;
+          ctx.drawImage(state.logoImage, x, y, lw, lh);
+          return y + lh;
+        }
+        const brand = (state.brand || '').trim();
+        if (!brand) return y;
+
+        ctx.save();
+        ctx.font = `800 44px "${state.font}", system-ui, sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+
+        if (state.badge && brand.toLowerCase().endsWith('in') && brand.length > 2) {
+          const mainPart = brand.slice(0, -2);
+          const badgePart = brand.slice(-2);
+          const mainW = ctx.measureText(mainPart).width;
+          const badgeTextW = ctx.measureText(badgePart).width;
+          const padX = 10;
+          const badgeW = badgeTextW + padX * 2;
+          const badgeH = 50;
+
+          ctx.fillStyle = state.textColor;
+          ctx.fillText(mainPart, x, y + badgeH / 2 + 2);
+
+          roundRectPath(ctx, x + mainW + 6, y, badgeW, badgeH, 10);
+          ctx.fillStyle = state.textColor;
+          ctx.fill();
+
+          ctx.fillStyle = state.bgColor;
+          ctx.fillText(badgePart, x + mainW + 6 + padX, y + badgeH / 2 + 2);
+        } else if (state.badge) {
+          const textW = ctx.measureText(brand).width;
+          const padX = 18;
+          const boxH = 58;
+          roundRectPath(ctx, x, y, Math.min(textW + padX * 2, maxW), boxH, 12);
+          ctx.fillStyle = state.textColor;
+          ctx.fill();
+          ctx.fillStyle = state.bgColor;
+          ctx.fillText(brand, x + padX, y + boxH / 2 + 2);
+        } else {
+          ctx.fillStyle = state.textColor;
+          ctx.fillText(brand, x, y + 26);
+        }
+        ctx.restore();
+        return y + 60;
+      }
+
+      // Wrap styled text lines supporting *highlight* emphasis
+      function wrapStyledLines(rawText, maxWidth, fontStr) {
+        ctx.save();
+        ctx.font = fontStr;
+        const result = [];
+        const paragraphs = rawText.split('\n');
+
+        paragraphs.forEach((para) => {
+          if (!para.trim()) {
+            result.push([]);
+            return;
+          }
+          const tokens = [];
+          const regex = /(\*[^*]+\*|[^*]+)/g;
+          let match;
+          while ((match = regex.exec(para)) !== null) {
+            const chunk = match[0];
+            const isHighlight = chunk.startsWith('*') && chunk.endsWith('*') && chunk.length > 2;
+            const clean = isHighlight ? chunk.slice(1, -1) : chunk;
+            const words = clean.split(/(\s+)/);
+            words.forEach((w) => {
+              if (w) tokens.push({ text: w, highlight: isHighlight });
+            });
+          }
+
+          let currentLine = [];
+          let currentWidth = 0;
+          tokens.forEach((tok) => {
+            const tw = ctx.measureText(tok.text).width;
+            if (currentLine.length > 0 && currentWidth + tw > maxWidth && tok.text.trim() !== '') {
+              result.push(currentLine);
+              currentLine = [];
+              currentWidth = 0;
+              if (tok.text.trim() === '') return;
+            }
+            currentLine.push(tok);
+            currentWidth += tw;
+          });
+          if (currentLine.length) result.push(currentLine);
+        });
+
+        ctx.restore();
+        return result;
+      }
+
+      // Draw image inside rounded frame with Cover or Fit Full (blurred backdrop) mode
+      function drawImageCover(img, x, y, w, h, radius) {
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, radius);
+        ctx.clip();
+
+        if (!img) {
+          const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+          grad.addColorStop(0, '#dbeafe');
+          grad.addColorStop(1, '#93c5fd');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, w, h);
+
+          ctx.fillStyle = 'rgba(10, 94, 196, 0.72)';
+          ctx.font = '700 30px "Inter", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Upload your photo', x + w / 2, y + h / 2 - 14);
+          ctx.font = '500 22px "Inter", system-ui, sans-serif';
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+          ctx.fillText('1:1 & 9:16 ready', x + w / 2, y + h / 2 + 24);
+          ctx.restore();
+          return;
+        }
+
+        const zoom = state.imgZoom / 100;
+        const posX = state.imgPosX / 100;
+        const posY = state.imgPosY / 100;
+
+        if (state.imgFit === 'contain') {
+          // Soft blurred backdrop so portrait 9:16 images fill the rounded frame nicely
+          ctx.save();
+          ctx.filter = 'blur(26px) brightness(0.85)';
+          const bgScale = Math.max(w / img.width, h / img.height) * 1.15;
+          const bw = img.width * bgScale;
+          const bh = img.height * bgScale;
+          ctx.drawImage(img, x + (w - bw) / 2, y + (h - bh) / 2, bw, bh);
+          ctx.restore();
+
+          const scale = Math.min(w / img.width, h / img.height) * zoom;
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          const dx = x + (w - dw) * posX;
+          const dy = y + (h - dh) * posY;
+          ctx.drawImage(img, dx, dy, dw, dh);
+        } else {
+          const scale = Math.max(w / img.width, h / img.height) * zoom;
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          const dx = x + (w - dw) * posX;
+          const dy = y + (h - dh) * posY;
+          ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
+        ctx.restore();
+      }
+
+      // Optional centered bottom CTA pill button
+      function drawBottomCtaButton(w, h) {
+        const text = (state.ctaText || '').trim();
+        if (!state.showCta || !text) return;
+
+        ctx.save();
+        const fSize = state.format === '1:1' ? 28 : 34;
+        ctx.font = `700 ${fSize}px "${state.font}", system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const textW = ctx.measureText(text).width;
+        const padX = state.format === '1:1' ? 40 : 48;
+        const btnH = state.format === '1:1' ? 66 : 78;
+        const btnW = Math.min(textW + padX * 2, w - 96);
+        const btnX = (w - btnW) / 2;
+        const btnY = h - btnH - (state.format === '1:1' ? 38 : 64);
+
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+        roundRectPath(ctx, btnX, btnY, btnW, btnH, btnH / 2);
+        ctx.fillStyle = state.ctaBgColor;
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = state.ctaTextColor;
+        ctx.fillText(text, w / 2, btnY + btnH / 2 + 1, btnW - 32);
+        ctx.restore();
+      }
+
+      // Main canvas render function
+      function renderCanvas() {
+        const isSquare = state.format === '1:1';
+        const W = 1080;
+        const H = isSquare ? 1080 : 1920;
+
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+
+        // Background
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, W, H);
+
+        const hasCta = state.showCta && state.ctaText.trim().length > 0;
+        const bottomReserve = hasCta ? (isSquare ? 124 : 170) : 0;
+
+        if (isSquare) {
+          // 1:1 Split Panel Layout
+          const pad = 64;
+          const imgW = 470;
+          const imgH = H - pad * 2 - bottomReserve;
+          const imgX = W - pad - imgW;
+          const imgY = pad;
+          const textMaxW = imgX - pad - 36;
+
+          drawImageCover(state.userImage, imgX, imgY, imgW, imgH, state.imgRadius);
+          const afterBrandY = drawBrandHeader(pad, pad + 12, textMaxW);
+
+          const fontStr = `800 ${state.fontSize}px "${state.font}", system-ui, sans-serif`;
+          const lines = wrapStyledLines(state.quote, textMaxW, fontStr);
+          const step = state.fontSize * state.lineHeight;
+          const blockH = lines.length * step;
+          const availTop = afterBrandY + 40;
+          const availH = (H - pad - bottomReserve) - availTop;
+          let curY = availTop + Math.max(0, (availH - blockH) / 2) + state.fontSize * 0.8;
+
+          ctx.save();
+          ctx.font = fontStr;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          lines.forEach((tokens) => {
+            let curX = pad;
+            tokens.forEach((tok) => {
+              ctx.fillStyle = tok.highlight ? state.accentColor : state.textColor;
+              ctx.fillText(tok.text, curX, curY);
+              curX += ctx.measureText(tok.text).width;
+            });
+            curY += step;
+          });
+          ctx.restore();
+        } else {
+          // 9:16 Vertical Stacked Layout
+          const pad = 76;
+          const textMaxW = W - pad * 2;
+          const afterBrandY = drawBrandHeader(pad, pad + 10, textMaxW);
+
+          const fontStr = `800 ${state.fontSize}px "${state.font}", system-ui, sans-serif`;
+          const lines = wrapStyledLines(state.quote, textMaxW, fontStr);
+          const step = state.fontSize * state.lineHeight;
+          let curY = afterBrandY + 56 + state.fontSize * 0.8;
+
+          ctx.save();
+          ctx.font = fontStr;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          lines.forEach((tokens) => {
+            let curX = pad;
+            tokens.forEach((tok) => {
+              ctx.fillStyle = tok.highlight ? state.accentColor : state.textColor;
+              ctx.fillText(tok.text, curX, curY);
+              curX += ctx.measureText(tok.text).width;
+            });
+            curY += step;
+          });
+          ctx.restore();
+
+          const imgY = Math.max(curY + 34, H * 0.36);
+          const imgH = Math.max(320, H - pad - bottomReserve - imgY);
+          drawImageCover(state.userImage, pad, imgY, W - pad * 2, imgH, state.imgRadius);
+        }
+
+        drawBottomCtaButton(W, H);
+      }
+
+      // Export logic
+      async function exportImage(fmt = state.exportFormat) {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        renderCanvas();
+        const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
+        const dataUrl = canvas.toDataURL(mime, 0.96);
+        const link = document.createElement('a');
+        const ratio = state.format === '1:1' ? '1x1' : '9x16';
+        link.download = `cardcraft-post-${ratio}-${Date.now()}.${fmt}`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast(`Exported ${fmt.toUpperCase()} (${canvas.width}×${canvas.height})`);
+      }
+
+      exportFormatToggle.addEventListener('click', () => {
+        state.exportFormat = state.exportFormat === 'png' ? 'jpg' : 'png';
+        const upper = state.exportFormat.toUpperCase();
+        exportFormatLabel.textContent = upper;
+        downloadBtnExt.textContent = upper;
+      });
+      downloadTopBtn.addEventListener('click', () => exportImage());
+      downloadMainBtn.addEventListener('click', () => exportImage());
+      downloadJpgBtn.addEventListener('click', () => exportImage('jpg'));
+
+      // Initial render once fonts are ready
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderCanvas());
+      } else {
+        window.addEventListener('load', renderCanvas);
+      }
+      renderCanvas();
+    })();
+  </script>
+</body>
+</html>
