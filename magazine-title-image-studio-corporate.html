@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magazine Title Image Studio</title>
+<link rel="icon" href="spm.ico">
+<!-- Google Fonts: Inter, Noto Sans Bengali & Playfair Display / Oswald for crisp editorial magazine typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Couleurs aléatoires 185 palette */
+    --forest: #26483c;
+    --pink: #fa72dc;
+    --ocean: #3582be;
+    --lime: #d2da7e;
+    --teal: #5d8d7f;
+
+    /* UI Theme Tokens */
+    --bg-deep: #13251f;
+    --bg-card: #1c352c;
+    --bg-input: #10201a;
+    --border-ui: #2f5447;
+    --text-main: #f4f7f5;
+    --text-muted: #b5c9c1;
+    --accent: #fa72dc;
+    --accent-dark: #26483c;
+    --accent-gold: #d2da7e;
+    --accent-blue: #3582be;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1000px 600px at 85% -5%, rgba(53, 130, 190, 0.25), transparent 65%),
+      radial-gradient(900px 550px at 10% 10%, rgba(250, 114, 220, 0.14), transparent 60%),
+      linear-gradient(180deg, #1b342b 0%, var(--bg-deep) 100%);
+    color: var(--text-main);
+    font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: clamp(26px, 4.5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--lime), #ffffff 45%, var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* Navigation Tabs */
+  nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 18px 0 22px;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border-ui);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  nav button:hover {
+    border-color: var(--teal);
+    color: var(--text-main);
+  }
+
+  nav button.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1c0b18;
+    font-weight: 800;
+    box-shadow: 0 6px 20px -6px rgba(250, 114, 220, 0.7);
+  }
+
+  button, input, textarea, select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  .dropzone:focus-within {
+    outline: 3px solid var(--lime);
+    outline-offset: 2px;
+  }
+
+  .tab {
+    display: none;
+  }
+
+  .tab.on {
+    display: block;
+  }
+
+  /* Main 2-Column Responsive Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--lime);
+    margin: 18px 0 8px;
+  }
+
+  .section-label:first-child {
+    margin-top: 0;
+  }
+
+  .helper-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: -2px 0 8px;
+    line-height: 1.4;
+  }
+
+  .helper-note code {
+    background: var(--bg-input);
+    color: var(--lime);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  /* Dynamic Inputs with Individual Reset Buttons */
+  .field-group {
+    margin-top: 10px;
+  }
+
+  .field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .field-head label {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--text-main);
+  }
+
+  .btn-reset {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-ui);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-reset:hover {
+    color: #fff;
+    border-color: var(--pink);
+    background: rgba(250, 114, 220, 0.15);
+  }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-ui);
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+  }
+
+  input[type="text"]:hover,
+  textarea:hover {
+    border-color: var(--teal);
+  }
+
+  /* Segmented Toggles */
+  .seg-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .seg-row.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .seg-row.five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
+    .seg-row.five {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .seg-btn {
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-sm);
+    padding: 9px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--text-main);
+    border-color: var(--teal);
+  }
+
+  .seg-btn.on {
+    background: var(--teal);
+    border-color: var(--lime);
+    color: #091712;
+    font-weight: 800;
+  }
+
+  /* Color Theme Dots */
+  .dots {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .dot:hover {
+    transform: scale(1.08);
+  }
+
+  .dot.on {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--lime), 0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Upload Dropzones */
+  .dropzone {
+    display: block;
+    border: 2px dashed var(--teal);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    background: rgba(16, 32, 26, 0.65);
+    cursor: pointer;
+    font-size: 13.5px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .dropzone.over,
+  .dropzone:hover {
+    border-color: var(--pink);
+    background: rgba(250, 114, 220, 0.08);
+    color: var(--text-main);
+  }
+
+  .dropzone input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .photo-controls,
+  .logo-controls {
+    display: none;
+    margin-top: 10px;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .photo-controls.show,
+  .logo-controls.show {
+    display: flex;
+  }
+
+  .btn-remove-photo {
+    align-self: flex-start;
+    background: transparent;
+    border: 0;
+    color: #ffb3e9;
+    text-decoration: underline;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+
+  /* Overlay Sub Controls Panel */
+  .sub-controls {
+    display: none;
+    margin-top: 4px;
+    padding: 12px;
+    background: rgba(16, 32, 26, 0.85);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-md);
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .sub-controls.show {
+    display: flex;
+  }
+
+  .sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--lime);
+  }
+
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .val-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #15261e;
+    background: var(--lime);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+
+  /* Primary Generate Button */
+  #generateBtn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--pink) 0%, #e04ec0 100%);
+    color: #1f0619;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 26px -10px rgba(250, 114, 220, 0.85);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  #generateBtn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  /* Right Sticky Preview Column */
+  .preview-wrap {
+    position: sticky;
+    top: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .preview-wrap {
+      position: static;
+    }
+  }
+
+  .drag-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .drag-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .drag-bar-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--lime);
+  }
+
+  .drag-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0 0 8px;
+    text-align: center;
+  }
+
+  .stage {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #0d1a15;
+    border: 1px solid var(--border-ui);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
+  }
+
+  #cardCanvas {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    touch-action: none;
+    cursor: grab;
+  }
+
+  #cardCanvas.dragging {
+    cursor: grabbing;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .action-row button {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .action-row button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+
+  #downloadBtn {
+    background: var(--lime);
+    border: 1px solid var(--lime);
+    color: #15261e;
+  }
+
+  #copyBtn {
+    background: var(--ocean);
+    border: 1px solid var(--ocean);
+    color: #ffffff;
+  }
+
+  #statusMsg {
+    min-height: 24px;
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lime);
+  }
+
+  /* Quick Guide Styling */
+  .guide-card {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .guide-card h2 {
+    margin-top: 0;
+    color: var(--lime);
+    font-size: 22px;
+  }
+
+  .guide-card ol {
+    padding-left: 20px;
+  }
+
+  .guide-card li {
+    margin-bottom: 10px;
+    color: var(--text-main);
+  }
+
+  .guide-tip {
+    background: rgba(53, 130, 190, 0.14);
+    border-left: 4px solid var(--ocean);
+    padding: 12px 14px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-top: 14px;
+    color: var(--text-main);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(93, 141, 127, 0.25);
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Magazine Title Image Studio</h1>
+    <p>Design bold, editorial magazine-style headline graphics with top credit fields and an embossed URL button.</p>
+  </header>
+
+  <nav role="tablist" aria-label="App views">
+    <button type="button" class="on" data-tab="create" role="tab" aria-selected="true">Create Title Graphic</button>
+    <button type="button" data-tab="guide" role="tab" aria-selected="false">Quick Guide</button>
+  </nav>
+
+  <!-- Create Tab -->
+  <section class="tab on" id="tab-create">
+    <div class="grid">
+      <!-- Left Controls Panel -->
+      <div class="panel">
+        <!-- 1. Top Canvas Fields -->
+        <div class="section-label">1. Top Header Fields</div>
+        <div class="field-group">
+          <div class="field-head">
+            <label for="topPrompt">It may help you find your answer</label>
+            <button type="button" class="btn-reset" data-reset="topPrompt" aria-label="Reset top helper text">Reset</button>
+          </div>
+          <input type="text" id="topPrompt" maxlength="90" placeholder="It may help you find your answer">
+        </div>
+        <div class="field-group">
+          <div class="field-head">
+            <label for="authorName">Name</label>
+            <button type="button" class="btn-reset" data-reset="authorName" aria-label="Reset name">Reset</button>
+          </div>
+          <input type="text" id="authorName" maxlength="70" placeholder="Your Name / Brand Name">
+        </div>
+
+        <!-- 2. Editorial Title Layout Selector -->
+        <div class="section-label">2. Editorial Title Style</div>
+        <div class="seg-row" id="layoutToggle">
+          <button type="button" class="seg-btn on" data-layout="classic">1. Classic Block</button>
+          <button type="button" class="seg-btn" data-layout="brush">2. Brush &amp; Underline</button>
+          <button type="button" class="seg-btn" data-layout="modular">3. Modular Boxes</button>
+          <button type="button" class="seg-btn" data-layout="tilted">4. Tilted Zine</button>
+        </div>
+
+        <!-- 2b. Corporate Ink Palette & Typography -->
+        <div class="section-label">Headline Ink Palette &amp; Type</div>
+        <div class="seg-row" id="paletteToggle">
+          <button type="button" class="seg-btn on" data-palette="navy">Executive Navy</button>
+          <button type="button" class="seg-btn" data-palette="forest">Modern Forest</button>
+          <button type="button" class="seg-btn" data-palette="mono">Monochrome</button>
+          <button type="button" class="seg-btn" data-palette="magazine">Classic Magazine</button>
+        </div>
+        <div class="seg-row" id="fontToggle" style="margin-top:8px;">
+          <button type="button" class="seg-btn on" data-font="serif">Editorial Serif</button>
+          <button type="button" class="seg-btn" data-font="sans">Corporate Sans</button>
+        </div>
+
+        <!-- 3. Content Title Lines (Center Canvas) -->
+        <div class="section-label">3. Content Title (Centered)</div>
+        <p class="helper-note">Wrap any word in <code>*asterisks*</code> to give it the bold magazine color block or accent highlight.</p>
+
+        <div class="field-group">
+          <div class="field-head">
+            <label for="line1">Line 1</label>
+            <button type="button" class="btn-reset" data-reset="line1" aria-label="Reset line 1">Reset</button>
+          </div>
+          <input type="text" id="line1" maxlength="60" placeholder="The *Local*">
+        </div>
+        <div class="field-group">
+          <div class="field-head">
+            <label for="line2">Line 2</label>
+            <button type="button" class="btn-reset" data-reset="line2" aria-label="Reset line 2">Reset</button>
+          </div>
+          <input type="text" id="line2" maxlength="60" placeholder="*Celebrity* Effect:">
+        </div>
+        <div class="field-group">
+          <div class="field-head">
+            <label for="line3">Line 3</label>
+            <button type="button" class="btn-reset" data-reset="line3" aria-label="Reset line 3">Reset</button>
+          </div>
+          <input type="text" id="line3" maxlength="70" placeholder="How to Make *Your* Business">
+        </div>
+        <div class="field-group">
+          <div class="field-head">
+            <label for="line4">Line 4</label>
+            <button type="button" class="btn-reset" data-reset="line4" aria-label="Reset line 4">Reset</button>
+          </div>
+          <input type="text" id="line4" maxlength="70" placeholder="the *Talk* of the Town">
+        </div>
+
+        <!-- 4. Bottom Embossed URL Button -->
+        <div class="section-label">4. Bottom Embossed URL Button</div>
+        <div class="field-group">
+          <div class="field-head">
+            <label for="contentUrl">Content URL</label>
+            <button type="button" class="btn-reset" data-reset="contentUrl" aria-label="Reset content URL">Reset</button>
+          </div>
+          <input type="text" id="contentUrl" maxlength="90" placeholder="https://spm.graphy.com">
+        </div>
+
+        <!-- 5. Image Size -->
+        <div class="section-label">5. Image Size</div>
+        <div class="seg-row" id="sizeToggle">
+          <button type="button" class="seg-btn on" data-size="square">Square 1080×1080<br><small style="font-weight:400;">Posts / WhatsApp</small></button>
+          <button type="button" class="seg-btn" data-size="portrait">Portrait 1080×1350<br><small style="font-weight:400;">Stories / Status</small></button>
+        </div>
+
+        <!-- 6. Color Themes -->
+        <div class="section-label">6. Canvas Color Theme</div>
+        <div class="dots" id="themeDots" role="radiogroup" aria-label="Color theme"></div>
+
+        <!-- 7. Optional Logo -->
+        <div class="section-label">7. Logo (Optional)</div>
+        <label class="dropzone" id="logoDropzone">
+          <span>🏷 Drop your logo here, or click to upload</span>
+          <input type="file" id="logoInput" accept="image/*">
+        </label>
+        <div class="logo-controls" id="logoControls">
+          <div class="seg-row" id="logoShapeToggle">
+            <button type="button" class="seg-btn on" data-shape="original">Original Shape</button>
+            <button type="button" class="seg-btn" data-shape="round">Round Logo</button>
+          </div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="logoSize">Logo Size</label>
+              <span class="val-badge" id="logoSizeVal">96px</span>
+            </div>
+            <input type="range" id="logoSize" min="48" max="220" step="2" value="96">
+          </div>
+          <button type="button" class="btn-remove-photo" id="removeLogoBtn">Remove Logo</button>
+        </div>
+
+        <!-- 8. Optional Photo -->
+        <div class="section-label">8. Photo (Optional)</div>
+        <label class="dropzone" id="dropzone">
+          <span>📎 Drop a photo here, or click to upload</span>
+          <input type="file" id="photoInput" accept="image/*">
+        </label>
+        <div class="photo-controls" id="photoControls">
+          <div class="seg-row" id="photoModeToggle">
+            <button type="button" class="seg-btn on" data-mode="bg">Soft Background Overlay</button>
+            <button type="button" class="seg-btn" data-mode="circle">Circular Portrait Frame</button>
+          </div>
+          <div class="sub-controls" id="overlayControls">
+            <div class="sub-header">
+              <span>Overlay Controls</span>
+              <button type="button" class="btn-reset" id="resetOverlayBtn" aria-label="Reset overlay controls">Reset</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="overlayDimmer">Overlay Darkness / Dimmer</label>
+                <span class="val-badge" id="dimmerVal">35%</span>
+              </div>
+              <input type="range" id="overlayDimmer" min="0" max="85" step="1" value="35">
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>Overlay Tint</span>
+              </div>
+              <div class="seg-row three" id="overlayTintToggle">
+                <button type="button" class="seg-btn on" data-tint="light">Soft Light</button>
+                <button type="button" class="seg-btn" data-tint="theme">Theme Tint</button>
+                <button type="button" class="seg-btn" data-tint="dark">Soft Dark</button>
+              </div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="overlayBlur">Photo Blur</label>
+                <span class="val-badge" id="blurVal">0px</span>
+              </div>
+              <input type="range" id="overlayBlur" min="0" max="12" step="1" value="0">
+            </div>
+          </div>
+          <button type="button" class="btn-remove-photo" id="removePhotoBtn">Remove Photo</button>
+        </div>
+
+        <button type="button" id="generateBtn">✨ Generate Magazine Graphic</button>
+      </div>
+
+      <!-- Right Sticky Preview Panel -->
+      <div class="preview-wrap">
+        <div class="drag-bar">
+          <div class="drag-bar-top">
+            <span class="drag-bar-label">✋ Drag Layer Mode</span>
+            <button type="button" class="btn-reset" id="resetPosBtn" style="padding:5px 10px;font-size:12px;">Reset Positions</button>
+          </div>
+          <div class="seg-row five" id="dragTargetToggle">
+            <button type="button" class="seg-btn on" data-drag="title">Title</button>
+            <button type="button" class="seg-btn" data-drag="topInfo">Top Info</button>
+            <button type="button" class="seg-btn" data-drag="urlBtn">URL Btn</button>
+            <button type="button" class="seg-btn" data-drag="logo">Logo</button>
+            <button type="button" class="seg-btn" data-drag="photo">Photo</button>
+          </div>
+          <div class="drag-bar-top" style="margin-top:2px;">
+            <span class="drag-bar-label">📐 Show Grid / Guides</span>
+            <div class="seg-row three" id="guidesModeToggle" style="flex:1;max-width:300px;">
+              <button type="button" class="seg-btn on" data-guides="dragging">While Dragging</button>
+              <button type="button" class="seg-btn" data-guides="always">Always</button>
+              <button type="button" class="seg-btn" data-guides="off">Off</button>
+            </div>
+          </div>
+        </div>
+        <p class="drag-hint">Tip: Drag directly on the image below (mouse or touch) to reposition the selected layer.</p>
+        <div class="stage">
+          <canvas id="cardCanvas" width="1080" height="1080" aria-label="Live magazine title preview"></canvas>
+        </div>
+        <div class="action-row">
+          <button type="button" id="downloadBtn">⬇ Download PNG</button>
+          <button type="button" id="copyBtn">📋 Copy Image</button>
+        </div>
+        <p id="statusMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Guide Tab -->
+  <section class="tab" id="tab-guide">
+    <div class="panel guide-card">
+      <h2>Quick Guide</h2>
+      <ol>
+        <li><strong>Top Header Fields:</strong> Edit the eyebrow prompt (<em>"It may help you find your answer"</em>) and your <strong>Name</strong>.</li>
+        <li><strong>Choose Style, Ink Palette &amp; Type:</strong> Pick one of the 4 editorial layouts, switch between <strong>Executive Navy</strong>, <strong>Modern Forest</strong>, <strong>Monochrome</strong>, or <strong>Classic Magazine</strong>, and toggle <strong>Editorial Serif</strong> / <strong>Corporate Sans</strong>.</li>
+        <li><strong>Highlight Keywords:</strong> Wrap any word in <code>*asterisks*</code> inside Lines 1–4 to apply automatic color blocks, underlines, and accent highlights.</li>
+        <li><strong>Logo &amp; Photo:</strong> Upload an optional logo (choose <strong>Original</strong> or <strong>Round Logo</strong>) and/or a background or circular portrait photo.</li>
+        <li><strong>Drag &amp; Snap:</strong> Pick a layer in the drag bar and move it directly on the canvas with magnetic snapping guides.</li>
+      </ol>
+      <div class="guide-tip">
+        <strong>Privacy First:</strong> Everything runs 100% inside your browser. No login, no API keys, and your images never leave your device.
+      </div>
+    </div>
+  </section>
+
+  <footer id="footerText"></footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ===== Helpers & Font Constants ===== */
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => [...document.querySelectorAll(sel)];
+  const SERIF_FONT = '"Playfair Display", "Noto Sans Bengali", Georgia, serif';
+  const SANS_FONT = '"Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif';
+
+  /* Editorial & Corporate Headline Ink Palettes */
+  const INK_PALETTES = {
+    navy: {
+      name: 'Executive Navy',
+      red: '#0f172a',     // Deep Slate Navy (Primary Block)
+      blue: '#1e3a5f',    // Corporate Steel Blue
+      yellow: '#c59d5f',  // Champagne Gold Accent
+      green: '#1e293b',   // Charcoal Slate Bar
+      black: '#0f172a',
+      white: '#ffffff',
+      btnTop: '#1e3a5f',
+      btnMid: '#0f2342',
+      btnBot: '#091529',
+      btnLip: '#060e1c'
+    },
+    forest: {
+      name: 'Modern Forest',
+      red: '#26483c',     // Deep Forest
+      blue: '#5d8d7f',    // Muted Teal
+      yellow: '#d2da7e',  // Soft Lime Gold
+      green: '#19332a',   // Dark Botanical Green
+      black: '#162b23',
+      white: '#ffffff',
+      btnTop: '#325f4f',
+      btnMid: '#26483c',
+      btnBot: '#183027',
+      btnLip: '#0f201a'
+    },
+    mono: {
+      name: 'Monochrome Editorial',
+      red: '#111827',     // Pitch Charcoal
+      blue: '#374151',    // Graphite Gray
+      yellow: '#9ca3af',  // Architectural Silver
+      green: '#1f2937',   // Slate Black
+      black: '#111827',
+      white: '#ffffff',
+      btnTop: '#374151',
+      btnMid: '#1f2937',
+      btnBot: '#111827',
+      btnLip: '#030712'
+    },
+    magazine: {
+      name: 'Classic Magazine',
+      red: '#d90404',
+      blue: '#002c8f',
+      yellow: '#ffd400',
+      green: '#006e1f',
+      black: '#111111',
+      white: '#ffffff',
+      btnTop: '#1d4ed8',
+      btnMid: '#0f3085',
+      btnBot: '#0a2161',
+      btnLip: '#0b1e54'
+    }
+  };
+  let MAG = INK_PALETTES.navy;
+  let activeTitleFont = SERIF_FONT;
+
+  /* ===== Footer Copyright ===== */
+  $('#footerText').textContent = `© ${new Date().getFullYear()} Siva Prasad Mukherjee. All content stays on your device.`;
+
+  /* ===== Tabs ===== */
+  $$('nav button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('nav button').forEach((b) => {
+        b.classList.remove('on');
+        b.setAttribute('aria-selected', 'false');
+      });
+      $$('.tab').forEach((t) => t.classList.remove('on'));
+      btn.classList.add('on');
+      btn.setAttribute('aria-selected', 'true');
+      $('#tab-' + btn.dataset.tab).classList.add('on');
+    });
+  });
+
+  /* ===== Canvas Color Themes (Crisp White Magazine default + v2 palette) ===== */
+  const THEMES = [
+    { name: 'Crisp White Magazine', c1: '#ffffff', c2: '#f2f4f7', accent: '#002c8f', text: '#111111', sub: '#334155', isLight: true },
+    { name: 'Deep Forest', c1: '#26483c', c2: '#132820', accent: '#d2da7e', text: '#ffffff', sub: '#e2ece7', isLight: false },
+    { name: 'Ocean Blue', c1: '#3582be', c2: '#174066', accent: '#d2da7e', text: '#ffffff', sub: '#e6f2fb', isLight: false },
+    { name: 'Vibrant Pink', c1: '#fa72dc', c2: '#7a226c', accent: '#d2da7e', text: '#ffffff', sub: '#ffe8fa', isLight: false },
+    { name: 'Muted Teal', c1: '#5d8d7f', c2: '#26483c', accent: '#fa72dc', text: '#ffffff', sub: '#e8f4f0', isLight: false },
+    { name: 'Soft Lime Gold', c1: '#d2da7e', c2: '#5d8d7f', accent: '#26483c', text: '#162b23', sub: '#203c31', isLight: true },
+    { name: 'Sunset Plum', c1: '#ff7b54', c2: '#4d194d', accent: '#d2da7e', text: '#ffffff', sub: '#ffede6', isLight: false }
+  ];
+
+  /* ===== State ===== */
+  const state = {
+    size: 'square',          // 'square' | 'portrait'
+    layout: 'classic',       // 'classic' | 'brush' | 'modular' | 'tilted'
+    palette: 'navy',         // 'navy' | 'forest' | 'mono' | 'magazine'
+    titleFont: 'serif',      // 'serif' | 'sans'
+    themeIndex: 0,           // Crisp White Magazine default
+    logo: null,
+    logoSize: 96,
+    logoShape: 'original',   // 'original' | 'round'
+    photo: null,
+    photoMode: 'bg',         // 'bg' | 'circle'
+    overlayDimmer: 35,       // 0..85 (%)
+    overlayTint: 'light',    // 'light' | 'theme' | 'dark'
+    overlayBlur: 0,          // 0..12 (px)
+    dragTarget: 'title',     // 'title' | 'topInfo' | 'urlBtn' | 'logo' | 'photo'
+    guidesMode: 'dragging',  // 'dragging' | 'always' | 'off'
+    offsets: {
+      title: { x: 0, y: 0 },
+      topInfo: { x: 0, y: 0 },
+      urlBtn: { x: 0, y: 0 },
+      logo: { x: 0, y: 0 },
+      photo: { x: 0, y: 0 }
+    }
+  };
+  let activeSnapLines = [];
+  let lastElementBounds = {};
+  let rafId = 0;
+
+  /* ===== DOM Refs ===== */
+  const canvas = $('#cardCanvas');
+  const ctx = canvas.getContext('2d');
+  const topPromptEl = $('#topPrompt');
+  const authorNameEl = $('#authorName');
+  const line1El = $('#line1');
+  const line2El = $('#line2');
+  const line3El = $('#line3');
+  const line4El = $('#line4');
+  const contentUrlEl = $('#contentUrl');
+  const statusEl = $('#statusMsg');
+
+  const logoInput = $('#logoInput');
+  const logoDropzone = $('#logoDropzone');
+  const logoControls = $('#logoControls');
+  const logoSizeEl = $('#logoSize');
+  const logoSizeValEl = $('#logoSizeVal');
+
+  const photoInput = $('#photoInput');
+  const dropzone = $('#dropzone');
+  const photoControls = $('#photoControls');
+  const overlayControls = $('#overlayControls');
+  const overlayDimmerEl = $('#overlayDimmer');
+  const dimmerValEl = $('#dimmerVal');
+  const overlayBlurEl = $('#overlayBlur');
+  const blurValEl = $('#blurVal');
+
+  /* ===== Pre-filled Content from Uploaded Reference ===== */
+  topPromptEl.value = 'It may help you find your answer';
+  authorNameEl.value = 'Siva Prasad Mukherjee';
+  line1El.value = 'The *Local*';
+  line2El.value = '*Celebrity* Effect:';
+  line3El.value = 'How to Make *Your* Business';
+  line4El.value = 'the *Talk* of the Town';
+  contentUrlEl.value = 'https://spm.graphy.com';
+
+  /* ===== Initialize Theme Dots ===== */
+  const themeDots = $('#themeDots');
+  THEMES.forEach((t, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot' + (i === 0 ? ' on' : '');
+    dot.title = t.name;
+    dot.setAttribute('aria-label', t.name);
+    dot.style.background = `linear-gradient(135deg, ${t.c1}, ${t.c2})`;
+    dot.addEventListener('click', () => {
+      state.themeIndex = i;
+      $$('#themeDots .dot').forEach((d) => d.classList.toggle('on', d === dot));
+      renderCard(1);
+    });
+    themeDots.appendChild(dot);
+  });
+
+  /* ===== Individual Reset Buttons ===== */
+  $$('.btn-reset[data-reset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = $('#' + btn.dataset.reset);
+      if (el) {
+        el.value = '';
+        el.focus();
+        renderCard(1);
+        setStatus(`Cleared ${btn.dataset.reset} field.`);
+      }
+    });
+  });
+
+  /* ===== Live Text Input Listeners ===== */
+  [topPromptEl, authorNameEl, line1El, line2El, line3El, line4El, contentUrlEl].forEach((el) => {
+    el.addEventListener('input', () => renderCard(1));
+  });
+
+  /* ===== Layout, Size & Photo Mode Toggles ===== */
+  $$('#layoutToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.layout = btn.dataset.layout;
+      $$('#layoutToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      playReveal();
+      setStatus(`Applied "${btn.textContent.trim()}" editorial title style.`);
+    });
+  });
+
+  $$('#paletteToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.palette = btn.dataset.palette;
+      MAG = INK_PALETTES[state.palette] || INK_PALETTES.navy;
+      $$('#paletteToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      playReveal();
+      setStatus(`Switched ink palette to ${MAG.name}.`);
+    });
+  });
+
+  $$('#fontToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.titleFont = btn.dataset.font;
+      activeTitleFont = state.titleFont === 'sans' ? SANS_FONT : SERIF_FONT;
+      $$('#fontToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      playReveal();
+      setStatus(`Switched headline typography to ${state.titleFont === 'sans' ? 'Corporate Sans' : 'Editorial Serif'}.`);
+    });
+  });
+
+  $$('#sizeToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.size = btn.dataset.size;
+      $$('#sizeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      canvas.width = 1080;
+      canvas.height = state.size === 'square' ? 1080 : 1350;
+      renderCard(1);
+    });
+  });
+
+  $$('#photoModeToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.photoMode = btn.dataset.mode;
+      $$('#photoModeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      overlayControls.classList.toggle('show', Boolean(state.photo && state.photoMode === 'bg'));
+      renderCard(1);
+    });
+  });
+
+  /* ===== Drag Target Toggle & Reset Positions ===== */
+  $$('#dragTargetToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.dragTarget = btn.dataset.drag;
+      $$('#dragTargetToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      setStatus(`Drag mode: moving ${btn.textContent.trim()}.`);
+    });
+  });
+
+  $$('#guidesModeToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.guidesMode = btn.dataset.guides;
+      $$('#guidesModeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      renderCard(1);
+      setStatus(`Grid & Guides set to: ${btn.textContent.trim()}.`);
+    });
+  });
+
+  $('#resetPosBtn').addEventListener('click', () => {
+    Object.keys(state.offsets).forEach((k) => {
+      state.offsets[k] = { x: 0, y: 0 };
+    });
+    activeSnapLines = [];
+    renderCard(1);
+    setStatus('All layer positions reset to center.');
+  });
+
+  /* ===== Pointer Drag-to-Reposition on Canvas (Mouse & Touch) ===== */
+  let isDragging = false;
+  let lastPointer = { x: 0, y: 0 };
+  let dragStartOffset = { x: 0, y: 0 };
+  let dragStartPointer = { x: 0, y: 0 };
+  const SNAP_TOLERANCE = 10;
+
+  function makeBox(x, y, w, h) {
+    return {
+      x, y, w, h,
+      left: x,
+      right: x + w,
+      top: y,
+      bottom: y + h,
+      cx: x + w / 2,
+      cy: y + h / 2
+    };
+  }
+
+  function getCanvasCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function computeSnappedMove(targetKey, desiredOffX, desiredOffY) {
+    const curOff = state.offsets[targetKey];
+    const baseBox = lastElementBounds[targetKey];
+    activeSnapLines = [];
+
+    if (!baseBox || state.guidesMode === 'off') {
+      return { x: desiredOffX, y: desiredOffY };
+    }
+
+    const W = canvas.width;
+    const H = canvas.height;
+    const safe = 48;
+
+    // Candidate box at the desired offset (delta from current offset)
+    const ddx = desiredOffX - curOff.x;
+    const ddy = desiredOffY - curOff.y;
+    const cand = makeBox(baseBox.x + ddx, baseBox.y + ddy, baseBox.w, baseBox.h);
+
+    // Collect vertical & horizontal reference lines (canvas + other visible elements)
+    const vTargets = [
+      { pos: safe, label: 'safe' },
+      { pos: W / 3, label: 'third' },
+      { pos: W / 2, label: 'center' },
+      { pos: (W * 2) / 3, label: 'third' },
+      { pos: W - safe, label: 'safe' }
+    ];
+    const hTargets = [
+      { pos: safe, label: 'safe' },
+      { pos: H / 3, label: 'third' },
+      { pos: H / 2, label: 'center' },
+      { pos: (H * 2) / 3, label: 'third' },
+      { pos: H - safe, label: 'safe' }
+    ];
+
+    Object.entries(lastElementBounds).forEach(([k, b]) => {
+      if (k === targetKey || !b) return;
+      vTargets.push({ pos: b.left, label: k }, { pos: b.cx, label: k }, { pos: b.right, label: k });
+      hTargets.push({ pos: b.top, label: k }, { pos: b.cy, label: k }, { pos: b.bottom, label: k });
+    });
+
+    // Find closest vertical snap (comparing left, cx, right)
+    let bestVx = null;
+    const xEdges = [cand.left, cand.cx, cand.right];
+    vTargets.forEach((t) => {
+      xEdges.forEach((edge) => {
+        const diff = t.pos - edge;
+        if (Math.abs(diff) <= SNAP_TOLERANCE && (!bestVx || Math.abs(diff) < Math.abs(bestVx.diff))) {
+          bestVx = { diff, pos: t.pos };
+        }
+      });
+    });
+
+    // Find closest horizontal snap (comparing top, cy, bottom)
+    let bestHy = null;
+    const yEdges = [cand.top, cand.cy, cand.bottom];
+    hTargets.forEach((t) => {
+      yEdges.forEach((edge) => {
+        const diff = t.pos - edge;
+        if (Math.abs(diff) <= SNAP_TOLERANCE && (!bestHy || Math.abs(diff) < Math.abs(bestHy.diff))) {
+          bestHy = { diff, pos: t.pos };
+        }
+      });
+    });
+
+    let finalX = desiredOffX;
+    let finalY = desiredOffY;
+    if (bestVx) {
+      finalX += bestVx.diff;
+      activeSnapLines.push({ axis: 'v', pos: bestVx.pos });
+    }
+    if (bestHy) {
+      finalY += bestHy.diff;
+      activeSnapLines.push({ axis: 'h', pos: bestHy.pos });
+    }
+    return { x: finalX, y: finalY };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    canvas.classList.add('dragging');
+    lastPointer = getCanvasCoords(e);
+    dragStartPointer = { ...lastPointer };
+    const target = state.offsets[state.dragTarget];
+    dragStartOffset = target ? { ...target } : { x: 0, y: 0 };
+    canvas.setPointerCapture(e.pointerId);
+    renderCard(1);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const pt = getCanvasCoords(e);
+    const totalDx = pt.x - dragStartPointer.x;
+    const totalDy = pt.y - dragStartPointer.y;
+    lastPointer = pt;
+
+    const target = state.offsets[state.dragTarget];
+    if (target) {
+      const snapped = computeSnappedMove(
+        state.dragTarget,
+        dragStartOffset.x + totalDx,
+        dragStartOffset.y + totalDy
+      );
+      target.x = snapped.x;
+      target.y = snapped.y;
+      renderCard(1);
+    }
+  });
+
+  function stopDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    activeSnapLines = [];
+    canvas.classList.remove('dragging');
+    if (e && e.pointerId !== undefined && canvas.hasPointerCapture(e.pointerId)) {
+      canvas.releasePointerCapture(e.pointerId);
+    }
+    renderCard(1);
+  }
+
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+
+  /* ===== Overlay Controls ===== */
+  overlayDimmerEl.addEventListener('input', () => {
+    state.overlayDimmer = Number(overlayDimmerEl.value);
+    dimmerValEl.textContent = `${state.overlayDimmer}%`;
+    renderCard(1);
+  });
+
+  $$('#overlayTintToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.overlayTint = btn.dataset.tint;
+      $$('#overlayTintToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      renderCard(1);
+    });
+  });
+
+  overlayBlurEl.addEventListener('input', () => {
+    state.overlayBlur = Number(overlayBlurEl.value);
+    blurValEl.textContent = `${state.overlayBlur}px`;
+    renderCard(1);
+  });
+
+  $('#resetOverlayBtn').addEventListener('click', () => {
+    state.overlayDimmer = 35;
+    state.overlayTint = 'light';
+    state.overlayBlur = 0;
+    overlayDimmerEl.value = 35;
+    dimmerValEl.textContent = '35%';
+    overlayBlurEl.value = 0;
+    blurValEl.textContent = '0px';
+    $$('#overlayTintToggle .seg-btn').forEach((b) => b.classList.toggle('on', b.dataset.tint === 'light'));
+    renderCard(1);
+    setStatus('Overlay controls reset to defaults.');
+  });
+
+  /* ===== Logo Upload ===== */
+  function loadLogo(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      setStatus('Please select a valid PNG, JPG, SVG, or WebP logo.');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      state.logo = img;
+      logoControls.classList.add('show');
+      renderCard(1);
+      setStatus('Logo added! Select "Logo" in the drag bar to reposition.');
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => {
+      setStatus('Could not load that logo image.');
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  logoInput.addEventListener('change', (e) => {
+    loadLogo(e.target.files[0]);
+    e.target.value = '';
+  });
+  ['dragover', 'dragenter'].forEach((ev) => {
+    logoDropzone.addEventListener(ev, (e) => { e.preventDefault(); logoDropzone.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach((ev) => {
+    logoDropzone.addEventListener(ev, (e) => { e.preventDefault(); logoDropzone.classList.remove('over'); });
+  });
+  logoDropzone.addEventListener('drop', (e) => loadLogo(e.dataTransfer.files[0]));
+
+  logoSizeEl.addEventListener('input', () => {
+    state.logoSize = Number(logoSizeEl.value);
+    logoSizeValEl.textContent = `${state.logoSize}px`;
+    renderCard(1);
+  });
+
+  $$('#logoShapeToggle .seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.logoShape = btn.dataset.shape;
+      $$('#logoShapeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b === btn));
+      renderCard(1);
+      setStatus(`Logo shape set to ${state.logoShape === 'round' ? 'Round' : 'Original'}.`);
+    });
+  });
+
+  $('#removeLogoBtn').addEventListener('click', () => {
+    state.logo = null;
+    state.logoShape = 'original';
+    state.offsets.logo = { x: 0, y: 0 };
+    $$('#logoShapeToggle .seg-btn').forEach((b) => b.classList.toggle('on', b.dataset.shape === 'original'));
+    logoControls.classList.remove('show');
+    renderCard(1);
+    setStatus('Logo removed.');
+  });
+
+  /* ===== Photo Upload ===== */
+  function loadPhoto(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      setStatus('Please select a valid PNG, JPG, or WebP image.');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      state.photo = img;
+      photoControls.classList.add('show');
+      overlayControls.classList.toggle('show', state.photoMode === 'bg');
+      playReveal();
+      setStatus('Photo added! Select "Photo" in the drag bar to reposition.');
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => {
+      setStatus('Could not load that image.');
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  photoInput.addEventListener('change', (e) => {
+    loadPhoto(e.target.files[0]);
+    e.target.value = '';
+  });
+  ['dragover', 'dragenter'].forEach((ev) => {
+    dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach((ev) => {
+    dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('over'); });
+  });
+  dropzone.addEventListener('drop', (e) => loadPhoto(e.dataTransfer.files[0]));
+
+  $('#removePhotoBtn').addEventListener('click', () => {
+    state.photo = null;
+    state.offsets.photo = { x: 0, y: 0 };
+    photoControls.classList.remove('show');
+    overlayControls.classList.remove('show');
+    renderCard(1);
+    setStatus('Photo removed.');
+  });
+
+  /* ===== Drawing Utilities ===== */
+  function roundRectPath(context, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    context.beginPath();
+    context.moveTo(x + rad, y);
+    context.lineTo(x + w - rad, y);
+    context.quadraticCurveTo(x + w, y, x + w, y + rad);
+    context.lineTo(x + w, y + h - rad);
+    context.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    context.lineTo(x + rad, y + h);
+    context.quadraticCurveTo(x, y + h, x, y + h - rad);
+    context.lineTo(x, y + rad);
+    context.quadraticCurveTo(x, y, x + rad, y);
+    context.closePath();
+  }
+
+  function drawCoverImage(context, img, x, y, w, h, offX = 0, offY = 0) {
+    const scale = Math.max(w / img.width, h / img.height);
+    const drawW = img.width * scale;
+    const drawH = img.height * scale;
+    const dx = x + (w - drawW) / 2 + offX;
+    const dy = y + (h - drawH) / 2 + offY;
+    context.drawImage(img, dx, dy, drawW, drawH);
+  }
+
+  /* Parse inline *asterisk* tokens for magazine keyword highlighting */
+  function parseTokens(raw) {
+    if (!raw || !raw.trim()) return [];
+    const tokens = [];
+    const regex = /\*([^*]+)\*/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = regex.exec(raw)) !== null) {
+      if (match.index > lastIndex) {
+        const plain = raw.slice(lastIndex, match.index);
+        if (plain.trim()) tokens.push({ text: plain.trim(), hi: false });
+      }
+      if (match[1].trim()) tokens.push({ text: match[1].trim(), hi: true });
+      lastIndex = regex.lastIndex;
+    }
+    if (lastIndex < raw.length) {
+      const rest = raw.slice(lastIndex);
+      if (rest.trim()) tokens.push({ text: rest.trim(), hi: false });
+    }
+    return tokens;
+  }
+
+  /* Measure total width of a token array at a given font size */
+  function measureTokens(context, tokens, fontStr, gap, padXHi = 0) {
+    context.font = fontStr;
+    let total = 0;
+    tokens.forEach((tok, idx) => {
+      total += context.measureText(tok.text).width;
+      if (tok.hi && padXHi > 0) total += padXHi * 2;
+      if (idx < tokens.length - 1) total += gap;
+    });
+    return total;
+  }
+
+  /* Auto-fit font size so token line stays cleanly inside maxWidth */
+  function fitTokenSize(context, tokens, maxWidth, startSize, minSize, fontBuilder, gap, padXHi = 0) {
+    for (let s = startSize; s >= minSize; s -= 2) {
+      const w = measureTokens(context, tokens, fontBuilder(s), gap, padXHi);
+      if (w <= maxWidth) return s;
+    }
+    return minSize;
+  }
+
+  /* Draw a crisp horizontal brush-highlighter stroke */
+  function drawBrushBar(context, x, y, w, h, color) {
+    context.save();
+    context.fillStyle = color;
+    roundRectPath(context, x, y, w, h, h * 0.25);
+    context.fill();
+    // Subtle rough brush ends
+    context.globalAlpha = 0.7;
+    roundRectPath(context, x - 10, y + h * 0.16, 22, h * 0.24, 4);
+    context.fill();
+    roundRectPath(context, x + w - 12, y + h * 0.56, 24, h * 0.24, 4);
+    context.fill();
+    context.restore();
+  }
+
+  /* ===== Editorial Magazine Title Renderer (4 Styles) ===== */
+  function drawEditorialTitle(context, W, centerY, isLightBg, ease) {
+    const rawLines = [
+      line1El.value.trim(),
+      line2El.value.trim(),
+      line3El.value.trim(),
+      line4El.value.trim()
+    ];
+
+    const maxW = W - 130;
+    const baseInk = isLightBg ? MAG.black : MAG.white;
+    const layout = state.layout;
+
+    context.save();
+    context.translate(state.offsets.title.x, state.offsets.title.y + (1 - ease) * 20);
+    context.globalAlpha = ease;
+    context.textBaseline = 'middle';
+    context.textAlign = 'left';
+
+    /* Calculate balanced vertical positions centered around centerY */
+    const yPositions = [
+      centerY - 190,
+      centerY - 48,
+      centerY + 76,
+      centerY + 188
+    ];
+
+    /* Subtle clean white plate behind dark-theme backgrounds for magazine pop */
+    if (!isLightBg) {
+      context.save();
+      context.fillStyle = 'rgba(255, 255, 255, 0.96)';
+      roundRectPath(context, 52, centerY - 292, W - 104, 584, 24);
+      context.shadowColor = 'rgba(0,0,0,0.28)';
+      context.shadowBlur = 32;
+      context.shadowOffsetY = 12;
+      context.fill();
+      context.restore();
+    }
+
+    const ink = MAG.black;
+
+    /* ---- LINE 1 ---- */
+    if (rawLines[0]) {
+      const toks = parseTokens(rawLines[0]);
+      const gap = 24;
+      const padX = layout === 'classic' || layout === 'modular' ? 24 : 18;
+      const fBuild = (s) => `900 ${s}px ${activeTitleFont}`;
+      const size = fitTokenSize(context, toks, maxW, 126, 48, fBuild, gap, padX);
+      context.font = fBuild(size);
+      const totalW = measureTokens(context, toks, fBuild(size), gap, padX);
+      let x = W / 2 - totalW / 2;
+      const y = yPositions[0];
+
+      toks.forEach((tok) => {
+        const tw = context.measureText(tok.text).width;
+        if (tok.hi) {
+          context.save();
+          if (layout === 'tilted') {
+            context.translate(x + tw / 2 + padX, y);
+            context.rotate(-0.04);
+            context.fillStyle = MAG.yellow;
+            context.fillRect(-tw / 2 - 12, size * 0.34, tw + 24, 18);
+            context.fillStyle = MAG.green;
+            context.fillText(tok.text, -tw / 2, 0);
+          } else if (layout === 'brush') {
+            context.strokeStyle = MAG.blue;
+            context.lineWidth = 5;
+            context.strokeRect(x, y - size * 0.62, tw + padX * 2, size * 1.18);
+            context.fillStyle = MAG.blue;
+            context.fillText(tok.text, x + padX, y);
+          } else if (layout === 'modular') {
+            context.fillStyle = MAG.blue;
+            context.fillRect(x, y - size * 0.62, tw + padX * 2, size * 1.18);
+            context.fillStyle = MAG.white;
+            context.fillText(tok.text, x + padX, y);
+          } else {
+            // Classic Block: white-on-red
+            context.fillStyle = MAG.red;
+            context.fillRect(x, y - size * 0.62, tw + padX * 2, size * 1.18);
+            context.fillStyle = MAG.white;
+            context.fillText(tok.text, x + padX, y);
+          }
+          context.restore();
+          x += tw + padX * 2 + gap;
+        } else {
+          context.save();
+          if (layout === 'modular') {
+            context.strokeStyle = ink;
+            context.lineWidth = 4;
+            context.strokeRect(x - 10, y - size * 0.6, tw + 20, size * 1.14);
+          }
+          context.fillStyle = ink;
+          context.fillText(tok.text, x, y);
+          context.restore();
+          x += tw + gap;
+        }
+      });
+    }
+
+    /* ---- LINE 2 ---- */
+    if (rawLines[1]) {
+      const toks = parseTokens(rawLines[1]);
+      const gap = 22;
+      const padX = layout === 'brush' ? 24 : 10;
+      const fBuild = (s) => `900 ${s}px ${activeTitleFont}`;
+      const size = fitTokenSize(context, toks, maxW - 36, 124, 48, fBuild, gap, padX);
+      context.font = fBuild(size);
+      const totalW = measureTokens(context, toks, fBuild(size), gap, padX);
+      let x = W / 2 - totalW / 2;
+      const y = yPositions[1];
+
+      if (layout === 'modular') {
+        context.save();
+        context.strokeStyle = MAG.red;
+        context.lineWidth = 5;
+        context.fillStyle = MAG.white;
+        context.fillRect(W / 2 - totalW / 2 - 26, y - size * 0.64, totalW + 52, size * 1.24);
+        context.strokeRect(W / 2 - totalW / 2 - 26, y - size * 0.64, totalW + 52, size * 1.24);
+        context.restore();
+      }
+
+      toks.forEach((tok) => {
+        const tw = context.measureText(tok.text).width;
+        if (tok.hi) {
+          context.save();
+          if (layout === 'brush') {
+            context.fillStyle = MAG.red;
+            context.fillRect(x, y - size * 0.62, tw + padX * 2, size * 1.18);
+            context.fillStyle = MAG.white;
+            context.fillText(tok.text, x + padX, y);
+          } else if (layout === 'tilted') {
+            context.fillStyle = MAG.red;
+            context.fillText(tok.text, x + padX, y);
+          } else if (layout === 'modular') {
+            context.fillStyle = ink;
+            context.fillText(tok.text, x + padX, y);
+          } else {
+            // Classic Block: royal blue
+            context.fillStyle = MAG.blue;
+            context.fillText(tok.text, x + padX, y);
+          }
+          context.restore();
+          x += tw + padX * 2 + gap;
+        } else {
+          context.save();
+          context.fillStyle = ink;
+          // Highlight trailing colon in red for Classic/Brush magazine flair
+          if (tok.text.endsWith(':') && (layout === 'classic' || layout === 'brush')) {
+            const stem = tok.text.slice(0, -1);
+            context.fillText(stem, x, y);
+            const sw = context.measureText(stem).width;
+            context.fillStyle = MAG.red;
+            context.fillText(':', x + sw, y);
+          } else {
+            context.fillText(tok.text, x, y);
+          }
+          context.restore();
+          x += tw + gap;
+        }
+      });
+
+      /* Classic Block yellow horizontal rule — placed cleanly below descenders */
+      if (layout === 'classic') {
+        context.fillStyle = MAG.yellow;
+        context.fillRect(W / 2 - (maxW * 0.48), y + size * 0.72, maxW * 0.96, 12);
+      }
+    }
+
+    /* ---- LINE 3 ---- */
+    if (rawLines[2]) {
+      const toks = parseTokens(rawLines[2]);
+      const gap = 16;
+      const fBuild = (s) => `800 ${s}px ${activeTitleFont}`;
+      const size = fitTokenSize(context, toks, maxW - 30, 62, 30, fBuild, gap, 0);
+      context.font = fBuild(size);
+      const totalW = measureTokens(context, toks, fBuild(size), gap, 0);
+      const y = yPositions[2];
+
+      context.save();
+      if (layout === 'brush') {
+        context.translate(W / 2, y);
+        context.rotate(-0.015);
+        drawBrushBar(context, -totalW / 2 - 28, -size * 0.68, totalW + 56, size * 1.38, MAG.yellow);
+        let cx = -totalW / 2;
+        toks.forEach((tok) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.blue : ink;
+          context.fillText(tok.text, cx, 0);
+          cx += tw + gap;
+        });
+      } else if (layout === 'tilted') {
+        context.translate(W / 2, y);
+        context.rotate(-0.025);
+        context.fillStyle = MAG.blue;
+        context.fillRect(-totalW / 2 - 30, -size * 0.72, totalW + 60, size * 1.44);
+        let cx = -totalW / 2;
+        toks.forEach((tok) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.yellow : MAG.white;
+          context.fillText(tok.text, cx, 0);
+          cx += tw + gap;
+        });
+      } else if (layout === 'modular') {
+        context.strokeStyle = MAG.yellow;
+        context.lineWidth = 5;
+        context.fillStyle = MAG.white;
+        context.fillRect(W / 2 - totalW / 2 - 26, y - size * 0.74, totalW + 52, size * 1.48);
+        context.strokeRect(W / 2 - totalW / 2 - 26, y - size * 0.74, totalW + 52, size * 1.48);
+        let cx = W / 2 - totalW / 2;
+        toks.forEach((tok) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.red : ink;
+          context.fillText(tok.text, cx, y);
+          cx += tw + gap;
+        });
+      } else {
+        // Classic Block
+        let cx = W / 2 - totalW / 2;
+        toks.forEach((tok) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.red : ink;
+          context.fillText(tok.text, cx, y);
+          cx += tw + gap;
+        });
+      }
+      context.restore();
+    }
+
+    /* ---- LINE 4 ---- */
+    if (rawLines[3]) {
+      const toks = parseTokens(rawLines[3]);
+      const gap = 20;
+      const fBuild = (s) => `900 ${s}px ${activeTitleFont}`;
+      const size = fitTokenSize(context, toks, maxW - 40, 86, 36, fBuild, gap, 0);
+      context.font = fBuild(size);
+      const totalW = measureTokens(context, toks, fBuild(size), gap, 0);
+      const y = yPositions[3];
+
+      context.save();
+      if (layout === 'classic') {
+        // Solid green bar with white text + yellow keyword
+        context.fillStyle = MAG.green;
+        context.fillRect(W / 2 - totalW / 2 - 28, y - size * 0.68, totalW + 56, size * 1.36);
+        let cx = W / 2 - totalW / 2;
+        toks.forEach((tok) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.yellow : MAG.white;
+          context.fillText(tok.text, cx, y);
+          cx += tw + gap;
+        });
+      } else if (layout === 'modular') {
+        // Split red/green bottom bar
+        const splitX = W / 2 - totalW / 2 + totalW * 0.44;
+        const barX = W / 2 - totalW / 2 - 28;
+        const barW = totalW + 56;
+        context.fillStyle = MAG.red;
+        context.fillRect(barX, y - size * 0.68, splitX - barX, size * 1.36);
+        context.fillStyle = MAG.green;
+        context.fillRect(splitX, y - size * 0.68, barX + barW - splitX, size * 1.36);
+        let cx = W / 2 - totalW / 2;
+        toks.forEach((tok) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.yellow : MAG.white;
+          context.fillText(tok.text, cx, y);
+          cx += tw + gap;
+        });
+      } else if (layout === 'brush') {
+        let cx = W / 2 - totalW / 2;
+        toks.forEach((tok, idx) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.red : (idx === toks.length - 1 ? MAG.blue : ink);
+          context.fillText(tok.text, cx, y);
+          cx += tw + gap;
+        });
+        context.fillStyle = MAG.red;
+        context.fillRect(W / 2 - totalW / 2 - 12, y + size * 0.64, totalW + 24, 10);
+      } else {
+        // Tilted Zine
+        let cx = W / 2 - totalW / 2;
+        toks.forEach((tok, idx) => {
+          const tw = context.measureText(tok.text).width;
+          context.fillStyle = tok.hi ? MAG.blue : (idx === toks.length - 1 ? MAG.red : ink);
+          context.fillText(tok.text, cx, y);
+          cx += tw + gap;
+        });
+        context.save();
+        context.translate(W / 2, y + size * 0.68);
+        context.rotate(-0.02);
+        context.fillStyle = MAG.yellow;
+        context.fillRect(-totalW / 2, 0, totalW, 14);
+        context.restore();
+      }
+      context.restore();
+    }
+
+    context.restore();
+  }
+
+  /* ===== Bottom 3D Embossed URL Button Renderer ===== */
+  function drawEmbossedUrlButton(context, W, baseY, urlText, isLightBg, ease) {
+    if (!urlText) return;
+
+    context.save();
+    context.translate(state.offsets.urlBtn.x, state.offsets.urlBtn.y + (1 - ease) * 16);
+    context.globalAlpha = ease;
+
+    context.font = `700 30px ${SANS_FONT}`;
+    const maxBtnW = W - 140;
+    let displayText = urlText;
+    while (context.measureText(displayText).width > maxBtnW - 96 && displayText.length > 10) {
+      displayText = displayText.slice(0, -4) + '…';
+    }
+    const tw = context.measureText(displayText).width;
+    const btnW = Math.max(320, Math.min(maxBtnW, tw + 92));
+    const btnH = 78;
+    const bx = W / 2 - btnW / 2;
+    const by = baseY - btnH / 2;
+    const rad = 22;
+
+    // 1. Soft drop shadow beneath embossed button
+    context.save();
+    context.shadowColor = isLightBg ? 'rgba(15, 23, 42, 0.34)' : 'rgba(0, 0, 0, 0.55)';
+    context.shadowBlur = 20;
+    context.shadowOffsetY = 10;
+    context.fillStyle = isLightBg ? '#e2e8f0' : '#163027';
+    roundRectPath(context, bx, by + 5, btnW, btnH, rad);
+    context.fill();
+    context.restore();
+
+    // 2. Beveled bottom lip (3D thickness)
+    const lipGrad = context.createLinearGradient(0, by, 0, by + btnH + 6);
+    if (isLightBg) {
+      lipGrad.addColorStop(0, MAG.btnMid);
+      lipGrad.addColorStop(1, MAG.btnLip);
+    } else {
+      lipGrad.addColorStop(0, '#5d8d7f');
+      lipGrad.addColorStop(1, '#1a362c');
+    }
+    context.fillStyle = lipGrad;
+    roundRectPath(context, bx, by + 5, btnW, btnH, rad);
+    context.fill();
+
+    // 3. Top main raised button face
+    const faceGrad = context.createLinearGradient(0, by, 0, by + btnH);
+    if (isLightBg) {
+      faceGrad.addColorStop(0, MAG.btnTop);
+      faceGrad.addColorStop(0.5, MAG.btnMid);
+      faceGrad.addColorStop(1, MAG.btnBot);
+    } else {
+      faceGrad.addColorStop(0, '#e6ee9c');
+      faceGrad.addColorStop(0.5, '#d2da7e');
+      faceGrad.addColorStop(1, '#b6bf5d');
+    }
+    context.fillStyle = faceGrad;
+    roundRectPath(context, bx, by, btnW, btnH, rad);
+    context.fill();
+
+    // 4. Inner top highlight bevel (embossed gloss)
+    context.save();
+    context.strokeStyle = isLightBg ? 'rgba(255, 255, 255, 0.52)' : 'rgba(255, 255, 255, 0.72)';
+    context.lineWidth = 3;
+    roundRectPath(context, bx + 2, by + 2, btnW - 4, btnH - 4, rad - 2);
+    context.stroke();
+    context.restore();
+
+    // Subtle top sheen
+    const sheen = context.createLinearGradient(0, by, 0, by + btnH * 0.45);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.28)');
+    sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    context.fillStyle = sheen;
+    roundRectPath(context, bx + 4, by + 3, btnW - 8, btnH * 0.45, rad - 4);
+    context.fill();
+
+    // 5. Crisp URL text with refined executive arrow
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillStyle = isLightBg ? '#ffffff' : '#10241d';
+    context.shadowColor = isLightBg ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.35)';
+    context.shadowBlur = 2;
+    context.shadowOffsetY = 1;
+    context.fillText(`${displayText}  →`, W / 2, by + btnH / 2 + 1);
+
+    context.restore();
+  }
+
+  /* ===== Main Canvas Renderer ===== */
+  function renderCard(progress = 1) {
+    const W = canvas.width;
+    const H = canvas.height;
+    const t = THEMES[state.themeIndex];
+    const ease = 1 - Math.pow(1 - progress, 3);
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+
+    /* 1. Gradient Background */
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, t.c1);
+    bgGrad.addColorStop(1, t.c2);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 2. Optional Soft Background Photo Overlay */
+    const hasBgPhoto = Boolean(state.photo && state.photoMode === 'bg');
+    const isLightBg = hasBgPhoto
+      ? state.overlayTint === 'light'
+      : Boolean(t.isLight);
+
+    if (hasBgPhoto) {
+      ctx.save();
+      if (state.overlayBlur > 0 && 'filter' in ctx) {
+        ctx.filter = `blur(${state.overlayBlur}px)`;
+      }
+      const pad = state.overlayBlur > 0 ? state.overlayBlur * 2.5 : 0;
+      drawCoverImage(
+        ctx,
+        state.photo,
+        -pad,
+        -pad,
+        W + pad * 2,
+        H + pad * 2,
+        state.offsets.photo.x,
+        state.offsets.photo.y
+      );
+      ctx.restore();
+
+      const alpha = Math.max(0, Math.min(0.85, state.overlayDimmer / 100));
+      if (alpha > 0) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (state.overlayTint === 'theme') {
+          ctx.fillStyle = bgGrad;
+        } else if (state.overlayTint === 'dark') {
+          ctx.fillStyle = '#0f172a';
+        } else {
+          ctx.fillStyle = '#ffffff';
+        }
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+    }
+
+    const topTextColor = isLightBg ? '#1e293b' : '#ffffff';
+    const topSubColor = isLightBg ? MAG.blue : '#d2da7e';
+
+    /* 3. Refined Double-Hairline Editorial Frame */
+    ctx.save();
+    ctx.strokeStyle = isLightBg ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.strokeStyle = isLightBg ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(34, 34, W - 68, H - 68);
+    ctx.restore();
+
+    /* 4. Optional Uploaded Logo (draggable via state.offsets.logo) */
+    lastElementBounds = {};
+    if (state.logo) {
+      ctx.save();
+      ctx.globalAlpha = ease;
+      const centerY = H === 1350 ? 92 : 76;
+      if (state.logoShape === 'round') {
+        const d = state.logoSize;
+        const r = d / 2;
+        const cx = W / 2 + state.offsets.logo.x;
+        const cy = centerY + state.offsets.logo.y;
+        const lx = cx - r;
+        const ly = cy - r;
+        // Subtle executive ring border around round logo
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = isLightBg ? MAG.yellow : 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        drawCoverImage(ctx, state.logo, lx, ly, d, d, 0, 0);
+        lastElementBounds.logo = makeBox(lx - 4, ly - 4, d + 8, d + 8);
+      } else {
+        const maxH = state.logoSize;
+        const maxW = state.logoSize * 2.2;
+        const ratio = Math.min(maxW / state.logo.width, maxH / state.logo.height);
+        const lw = state.logo.width * ratio;
+        const lh = state.logo.height * ratio;
+        const lx = W / 2 - lw / 2 + state.offsets.logo.x;
+        const ly = centerY - lh / 2 + state.offsets.logo.y;
+        ctx.drawImage(state.logo, lx, ly, lw, lh);
+        lastElementBounds.logo = makeBox(lx, ly, lw, lh);
+      }
+      ctx.restore();
+    }
+
+    /* 5. Top Two Header Fields (draggable via state.offsets.topInfo) */
+    const topPrompt = topPromptEl.value.trim();
+    const authorName = authorNameEl.value.trim();
+    if (topPrompt || authorName) {
+      ctx.save();
+      ctx.translate(state.offsets.topInfo.x, state.offsets.topInfo.y);
+      ctx.globalAlpha = ease;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let ty = state.logo
+        ? (H === 1350 ? 186 : 158)
+        : (H === 1350 ? 116 : 94);
+      const startTy = ty;
+      let maxTopW = 180;
+
+      if (topPrompt) {
+        ctx.font = `600 24px ${SANS_FONT}`;
+        const pw = Math.min(W - 140, ctx.measureText(topPrompt).width + 44);
+        maxTopW = Math.max(maxTopW, pw);
+        ctx.fillStyle = isLightBg ? 'rgba(0, 44, 143, 0.08)' : 'rgba(255, 255, 255, 0.14)';
+        roundRectPath(contextOrCtx(), W / 2 - pw / 2, ty - 22, pw, 44, 999);
+        ctx.fill();
+
+        ctx.fillStyle = topSubColor;
+        ctx.fillText(topPrompt, W / 2, ty + 1);
+        ty += 48;
+      }
+
+      let bottomTy = startTy + 22;
+      if (authorName) {
+        ctx.font = `800 32px ${SANS_FONT}`;
+        maxTopW = Math.max(maxTopW, Math.min(W - 100, ctx.measureText(authorName).width + 28));
+        ctx.fillStyle = topTextColor;
+        ctx.fillText(authorName, W / 2, ty);
+        bottomTy = ty + 20;
+      }
+      const topBoxTop = topPrompt ? startTy - 22 : startTy - 20;
+      lastElementBounds.topInfo = makeBox(
+        W / 2 - maxTopW / 2 + state.offsets.topInfo.x,
+        topBoxTop + state.offsets.topInfo.y,
+        maxTopW,
+        Math.max(40, bottomTy - topBoxTop)
+      );
+      ctx.restore();
+    }
+
+    function contextOrCtx() { return ctx; }
+
+    /* 6. Optional Circular Portrait Photo (FIXED offset bug from v2!) */
+    const hasCirclePhoto = Boolean(state.photo && state.photoMode === 'circle');
+    if (hasCirclePhoto) {
+      const r = H === 1350 ? 78 : 66;
+      const pcx = W / 2 + state.offsets.photo.x;
+      const pcy = (H === 1350 ? 298 : 238) + state.offsets.photo.y;
+      ctx.save();
+      ctx.globalAlpha = ease;
+      ctx.beginPath();
+      ctx.arc(pcx, pcy, r + 6, 0, Math.PI * 2);
+      ctx.fillStyle = isLightBg ? MAG.red : t.accent;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(pcx, pcy, r, 0, Math.PI * 2);
+      ctx.clip();
+      drawCoverImage(ctx, state.photo, pcx - r, pcy - r, r * 2, r * 2, 0, 0);
+      lastElementBounds.photo = makeBox(pcx - r - 6, pcy - r - 6, (r + 6) * 2, (r + 6) * 2);
+      ctx.restore();
+    }
+
+    /* 7. Main Centered Editorial Magazine Content Title */
+    const titleCenterY = hasCirclePhoto
+      ? (H === 1350 ? 765 : 610)
+      : (H === 1350 ? 690 : 548);
+    drawEditorialTitle(ctx, W, titleCenterY, isLightBg, ease);
+    lastElementBounds.title = makeBox(
+      52 + state.offsets.title.x,
+      titleCenterY - 278 + state.offsets.title.y,
+      W - 104,
+      556
+    );
+
+    /* 8. Bottom 3D Embossed URL Button */
+    const urlText = contentUrlEl.value.trim();
+    const urlBaseY = H - (H === 1350 ? 116 : 94);
+    drawEmbossedUrlButton(ctx, W, urlBaseY, urlText, isLightBg, ease);
+    if (urlText) {
+      ctx.save();
+      ctx.font = `700 30px ${SANS_FONT}`;
+      const maxBtnW = W - 140;
+      let dt = urlText;
+      while (ctx.measureText(dt).width > maxBtnW - 96 && dt.length > 10) dt = dt.slice(0, -4) + '…';
+      const bw = Math.max(320, Math.min(maxBtnW, ctx.measureText(dt).width + 92));
+      const bh = 78;
+      lastElementBounds.urlBtn = makeBox(
+        W / 2 - bw / 2 + state.offsets.urlBtn.x,
+        urlBaseY - bh / 2 + state.offsets.urlBtn.y,
+        bw,
+        bh
+      );
+      ctx.restore();
+    }
+
+    /* 9. Element-Aware Alignment Guides, Grid Overlay & Bounding Box */
+    const showGuides = state.guidesMode === 'always' || (state.guidesMode === 'dragging' && isDragging);
+    if (showGuides) {
+      const safe = 48;
+      const gridColor = isLightBg ? 'rgba(0, 44, 143, 0.22)' : 'rgba(255, 255, 255, 0.22)';
+      const centerColor = isLightBg ? 'rgba(0, 44, 143, 0.48)' : 'rgba(255, 255, 255, 0.52)';
+      const snapColor = '#d2da7e';
+
+      ctx.save();
+
+      // A. Subtle safe-margin border (48px inset)
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = gridColor;
+      ctx.strokeRect(safe, safe, W - safe * 2, H - safe * 2);
+
+      // B. Rule-of-thirds grid (33.3% / 66.6%)
+      ctx.beginPath();
+      ctx.moveTo(W / 3, 0); ctx.lineTo(W / 3, H);
+      ctx.moveTo((W * 2) / 3, 0); ctx.lineTo((W * 2) / 3, H);
+      ctx.moveTo(0, H / 3); ctx.lineTo(W, H / 3);
+      ctx.moveTo(0, (H * 2) / 3); ctx.lineTo(W, (H * 2) / 3);
+      ctx.stroke();
+
+      // C. Canvas center & middle dotted lines
+      ctx.setLineDash([12, 10]);
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = centerColor;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H);
+      ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2);
+      ctx.stroke();
+
+      // D. Active magnetic snapped guide lines (highlighted in lime-gold #d2da7e)
+      if (activeSnapLines.length > 0) {
+        ctx.setLineDash([10, 6]);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = snapColor;
+        activeSnapLines.forEach((line) => {
+          ctx.beginPath();
+          if (line.axis === 'v') {
+            ctx.moveTo(line.pos, 0);
+            ctx.lineTo(line.pos, H);
+          } else {
+            ctx.moveTo(0, line.pos);
+            ctx.lineTo(W, line.pos);
+          }
+          ctx.stroke();
+        });
+      }
+
+      // E. Bounding boxes for other visible elements (subtle outline)
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = isLightBg ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.28)';
+      Object.entries(lastElementBounds).forEach(([k, b]) => {
+        if (k === state.dragTarget || !b) return;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
+      });
+
+      // F. Highlighted bounding box with corner ticks + center crosshair on active dragged element
+      const activeBox = lastElementBounds[state.dragTarget];
+      if (activeBox) {
+        const boxColor = activeSnapLines.length > 0 ? snapColor : '#fa72dc';
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = boxColor;
+        ctx.strokeRect(activeBox.x, activeBox.y, activeBox.w, activeBox.h);
+
+        // Corner ticks
+        ctx.setLineDash([]);
+        ctx.lineWidth = 4;
+        const tk = 16;
+        const { left: lx, right: rx, top: ty, bottom: by, cx, cy } = activeBox;
+        ctx.beginPath();
+        // Top-left
+        ctx.moveTo(lx, ty + tk); ctx.lineTo(lx, ty); ctx.lineTo(lx + tk, ty);
+        // Top-right
+        ctx.moveTo(rx - tk, ty); ctx.lineTo(rx, ty); ctx.lineTo(rx, ty + tk);
+        // Bottom-left
+        ctx.moveTo(lx, by - tk); ctx.lineTo(lx, by); ctx.lineTo(lx + tk, by);
+        // Bottom-right
+        ctx.moveTo(rx - tk, by); ctx.lineTo(rx, by); ctx.lineTo(rx, by - tk);
+        // Center crosshair inside element
+        ctx.moveTo(cx - 10, cy); ctx.lineTo(cx + 10, cy);
+        ctx.moveTo(cx, cy - 10); ctx.lineTo(cx, cy + 10);
+        ctx.stroke();
+
+        // Center dot
+        ctx.fillStyle = boxColor;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // G. Canvas center crosshair dot
+      ctx.setLineDash([]);
+      ctx.fillStyle = centerColor;
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* ===== Reveal Animation ===== */
+  function playReveal() {
+    cancelAnimationFrame(rafId);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      renderCard(1);
+      return;
+    }
+    let start = null;
+    const duration = 420;
+    const step = (ts) => {
+      if (start === null) start = ts;
+      const p = Math.min(1, (ts - start) / duration);
+      renderCard(p);
+      if (p < 1) rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  }
+
+  $('#generateBtn').addEventListener('click', () => {
+    playReveal();
+    setStatus('✨ Magazine title graphic refreshed! Ready to download or copy.');
+    if (window.innerWidth <= 900) {
+      canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  /* ===== Export Filename Builder ===== */
+  function buildFilename() {
+    const raw = (line1El.value + ' ' + line2El.value).replace(/\*/g, '').trim() || 'magazine-title';
+    const slug = raw.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+    return `${slug || 'magazine-title'}-${state.layout}-${state.size}.png`;
+  }
+
+  /* ===== Download PNG ===== */
+  $('#downloadBtn').addEventListener('click', () => {
+    cancelAnimationFrame(rafId);
+    renderCard(1);
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setStatus('Could not generate PNG. Please try again.');
+        return;
+      }
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = buildFilename();
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      setStatus(`Saved ${a.download} to your Downloads folder.`);
+    }, 'image/png');
+  });
+
+  /* ===== Copy Image to Clipboard ===== */
+  $('#copyBtn').addEventListener('click', () => {
+    cancelAnimationFrame(rafId);
+    renderCard(1);
+    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      setStatus('Copy Image is not supported in this browser. Please use Download PNG.');
+      return;
+    }
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+        setStatus('Could not prepare image for copying.');
+        return;
+      }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        setStatus('📋 Image copied! Paste it directly into WhatsApp or social media.');
+      } catch (err) {
+        setStatus('Clipboard permission blocked. Please use Download PNG instead.');
+      }
+    }, 'image/png');
+  });
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+  }
+
+  /* Initial render + re-render once Google Fonts finish loading */
+  renderCard(1);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => renderCard(1));
+  }
+})();
+</script>
+</body>
+</html>
