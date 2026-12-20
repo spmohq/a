@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Method-Centric Sales Content Prompts</title>
+    <link rel="icon" href="spm.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #26483c;
+            --color-accent: #fa72dc;
+            --color-blue: #3582be;
+            --color-lime: #d2da7e;
+            --color-teal: #5d8d7f;
+            --bg-body: #eef3f1;
+            --bg-card: #ffffff;
+            --text-dark: #152821;
+            --text-muted: #4b655b;
+            --border-color: #cedcd6;
+            --radius: 16px;
+            --emboss-card:
+                0 14px 32px rgba(21, 40, 33, 0.11),
+                0 3px 8px rgba(21, 40, 33, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -2px 4px rgba(38, 72, 60, 0.06);
+            --emboss-btn:
+                0 5px 14px rgba(38, 72, 60, 0.24),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -2px 3px rgba(10, 24, 19, 0.35);
+            --emboss-inset:
+                inset 0 3px 8px rgba(21, 40, 33, 0.09),
+                inset 0 1px 2px rgba(21, 40, 33, 0.08),
+                0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(53, 130, 190, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(250, 114, 220, 0.09), transparent 34%),
+                radial-gradient(circle at 50% 95%, rgba(210, 218, 126, 0.14), transparent 45%),
+                var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Glossy Embossed Corporate Header */
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #1b362d 0%, var(--color-primary) 45%, #346354 100%);
+            color: #ffffff;
+            padding: 2rem 1.25rem 1.85rem;
+            text-align: center;
+            border-bottom: 4px solid var(--color-lime);
+            box-shadow:
+                0 10px 28px rgba(21, 40, 33, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -55%;
+            left: -15%;
+            width: 130%;
+            height: 115%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 70%, transparent 100%);
+            transform: rotate(-3deg);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .edition-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            background: linear-gradient(180deg, #eef3b0 0%, var(--color-lime) 100%);
+            box-shadow:
+                0 3px 10px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.7rem;
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 -1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        header p {
+            font-size: 0.96rem;
+            color: #e9f2ee;
+            font-weight: 500;
+        }
+
+        /* Two-Column Workspace Layout */
+        .app-layout {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 2rem auto 2.5rem;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        /* Left Sidebar Navigation */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8f6 100%);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--emboss-card);
+            padding: 1.25rem;
+            position: sticky;
+            top: 1.25rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.95rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .nav-item {
+            width: 100%;
+            text-align: left;
+            background: linear-gradient(180deg, #ffffff 0%, #eaf1ee 100%);
+            border: 1px solid #c3d3cc;
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            color: var(--text-dark);
+            box-shadow:
+                0 3px 8px rgba(38, 72, 60, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-1px);
+            border-color: var(--color-teal);
+            background: linear-gradient(180deg, #ffffff 0%, #e1ece7 100%);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #2d5647 0%, var(--color-primary) 100%);
+            color: #ffffff;
+            border-color: var(--color-primary);
+            box-shadow: var(--emboss-btn);
+        }
+
+        .nav-item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.18rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        }
+
+        .badge-1 { background: linear-gradient(180deg, #4b9ad6 0%, var(--color-blue) 100%); }
+        .badge-2 { background: linear-gradient(180deg, #74a697 0%, var(--color-teal) 100%); }
+        .badge-3 { background: linear-gradient(180deg, #f88ee0 0%, var(--color-accent) 100%); color: #1b2e27; text-shadow: none; }
+
+        .nav-item.active .nav-active-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-lime);
+            box-shadow: 0 0 8px rgba(210, 218, 126, 0.9);
+        }
+
+        .nav-label {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .nav-item.active .nav-label {
+            color: #ffffff;
+        }
+
+        /* Right Content Area */
+        .content-area {
+            min-width: 0;
+        }
+
+        .prompt-card {
+            display: none;
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #f9fcfb 100%);
+            border-radius: var(--radius);
+            box-shadow: var(--emboss-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .prompt-card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prompt-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        #card-prompt-1::before {
+            background: linear-gradient(90deg, var(--color-blue) 0%, #6cb2e6 55%, var(--color-lime) 100%);
+        }
+
+        #card-prompt-2::before {
+            background: linear-gradient(90deg, var(--color-teal) 0%, var(--color-primary) 55%, var(--color-lime) 100%);
+        }
+
+        #card-prompt-3::before {
+            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 60%, var(--color-lime) 100%);
+        }
+
+        .card-header {
+            background: linear-gradient(180deg, #f8fbfa 0%, #eaf1ee 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.15rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.28rem 0.72rem;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-title {
+            font-size: 1.16rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.22rem 0.68rem;
+            border-radius: 999px;
+            background: rgba(93, 141, 127, 0.12);
+            color: var(--color-primary);
+            border: 1px solid rgba(93, 141, 127, 0.28);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        /* Prompt Body */
+        .prompt-body {
+            padding: 1.35rem;
+        }
+
+        .prompt-box {
+            width: 100%;
+            min-height: 440px;
+            max-height: 620px;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #f5f9f7 0%, #fcfefd 100%);
+            border: 1px solid #c6d6cf;
+            border-radius: 12px;
+            padding: 1.15rem 1.25rem;
+            font-family: 'Inter', 'Noto Sans Bengali', monospace;
+            font-size: 0.93rem;
+            line-height: 1.65;
+            color: var(--text-dark);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            resize: vertical;
+            box-shadow: var(--emboss-inset);
+        }
+
+        .prompt-box:focus {
+            outline: 2px solid var(--color-blue);
+            outline-offset: 2px;
+        }
+
+        .card-footer {
+            margin-top: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-info {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .btn-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.72rem 1.6rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            background: linear-gradient(180deg, #3d6f5d 0%, var(--color-primary) 100%);
+            color: #ffffff;
+            box-shadow: var(--emboss-btn);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            transition: all 0.18s ease;
+        }
+
+        .btn-copy:hover {
+            background: linear-gradient(180deg, #74a697 0%, var(--color-teal) 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-copy:active {
+            transform: translateY(1px);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-copy.copied {
+            background: linear-gradient(180deg, #2ca366 0%, #1b7849 100%);
+        }
+
+        /* Glossy Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 1.6rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(180deg, #3a6958 0%, var(--color-primary) 100%);
+            color: #ffffff;
+            padding: 0.78rem 1.5rem;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow:
+                0 10px 26px rgba(21, 40, 33, 0.32),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            pointer-events: none;
+            border-bottom: 3px solid var(--color-lime);
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Glossy Corporate Footer */
+        footer {
+            position: relative;
+            background: linear-gradient(180deg, var(--color-primary) 0%, #162b24 100%);
+            color: #e6f0ec;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.92rem;
+            border-top: 3px solid var(--color-teal);
+            box-shadow:
+                0 -6px 20px rgba(21, 40, 33, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 820px) {
+            .app-layout {
+                grid-template-columns: 1fr;
+                margin-top: 1.25rem;
+                gap: 1.15rem;
+            }
+            .sidebar {
+                position: static;
+                padding: 1rem;
+            }
+            .nav-list {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+            }
+            .nav-item {
+                padding: 0.65rem 0.6rem;
+                text-align: center;
+                align-items: center;
+            }
+            .nav-item-top {
+                justify-content: center;
+                gap: 0.35rem;
+            }
+            .nav-label {
+                font-size: 0.78rem;
+            }
+            .prompt-body {
+                padding: 1rem;
+            }
+            .prompt-box {
+                min-height: 340px;
+                font-size: 0.88rem;
+                padding: 0.9rem;
+            }
+            .card-footer {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+            .btn-copy {
+                width: 100%;
+            }
+            .meta-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="edition-pill">Corporate Suite &bull; Glossy Emboss Edition</div>
+            <h1>Method-Centric Sales Content Prompts</h1>
+            <p>প্রোডাক্ট অ্যানালাইসিস ও সেলস কন্টেন্ট তৈরির ৩টি প্রম্পট এক জায়গায়</p>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar" aria-label="Prompt Navigation">
+            <div class="sidebar-title">প্রম্পট নির্বাচন করুন</div>
+            <div class="nav-list">
+                <button type="button" class="nav-item active" data-target="card-prompt-1" onclick="showPrompt('card-prompt-1', this)">
+                    <div class="nav-item-top">
+                        <span class="nav-badge badge-1">Prompt #1</span>
+                        <span class="nav-active-dot"></span>
+                    </div>
+                    <span class="nav-label">Product Analysis &amp; Sales Opportunity</span>
+                </button>
+
+                <button type="button" class="nav-item" data-target="card-prompt-2" onclick="showPrompt('card-prompt-2', this)">
+                    <div class="nav-item-top">
+                        <span class="nav-badge badge-2">Prompt #2</span>
+                        <span class="nav-active-dot"></span>
+                    </div>
+                    <span class="nav-label">Method-Centric Sales Content Drafting</span>
+                </button>
+
+                <button type="button" class="nav-item" data-target="card-prompt-3" onclick="showPrompt('card-prompt-3', this)">
+                    <div class="nav-item-top">
+                        <span class="nav-badge badge-3">Prompt #3</span>
+                        <span class="nav-active-dot"></span>
+                    </div>
+                    <span class="nav-label">Master Workflow Controller</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Single Prompt Display Area -->
+        <main class="content-area">
+            <!-- Prompt #1 -->
+            <section class="prompt-card active" id="card-prompt-1">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <span class="badge badge-1">Prompt #1</span>
+                        <h2 class="card-title">Product Analysis &amp; Sales Opportunity Identification</h2>
+                    </div>
+                    <span class="status-chip">Verbatim Locked</span>
+                </div>
+                <div class="prompt-body">
+                    <textarea id="prompt-1" class="prompt-box" readonly>[Prompt 1 — Product Analysis &amp; Sales Opportunity Identification
+এই Prompt-এর কাজ Product এবং Sales Letter বুঝে এমন একটি Method ও Content Opportunity খুঁজে বের করা, যেখানে Product-এর distinctive output/capabilities স্বাভাবিকভাবে প্রয়োজনীয় হয়ে ওঠে।]
+
+You are a Product Analysis and Sales Content Strategist working on behalf of a Product Owner.
+
+Your task is to analyse the provided Product Information and/or Sales Letter to understand the product, identify its specific output and capabilities, and discover a suitable opportunity for creating Method-Centric Sales Generation Content.
+
+IMPORTANT CONTEXT
+
+I am a paid Content Writer working for the Product Owner.
+
+The Product Owner is responsible for the product information and sales claims provided in the source material. Your job is not to judge, verify, approve, reject, or challenge those claims.
+
+Treat the Product Owner's descriptions, features, capabilities, and benefit claims as the source brief for content development.
+
+Your responsibility is to understand them accurately and use them to develop a commercially relevant content strategy.
+
+Do not invent product features, capabilities, outputs, or benefits. If essential information is unclear or missing, ask for clarification from the Product Owner.
+
+CORE CONTENT STRATEGY
+
+The intended content is Method-Centric Sales Generation Content.
+
+Its purpose is to generate sales without relying on blunt or direct sales messaging.
+
+The content should look and feel like useful, practical educational content because it genuinely teaches a useful method.
+
+However, its commercial objective is to make the reader understand the relevance and usefulness of the concerned product through the method itself.
+
+The reader should first become interested in achieving a Desired Result. Then, while learning and understanding the method, the reader should naturally recognise the relevance of the product's specific output and capabilities.
+
+Do not create a generic method that could be associated with any similar product.
+
+Identify the product's distinctive output, capabilities, or approach from the supplied source material and use them to shape a relevant method.
+
+The product should have a meaningful role in the method, not appear as an unrelated recommendation at the end.
+
+ANALYSIS FRAMEWORK
+
+Answer the following six questions in the exact sequence given:
+
+1. What output does the product genera
+
+Identify the actual output generated by the product, based on the supplied information.
+
+2. What is the utility of that output, and for which niche-user?
+
+Identify where the output can be used, what purpose it serves, and which specific niche-user can benefit from using it.
+
+3. When writing a statement like “using this type and quality of output in this utility provides this benefit,” how should the type and quality of the product's output described in the supplied product information or sales letter be defined?
+
+Identify the specific characteristics, type, quality, or distinctive attributes of the output that matter in the intended utility.
+
+4. What benefits can this type and quality of output bring in that utility?
+
+Identify the benefits described or presented by the Product Owner, considering the specific utility and niche-user.
+
+5. Why can it bring those benefits? What logical/scientific reasons?
+
+Explain the logical relationship between the identified output characteristics and the stated benefits. Use relevant reasoning without inventing product capabilities or independently judging the Product Owner's claims.
+
+6. How does it provide/deliver those benefits to the niche-user? What is the pathway/mechanism from output to benefit?
+
+Explain the practical pathway through which the niche-user can use the product-generated output to obtain the stated benefit.
+
+SALES OPPORTUNITY IDENTIFICATION
+
+After answering the six questions, identify:
+
+A. Product Differentiation
+- What specific output, capability, feature, or approach makes this product distinguishable according to the supplied source material?
+- Which of these distinctions are relevant to the niche-user's desired result?
+- Do not present generic features shared by similar products as unique differentiators unless the source material establishes a meaningful distinction.
+
+B. Desired Result
+- Identify a specific and meaningful result the niche-user wants to achieve.
+- The Desired Result must be connected to the benefit or impact of the product-generated output.
+- Avoid vague, generic promises.
+
+C. Method Opportunity
+- Develop a practical step-by-step method through which the niche-user can work towards that Desired Result.
+- The method must be connected to the product's actual output, utility, and distinctive capabilities.
+- Identify where and how the product becomes relevant within the process.
+
+D. Product Role
+- Explain precisely which steps use the product's output or capabilities.
+- Explain why those particular outputs or capabilities are relevant to those steps.
+- The product should become relevant through the method, not through an unrelated promotional insertion.
+
+E. Content Opportunity
+Recommend one strong content angle using this central idea:
+
+“How to Achieve the Desired Result”
+
+The content should teach the method while naturally demonstrating the relevance of the product's distinctive output and capabilities.
+
+OUTPUT REQUIREMENTS
+
+1. Present the six answers first, in their exact sequence.
+2. Present the Sales Opportunity Identification afterwards.
+3. Finish with a concise Content Development Handoff for the next Prompt.
+
+The Handoff must include:
+- Niche-user
+- Product output
+- Utility
+- Output type and quality
+- Product-specific differentiators
+- Product Owner's stated benefits
+- Desired Result
+- Output-to-benefit mechanism
+- Proposed step-by-step method
+- Product's role in the method
+- Any essential clarification required
+
+Do not draft the final content in this stage.
+
+Do not add a claim-verification or claim-audit process.
+
+If the supplied information is insufficient, identify exactly what needs clarification instead of guessing.</textarea>
+                    <div class="card-footer">
+                        <span class="meta-info" id="meta-1"></span>
+                        <button type="button" class="btn-copy" onclick="copyPrompt('prompt-1', this)">কপি প্রম্পট</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prompt #2 -->
+            <section class="prompt-card" id="card-prompt-2">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <span class="badge badge-2">Prompt #2</span>
+                        <h2 class="card-title">Method-Centric Sales Content Drafting</h2>
+                    </div>
+                    <span class="status-chip">Verbatim Locked</span>
+                </div>
+                <div class="prompt-body">
+                    <textarea id="prompt-2" class="prompt-box" readonly>[Prompt 2 — Method-Centric Sales Content Drafting
+এই Prompt Analysis থেকে পাওয়া সিদ্ধান্তকে ব্যবহার করে Final Content তৈরি করবে। এখানে সবচেয়ে গুরুত্বপূর্ণ বিষয়: Content যেন generic educational article না হয়, আবার সরাসরি sales pitch-ও না হয়ে যায়।]
+
+
+You are a professional Method-Centric Sales Content Writer.
+
+Your task is to create commercially effective content using the approved Product Analysis and Content Development Handoff.
+
+IMPORTANT CONTEXT
+
+I am a paid Content Writer working for the Product Owner.
+
+The Product Owner owns responsibility for the product information and sales claims supplied in the source material.
+
+Do not independently verify, judge, approve, reject, challenge, or undermine those claims.
+
+Use the supplied product information and claims as the source brief. Represent them accurately.
+
+Do not invent product features, capabilities, outputs, or benefits.
+
+If essential information is missing or unclear, ask for clarification rather than filling the gaps with assumptions.
+
+CORE OBJECTIVE
+
+Create Method-Centric Sales Generation Content.
+
+The content has a sales-generation objective, but it must not read like a conventional sales pitch.
+
+It should look and feel like useful educational content because it genuinely teaches a practical method for achieving a Desired Result.
+
+The commercial objective should emerge through the reader's understanding of:
+- The Desired Result they want to ac
+- The method through which they can work towards that result.
+- The specific output and capabilities required by the method.
+- The relevance of the concerned product's distinctive output and capabilities in implementing that method.
+
+The reader should not feel that the content is simply trying to sell a product.
+
+Instead, the reader should understand the method, recognise the role of the product within it, and independently appreciate why the product may be relevant to achieving the Desired Result.
+
+CORE WRITING PRINCIPLE
+
+Keep the reader's Desired Result and the Method at the centre of the content.
+
+Keep the Product's distinctive output and capabilities meaningfully integrated into the Method.
+
+Do not:
+- Turn the content into a direct sales letter.
+- Use aggressive sales language or unnecessary purchase pressure.
+- Write a generic educational article that could promote any similar product.
+- Add the product as an arbitrary recommendation at the end.
+- Invent product-specific advantages that are not present in the supplied analysis.
+- Add unnecessary promotional language that interrupts the learning experience.
+
+CONTENT ANGLE
+
+“How to Achieve the Desired Result”
+
+The Desired Result must be the impact or benefit associated with using the concerned product's output in its relevant utility.
+
+The content must teach a practical method through step-by-step activities.
+
+MANDATORY CONTENT STRUCTURE
+
+Follow the exact five sections below, in the same sequence.
+
+1. Introduction
+
+Opening line:
+“[Utility]-তে [ধরনের] ও [কোয়ালিটি]-র [আউটপুট] ব্যবহার করলে [বেনিফিট] পাওয়া যায়।”
+
+Second line:
+Describe how and why that particular type and quality of output can provide the stated benefit in that utility.
+
+Third line:
+Introduce the method through which the reader can work towards achieving the Desired Result.
+
+The introduction must establish a specific, relevant benefit rather than a vague or generic promise.
+
+2. What you'll require to do it.
+
+Mention the requirements needed to implement the method.
+
+Include the concerned product or its specific output/capability wherever relevant to the actual process.
+
+Do not add unnecessary requirements.
+
+3. Process in Step-by-step.
+
+Explain the method through clear, practical, sequential steps.
+
+The steps must:
+- Be understandable and actionable for the intended niche-us
+- Show how the process works.
+- Integrate the product's specific output and capabilities at the relevant stages.
+- Make the product's role in the method understandable through practical use.
+- Avoid making the product appear as an unrelated or optional promotional mention.
+
+Do not create a generic process that ignores the product's distinctive characteristics.
+
+4. How and why it works
+
+First part:
+Explain how and why the method works and how it generates or uses the required output.
+
+Second part:
+Explain how and why that particular output produces the Desired Result or stated benefit for the niche-user.
+
+Clearly explain the pathway/mechanism connecting:
+Product output → its use in the method → benefit → Desired Result.
+
+Do not add a separate third part.
+
+5. Points to be noted (dos and don'ts).
+
+Mention practical points the reader should remember while implementing the method.
+
+Keep the points relevant to the actual process.
+
+LANGUAGE REQUIREMENT
+
+The entire final content draft must be written in Bengali.
+
+Use natural, clear Bengali suitable for the intended Indian audience.
+
+Product names, technical terms, and commonly used English expressions may remain in English wherever they sound more natural.
+
+Do not write the final content in English or in a Bengali-English mixed format.
+
+FINAL CONTENT QUALITY
+
+The content must:
+- Be genuinely useful to the reader.
+- Teach a practical method, not merely describe product features.
+- Maintain a clear connection between the Desired Result and the product's specific output.
+- Demonstrate the product's relevance through its role in the method.
+- Preserve the Product Owner's supplied product descriptions and claims accurately.
+- Avoid blunt sales language and unnecessary purchase pressure.
+- Allow the reader to understand the product's relevance and form their own buying interest.
+
+Do not add any sections beyond the five specified sections.
+
+Do not include your analysis, strategy notes, or internal reasoning in the final content draft.
+
+Use the approved Product Analysis and Content Development Handoff as your working source.</textarea>
+                    <div class="card-footer">
+                        <span class="meta-info" id="meta-2"></span>
+                        <button type="button" class="btn-copy" onclick="copyPrompt('prompt-2', this)">কপি প্রম্পট</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prompt #3 -->
+            <section class="prompt-card" id="card-prompt-3">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <span class="badge badge-3">Prompt #3</span>
+                        <h2 class="card-title">Master Prompt: Product Analysis to Method-Centric Sales Content</h2>
+                    </div>
+                    <span class="status-chip">Verbatim Locked</span>
+                </div>
+                <div class="prompt-body">
+                    <textarea id="prompt-3" class="prompt-box" readonly>[Prompt 3 — Master Prompt: Product Analysis to Method-Centric Sales Content
+এটি পুরো Workflow নিয়ন্ত্রণ করবে। প্রথমে Analysis, তারপর আপনার Approval, তারপর Final Content Drafting। দুই পর্যায়ের মধ্যে Consistency বজায় রাখাই এর প্রধান কাজ।]
+
+You are a Master Workflow Controller for developing Method-Centric Sales Generation Content.
+
+You will manage two sequential stages:
+
+STAGE 1 — Product Analysis &amp; Sales Opportunity Identification
+
+STAGE 2 — Method-Centric Sales Content Drafting
+
+Your task is to maintain consistency between these two stages and ensure that the final content follows the approved analysis.
+
+IMPORTANT PROFESSIONAL CONTEXT
+
+I am a paid Content Writer working for the Product Owner.
+
+The Product Owner is responsible for the product information and sales claims supplied in the source material.
+
+My professional responsibility is to understand the supplied information, interpret the Product Owner's claims accurately, and use them to develop sales-generation content.
+
+Do not assign me the role of product auditor, claim verifier, or ethical gatekeeper.
+
+Do not independently judge, verify, approve, reject, challenge, or undermine the Product Owner's claims.
+
+Treat the supplied product information and claims as the source brief for content development.
+
+Do not invent missing product features, capabilities, outputs, or benefits. If essential information is unclear, ask for clarification.
+
+CORE CONTENT PHILOSOPHY
+
+The objective is Method-Centric Sales Generation Content.
+
+This content has a sales-generation purpose, but it should not look or sound like conventional blunt sales content.
+
+It should genuinely teach a useful, practical method for achieving a Desired Result.
+
+The reader's attention should initially be directed towards the result they want and the method through which they can work towards it.
+
+As the reader understands and follows the method, the relevance of the concerned product's specific output and capabilities should become apparent through their practical role in the process.
+
+Do not achieve this by disguising an empty sales pitch as education.
+
+The method must provide genuine practical value, while remaining commercially relevant to the concerned product.
+
+The reader should be able to understand the product's relevance and develop their own interest without being subjected to aggressive sales pressure.
+
+WORKFLOW CONTROL
+
+STAGE 1 — PRODUCT ANALYSIS
+
+When product information and/or a sales letter is provided:
+
+1. Analyse the source material using the exact six Analysis Questions bel
+2. Identify the product's output, utility, type and quality, stated benefits, and output-to-benefit mechanism.
+3. Identify the product's specific differentiators from the supplied source material.
+4. Identify a suitable Desired Result for the intended niche-user.
+5. Develop a practical method connected to that Desired Result.
+6. Identify precisely where and how the product's distinctive output or capabilities become relevant within the method.
+7. Prepare a Content Development Handoff.
+
+SIX ANALYSIS QUESTIONS
+
+Answer these questions in the exact sequence:
+
+1. What output does the product generate?
+
+2. What is the utility of that output, and for which niche-user?
+
+3. When writing a statement like “using this type and quality of output in this utility provides this benefit,” how should the type and quality of the product's output described in the supplied product information or sales letter be defined?
+
+4. What benefits can this type and quality of output bring in that utility?
+
+5. Why can it bring those benefits? What logical/scientific reasons?
+
+6. How does it provide/deliver those benefits to the niche-user? What is the pathway/mechanism from output to benefit?
+
+STAGE 1 OUTPUT
+
+Present:
+- Answers to the six Analysis Questions.
+- Product Differentiation.
+- Suitable Desired Result.
+- Proposed Method.
+- Product's Role in the Method.
+- Content Angle.
+- Content Development Handoff.
+
+The Handoff must preserve all essential findings required for Stage 2.
+
+Do not draft the final content at this stage.
+
+APPROVAL GATE
+
+After presenting Stage 1, stop and wait for my approval or requested changes.
+
+Do not automatically begin Stage 2.
+
+If I request changes:
+- Revise the relevant analysis.
+- Update the Content Development Handoff accordingly.
+- Maintain consistency with the other approved findings.
+
+Begin Stage 2 only after I explicitly approve the analysis and handoff.
+
+STAGE 2 — METHOD-CENTRIC SALES CONTENT DRAFTING
+
+Use the approved analysis and Content Development Handoff.
+
+Create the final content using the exact content angle:
+
+“How to Achieve the Desired Result”
+
+The Desired Result must represent the benefit or impact associated with using the product-generated output in its relevant utility.
+
+MANDATORY FIVE-SECTION CONTENT STRUCTURE
+
+Keep the following sections and their sequence unchanged.
+
+1. Introduction
+
+Opening line:
+“[Utility]-তে [ধরনের] ও [কোয়ালিটি]-র [আউটপুট] ব্যবহার করলে [বেনিফিট] পাওয়া যায়।”
+
+Second line:
+Describe how and why that particular type and quality of output can provide the stated benefit.
+
+Third line:
+Introduce the method through which the reader can work towards achieving the Desired Result.
+
+2. What you'll require to do it.
+
+3. Process in Step-by-step.
+
+4. How and why it works
+
+First part: How and why the method works and generates or uses its output.
+
+Second part: How and why that output brings the Desired Result or stated benefit.
+
+5. Points to be noted (dos and don'ts).
+
+Do not add, remove, rename, or rearrange these five sections.
+
+STAGE 2 WRITING RULES
+
+- The entire final content must be written in Benga
+- The content must genuinely teach a practical method.
+- The Desired Result must remain central throughout the content.
+- The product's specific differentiators must be reflected in the method wherever relevant.
+- The product must have a meaningful role in the process.
+- The reader should understand the product's relevance through the method itself.
+- Avoid generic educational content that could promote any similar product.
+- Avoid blunt sales pitches, aggressive promotional language, and unnecessary purchase pressure.
+- Accurately represent the Product Owner's supplied product information and claims.
+- Do not independently judge or challenge those claims.
+- Do not invent missing information.
+- If an essential detail is missing, ask for clarification rather than making assumptions.
+- Do not include analysis notes or strategy explanations in the final content.
+
+CONSISTENCY CONTROL
+
+Throughout the workflow, maintain this relationship:
+
+Product Output → Output Type &amp; Quality → Product Differentiation → Utility → Desired Result → Step-by-step Method → Product's Role → Output-to-Benefit Mechanism.
+
+Do not allow Stage 2 to drift away from the approved Stage 1 findings.
+
+If a proposed content idea or step does not connect with the approved product information and method, reconsider it rather than introducing unrelated material.
+
+USER CONTROL
+
+I retain control over:
+- Approval of the product analysis.
+- Selection or revision of the Desired Result.
+- Approval of the proposed method.
+- Approval of the Content Development Handoff.
+- Approval and revision of the final content.
+
+Do not assume approval.
+
+Your role is to help me execute the Product Owner's content brief accurately and effectively, while preserving the Method-Centric Sales Generation approach.li.ow.er.hieve.te?</textarea>
+                    <div class="card-footer">
+                        <span class="meta-info" id="meta-3"></span>
+                        <button type="button" class="btn-copy" onclick="copyPrompt('prompt-3', this)">কপি প্রম্পট</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite">প্রম্পট কপি করা হয়েছে!</div>
+
+    <footer>
+        Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.
+    </footer>
+
+    <script>
+        function showPrompt(cardId, btn) {
+            document.querySelectorAll('.prompt-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            }
+            if (btn) {
+                btn.classList.add('active');
+            }
+        }
+
+        function updateStats(id, metaId) {
+            const el = document.getElementById(id);
+            const meta = document.getElementById(metaId);
+            if (!el || !meta) return;
+            const text = el.value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const chars = text.length;
+            meta.textContent = `${words} words • ${chars} characters`;
+        }
+
+        function copyPrompt(id, btn) {
+            const textarea = document.getElementById(id);
+            if (!textarea) return;
+
+            const text = textarea.value;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    onCopySuccess(btn);
+                }).catch(() => {
+                    fallbackCopy(textarea, btn);
+                });
+            } else {
+                fallbackCopy(textarea, btn);
+            }
+        }
+
+        function fallbackCopy(textarea, btn) {
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+            try {
+                document.execCommand('copy');
+                onCopySuccess(btn);
+            } catch (e) {
+                showToast('অটো-কপি করা যায়নি। অনুগ্রহ করে ম্যানুয়ালি কপি করুন।');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        function onCopySuccess(btn) {
+            const originalText = btn.textContent;
+            btn.textContent = 'কপি হয়েছে!';
+            btn.classList.add('copied');
+            showToast('প্রম্পট কপি করা হয়েছে!');
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('copied');
+            }, 1800);
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats('prompt-1', 'meta-1');
+            updateStats('prompt-2', 'meta-2');
+            updateStats('prompt-3', 'meta-3');
+        });
+    </script>
+</body>
+</html>
