@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slide Studio to Post Videos (v4 - Background Image Builder)</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #182028;
+    --panel-2: #202b36;
+    --text: #eef3f7;
+    --muted: #9fb0c0;
+    --accent: #26483c;
+    --accent-2: #3582be;
+    --pink: #fa72dc;
+    --lime: #d2da7e;
+    --border: rgba(255,255,255,0.1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0; font-size: 1.15rem; }
+  .badge { font-size: 0.8rem; color: var(--lime); }
+  .layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    padding: 16px;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1rem; }
+  label { display: block; font-size: 0.82rem; color: var(--muted); margin: 8px 0 4px; }
+  input, select, textarea, button {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  button {
+    cursor: pointer;
+    font-weight: 600;
+    background: var(--accent-2);
+    border: none;
+    transition: opacity 0.15s ease;
+  }
+  button:hover { opacity: 0.92; }
+  button.secondary { background: var(--accent); }
+  button.fit-btn { background: #2c6e49; margin-top: 8px; font-size: 0.82rem; }
+  button.mp4-btn { background: #6b46c1; }
+  button.danger { background: #7a2936; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .stage-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #090c0f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 360px;
+  }
+  canvas {
+    max-width: 100%;
+    max-height: 62vh;
+    border-radius: 8px;
+    background: #000;
+  }
+  .timeline {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    align-items: stretch;
+  }
+  .slide-item {
+    min-width: 215px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb-wrap {
+    width: 100%;
+    height: 140px;
+    background: #090c0f;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .slide-meta { font-size: 0.78rem; color: var(--muted); margin: 6px 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slide-controls { display: grid; grid-template-columns: 74px 1fr; gap: 6px; margin: 6px 0; }
+  .slide-controls input, .slide-controls select { padding: 5px 6px; font-size: 0.76rem; }
+  .slide-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: auto; }
+  .slide-actions button { padding: 5px; font-size: 0.75rem; }
+  progress { width: 100%; height: 12px; }
+  .status { font-size: 0.84rem; color: var(--muted); min-height: 20px; margin-top: 6px; }
+  .audio-info { font-size: 0.8rem; color: var(--lime); margin-top: 6px; }
+  .note { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .builder-grid { grid-template-columns: 1fr; } }
+  .bg-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+  .bg-row button { width: auto; padding: 8px 10px; font-size: 0.78rem; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Slide Studio → Post Videos (v4)</h1>
+    <div class="badge">Live Preview Audio • Auto-Fit Audio • Full Thumbnails • Builder Background Image</div>
+  </div>
+  <div style="min-width:220px">
+    <select id="ratioSelect">
+      <option value="16:9">16:9 Landscape (1280×720)</option>
+      <option value="9:16">9:16 Portrait / Reels (720×1280)</option>
+    </select>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="card">
+      <h2>১. রেডিমেড ইমেজ আপলোড (সীমাহীন)</h2>
+      <input id="imageInput" type="file" accept="image/*" multiple>
+      <div class="slide-meta">যত খুশি 16:9 বা 9:16 ছবি যোগ করুন।</div>
+    </div>
+
+    <div class="card">
+      <h2>২. অডিও ও স্লাইড টাইমিং</h2>
+      <label>ব্যাকগ্রাউন্ড মিউজিক (MP3/WAV/OGG)</label>
+      <input id="audioInput" type="file" accept="audio/*">
+      <div id="audioInfo" class="audio-info">কোনো অডিও যুক্ত করা হয়নি।</div>
+      <button id="fitAudioBtn" class="fit-btn" disabled>অডিও ডিউরেশন অনুযায়ী স্লাইড টাইম ভাগ করুন</button>
+
+      <div class="row" style="margin-top:8px">
+        <div>
+          <label>মিউজিক ভলিউম</label>
+          <input id="audioVolume" type="range" min="0" max="1" step="0.05" value="0.7">
+        </div>
+        <div>
+          <label>ক্যাপশন ওভারলে</label>
+          <select id="showCaptions">
+            <option value="yes">চালু</option>
+            <option value="no">বন্ধ</option>
+          </select>
+        </div>
+      </div>
+
+      <label>ডিফল্ট ট্রানজিশন / অ্যানিমেশন</label>
+      <select id="defaultAnim">
+        <option value="kenburns-in">Ken Burns (Zoom In)</option>
+        <option value="kenburns-out">Ken Burns (Zoom Out)</option>
+        <option value="pan-right">Pan Left → Right</option>
+        <option value="slide-up">Slide Up</option>
+        <option value="fade">Smooth Fade In</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label>ডিফল্ট সময় (সেকেন্ড)</label>
+          <input id="defaultDuration" type="number" min="0.5" max="60" step="0.1" value="3.5">
+        </div>
+        <div>
+          <label>FPS</label>
+          <select id="fpsSelect">
+            <option value="24">24 FPS</option>
+            <option value="30" selected>30 FPS</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>৩. প্রিভিউ, রেন্ডার ও এক্সপোর্ট</h2>
+      <div class="row">
+        <button id="previewBtn" class="secondary">প্রিভিউ প্লে (সাউন্ডসহ)</button>
+        <button id="stopBtn" class="danger">স্টপ</button>
+      </div>
+      <div style="margin-top:8px">
+        <button id="renderBtn">১) ভিডিও রেন্ডার (WebM ডাউনলোড)</button>
+      </div>
+      <div style="margin-top:8px">
+        <button id="convertMp4Btn" class="mp4-btn" disabled>২) MP4-এ রূপান্তর (FFmpeg.wasm)</button>
+      </div>
+      <progress id="progressBar" value="0" max="100" style="margin-top:10px"></progress>
+      <div id="statusText" class="status">প্রস্তুত।</div>
+      <div class="note">টিপস: FFmpeg.wasm দিয়ে MP4 রূপান্তর ইন্টারনেট সংযোগ ও HTTPS/localhost পরিবেশে কাজ করে।</div>
+      <video id="outputVideo" controls style="width:100%;margin-top:10px;border-radius:8px;display:none"></video>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card preview-wrap">
+      <div class="stage-box">
+        <canvas id="stage" width="1280" height="720"></canvas>
+      </div>
+      <div style="width:100%">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+          <strong>স্লাইড টাইমলাইন (<span id="slideCount">0</span> টি • মোট <span id="totalSecLabel">0.0</span> সেকেন্ড)</strong>
+          <button id="clearSlidesBtn" class="danger" style="width:auto;padding:6px 12px">সব মুছুন</button>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>৪. ইন-অ্যাপ স্লাইড ক্রিয়েটর (ব্যাকগ্রাউন্ড ইমেজসহ)</h2>
+      <div class="builder-grid">
+        <div>
+          <label>শিরোনাম / হুক</label>
+          <input id="slideTitle" type="text" placeholder="যেমন: আজকের টিপস">
+          <label>বিস্তারিত টেক্সট</label>
+          <textarea id="slideBody" placeholder="স্লাইডের মূল কথা লিখুন..."></textarea>
+          <label>ব্যাকগ্রাউন্ড ইমেজ (ঐচ্ছিক)</label>
+          <div class="bg-row">
+            <input id="builderBgImage" type="file" accept="image/*">
+            <button id="clearBgImageBtn" type="button" class="danger">রিমুভ</button>
+          </div>
+          <div id="bgImageInfo" class="note">কোনো ব্যাকগ্রাউন্ড ইমেজ নির্বাচন করা হয়নি (গ্রেডিয়েন্ট ব্যবহৃত হবে)।</div>
+        </div>
+        <div>
+          <div class="row">
+            <div>
+              <label>থিম কালার ১</label>
+              <input id="bgColor1" type="color" value="#26483c">
+            </div>
+            <div>
+              <label>থিম কালার ২</label>
+              <input id="bgColor2" type="color" value="#3582be">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>অ্যাকসেন্ট রঙ</label>
+              <input id="accentColor" type="color" value="#d2da7e">
+            </div>
+            <div>
+              <label>ইমেজ ডার্ক ওভারলে (<span id="overlayVal">45</span>%)</label>
+              <input id="bgOverlayOpacity" type="range" min="0" max="85" step="5" value="45">
+            </div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button id="addBuiltSlideBtn" class="secondary">স্লাইড তৈরি করে যোগ করুন</button>
+            <button id="downloadBuiltSlideBtn">শুধু PNG সেভ করুন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const state = {
+  slides: [], // { id, src, caption, duration, anim, revoke }
+  builderBgImg: null, // Loaded HTMLImageElement
+  builderBgName: '',
+  audioFile: null,
+  audioDuration: 0,
+  lastWebmBlob: null,
+  playing: false,
+  rafId: null,
+  recorder: null,
+  activeAudioEl: null,
+  activeAudioCtx: null,
+  activeGainNode: null
+};
+
+const ANIM_OPTIONS = [
+  ['kenburns-in', 'Ken Burns In'],
+  ['kenburns-out', 'Ken Burns Out'],
+  ['pan-right', 'Pan →'],
+  ['slide-up', 'Slide Up'],
+  ['fade', 'Fade In']
+];
+
+const stage = document.getElementById('stage');
+const ctx = stage.getContext('2d');
+const ratioSelect = document.getElementById('ratioSelect');
+const imageInput = document.getElementById('imageInput');
+const audioInput = document.getElementById('audioInput');
+const audioInfo = document.getElementById('audioInfo');
+const fitAudioBtn = document.getElementById('fitAudioBtn');
+const audioVolume = document.getElementById('audioVolume');
+const timeline = document.getElementById('timeline');
+const slideCount = document.getElementById('slideCount');
+const totalSecLabel = document.getElementById('totalSecLabel');
+const statusText = document.getElementById('statusText');
+const progressBar = document.getElementById('progressBar');
+const outputVideo = document.getElementById('outputVideo');
+const convertMp4Btn = document.getElementById('convertMp4Btn');
+
+const builderBgImage = document.getElementById('builderBgImage');
+const clearBgImageBtn = document.getElementById('clearBgImageBtn');
+const bgImageInfo = document.getElementById('bgImageInfo');
+const bgOverlayOpacity = document.getElementById('bgOverlayOpacity');
+const overlayVal = document.getElementById('overlayVal');
+
+bgOverlayOpacity.addEventListener('input', () => {
+  overlayVal.textContent = bgOverlayOpacity.value;
+});
+
+builderBgImage.addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    state.builderBgImg = img;
+    state.builderBgName = file.name;
+    bgImageInfo.textContent = `ব্যাকগ্রাউন্ড ইমেজ যুক্ত: ${file.name}`;
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    bgImageInfo.textContent = 'ব্যাকগ্রাউন্ড ইমেজ লোড করা যায়নি।';
+  };
+  img.src = url;
+});
+
+clearBgImageBtn.addEventListener('click', () => {
+  state.builderBgImg = null;
+  state.builderBgName = '';
+  builderBgImage.value = '';
+  bgImageInfo.textContent = 'কোনো ব্যাকগ্রাউন্ড ইমেজ নির্বাচন করা হয়নি (গ্রেডিয়েন্ট ব্যবহৃত হবে)।';
+});
+
+function applyRatio() {
+  const isPortrait = ratioSelect.value === '9:16';
+  stage.width = isPortrait ? 720 : 1280;
+  stage.height = isPortrait ? 1280 : 720;
+  drawIdle();
+}
+
+function drawIdle() {
+  ctx.fillStyle = '#090c0f';
+  ctx.fillRect(0, 0, stage.width, stage.height);
+  ctx.fillStyle = '#9fb0c0';
+  ctx.font = '28px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('স্লাইড আপলোড করুন বা নিচে তৈরি করুন', stage.width / 2, stage.height / 2);
+}
+
+function updateTotals() {
+  slideCount.textContent = state.slides.length;
+  const total = state.slides.reduce((sum, s) => sum + (Number(s.duration) || 0), 0);
+  totalSecLabel.textContent = total.toFixed(1);
+}
+
+function renderTimeline() {
+  timeline.innerHTML = '';
+  state.slides.forEach((s, idx) => {
+    const div = document.createElement('div');
+    div.className = 'slide-item';
+    const optionsHtml = ANIM_OPTIONS.map(([val, label]) =>
+      `<option value="${val}" ${s.anim === val ? 'selected' : ''}>${label}</option>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="thumb-wrap">
+        <img src="${s.src}" alt="Slide ${idx + 1}">
+      </div>
+      <div class="slide-meta" title="${s.caption}">#${idx + 1} • ${s.caption || 'No caption'}</div>
+      <div class="slide-controls">
+        <input type="number" min="0.5" max="60" step="0.1" value="${Number(s.duration).toFixed(1)}" data-act="dur" data-i="${idx}" title="Duration (sec)">
+        <select data-act="anim" data-i="${idx}" title="Transition">${optionsHtml}</select>
+      </div>
+      <div class="slide-actions">
+        <button data-act="left" data-i="${idx}">←</button>
+        <button data-act="right" data-i="${idx}">→</button>
+        <button data-act="del" data-i="${idx}" class="danger">✕</button>
+      </div>
+    `;
+    timeline.appendChild(div);
+  });
+  updateTotals();
+}
+
+timeline.addEventListener('change', (e) => {
+  const el = e.target;
+  const i = Number(el.dataset.i);
+  if (!state.slides[i]) return;
+  if (el.dataset.act === 'dur') {
+    state.slides[i].duration = Math.max(0.5, Number(el.value) || 3.5);
+    updateTotals();
+  } else if (el.dataset.act === 'anim') {
+    state.slides[i].anim = el.value;
+  }
+});
+
+timeline.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const i = Number(btn.dataset.i);
+  if (btn.dataset.act === 'del') {
+    const removed = state.slides.splice(i, 1)[0];
+    if (removed && removed.revoke) URL.revokeObjectURL(removed.src);
+    renderTimeline();
+  } else if (btn.dataset.act === 'left' && i > 0) {
+    [state.slides[i - 1], state.slides[i]] = [state.slides[i], state.slides[i - 1]];
+    renderTimeline();
+  } else if (btn.dataset.act === 'right' && i < state.slides.length - 1) {
+    [state.slides[i + 1], state.slides[i]] = [state.slides[i], state.slides[i + 1]];
+    renderTimeline();
+  }
+});
+
+function getDefaultDuration() {
+  return Math.max(0.5, Number(document.getElementById('defaultDuration').value) || 3.5);
+}
+function getDefaultAnim() {
+  return document.getElementById('defaultAnim').value;
+}
+
+imageInput.addEventListener('change', (e) => {
+  const files = Array.from(e.target.files || []);
+  for (const file of files) {
+    state.slides.push({
+      id: crypto.randomUUID(),
+      src: URL.createObjectURL(file),
+      caption: file.name.replace(/\.[^.]+$/, ''),
+      duration: getDefaultDuration(),
+      anim: getDefaultAnim(),
+      revoke: true
+    });
+  }
+  renderTimeline();
+  imageInput.value = '';
+});
+
+audioInput.addEventListener('change', (e) => {
+  const file = (e.target.files && e.target.files[0]) || null;
+  state.audioFile = file;
+  state.audioDuration = 0;
+  fitAudioBtn.disabled = true;
+
+  if (!file) {
+    audioInfo.textContent = 'কোনো অডিও যুক্ত করা হয়নি।';
+    return;
+  }
+
+  const probe = new Audio();
+  const tempUrl = URL.createObjectURL(file);
+  probe.preload = 'metadata';
+  probe.onloadedmetadata = () => {
+    state.audioDuration = probe.duration || 0;
+    URL.revokeObjectURL(tempUrl);
+    if (state.audioDuration > 0 && isFinite(state.audioDuration)) {
+      audioInfo.textContent = `অডিও: ${file.name} (${state.audioDuration.toFixed(1)} সেকেন্ড)`;
+      fitAudioBtn.disabled = false;
+    } else {
+      audioInfo.textContent = `অডিও যুক্ত: ${file.name}`;
+    }
+  };
+  probe.onerror = () => {
+    URL.revokeObjectURL(tempUrl);
+    audioInfo.textContent = `অডিও লোড করতে সমস্যা হয়েছে: ${file.name}`;
+  };
+  probe.src = tempUrl;
+});
+
+fitAudioBtn.addEventListener('click', () => {
+  if (!state.audioDuration || !state.slides.length) {
+    statusText.textContent = 'অডিও এবং অন্তত ১টি স্লাইড থাকা প্রয়োজন।';
+    return;
+  }
+  const perSlide = Math.max(0.5, state.audioDuration / state.slides.length);
+  state.slides.forEach(s => {
+    s.duration = Number(perSlide.toFixed(1));
+  });
+  renderTimeline();
+  statusText.textContent = `অডিও (${state.audioDuration.toFixed(1)}s) অনুযায়ী প্রতিটি স্লাইড ${perSlide.toFixed(1)}s করা হয়েছে।`;
+});
+
+audioVolume.addEventListener('input', () => {
+  const v = Number(audioVolume.value);
+  if (state.activeGainNode) state.activeGainNode.gain.value = v;
+  if (state.activeAudioEl && !state.activeGainNode) state.activeAudioEl.volume = v;
+});
+
+function buildSlideDataUrl() {
+  const off = document.createElement('canvas');
+  off.width = stage.width;
+  off.height = stage.height;
+  const octx = off.getContext('2d');
+
+  const c1 = document.getElementById('bgColor1').value;
+  const c2 = document.getElementById('bgColor2').value;
+  const accent = document.getElementById('accentColor').value;
+  const title = document.getElementById('slideTitle').value.trim() || 'শিরোনাম';
+  const body = document.getElementById('slideBody').value.trim() || '';
+
+  if (state.builderBgImg) {
+    // Draw background image with cover scaling
+    const img = state.builderBgImg;
+    const scaleCover = Math.max(off.width / img.width, off.height / img.height);
+    const drawW = img.width * scaleCover;
+    const drawH = img.height * scaleCover;
+    const x = (off.width - drawW) / 2;
+    const y = (off.height - drawH) / 2;
+    octx.drawImage(img, x, y, drawW, drawH);
+
+    // Dark overlay for text readability
+    const alpha = Math.max(0, Math.min(0.85, Number(bgOverlayOpacity.value) / 100));
+    if (alpha > 0) {
+      octx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+      octx.fillRect(0, 0, off.width, off.height);
+    }
+  } else {
+    const grad = octx.createLinearGradient(0, 0, off.width, off.height);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c2);
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, off.width, off.height);
+  }
+
+  octx.fillStyle = accent;
+  octx.fillRect(64, 90, 140, 10);
+
+  octx.fillStyle = '#ffffff';
+  octx.font = `bold ${Math.round(off.width * 0.048)}px sans-serif`;
+  octx.textAlign = 'left';
+  wrapText(octx, title, 64, 180, off.width - 128, Math.round(off.width * 0.06));
+
+  octx.fillStyle = 'rgba(255,255,255,0.92)';
+  octx.font = `${Math.round(off.width * 0.032)}px sans-serif`;
+  wrapText(octx, body, 64, off.height * 0.45, off.width - 128, Math.round(off.width * 0.045));
+
+  return { dataUrl: off.toDataURL('image/png'), title };
+}
+
+function wrapText(c, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(/\s+/);
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (c.measureText(test).width > maxWidth && line) {
+      c.fillText(line, x, y);
+      line = w;
+      y += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+  if (line) c.fillText(line, x, y);
+}
+
+document.getElementById('addBuiltSlideBtn').addEventListener('click', () => {
+  const { dataUrl, title } = buildSlideDataUrl();
+  state.slides.push({
+    id: crypto.randomUUID(),
+    src: dataUrl,
+    caption: title,
+    duration: getDefaultDuration(),
+    anim: getDefaultAnim(),
+    revoke: false
+  });
+  renderTimeline();
+  statusText.textContent = `নতুন স্লাইড যোগ হয়েছে: ${title}`;
+});
+
+document.getElementById('downloadBuiltSlideBtn').addEventListener('click', () => {
+  const { dataUrl, title } = buildSlideDataUrl();
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = `${title.replace(/\s+/g, '_') || 'slide'}.png`;
+  a.click();
+});
+
+document.getElementById('clearSlidesBtn').addEventListener('click', () => {
+  state.slides.forEach(s => s.revoke && URL.revokeObjectURL(s.src));
+  state.slides = [];
+  renderTimeline();
+  drawIdle();
+});
+
+function loadImg(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function drawAnimatedSlide(img, progressT, anim, caption) {
+  const cw = stage.width;
+  const ch = stage.height;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, cw, ch);
+
+  const scaleCover = Math.max(cw / img.width, ch / img.height);
+  let drawW = img.width * scaleCover;
+  let drawH = img.height * scaleCover;
+  let x = (cw - drawW) / 2;
+  let y = (ch - drawH) / 2;
+
+  ctx.save();
+  if (anim === 'kenburns-in') {
+    const z = 1 + progressT * 0.14;
+    drawW *= z; drawH *= z;
+    x = (cw - drawW) / 2; y = (ch - drawH) / 2;
+  } else if (anim === 'kenburns-out') {
+    const z = 1.14 - progressT * 0.14;
+    drawW *= z; drawH *= z;
+    x = (cw - drawW) / 2; y = (ch - drawH) / 2;
+  } else if (anim === 'pan-right') {
+    const z = 1.12;
+    drawW *= z; drawH *= z;
+    x = -(drawW - cw) * progressT;
+    y = (ch - drawH) / 2;
+  } else if (anim === 'slide-up') {
+    y = ch * (1 - Math.min(1, progressT * 2.5)) * 0.25 + (ch - drawH) / 2;
+  } else if (anim === 'fade') {
+    ctx.globalAlpha = Math.min(1, progressT * 3);
+  }
+
+  ctx.drawImage(img, x, y, drawW, drawH);
+  ctx.restore();
+
+  if (document.getElementById('showCaptions').value === 'yes' && caption) {
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.fillRect(24, ch - 96, cw - 48, 64);
+    ctx.fillStyle = '#fff';
+    ctx.font = '26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(caption, cw / 2, ch - 54);
+  }
+}
+
+function buildSchedule() {
+  let cursor = 0;
+  return state.slides.map((s) => {
+    const start = cursor;
+    const durMs = Math.max(0.5, Number(s.duration) || 3.5) * 1000;
+    cursor += durMs;
+    return { slide: s, start, end: cursor, durMs };
+  });
+}
+
+async function runSequence({ record = false } = {}) {
+  if (!state.slides.length) {
+    statusText.textContent = 'আগে অন্তত ১টি স্লাইড যোগ করুন।';
+    return;
+  }
+  stopPlayback();
+  state.playing = true;
+
+  const schedule = buildSchedule();
+  const totalDurationMs = schedule[schedule.length - 1].end;
+  const fps = Number(document.getElementById('fpsSelect').value) || 30;
+
+  const canvasStream = stage.captureStream(fps);
+  const tracks = [...canvasStream.getVideoTracks()];
+
+  if (state.audioFile) {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+    const audioEl = new Audio(URL.createObjectURL(state.audioFile));
+    audioEl.loop = true;
+    const srcNode = audioCtx.createMediaElementSource(audioEl);
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.value = Number(audioVolume.value);
+    srcNode.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    state.activeAudioCtx = audioCtx;
+    state.activeAudioEl = audioEl;
+    state.activeGainNode = gainNode;
+
+    if (record) {
+      const dest = audioCtx.createMediaStreamDestination();
+      gainNode.connect(dest);
+      tracks.push(...dest.stream.getAudioTracks());
+    }
+    try {
+      await audioEl.play();
+    } catch (e) {
+      console.warn('Audio autoplay blocked:', e);
+    }
+  }
+
+  const chunks = [];
+  if (record) {
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+      ? 'video/webm;codecs=vp9'
+      : 'video/webm';
+    state.recorder = new MediaRecorder(new MediaStream(tracks), { mimeType: mime });
+    state.recorder.ondataavailable = (ev) => ev.data.size && chunks.push(ev.data);
+    state.recorder.start();
+  }
+
+  const startTime = performance.now();
+  let currentImg = null;
+  let loadedIdx = -1;
+
+  const step = async (now) => {
+    if (!state.playing) return;
+    const elapsed = now - startTime;
+    if (elapsed >= totalDurationMs) {
+      finishRun(record, chunks);
+      return;
+    }
+
+    const idx = schedule.findIndex(item => elapsed >= item.start && elapsed < item.end);
+    const item = schedule[idx !== -1 ? idx : schedule.length - 1];
+    const localT = Math.min(1, Math.max(0, (elapsed - item.start) / item.durMs));
+
+    if (idx !== loadedIdx && idx !== -1) {
+      currentImg = await loadImg(item.slide.src);
+      loadedIdx = idx;
+    }
+    if (currentImg) {
+      drawAnimatedSlide(currentImg, localT, item.slide.anim, item.slide.caption);
+    }
+
+    progressBar.value = (elapsed / totalDurationMs) * 100;
+    statusText.textContent = `${record ? 'রেন্ডার হচ্ছে' : 'প্রিভিউ চলছে'}: স্লাইড ${idx + 1}/${schedule.length} (${(item.durMs / 1000).toFixed(1)}s)`;
+    state.rafId = requestAnimationFrame(step);
+  };
+
+  state.rafId = requestAnimationFrame(step);
+}
+
+function cleanupAudio() {
+  if (state.activeAudioEl) {
+    state.activeAudioEl.pause();
+    URL.revokeObjectURL(state.activeAudioEl.src);
+    state.activeAudioEl = null;
+  }
+  if (state.activeAudioCtx) {
+    state.activeAudioCtx.close().catch(() => {});
+    state.activeAudioCtx = null;
+  }
+  state.activeGainNode = null;
+}
+
+function finishRun(record, chunks) {
+  state.playing = false;
+  cancelAnimationFrame(state.rafId);
+  cleanupAudio();
+
+  if (record && state.recorder && state.recorder.state !== 'inactive') {
+    state.recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      state.lastWebmBlob = blob;
+      convertMp4Btn.disabled = false;
+
+      const url = URL.createObjectURL(blob);
+      outputVideo.src = url;
+      outputVideo.style.display = 'block';
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `slides_${ratioSelect.value.replace(':', 'x')}.webm`;
+      a.click();
+      progressBar.value = 100;
+      statusText.textContent = 'WebM রেন্ডার সম্পন্ন! চাইলে এখন MP4-এ রূপান্তর করতে পারেন।';
+    };
+    state.recorder.stop();
+  } else {
+    progressBar.value = 100;
+    statusText.textContent = 'প্রিভিউ সম্পন্ন।';
+  }
+}
+
+async function convertLastWebmToMp4() {
+  if (!state.lastWebmBlob) {
+    statusText.textContent = 'আগে WebM ভিডিও রেন্ডার করুন।';
+    return;
+  }
+  convertMp4Btn.disabled = true;
+  statusText.textContent = 'FFmpeg.wasm লোড হচ্ছে... (প্রথমবার একটু সময় লাগতে পারে)';
+
+  try {
+    const { FFmpeg } = await import('https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+    const { fetchFile } = await import('https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js');
+    const ffmpeg = new FFmpeg();
+    ffmpeg.on('progress', ({ progress }) => {
+      progressBar.value = Math.min(100, Math.round((progress || 0) * 100));
+    });
+    await ffmpeg.load();
+
+    statusText.textContent = 'MP4-এ রূপান্তর হচ্ছে...';
+    await ffmpeg.writeFile('input.webm', await fetchFile(state.lastWebmBlob));
+    await ffmpeg.exec([
+      '-i', 'input.webm',
+      '-c:v', 'libx264',
+      '-preset', 'ultrafast',
+      '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac',
+      'output.mp4'
+    ]);
+
+    const data = await ffmpeg.readFile('output.mp4');
+    const mp4Blob = new Blob([data.buffer], { type: 'video/mp4' });
+    const url = URL.createObjectURL(mp4Blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `slides_${ratioSelect.value.replace(':', 'x')}.mp4`;
+    a.click();
+    progressBar.value = 100;
+    statusText.textContent = 'MP4 রূপান্তর ও ডাউনলোড সম্পন্ন!';
+  } catch (err) {
+    console.error(err);
+    statusText.textContent = 'MP4 রূপান্তর ব্যর্থ হয়েছে (ইন্টারনেট বা HTTPS/SharedArrayBuffer চেক করুন)। WebM ফাইলটি ইতিমধ্যেই ডাউনলোড হয়েছে।';
+  } finally {
+    convertMp4Btn.disabled = false;
+  }
+}
+
+function stopPlayback() {
+  state.playing = false;
+  if (state.rafId) cancelAnimationFrame(state.rafId);
+  cleanupAudio();
+  if (state.recorder && state.recorder.state !== 'inactive') {
+    state.recorder.stop();
+  }
+}
+
+ratioSelect.addEventListener('change', applyRatio);
+document.getElementById('previewBtn').addEventListener('click', () => runSequence({ record: false }));
+document.getElementById('renderBtn').addEventListener('click', () => runSequence({ record: true }));
+convertMp4Btn.addEventListener('click', convertLastWebmToMp4);
+document.getElementById('stopBtn').addEventListener('click', () => {
+  stopPlayback();
+  statusText.textContent = 'বন্ধ করা হয়েছে।';
+});
+
+applyRatio();
+</script>
+</body>
+</html>
