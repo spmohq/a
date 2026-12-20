@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ইমেজ রিসাইজার ও ক্রপার | অফলাইন টুল</title>
+
+  <!-- Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326483c'/%3E%3Cpath d='M18 14v32h32v-6H24V14h-6z' fill='%23d2da7e'/%3E%3Cpath d='M12 22h32v30h-6V28H12v-6z' fill='%23fa72dc'/%3E%3C/svg%3E">
+
+  <!-- Optional Google Font for Noto Sans Bengali (gracefully falls back offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       Couleurs aléatoires 185 Color Palette
+       ========================================= */
+    :root {
+      --primary: #26483c;        /* Deep Forest Green */
+      --primary-dark: #1a332a;   /* Deeper Green */
+      --secondary: #5d8d7f;      /* Muted Teal */
+      --blue: #3582be;           /* Sky Blue */
+      --blue-hover: #296ca1;
+      --lime: #d2da7e;           /* Soft Lime */
+      --pink: #fa72dc;           /* Bright Pink */
+      --pink-hover: #f255cf;
+      --bg-page: #f2f6f4;
+      --surface: #ffffff;
+      --text-main: #1b2823;
+      --text-muted: #50665e;
+      --border: #cbdad4;
+      --danger: #c0392b;
+      --danger-bg: #fdecea;
+      --shadow-sm: 0 2px 8px rgba(38, 72, 60, 0.08);
+      --shadow-md: 0 8px 24px rgba(38, 72, 60, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1c362d 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--pink);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(210, 218, 126, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--lime);
+      margin-top: 2px;
+    }
+
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(210, 218, 126, 0.16);
+      color: var(--lime);
+      border: 1px solid rgba(210, 218, 126, 0.45);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .offline-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+    }
+
+    /* Main Grid Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 960px) {
+      main {
+        grid-template-columns: 350px 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 1.15rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--lime);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(53, 130, 190, 0.28);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: var(--blue-hover);
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: #1c0f19;
+      box-shadow: 0 4px 14px rgba(250, 114, 220, 0.35);
+    }
+    .btn-pink:hover:not(:disabled) {
+      background: var(--pink-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--secondary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: rgba(93, 141, 127, 0.1);
+    }
+
+    /* Upload Label acting as button */
+    label.btn {
+      margin: 0;
+    }
+
+    /* Aspect Ratio Grid */
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    .ratio-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      background: #f8fbf9;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .ratio-btn:hover {
+      border-color: var(--secondary);
+      background: #eef5f2;
+    }
+
+    .ratio-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(53, 130, 190, 0.28);
+    }
+
+    .ratio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+
+    .ratio-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .ratio-btn.active .ratio-value {
+      color: #ffffff;
+    }
+
+    .ratio-icon {
+      border: 1.5px solid var(--secondary);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .ratio-btn.active .ratio-icon {
+      border-color: var(--lime);
+      background: rgba(210, 218, 126, 0.25);
+    }
+
+    .ratio-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .ratio-btn.active .ratio-label {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Alignment Buttons Grid */
+    .align-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .align-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.65rem 0.35rem;
+      border-radius: 10px;
+      background: #f8fbf9;
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .align-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: #eef6fc;
+      color: var(--blue);
+    }
+
+    .align-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.8rem;
+    }
+    .form-row:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .dim-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    select, input[type="number"] {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fbf9;
+      color: var(--text-main);
+      outline: none;
+      width: 100%;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--blue);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    /* Workspace */
+    .workspace-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .prompt-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: #eef5f2;
+      border-left: 4px solid var(--blue);
+      color: var(--primary);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .prompt-banner.ready {
+      background: rgba(210, 218, 126, 0.25);
+      border-left-color: var(--primary);
+    }
+
+    .prompt-banner.done {
+      background: rgba(250, 114, 220, 0.14);
+      border-left-color: var(--pink);
+    }
+
+    .prompt-banner.error {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Upload Dropzone as a native <label for="imageInput"> */
+    .dropzone {
+      border: 2.5px dashed var(--secondary);
+      border-radius: var(--radius);
+      background: #f8fbf9;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      min-height: 360px;
+      width: 100%;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: #ebf4f0;
+      border-color: var(--pink);
+    }
+
+    .dropzone-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(38, 72, 60, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .dropzone h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .dropzone p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    .paste-hint {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      background: rgba(93, 141, 127, 0.1);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Interactive Stage */
+    .stage-wrapper {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stage-container {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      max-height: 65vh;
+      background-color: #1c2622;
+      background-image: 
+        linear-gradient(45deg, #25332e 25%, transparent 25%), 
+        linear-gradient(-45deg, #25332e 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #25332e 75%), 
+        linear-gradient(-45deg, transparent 75%, #25332e 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      padding: 14px;
+    }
+
+    .image-frame {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      max-width: 100%;
+      max-height: calc(65vh - 28px);
+    }
+
+    #sourceImg {
+      display: block;
+      max-width: 100%;
+      max-height: calc(65vh - 28px);
+      width: auto;
+      height: auto;
+      pointer-events: none;
+      border-radius: 2px;
+    }
+
+    /* Crop Overlay & Box */
+    .crop-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .crop-box {
+      position: absolute;
+      border: 2.5px solid var(--pink);
+      box-shadow: 0 0 0 9999px rgba(18, 30, 25, 0.65);
+      cursor: move;
+      touch-action: none;
+    }
+
+    /* Rule of thirds grid lines */
+    .crop-box::before,
+    .crop-box::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+    }
+    .crop-box::before {
+      left: 33.333%;
+      right: 33.333%;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed rgba(210, 218, 126, 0.65);
+      border-right: 1px dashed rgba(210, 218, 126, 0.65);
+    }
+    .crop-box::after {
+      top: 33.333%;
+      bottom: 33.333%;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(210, 218, 126, 0.65);
+      border-bottom: 1px dashed rgba(210, 218, 126, 0.65);
+    }
+
+    /* Resize Corner Handles */
+    .handle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: var(--pink);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      touch-action: none;
+    }
+    .handle-nw { top: -12px; left: -12px; cursor: nwse-resize; }
+    .handle-ne { top: -12px; right: -12px; cursor: nesw-resize; }
+    .handle-sw { bottom: -12px; left: -12px; cursor: nesw-resize; }
+    .handle-se { bottom: -12px; right: -12px; cursor: nwse-resize; }
+
+    .crop-dims-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(38, 72, 60, 0.9);
+      color: var(--lime);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      pointer-events: none;
+      line-height: 1.2;
+      white-space: nowrap;
+      border: 1px solid rgba(210, 218, 126, 0.35);
+    }
+
+    /* Cropped Result View */
+    .result-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    #resultCanvas {
+      max-width: 100%;
+      max-height: calc(65vh - 28px);
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      border: 2.5px solid var(--lime);
+    }
+
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #f8fbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #e6f0ec;
+      color: var(--primary);
+      border: 1px solid rgba(93, 141, 127, 0.35);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 600px) {
+      .action-bar .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.92rem;
+      border-top: 2px solid var(--secondary);
+    }
+
+    footer strong {
+      color: var(--lime);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden file input linked reliably via <label for="imageInput"> -->
+  <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d2da7e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2v14a2 2 0 0 0 2 2h14"/>
+            <path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ইমেজ রিসাইজার ও ক্রপার</h1>
+          <p>সহজ, দ্রুত ও ১০০% অফলাইন ফটো এডিটর</p>
+        </div>
+      </div>
+      <div class="offline-badge">
+        <span class="offline-dot"></span>
+        <span>১০০% অফলাইন ও নিরাপদ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Left Sidebar -->
+    <aside class="controls-stack">
+
+      <!-- Step 1: Upload -->
+      <section class="card">
+        <h2 class="card-title"><span class="step-badge">১</span> ছবি আপলোড</h2>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <label for="imageInput" class="btn btn-primary" style="flex: 1;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            ছবি আপলোড করুন
+          </label>
+          <button type="button" id="resetBtn" class="btn btn-outline" disabled>রিসেট</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Aspect Ratio -->
+      <section class="card">
+        <h2 class="card-title"><span class="step-badge">৩</span> সাইজ (অ্যাসপেক্ট রেশিও)</h2>
+        <div class="ratio-grid" id="ratioGrid">
+          <button type="button" class="ratio-btn" data-ratio="16/9" data-label="16x9">
+            <div class="ratio-top">
+              <span class="ratio-value">১৬:৯</span>
+              <span class="ratio-icon" style="width:20px;height:12px;"></span>
+            </div>
+            <span class="ratio-label">ইউটিউব / ব্যানার</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="9/16" data-label="9x16">
+            <div class="ratio-top">
+              <span class="ratio-value">৯:১৬</span>
+              <span class="ratio-icon" style="width:12px;height:20px;"></span>
+            </div>
+            <span class="ratio-label">রিলস / শর্টস / স্টোরি</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="4/5" data-label="4x5">
+            <div class="ratio-top">
+              <span class="ratio-value">৪:৫</span>
+              <span class="ratio-icon" style="width:14px;height:18px;"></span>
+            </div>
+            <span class="ratio-label">ইনস্টাগ্রাম / ফেসবুক</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="3/4" data-label="3x4">
+            <div class="ratio-top">
+              <span class="ratio-value">৩:৪</span>
+              <span class="ratio-icon" style="width:14px;height:19px;"></span>
+            </div>
+            <span class="ratio-label">পোর্ট্রেট</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="1/1" data-label="1x1">
+            <div class="ratio-top">
+              <span class="ratio-value">১:১</span>
+              <span class="ratio-icon" style="width:16px;height:16px;"></span>
+            </div>
+            <span class="ratio-label">স্কয়ার / প্রোফাইল</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="4/3" data-label="4x3">
+            <div class="ratio-top">
+              <span class="ratio-value">৪:৩</span>
+              <span class="ratio-icon" style="width:19px;height:14px;"></span>
+            </div>
+            <span class="ratio-label">স্ট্যান্ডার্ড</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="3/2" data-label="3x2">
+            <div class="ratio-top">
+              <span class="ratio-value">৩:২</span>
+              <span class="ratio-icon" style="width:18px;height:12px;"></span>
+            </div>
+            <span class="ratio-label">ফটোগ্রাফি</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="2/3" data-label="2x3">
+            <div class="ratio-top">
+              <span class="ratio-value">২:৩</span>
+              <span class="ratio-icon" style="width:12px;height:18px;"></span>
+            </div>
+            <span class="ratio-label">পিন্টারেস্ট / প্রিন্ট</span>
+          </button>
+
+          <button type="button" class="ratio-btn" data-ratio="free" data-label="free" style="grid-column: span 2;">
+            <div class="ratio-top">
+              <span class="ratio-value">ফ্রি (Free)</span>
+              <span class="ratio-icon" style="width:18px;height:14px;border-style:dashed;"></span>
+            </div>
+            <span class="ratio-label">নিজের ইচ্ছামতো যেকোনো সাইজে ক্রপ করুন</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Alignment Controls -->
+      <section class="card">
+        <h2 class="card-title">অ্যালাইনমেন্ট / পজিশন</h2>
+        <div class="align-grid">
+          <button type="button" id="alignHBtn" class="align-btn" disabled title="উচ্চতা ঠিক রেখে ডানে-বামে মাঝে আনুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><rect x="5" y="7" width="14" height="10" rx="2"/></svg>
+            <span>হরাইজনটালি সেন্টার</span>
+          </button>
+
+          <button type="button" id="alignVBtn" class="align-btn" disabled title="পাশ ঠিক রেখে উপরে-নিচে মাঝে আনুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><rect x="7" y="5" width="10" height="14" rx="2"/></svg>
+            <span>ভার্টিক্যালি মিডল</span>
+          </button>
+
+          <button type="button" id="alignBothBtn" class="align-btn" disabled title="ছবির একদম মাঝখানে আনুন">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            <span>সেন্টার বোথ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Output Settings -->
+      <section class="card">
+        <h2 class="card-title">আউটপুট সেটিংস</h2>
+        <div class="form-row">
+          <div class="dim-inputs">
+            <div>
+              <label class="field-label" for="outWidthInput">প্রস্থ (px)</label>
+              <input type="number" id="outWidthInput" min="16" max="10000" placeholder="অটো">
+            </div>
+            <div>
+              <label class="field-label" for="outHeightInput">উচ্চতা (px)</label>
+              <input type="number" id="outHeightInput" min="16" max="10000" placeholder="অটো">
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="formatSelect">ফাইল ফরম্যাট</label>
+          <select id="formatSelect">
+            <option value="image/png" data-ext="png">PNG (সেরা ও শার্প)</option>
+            <option value="image/jpeg" data-ext="jpg">JPEG (ছোট ফাইল সাইজ)</option>
+            <option value="image/webp" data-ext="webp">WebP (আধুনিক ও হালকা)</option>
+          </select>
+        </div>
+        <div id="qualityRow" class="form-row hidden">
+          <label class="field-label" for="qualityRange">কোয়ালিটি: <span id="qualityVal">92%</span></label>
+          <input type="range" id="qualityRange" min="10" max="100" value="92">
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Right Area: Display Window -->
+    <section class="card workspace-card">
+      <div class="workspace-header">
+        <h2 class="card-title" style="margin-bottom: 0;"><span class="step-badge">২</span> ডিসপ্লে উইন্ডো</h2>
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <span id="originalInfo" class="info-pill hidden">মূল ছবি: -</span>
+          <label for="imageInput" id="changeImgBtn" class="btn btn-outline hidden" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">অন্য ছবি নিন</label>
+        </div>
+      </div>
+
+      <!-- Prompt / Error Banner -->
+      <div id="promptBanner" class="prompt-banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span id="promptText">শুরু করতে বাম দিকের "ছবি আপলোড করুন" বাটনে ক্লিক করুন অথবা নিচের বক্সে ছবি টেনে আনুন।</span>
+      </div>
+
+      <!-- Dropzone wrapped as native <label for="imageInput"> for 100% reliable click opening -->
+      <label for="imageInput" id="dropzone" class="dropzone">
+        <div class="dropzone-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <h2>এখানে ক্লিক করুন বা ছবি ড্র্যাগ করে আনুন</h2>
+        <p>JPG, PNG, WebP, GIF বা BMP ফরম্যাটের ছবি সমর্থিত। আপনার ছবি সম্পূর্ণ আপনার ডিভাইসেই থাকবে।</p>
+        <span class="paste-hint">টিপস: Ctrl + V চেপেও ছবি পেস্ট করতে পারবেন</span>
+      </label>
+
+      <!-- Stage (Shown when image is loaded) -->
+      <div id="stageWrapper" class="stage-wrapper">
+        <div class="stage-container" id="stageContainer">
+          <!-- Editing View -->
+          <div class="image-frame" id="imageFrame">
+            <img id="sourceImg" alt="আপলোড করা ছবি">
+            <div class="crop-overlay" id="cropOverlay">
+              <div class="crop-box" id="cropBox">
+                <div class="crop-dims-badge" id="cropDimsBadge">0 × 0 px</div>
+                <div class="handle handle-nw" data-handle="nw" aria-label="উপরের বাম কোণা"></div>
+                <div class="handle handle-ne" data-handle="ne" aria-label="উপরের ডান কোণা"></div>
+                <div class="handle handle-sw" data-handle="sw" aria-label="নিচের বাম কোণা"></div>
+                <div class="handle handle-se" data-handle="se" aria-label="নিচের ডান কোণা"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cropped Preview Result -->
+          <div class="result-wrapper" id="resultWrapper">
+            <canvas id="resultCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Info Bar -->
+        <div class="info-bar">
+          <span id="statusDetail">বক্সটি ড্র্যাগ করে পছন্দের জায়গায় সেট করুন।</span>
+          <span id="outputBadge" class="info-pill hidden">আউটপুট: -</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+          <button type="button" id="backToCropBtn" class="btn btn-outline hidden">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            পুনরায় ক্রপ করুন
+          </button>
+
+          <button type="button" id="cropBtn" class="btn btn-pink hidden">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+            ক্রপ ও রিসাইজ করুন (Enter)
+          </button>
+
+          <button type="button" id="downloadBtn" class="btn btn-blue hidden">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            ডাউনলোড করুন
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Copyright Footer -->
+  <footer>
+    <p>&copy; <span id="currentYear">2026</span> <strong>Siva Prasad Mukherjee</strong>. সর্বস্বত্ব সংরক্ষিত।</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Set dynamic copyright year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // DOM References
+      const imageInput = document.getElementById('imageInput');
+      const resetBtn = document.getElementById('resetBtn');
+      const changeImgBtn = document.getElementById('changeImgBtn');
+      const dropzone = document.getElementById('dropzone');
+      const stageWrapper = document.getElementById('stageWrapper');
+      const imageFrame = document.getElementById('imageFrame');
+      const sourceImg = document.getElementById('sourceImg');
+      const cropOverlay = document.getElementById('cropOverlay');
+      const cropBox = document.getElementById('cropBox');
+      const cropDimsBadge = document.getElementById('cropDimsBadge');
+      const resultWrapper = document.getElementById('resultWrapper');
+      const resultCanvas = document.getElementById('resultCanvas');
+      const ratioButtons = document.querySelectorAll('.ratio-btn');
+      const alignHBtn = document.getElementById('alignHBtn');
+      const alignVBtn = document.getElementById('alignVBtn');
+      const alignBothBtn = document.getElementById('alignBothBtn');
+      const outWidthInput = document.getElementById('outWidthInput');
+      const outHeightInput = document.getElementById('outHeightInput');
+      const formatSelect = document.getElementById('formatSelect');
+      const qualityRow = document.getElementById('qualityRow');
+      const qualityRange = document.getElementById('qualityRange');
+      const qualityVal = document.getElementById('qualityVal');
+      const cropBtn = document.getElementById('cropBtn');
+      const backToCropBtn = document.getElementById('backToCropBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const promptBanner = document.getElementById('promptBanner');
+      const promptText = document.getElementById('promptText');
+      const originalInfo = document.getElementById('originalInfo');
+      const statusDetail = document.getElementById('statusDetail');
+      const outputBadge = document.getElementById('outputBadge');
+
+      // Application State
+      const state = {
+        hasImage: false,
+        imgNatW: 0,
+        imgNatH: 0,
+        dispW: 0,
+        dispH: 0,
+        ratio: 1,            // default 1:1 until selected or changed
+        ratioLabel: '1x1',
+        mode: 'idle',        // 'idle' | 'cropping' | 'result'
+        crop: { x: 0, y: 0, w: 0, h: 0 },
+        fileName: 'image'
+      };
+
+      let dragState = null;
+
+      // Utility: Update prompt banner
+      function setPrompt(msg, type = 'info') {
+        promptText.textContent = msg;
+        promptBanner.className = 'prompt-banner';
+        if (type === 'ready') promptBanner.classList.add('ready');
+        if (type === 'done') promptBanner.classList.add('done');
+        if (type === 'error') promptBanner.classList.add('error');
+      }
+
+      // Utility: Enable/Disable alignment buttons
+      function updateAlignButtons() {
+        const enabled = state.hasImage && state.mode === 'cropping';
+        alignHBtn.disabled = !enabled;
+        alignVBtn.disabled = !enabled;
+        alignBothBtn.disabled = !enabled;
+      }
+
+      // =========================================
+      // 1. Reliable Image Upload (Input, Drag & Drop, Paste)
+      // =========================================
+      imageInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          handleImageFile(file);
+        }
+        // Reset value so the same file can be selected again later
+        imageInput.value = '';
+      });
+
+      // Drag and drop on dropzone
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropzone.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropzone.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('dragover');
+        });
+      });
+
+      dropzone.addEventListener('drop', function (e) {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          handleImageFile(files[0]);
+        }
+      });
+
+      // Also support pasting an image from clipboard (Ctrl+V)
+      document.addEventListener('paste', function (e) {
+        const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf('image') === 0) {
+            const blob = items[i].getAsFile();
+            if (blob) {
+              handleImageFile(blob);
+            }
+            break;
+          }
+        }
+      });
+
+      function handleImageFile(file) {
+        if (!file.type || !file.type.startsWith('image/')) {
+          setPrompt('দুঃখিত! এটি সঠিক ছবির ফাইল নয়। দয়া করে JPG, PNG, WebP, GIF বা BMP ছবি আপলোড করুন।', 'error');
+          return;
+        }
+
+        // Save base filename without extension
+        if (file.name) {
+          state.fileName = file.name.replace(/\.[^/.]+$/, '');
+        } else {
+          state.fileName = 'pasted-image';
+        }
+
+        const reader = new FileReader();
+        reader.onerror = function () {
+          setPrompt('ছবিটি পড়তে সমস্যা হয়েছে। অনুগ্রহ করে অন্য একটি ছবি চেষ্টা করুন।', 'error');
+        };
+        reader.onload = function (ev) {
+          sourceImg.onload = function () {
+            state.hasImage = true;
+            state.imgNatW = sourceImg.naturalWidth;
+            state.imgNatH = sourceImg.naturalHeight;
+
+            // Show stage & hide upload prompt
+            dropzone.classList.add('hidden');
+            stageWrapper.style.display = 'flex';
+            imageFrame.style.display = 'inline-block';
+            resultWrapper.style.display = 'none';
+            changeImgBtn.classList.remove('hidden');
+            resetBtn.disabled = false;
+
+            originalInfo.textContent = `মূল ছবি: ${state.imgNatW} × ${state.imgNatH} px`;
+            originalInfo.classList.remove('hidden');
+
+            // Select default 1:1 ratio if none is active yet
+            const activeBtn = document.querySelector('.ratio-btn.active');
+            if (!activeBtn) {
+              const defaultBtn = document.querySelector('.ratio-btn[data-ratio="1/1"]');
+              if (defaultBtn) {
+                defaultBtn.classList.add('active');
+                state.ratio = 1;
+                state.ratioLabel = '1x1';
+              }
+            }
+
+            // Wait for browser to paint image dimensions, then show crop box
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                initCropBox();
+              });
+            });
+          };
+          sourceImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Reset App
+      resetBtn.addEventListener('click', function () {
+        imageInput.value = '';
+        sourceImg.src = '';
+        state.hasImage = false;
+        state.mode = 'idle';
+        state.imgNatW = 0;
+        state.imgNatH = 0;
+        outWidthInput.value = '';
+        outHeightInput.value = '';
+
+        ratioButtons.forEach(b => b.classList.remove('active'));
+        dropzone.classList.remove('hidden');
+        stageWrapper.style.display = 'none';
+        changeImgBtn.classList.add('hidden');
+        originalInfo.classList.add('hidden');
+        outputBadge.classList.add('hidden');
+        cropBtn.classList.add('hidden');
+        backToCropBtn.classList.add('hidden');
+        downloadBtn.classList.add('hidden');
+        resetBtn.disabled = true;
+        updateAlignButtons();
+
+        setPrompt('শুরু করতে বাম দিকের "ছবি আপলোড করুন" বাটনে ক্লিক করুন অথবা নিচের বক্সে ছবি টেনে আনুন।', 'info');
+      });
+
+      // =========================================
+      // 2. Aspect Ratio Selector
+      // =========================================
+      ratioButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          ratioButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const rawRatio = btn.dataset.ratio;
+          if (rawRatio === 'free') {
+            state.ratio = 'free';
+          } else {
+            const parts = rawRatio.split('/');
+            state.ratio = parseFloat(parts[0]) / parseFloat(parts[1]);
+          }
+          state.ratioLabel = btn.dataset.label;
+
+          if (state.hasImage) {
+            initCropBox();
+          } else {
+            setPrompt('সাইজ সিলেক্ট করা হয়েছে! এবার একটি ছবি আপলোড করুন।', 'ready');
+          }
+        });
+      });
+
+      // Initialize Crop Box on Image
+      function initCropBox() {
+        if (!state.hasImage) return;
+
+        state.mode = 'cropping';
+        imageFrame.style.display = 'inline-block';
+        resultWrapper.style.display = 'none';
+        cropOverlay.style.display = 'block';
+
+        cropBtn.classList.remove('hidden');
+        backToCropBtn.classList.add('hidden');
+        downloadBtn.classList.add('hidden');
+        outputBadge.classList.add('hidden');
+        updateAlignButtons();
+
+        const rect = sourceImg.getBoundingClientRect();
+        state.dispW = rect.width;
+        state.dispH = rect.height;
+
+        if (state.dispW <= 0 || state.dispH <= 0) return;
+
+        let w, h;
+        if (state.ratio === 'free') {
+          w = state.dispW * 0.85;
+          h = state.dispH * 0.85;
+        } else {
+          const targetRatio = state.ratio;
+          const imgRatio = state.dispW / state.dispH;
+          if (targetRatio > imgRatio) {
+            w = state.dispW * 0.9;
+            h = w / targetRatio;
+          } else {
+            h = state.dispH * 0.9;
+            w = h * targetRatio;
+          }
+        }
+
+        state.crop = {
+          w,
+          h,
+          x: (state.dispW - w) / 2,
+          y: (state.dispH - h) / 2
+        };
+
+        renderCropBox();
+        setPrompt('বক্সটি ড্র্যাগ করে পছন্দের জায়গায় সেট করুন, তারপর Enter চাপুন অথবা "ক্রপ ও রিসাইজ করুন" বাটনে ক্লিক করুন।', 'ready');
+      }
+
+      // Render Crop Box Position & Live Size Badge
+      function renderCropBox() {
+        const { x, y, w, h } = state.crop;
+        cropBox.style.left = `${x}px`;
+        cropBox.style.top = `${y}px`;
+        cropBox.style.width = `${w}px`;
+        cropBox.style.height = `${h}px`;
+
+        const scaleX = state.imgNatW / state.dispW;
+        const scaleY = state.imgNatH / state.dispH;
+        const natCropW = Math.round(w * scaleX);
+        const natCropH = Math.round(h * scaleY);
+
+        cropDimsBadge.textContent = `${natCropW} × ${natCropH} px`;
+        const ratioText = state.ratio === 'free' ? 'ফ্রি' : state.ratioLabel.replace('x', ':');
+        statusDetail.textContent = `সিলেক্ট করা অংশ: ${natCropW} × ${natCropH} px (রেশিও ${ratioText})`;
+      }
+
+      // =========================================
+      // 3. Alignment Buttons
+      // =========================================
+      alignHBtn.addEventListener('click', function () {
+        if (!state.hasImage || state.mode !== 'cropping') return;
+        // Center horizontally while keeping current top position
+        state.crop.x = Math.max(0, (state.dispW - state.crop.w) / 2);
+        renderCropBox();
+      });
+
+      alignVBtn.addEventListener('click', function () {
+        if (!state.hasImage || state.mode !== 'cropping') return;
+        // Center vertically while keeping current left position
+        state.crop.y = Math.max(0, (state.dispH - state.crop.h) / 2);
+        renderCropBox();
+      });
+
+      alignBothBtn.addEventListener('click', function () {
+        if (!state.hasImage || state.mode !== 'cropping') return;
+        // Center both horizontally and vertically
+        state.crop.x = Math.max(0, (state.dispW - state.crop.w) / 2);
+        state.crop.y = Math.max(0, (state.dispH - state.crop.h) / 2);
+        renderCropBox();
+      });
+
+      // Handle Window Resize proportionally
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        if (!state.hasImage || state.mode !== 'cropping') return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const rect = sourceImg.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0 || state.dispW <= 0) return;
+
+          const fx = rect.width / state.dispW;
+          const fy = rect.height / state.dispH;
+          state.dispW = rect.width;
+          state.dispH = rect.height;
+          state.crop.x *= fx;
+          state.crop.y *= fy;
+          state.crop.w *= fx;
+          state.crop.h *= fy;
+          renderCropBox();
+        }, 80);
+      });
+
+      // =========================================
+      // 4. Drag & Resize Crop Box (Mouse & Touch)
+      // =========================================
+      function startInteraction(e) {
+        if (state.mode !== 'cropping') return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        const handleEl = e.target.closest('.handle');
+        const type = handleEl ? handleEl.dataset.handle : 'move';
+        const pt = e.touches ? e.touches[0] : e;
+
+        dragState = {
+          type,
+          startX: pt.clientX,
+          startY: pt.clientY,
+          startCrop: { ...state.crop }
+        };
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onEnd);
+        document.addEventListener('touchmove', onMove, { passive: false });
+        document.addEventListener('touchend', onEnd);
+      }
+
+      cropBox.addEventListener('mousedown', startInteraction);
+      cropBox.addEventListener('touchstart', startInteraction, { passive: false });
+
+      function onMove(e) {
+        if (!dragState) return;
+        e.preventDefault();
+
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - dragState.startX;
+        const dy = pt.clientY - dragState.startY;
+        const sc = dragState.startCrop;
+        const minSize = 40;
+        const ratio = state.ratio;
+
+        if (dragState.type === 'move') {
+          state.crop.x = Math.max(0, Math.min(sc.x + dx, state.dispW - sc.w));
+          state.crop.y = Math.max(0, Math.min(sc.y + dy, state.dispH - sc.h));
+        } else if (ratio === 'free') {
+          let { x, y, w, h } = sc;
+          if (dragState.type === 'se') {
+            w = Math.max(minSize, Math.min(sc.w + dx, state.dispW - sc.x));
+            h = Math.max(minSize, Math.min(sc.h + dy, state.dispH - sc.y));
+          } else if (dragState.type === 'sw') {
+            w = Math.max(minSize, Math.min(sc.w - dx, sc.x + sc.w));
+            x = sc.x + sc.w - w;
+            h = Math.max(minSize, Math.min(sc.h + dy, state.dispH - sc.y));
+          } else if (dragState.type === 'ne') {
+            w = Math.max(minSize, Math.min(sc.w + dx, state.dispW - sc.x));
+            h = Math.max(minSize, Math.min(sc.h - dy, sc.y + sc.h));
+            y = sc.y + sc.h - h;
+          } else if (dragState.type === 'nw') {
+            w = Math.max(minSize, Math.min(sc.w - dx, sc.x + sc.w));
+            x = sc.x + sc.w - w;
+            h = Math.max(minSize, Math.min(sc.h - dy, sc.y + sc.h));
+            y = sc.y + sc.h - h;
+          }
+          state.crop = { x, y, w, h };
+        } else {
+          let { x, y, w, h } = sc;
+          if (dragState.type === 'se') {
+            w = Math.max(minSize, sc.w + dx);
+            h = w / ratio;
+            if (sc.x + w > state.dispW) { w = state.dispW - sc.x; h = w / ratio; }
+            if (sc.y + h > state.dispH) { h = state.dispH - sc.y; w = h * ratio; }
+          } else if (dragState.type === 'sw') {
+            w = Math.max(minSize, sc.w - dx);
+            h = w / ratio;
+            if (sc.x + sc.w - w < 0) { w = sc.x + sc.w; h = w / ratio; }
+            if (sc.y + h > state.dispH) { h = state.dispH - sc.y; w = h * ratio; }
+            x = sc.x + sc.w - w;
+          } else if (dragState.type === 'ne') {
+            w = Math.max(minSize, sc.w + dx);
+            h = w / ratio;
+            if (sc.x + w > state.dispW) { w = state.dispW - sc.x; h = w / ratio; }
+            if (sc.y + sc.h - h < 0) { h = sc.y + sc.h; w = h * ratio; }
+            y = sc.y + sc.h - h;
+          } else if (dragState.type === 'nw') {
+            w = Math.max(minSize, sc.w - dx);
+            h = w / ratio;
+            if (sc.x + sc.w - w < 0) { w = sc.x + sc.w; h = w / ratio; }
+            if (sc.y + sc.h - h < 0) { h = sc.y + sc.h; w = h * ratio; }
+            x = sc.x + sc.w - w;
+            y = sc.y + sc.h - h;
+          }
+          if (w >= minSize && h >= minSize / ratio) {
+            state.crop = { x, y, w, h };
+          }
+        }
+        renderCropBox();
+      }
+
+      function onEnd() {
+        dragState = null;
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onEnd);
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onEnd);
+      }
+
+      // =========================================
+      // 5. Crop & Resize Action (Enter Key or Button)
+      // =========================================
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && state.hasImage && state.mode === 'cropping') {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'INPUT' && activeTag !== 'SELECT') {
+            e.preventDefault();
+            performCrop();
+          }
+        }
+      });
+
+      cropBtn.addEventListener('click', performCrop);
+
+      function performCrop() {
+        if (!state.hasImage) return;
+
+        const scaleX = state.imgNatW / state.dispW;
+        const scaleY = state.imgNatH / state.dispH;
+
+        const sx = Math.round(state.crop.x * scaleX);
+        const sy = Math.round(state.crop.y * scaleY);
+        const sw = Math.max(1, Math.round(state.crop.w * scaleX));
+        const sh = Math.max(1, Math.round(state.crop.h * scaleY));
+
+        const currentRatio = state.ratio === 'free' ? (sw / sh) : state.ratio;
+        let outW = sw;
+        let outH = sh;
+
+        const customW = parseInt(outWidthInput.value, 10);
+        const customH = parseInt(outHeightInput.value, 10);
+
+        if (customW > 0 && customH > 0) {
+          outW = customW;
+          outH = customH;
+        } else if (customW > 0) {
+          outW = customW;
+          outH = Math.max(1, Math.round(customW / currentRatio));
+        } else if (customH > 0) {
+          outH = customH;
+          outW = Math.max(1, Math.round(customH * currentRatio));
+        }
+
+        resultCanvas.width = outW;
+        resultCanvas.height = outH;
+        const ctx = resultCanvas.getContext('2d');
+
+        if (formatSelect.value === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, outW, outH);
+        } else {
+          ctx.clearRect(0, 0, outW, outH);
+        }
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, outW, outH);
+
+        // Switch to Preview Result View
+        state.mode = 'result';
+        imageFrame.style.display = 'none';
+        cropOverlay.style.display = 'none';
+        resultWrapper.style.display = 'flex';
+
+        cropBtn.classList.add('hidden');
+        backToCropBtn.classList.remove('hidden');
+        downloadBtn.classList.remove('hidden');
+        updateAlignButtons();
+
+        outputBadge.textContent = `আউটপুট: ${outW} × ${outH} px`;
+        outputBadge.classList.remove('hidden');
+        statusDetail.textContent = 'ছবিটি সফলভাবে ক্রপ ও রিসাইজ হয়েছে!';
+        setPrompt('চমৎকার! ডাউনলোড করতে নিচের "ডাউনলোড করুন" বাটনে ক্লিক করুন অথবা "পুনরায় ক্রপ করুন"।', 'done');
+      }
+
+      // Back to Crop
+      backToCropBtn.addEventListener('click', function () {
+        if (!state.hasImage) return;
+        state.mode = 'cropping';
+        imageFrame.style.display = 'inline-block';
+        resultWrapper.style.display = 'none';
+        cropOverlay.style.display = 'block';
+
+        cropBtn.classList.remove('hidden');
+        backToCropBtn.classList.add('hidden');
+        downloadBtn.classList.add('hidden');
+        outputBadge.classList.add('hidden');
+        updateAlignButtons();
+
+        setPrompt('বক্সটি ড্র্যাগ করে পছন্দের জায়গায় সেট করুন, তারপর Enter চাপুন অথবা "ক্রপ ও রিসাইজ করুন" বাটনে ক্লিক করুন।', 'ready');
+        renderCropBox();
+      });
+
+      // Output setting listeners
+      [outWidthInput, outHeightInput].forEach(inp => {
+        inp.addEventListener('change', () => {
+          if (state.mode === 'result') performCrop();
+        });
+      });
+
+      formatSelect.addEventListener('change', function () {
+        if (formatSelect.value === 'image/png') {
+          qualityRow.classList.add('hidden');
+        } else {
+          qualityRow.classList.remove('hidden');
+        }
+        if (state.mode === 'result') performCrop();
+      });
+
+      qualityRange.addEventListener('input', function () {
+        qualityVal.textContent = `${qualityRange.value}%`;
+      });
+
+      // =========================================
+      // 6. Download Cropped Image
+      // =========================================
+      downloadBtn.addEventListener('click', function () {
+        if (state.mode !== 'result') return;
+
+        const mime = formatSelect.value;
+        const selectedOpt = formatSelect.options[formatSelect.selectedIndex];
+        const ext = selectedOpt.dataset.ext || 'png';
+        const quality = mime === 'image/png' ? undefined : (parseInt(qualityRange.value, 10) / 100);
+        const filename = `${state.fileName}-${state.ratioLabel || 'cropped'}.${ext}`;
+
+        resultCanvas.toBlob(function (blob) {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }, mime, quality);
+      });
+    })();
+  </script>
+</body>
+</html>
