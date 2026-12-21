@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Guide Genie Studio v2.3 (HTML Import &amp; Block Refiner Edition)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2326483c'/%3E%3Cpath d='M16 18h32M16 32h22M16 46h28' stroke='%23d2da7e' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='40' r='10' fill='%23fa72dc'/%3E%3Cpath d='M43 40l2 2 5-5' stroke='%2312231d' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Couleurs aléatoires 185 Dark UI Palette */
+  :root {
+    --forest: #26483c;
+    --blue: #3582be;
+    --sage: #5d8d7f;
+    --lime: #d2da7e;
+    --pink: #fa72dc;
+
+    --canvas: #0b1412;
+    --bg-glow: #183028;
+    --card: #12231d;
+    --card-2: #0d1a16;
+    --line: #2a4c40;
+    --tx: #f3faf7;
+    --mu: #a9c7bc;
+    --err: #ff8c9b;
+    --ok: #d2da7e;
+
+    --font-ui: "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Bengali", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% -10%, var(--bg-glow) 0%, var(--forest) 34%, var(--canvas) 78%);
+    background-attachment: fixed;
+    color: var(--tx);
+    font: 16px/1.6 var(--font-ui);
+    min-height: 100vh;
+    padding: 20px 14px 104px;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 20px; }
+  .logo-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: rgba(53, 130, 190, 0.16);
+    border: 1px solid rgba(210, 218, 126, 0.4);
+    margin-bottom: 8px;
+  }
+  h1.app-title {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--tx);
+  }
+  .badge-v2 {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--pink);
+    color: #1c0517;
+    padding: 3px 10px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+  header p {
+    color: var(--mu);
+    font-size: 15px;
+    max-width: 760px;
+    margin: 6px auto 0;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  }
+  .card.priority {
+    border-color: var(--lime);
+    box-shadow: 0 0 34px -16px rgba(210, 218, 126, 0.45);
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ui-h2 { font-size: 18.5px; font-weight: 700; color: var(--tx); }
+  .step-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0c1915;
+    background: var(--lime);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .step-tag.pink { background: var(--pink); color: #1c0517; }
+
+  /* Grids & Inputs */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .span-2 { grid-column: 1 / -1; }
+  @media (max-width: 720px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .span-2 { grid-column: auto; }
+  }
+  .field { margin-bottom: 10px; }
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  label { font-size: 13.5px; font-weight: 600; color: var(--mu); }
+  .hint { font-size: 12.5px; color: var(--mu); }
+
+  input[type="text"], input[type="url"], input[type="number"], textarea, select {
+    width: 100%;
+    font: 15px/1.5 var(--font-ui);
+    color: var(--tx);
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 12px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus, input[type="url"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgba(210, 218, 126, 0.18);
+  }
+  textarea.code {
+    font-family: var(--font-code);
+    font-size: 13px;
+    min-height: 150px;
+    resize: vertical;
+  }
+  textarea.code.tall { min-height: 360px; }
+
+  /* Global Font Size Bar */
+  .font-ctrl-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .font-slider-wrap {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .font-slider-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--lime);
+    cursor: pointer;
+    height: 6px;
+  }
+  .font-readout {
+    min-width: 92px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--lime);
+    background: rgba(210, 218, 126, 0.12);
+    border: 1px solid rgba(210, 218, 126, 0.35);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+
+  /* Swatches & Accent Picker */
+  .accent-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 8px 12px;
+  }
+  .accent-row input[type="color"] {
+    width: 40px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #09120f;
+    padding: 2px;
+    cursor: pointer;
+  }
+  .swatch-btn {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+  }
+  .swatch-btn.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--lime);
+  }
+  .accent-hex {
+    font-family: var(--font-code);
+    font-size: 13px;
+    color: var(--mu);
+  }
+
+  /* Uploaders */
+  .upload-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--card-2);
+    border: 1px dashed var(--sage);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .upload-box input[type="file"] {
+    flex: 1 1 200px;
+    background: #09120f;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 6px 9px;
+    color: var(--mu);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .img-thumb-wrap { display: flex; align-items: center; gap: 8px; }
+  .img-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid var(--line);
+  }
+
+  .toggle-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--tx);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--lime);
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  button {
+    font: 700 13.5px var(--font-ui);
+    color: var(--tx);
+    background: #1a322a;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.08s;
+  }
+  button:hover:not(:disabled) { border-color: var(--lime); background: #224036; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  button.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.main:hover:not(:disabled) { background: #3f91d2; }
+  button.subtle-reset {
+    color: var(--pink);
+    border-color: rgba(250, 114, 220, 0.35);
+    background: rgba(250, 114, 220, 0.08);
+  }
+  button.subtle-reset:hover:not(:disabled) { border-color: var(--pink); background: rgba(250, 114, 220, 0.18); }
+  button.confirm { background: var(--pink) !important; border-color: var(--pink) !important; color: #1c0517 !important; }
+  button.big {
+    display: block;
+    width: 100%;
+    font-size: 16.5px;
+    font-weight: 800;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--lime) 0%, #b7cb60 100%);
+    color: #0e1e18;
+    box-shadow: 0 8px 22px -8px rgba(210, 218, 126, 0.6);
+  }
+  button.big:hover:not(:disabled) { background: linear-gradient(135deg, #e2e993 0%, var(--lime) 100%); }
+
+  /* Mode Switch */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 540px) { .two { grid-template-columns: 1fr; } }
+  .two button {
+    padding: 11px;
+    border: 2px solid var(--line);
+    background: var(--card-2);
+    color: var(--mu);
+    font-weight: 800;
+  }
+  .two button.sel {
+    border-color: var(--lime);
+    background: rgba(210, 218, 126, 0.15);
+    color: var(--lime);
+  }
+
+  .msg { font-size: 13.5px; margin-top: 8px; min-height: 20px; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+
+  /* Add Image Bar */
+  .add-img-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: var(--card-2);
+    border: 1px dashed var(--sage);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-top: 10px;
+  }
+  .add-img-bar input[type="file"] {
+    flex: 1 1 180px;
+    background: #09120f;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 8px;
+    color: var(--mu);
+    font-size: 12.5px;
+  }
+  .add-img-bar select, .add-img-bar input[type="text"] {
+    width: auto;
+    padding: 6px 9px;
+    font-size: 12.5px;
+  }
+
+  /* Preview Controls */
+  #previewControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+  }
+  .zoom-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mu); flex-wrap: wrap; }
+  #pagesWrap {
+    width: 100%;
+    overflow-x: auto;
+    background: #08100d;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 12px;
+    margin-bottom: 14px;
+  }
+  #pages {
+    width: 794px;
+    margin: 0 auto;
+    transform-origin: top center;
+    --acc: #3582be;
+    --bg: #ffffff;
+    --ink: #1b2c25;
+    --head: #122620;
+    --soft: #eef5f2;
+    --cover-bg: #122620;
+    --cover-tx: #f4faf7;
+    --cover-sub: #c7e3d9;
+    --fscale: 1;
+    --gscale: 1;
+    --font-pdf: "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Exact A4 Pages */
+  .page {
+    width: 794px;
+    height: 1120px;
+    min-height: 1120px;
+    background: var(--bg);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 24px;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+    font: calc(15px * var(--fscale)) / 1.62 var(--font-pdf);
+    border-radius: 4px;
+  }
+  .page-top-bar { height: 6px; width: 100%; background: var(--acc); }
+  .body {
+    position: relative;
+    padding: 56px 68px 86px;
+    height: 1114px;
+    overflow: hidden;
+  }
+  .foot {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    bottom: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: calc(11.5px * var(--fscale));
+    color: #546d64;
+    border-top: 1px solid #cfe0d9;
+    padding-top: 8px;
+    white-space: nowrap;
+  }
+  .foot span:first-child { overflow: hidden; text-overflow: ellipsis; }
+
+  /* Cover Page */
+  .page.cover {
+    background: var(--cover-bg);
+    color: var(--cover-tx);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 56px 64px;
+    border-top: 16px solid var(--acc);
+    border-bottom: 16px solid var(--acc);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: var(--lime);
+    color: #10201a;
+    font: 800 calc(13px * var(--fscale))/1 var(--font-pdf);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 26px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    cursor: text;
+    outline: none;
+  }
+  .cover h1 {
+    font: 800 calc(36px * var(--fscale))/1.22 var(--font-pdf);
+    color: var(--cover-tx);
+    max-width: 660px;
+    margin: 0 0 14px;
+    overflow-wrap: anywhere;
+    cursor: text;
+    outline: none;
+  }
+  .cover .sub {
+    font: 400 calc(17px * var(--fscale))/1.55 var(--font-pdf);
+    color: var(--cover-sub);
+    max-width: 600px;
+    margin: 0 auto 24px;
+    cursor: text;
+    outline: none;
+  }
+  .cover .cover-badge:focus, .cover h1:focus, .cover .sub:focus {
+    outline: 2px dashed rgba(210, 218, 126, 0.85);
+    outline-offset: 6px;
+    border-radius: 6px;
+  }
+  .cover-pic-wrap {
+    margin: 4px auto 24px;
+    padding: 10px;
+    background: #f3faf7;
+    border-radius: 12px;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .cover-pic-wrap img {
+    max-width: 350px;
+    max-height: 240px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+  }
+  .cover-for { margin-top: 8px; font-size: calc(13px * var(--fscale)); color: var(--cover-sub); opacity: 0.9; }
+  .cover-name { margin-top: 4px; font-size: calc(19px * var(--fscale)); font-weight: 700; color: var(--cover-tx); }
+  .cover-author { margin-top: 8px; font-size: calc(13.5px * var(--fscale)); color: var(--lime); font-weight: 700; }
+
+  /* Editable Blocks inside Preview */
+  .pdf-blk {
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.12s, outline-color 0.12s;
+    overflow-wrap: anywhere;
+    break-before: auto;
+    page-break-before: auto;
+  }
+  .pdf-blk:hover {
+    outline: 2px dashed var(--acc);
+    outline-offset: 3px;
+    background: rgba(53, 130, 190, 0.05);
+  }
+  .pdf-blk.sel {
+    outline: 3px solid var(--acc) !important;
+    outline-offset: 3px;
+    background: rgba(53, 130, 190, 0.1);
+  }
+
+  h1.blk-h1 {
+    font: 800 calc(24px * var(--fscale))/1.26 var(--font-pdf);
+    color: var(--head);
+    padding: 4px 0 7px;
+    border-bottom: 3px solid var(--acc);
+    margin: calc(14px * var(--gscale)) 0 calc(11px * var(--gscale));
+  }
+  h2.blk-h2 {
+    font: 700 calc(19.5px * var(--fscale))/1.3 var(--font-pdf);
+    color: var(--head);
+    padding: 4px 0;
+    margin: calc(12px * var(--gscale)) 0 calc(8px * var(--gscale));
+  }
+  h2.blk-h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--acc);
+    border-radius: 2px;
+    margin-top: 4px;
+  }
+  h3.blk-h3 {
+    font: 700 calc(16.5px * var(--fscale))/1.32 var(--font-pdf);
+    color: var(--head);
+    border-left: 4px solid var(--acc);
+    padding: 2px 0 2px 11px;
+    margin: calc(10px * var(--gscale)) 0 calc(7px * var(--gscale));
+  }
+  p.blk-p {
+    font: 400 calc(15px * var(--fscale))/1.62 var(--font-pdf);
+    color: var(--ink);
+    margin: 0 0 calc(11px * var(--gscale));
+    white-space: pre-wrap;
+  }
+  ul.blk-dot, ol.blk-num, ul.blk-check {
+    list-style: none;
+    margin: 0 0 calc(12px * var(--gscale));
+    padding: 0;
+  }
+  ul.blk-dot li, ol.blk-num li, ul.blk-check li {
+    position: relative;
+    padding: calc(2px * var(--gscale)) 0 calc(2px * var(--gscale)) 26px;
+    font: 400 calc(15px * var(--fscale))/1.55 var(--font-pdf);
+    color: var(--ink);
+  }
+  ul.blk-dot li::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--acc);
+    transform: rotate(45deg);
+  }
+  ul.blk-check li::before {
+    content: "□";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: var(--acc);
+    font-weight: 800;
+    font-size: calc(16px * var(--fscale));
+  }
+  ol.blk-num { counter-reset: ug-step; }
+  ol.blk-num li { counter-increment: ug-step; padding-left: 34px; margin-bottom: 4px; }
+  ol.blk-num li::before {
+    content: counter(ug-step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--acc);
+    color: #fff;
+    font: 700 12px/22px var(--font-pdf);
+    text-align: center;
+  }
+  div.blk-call {
+    background: var(--soft);
+    border-left: 5px solid var(--acc);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: calc(6px * var(--gscale)) 0 calc(12px * var(--gscale));
+    font: 400 calc(14.5px * var(--fscale))/1.58 var(--font-pdf);
+    color: var(--head);
+    white-space: pre-wrap;
+  }
+  .blk-spacer {
+    width: 100%;
+    height: 24px;
+    border-radius: 6px;
+    position: relative;
+  }
+  .blk-spacer::after {
+    content: "— Blank Spacer —";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(84, 109, 100, 0.45);
+    border: 1px dashed rgba(84, 109, 100, 0.25);
+    border-radius: 6px;
+  }
+  @media print {
+    .blk-spacer::after { display: none !important; }
+  }
+  .blk-img {
+    margin: 12px 0 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .blk-img.align-left { align-items: flex-start; text-align: left; }
+  .blk-img.align-center { align-items: center; text-align: center; }
+  .blk-img.align-right { align-items: flex-end; text-align: right; }
+  .blk-img img {
+    height: auto;
+    max-height: 440px;
+    border-radius: 8px;
+    border: 1px solid #cfe0d9;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    object-fit: contain;
+    background: #fff;
+  }
+  .blk-img.sz-25 img { width: 25%; }
+  .blk-img.sz-50 img { width: 50%; }
+  .blk-img.sz-75 img { width: 75%; }
+  .blk-img.sz-100 img { width: 100%; }
+  .blk-img .img-cap {
+    margin-top: 6px;
+    font: 400 calc(12.5px * var(--fscale))/1.4 var(--font-pdf);
+    color: #466057;
+    max-width: 100%;
+  }
+  .blk-svg {
+    margin: 12px 0 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .blk-svg svg { max-width: 100%; height: auto; border-radius: 10px; }
+  .page mark {
+    background: #fff3a8;
+    color: #111c18;
+    padding: 1px 4px;
+    border-radius: 3px;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .page strong, .page b { font-weight: 800; }
+  .page em, .page i { font-style: italic; }
+  .page u { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Inline Block Quick List Card */
+  #rfCard { margin-top: 14px; margin-bottom: 0; }
+  #reformatWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .rf-item {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--tx);
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .rf-item:hover { border-color: var(--lime); background: #142720; }
+  .rf-item.sel {
+    border-color: var(--lime);
+    outline: 2px solid var(--lime);
+    outline-offset: 1px;
+    background: #183027;
+  }
+  .rf-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--forest);
+    color: var(--lime);
+    border: 1px solid rgba(210, 218, 126, 0.35);
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+
+  /* Floating Top-Center Toolbar */
+  #tip {
+    position: fixed;
+    left: 50%;
+    top: 14px;
+    transform: translateX(-50%);
+    display: none;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    max-width: 96vw;
+    background: #0e1c17;
+    border: 2px solid var(--lime);
+    border-radius: 16px;
+    padding: 10px 14px;
+    z-index: 70;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.8);
+  }
+  #tip button { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+  #tip button:hover { background: var(--blue); border-color: var(--blue); }
+  #tip button[data-as="del"] { background: #6b233c; border-color: #9e385c; color: #ffd8e6; }
+  .tip-sep { width: 1px; height: 24px; background: var(--line); margin: 0 2px; }
+  .tip-fmt-btn { min-width: 34px; font-weight: 800; background: #182f27 !important; }
+  .tip-fmt-btn.hi-btn { background: #fff3a8 !important; color: #111c18 !important; border-color: #d2da7e !important; }
+  #hiColor {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 1px;
+    background: #09120f;
+    cursor: pointer;
+  }
+  .tip-step-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--lime);
+    font-weight: 700;
+  }
+  .tip-step-wrap input {
+    width: 54px;
+    padding: 4px 6px;
+    font-size: 12.5px;
+    border-radius: 7px;
+    text-align: center;
+  }
+
+  /* Pop-up Block Quick List Editor Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 8, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 90;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(96vw, 1080px);
+    height: min(92vh, 900px);
+    background: var(--card);
+    border: 2px solid var(--lime);
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .blk-edit-row {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .blk-edit-row.sel { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(210, 218, 126, 0.25); }
+  .blk-edit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .blk-edit-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .blk-edit-ctrl select, .blk-edit-ctrl input[type="number"] {
+    width: auto;
+    background: #09120f;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+  .modal-fmt-bar { display: inline-flex; align-items: center; gap: 4px; }
+  .modal-fmt-bar button { padding: 4px 9px; font-size: 12.5px; border-radius: 6px; min-width: 28px; }
+  .modal-fmt-bar button.hi-btn { background: #fff3a8; color: #111c18; border-color: #d2da7e; }
+  .modal-new-page {
+    background: rgba(53, 130, 190, 0.12);
+    border: 1px dashed var(--blue);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+
+  footer {
+    color: var(--mu);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(45, 81, 68, 0.6);
+  }
+
+  /* Clean Print Rules */
+  @media print {
+    @page { size: A4; margin: 0; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+    header, .no-print, #tip, #rfCard, #previewControls, footer { display: none !important; }
+    .wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    #previewCard { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    #previewCard > .card-head, #rawSourcePane { display: none !important; }
+    #pagesWrap { overflow: visible !important; background: transparent !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+    #pages { width: 210mm !important; margin: 0 !important; transform: none !important; }
+    .page {
+      width: 210mm !important;
+      height: 296.8mm !important;
+      min-height: 296.8mm !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      break-after: page;
+      page-break-after: always;
+    }
+    .page:last-child { break-after: auto !important; page-break-after: auto !important; }
+    .pdf-blk { outline: none !important; background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="no-print">
+    <div class="logo-ring" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d2da7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </svg>
+    </div>
+    <h1 class="app-title">User Guide Genie Studio <span class="badge-v2">v2.3</span></h1>
+    <p>HTML Import &amp; Block Refiner Edition — যেকোনো মাল্টি-পেজ HTML ইমপোর্ট করে অবাঞ্ছিত টেক্সট/ছবি/SVG মুছুন, প্যারাগ্রাফের মাঝে স্পেস বাড়ান বা স্পেসার যোগ করুন, পপ-আপ এডিটরে রিফাইন করুন এবং A4 PDF বা HTML এক্সপোর্ট করুন।</p>
+  </header>
+
+  <!-- 1. TOP CONTROL BAR (Immediate Priority) -->
+  <section class="card priority no-print">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2 class="ui-h2"><span class="step-tag">Priority</span> Global Font Size, Paragraph Spacing, Footer &amp; Image</h2>
+    </div>
+
+    <!-- Global PDF Font Size & Paragraph Spacing Controls -->
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="font-ctrl-box">
+        <strong style="font-size:13px;color:var(--lime);">Font Size:</strong>
+        <button type="button" class="sm" id="fontDecBtn">A-</button>
+        <div class="font-slider-wrap">
+          <input type="range" id="fontScaleSlider" min="70" max="150" step="2" value="100" aria-label="Global PDF font size">
+        </div>
+        <button type="button" class="sm" id="fontIncBtn">A+</button>
+        <span class="font-readout" id="fontReadout">100%</span>
+        <button type="button" class="sm subtle-reset" id="fontResetBtn">Reset</button>
+      </div>
+
+      <div class="font-ctrl-box">
+        <strong style="font-size:13px;color:var(--pink);">Paragraph Gap:</strong>
+        <button type="button" class="sm" id="gapDecBtn">Gap-</button>
+        <div class="font-slider-wrap">
+          <input type="range" id="gapScaleSlider" min="50" max="260" step="10" value="100" aria-label="Global paragraph spacing">
+        </div>
+        <button type="button" class="sm" id="gapIncBtn">Gap+</button>
+        <span class="font-readout" id="gapReadout">1.0x</span>
+        <button type="button" class="sm subtle-reset" id="gapResetBtn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Footer Editor & Options -->
+    <div class="grid-2" style="margin-bottom:10px;align-items:center;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input id="fbrand" type="text" dir="auto" maxlength="60" placeholder="Footer Brand Name (Left)" style="flex:1 1 150px;">
+        <input id="fweb" type="text" dir="auto" maxlength="80" placeholder="Website URL (Optional)" style="flex:1 1 150px;">
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+        <label class="toggle-row" for="fapplyAll">
+          <input id="fapplyAll" type="checkbox" checked>
+          <span>Show Footer</span>
+        </label>
+        <label class="toggle-row" for="fnum">
+          <input id="fnum" type="checkbox" checked>
+          <span>Show Page Numbers</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Add New Image / Screenshot Bar -->
+    <div class="add-img-bar">
+      <span style="font-size:12.5px;font-weight:700;color:var(--lime);">Add Image / Screenshot:</span>
+      <input type="file" id="bodyImgFile" accept="image/png,image/jpeg,image/webp">
+      <select id="bodyImgAlign" aria-label="Image alignment">
+        <option value="left">Left</option>
+        <option value="center" selected>Center</option>
+        <option value="right">Right</option>
+      </select>
+      <select id="bodyImgSize" aria-label="Image width">
+        <option value="25">25%</option>
+        <option value="50">50%</option>
+        <option value="75" selected>75%</option>
+        <option value="100">100%</option>
+      </select>
+      <select id="bodyImgPlace" aria-label="Image placement">
+        <option value="end">At end</option>
+        <option value="start">At start</option>
+        <option value="after">After selected</option>
+        <option value="before">Before selected</option>
+      </select>
+      <input type="text" id="bodyImgCap" dir="auto" placeholder="Optional caption..." style="flex:1 1 140px;">
+      <button type="button" class="sm main" id="addBodyImgBtn">+ Insert Image</button>
+    </div>
+  </section>
+
+  <!-- 2. STEP 1: Cover Page Editor -->
+  <section class="card no-print">
+    <div class="card-head">
+      <h2 class="ui-h2"><span class="step-tag">Step 1</span> Cover Page Editor (কাভার পেজ এডিটর)</h2>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <div class="label-row">
+          <label for="cbadge">Cover Badge</label>
+          <button type="button" class="sm subtle-reset" data-reset="cbadge">Reset</button>
+        </div>
+        <input id="cbadge" type="text" dir="auto" maxlength="40" value="USER GUIDE">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="cauthor">Author / Brand Name</label>
+          <button type="button" class="sm subtle-reset" data-reset="cauthor">Reset</button>
+        </div>
+        <input id="cauthor" type="text" dir="auto" maxlength="80" placeholder="e.g., Siva Prasad Mukherjee">
+      </div>
+      <div class="field span-2">
+        <div class="label-row">
+          <label for="ctitle">Cover Title</label>
+          <button type="button" class="sm subtle-reset" data-reset="ctitle">Reset</button>
+        </div>
+        <input id="ctitle" type="text" dir="auto" maxlength="180" placeholder="Main cover headline">
+      </div>
+      <div class="field span-2">
+        <div class="label-row">
+          <label for="csub">Cover Subtitle</label>
+          <button type="button" class="sm subtle-reset" data-reset="csub">Reset</button>
+        </div>
+        <input id="csub" type="text" dir="auto" maxlength="240" placeholder="Short summary shown below the cover title">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="ccompanion">Companion / Eyebrow Line</label>
+          <button type="button" class="sm subtle-reset" data-reset="ccompanion">Reset</button>
+        </div>
+        <input id="ccompanion" type="text" dir="auto" maxlength="100" value="A companion guide for">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="pname">Guide / Product Name</label>
+          <button type="button" class="sm subtle-reset" data-reset="pname">Reset</button>
+        </div>
+        <input id="pname" type="text" dir="auto" maxlength="90" placeholder="e.g., Starter Guide">
+      </div>
+      <div class="field span-2">
+        <div class="label-row">
+          <label for="accentPick">Accent Color</label>
+          <button type="button" class="sm subtle-reset" id="resetAccent">Reset</button>
+        </div>
+        <div class="accent-row">
+          <input id="accentPick" type="color" value="#3582be" aria-label="Accent color picker">
+          <button type="button" class="swatch-btn active" data-accent="#3582be" style="background:#3582be" title="#3582be"></button>
+          <button type="button" class="swatch-btn" data-accent="#26483c" style="background:#26483c" title="#26483c"></button>
+          <button type="button" class="swatch-btn" data-accent="#5d8d7f" style="background:#5d8d7f" title="#5d8d7f"></button>
+          <button type="button" class="swatch-btn" data-accent="#fa72dc" style="background:#fa72dc" title="#fa72dc"></button>
+          <button type="button" class="swatch-btn" data-accent="#d2da7e" style="background:#d2da7e" title="#d2da7e"></button>
+          <span class="accent-hex" id="accentHex">#3582be</span>
+        </div>
+      </div>
+      <div class="field span-2">
+        <div class="label-row">
+          <label for="pimg">Cover Product Image (PNG, JPG, WebP)</label>
+          <button type="button" class="sm subtle-reset" id="resetPimg" hidden>Remove Image</button>
+        </div>
+        <div class="upload-box">
+          <input id="pimg" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="img-thumb-wrap" id="imgPreviewWrap" hidden>
+            <img id="imgThumb" class="img-thumb" alt="Cover product preview">
+            <span style="font-size:13px;color:var(--ok);">Ready for cover</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STEP 2: HTML Import & Visual Design Switcher -->
+  <section class="card no-print">
+    <div class="card-head">
+      <h2 class="ui-h2"><span class="step-tag">Step 2</span> HTML Import &amp; Visual Design Switcher</h2>
+      <button type="button" class="sm main" id="loadDemoBtn">Load Demo Multi-Page Guide</button>
+    </div>
+
+    <div class="upload-box" style="margin-bottom:10px;">
+      <label for="htmlFileInput" style="color:var(--lime);margin:0;">Import .html File:</label>
+      <input type="file" id="htmlFileInput" accept=".html,.htm">
+      <button type="button" class="sm subtle-reset" id="resetHtmlFile">Reset</button>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="rawHtmlInput">অথবা HTML কোড পেস্ট করুন (Paste HTML Code)</label>
+        <button type="button" class="sm subtle-reset" data-reset="rawHtmlInput">Reset</button>
+      </div>
+      <textarea id="rawHtmlInput" class="code" dir="ltr" placeholder="<!doctype html>... অথবা <section class='page'>...</section>"></textarea>
+    </div>
+
+    <!-- Page Visual Design Mode Toggle -->
+    <label style="display:block;margin-bottom:6px;">Page Visual Design Mode:</label>
+    <div class="two">
+      <button type="button" id="modeOverrideBtn" class="sel">Genie Clean Theme (Override)</button>
+      <button type="button" id="modePreserveBtn">Preserve Imported CSS</button>
+    </div>
+
+    <!-- Theme / Visual Design Customizer -->
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="field" style="margin-bottom:0;">
+        <label for="coverThemeSelect">Cover Background Theme</label>
+        <select id="coverThemeSelect">
+          <option value="#122620|#f4faf7|#c7e3d9">Forest Dark (#122620)</option>
+          <option value="#102b32|#ffffff|#d9e4e3">Deep Teal (#102b32)</option>
+          <option value="#1e293b|#f8fafc|#cbd5e1">Slate (#1e293b)</option>
+          <option value="#f8fafc|#0f172a|#475569">Light Minimal (#f8fafc)</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="bodyBgSelect">Interior Body Background</label>
+        <select id="bodyBgSelect">
+          <option value="#ffffff">Pure White (#ffffff)</option>
+          <option value="#fdfcf7">Warm Paper (#fdfcf7)</option>
+          <option value="#f4f7f5">Soft Sage (#f4f7f5)</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="big" id="parseHtmlBtn">IMPORT &amp; BUILD LIVE A4 PREVIEW</button>
+    <div class="msg" id="msg2" role="status"></div>
+  </section>
+
+  <!-- 4. LIVE A4 PREVIEW & EDITOR -->
+  <section class="card" id="previewCard">
+    <div class="card-head">
+      <h2 class="ui-h2">Live A4 PDF Preview</h2>
+      <span id="pageCountBadge" style="font-size:13px;font-weight:700;color:var(--lime);">Ready</span>
+    </div>
+
+    <div id="previewControls" class="no-print">
+      <span class="hint">Click block to edit/delete &bull; <strong>Double-click</strong> to open Pop-up Block Quick List</span>
+      <div class="zoom-group">
+        <button type="button" class="sm main" id="openQuickModal">Block Quick List</button>
+        <button type="button" class="sm" id="toggleRawBtn">Raw HTML / SVG</button>
+        <button type="button" class="sm" id="zoomOut">-</button>
+        <span id="zoomVal">100%</span>
+        <button type="button" class="sm" id="zoomIn">+</button>
+        <button type="button" class="sm" id="zoomFit">Fit</button>
+      </div>
+    </div>
+
+    <!-- Raw HTML / SVG Source View Toggle -->
+    <div id="rawSourcePane" class="no-print" hidden style="margin-bottom:14px;">
+      <div class="label-row">
+        <label for="liveRawEditor">Raw HTML / SVG Source (Advance Tweaks)</label>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="sm main" id="applyRawBtn">Apply Raw HTML to Preview</button>
+          <button type="button" class="sm" id="closeRawBtn">Back to Visual</button>
+        </div>
+      </div>
+      <textarea id="liveRawEditor" class="code tall" dir="ltr" spellcheck="false"></textarea>
+    </div>
+
+    <div id="pagesWrap">
+      <div id="pages"></div>
+    </div>
+
+    <div class="row no-print" style="justify-content:space-between;">
+      <button type="button" class="big" id="dlPdf" style="flex:1 1 240px;">Save / Download PDF</button>
+      <button type="button" class="main" id="exportHtmlBtn" style="padding:13px 20px;border-radius:13px;font-size:15.5px;">Export Standalone HTML</button>
+      <button type="button" class="subtle-reset" id="fresh" style="padding:13px 18px;border-radius:13px;">Start New Project</button>
+    </div>
+    <div class="msg no-print" id="exportMsg" role="status"></div>
+
+    <!-- Inline Quick List -->
+    <div class="card no-print" id="rfCard">
+      <h2 class="ui-h2" style="font-size:16px;margin-bottom:4px;">Block Quick List (ইমপোর্ট করা সব ব্লক)</h2>
+      <p class="hint" style="margin-bottom:8px;">যেকোনো ব্লকে ক্লিক করলে সেটি সিলেক্ট হবে এবং উপরে ফ্লোটিং টুলবার খুলবে। অবাঞ্ছিত ব্লক সাথে সাথে <strong>Del</strong> বাটনে মুছে দিন।</p>
+      <div id="reformatWrap"></div>
+    </div>
+  </section>
+
+  <footer class="no-print">
+    <p>&copy; <span id="yr"></span> Siva Prasad Mukherjee. All rights reserved.</p>
+    <p style="margin-top:4px;">User Guide Genie Studio v2.3 &bull; Offline HTML Import, Spacing &amp; Block Refiner (বাংলা + English).</p>
+  </footer>
+</div>
+
+<!-- Floating Top-Center Reformat, Spacing & Rich-Text Toolbar -->
+<div id="tip" class="no-print" role="toolbar" aria-label="Reformat selected block">
+  <button type="button" class="tip-fmt-btn" data-fmt="bold" onmousedown="event.preventDefault()"><strong>B</strong></button>
+  <button type="button" class="tip-fmt-btn" data-fmt="italic" onmousedown="event.preventDefault()"><em>I</em></button>
+  <button type="button" class="tip-fmt-btn" data-fmt="underline" onmousedown="event.preventDefault()"><u>U</u></button>
+  <button type="button" class="tip-fmt-btn hi-btn" data-fmt="highlight" onmousedown="event.preventDefault()">Hi</button>
+  <input type="color" id="hiColor" value="#fff3a8" title="Highlight color">
+  <span class="tip-sep"></span>
+  <button type="button" data-as="h1">Section h1</button>
+  <button type="button" data-as="h2">Heading h2</button>
+  <button type="button" data-as="h3">Small h3</button>
+  <button type="button" data-as="p">Text</button>
+  <button type="button" data-as="dot">Bullets</button>
+  <button type="button" data-as="num">Steps</button>
+  <span class="tip-step-wrap" id="tipStepWrap" style="display:none;">
+    <span>Start #</span>
+    <input type="number" id="tipStepStart" min="1" max="999" value="1">
+  </span>
+  <button type="button" data-as="check">Checklist</button>
+  <button type="button" data-as="call">Tip box</button>
+  <span class="tip-sep"></span>
+  <button type="button" id="tipSpacePlus" title="Add +12px bottom space after this block">+ Space</button>
+  <button type="button" id="tipSpaceMinus" title="Reduce bottom space by 12px">- Space</button>
+  <button type="button" id="tipAddSpacer" title="Insert an adjustable blank spacer block right below">+ Spacer After</button>
+  <button type="button" id="tipPageBreak">Page Break</button>
+  <button type="button" data-as="del">Remove</button>
+  <button type="button" data-as="x">Close</button>
+</div>
+
+<!-- Pop-up Block Quick List Editor Modal -->
+<div class="modal-backdrop no-print" id="rfModal" role="dialog" aria-modal="true" aria-labelledby="rfModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 class="ui-h2" id="rfModalTitle">Block Quick List Editor</h2>
+      <button type="button" class="sm" id="closeRfModal">Close</button>
+    </div>
+    <p class="hint" style="margin:0;">যেকোনো বক্সে লেখা সিলেক্ট করে <strong>B</strong>, <strong>I</strong>, <strong>U</strong>, <strong>Hi</strong> প্রয়োগ করুন। অবাঞ্ছিত লেখা, ইমেজ বা SVG সরাসরি <strong>Delete</strong> করুন অথবা নতুন পেজ যোগ করুন।</p>
+    <div class="modal-new-page">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:12.5px;font-weight:700;color:var(--lime);">+ Add New Page (Title &amp; Body)</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="newPagePlace" style="width:auto;padding:5px 8px;font-size:12.5px;">
+            <option value="end">Place: At end</option>
+            <option value="start">Place: At start</option>
+            <option value="after">Place: After selected</option>
+            <option value="before">Place: Before selected</option>
+          </select>
+          <button type="button" class="sm main" id="addNewPageBtn">+ Add Page to PDF</button>
+        </div>
+      </div>
+      <input type="text" id="newPageTitle" dir="auto" placeholder="New page title...">
+      <textarea id="newPageBody" dir="auto" style="min-height:58px;" placeholder="New page body text..."></textarea>
+    </div>
+    <div class="modal-body" id="rfModalList"></div>
+  </div>
+</div>
+
+<!-- Dynamic Imported CSS holder (used when "Preserve Imported CSS" is active) -->
+<style id="importedCssStyle"></style>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const stripTags = html => String(html || '').replace(/<[^>]+>/g, '');
+  const say = (sel, text, cls) => { const el = $(sel); if (el) { el.className = 'msg ' + (cls || ''); el.textContent = text; } };
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* Safe Inline Formatting */
+  function renderInline(raw) {
+    const str = String(raw || '');
+    if (/<(strong|b|em|i|u|mark)\b/i.test(str)) {
+      return str
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/\son\w+="[^"]*"/gi, '')
+        .replace(/\son\w+='[^']*'/gi, '');
+    }
+    return esc(str)
+      .replace(/==([^=\n]+)==/g, '<mark>$1</mark>')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_\n]+)__/g, '<u>$1</u>')
+      .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+  }
+
+  /* Demo Multi-Page HTML (English + Bengali + inline SVG) */
+  const DEMO_HTML = `<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><title>নিজের সেলফি থেকে পোষ্য কুকুরের সঙ্গে সুন্দর মুহূর্ত</title>
+<style>
+  .demo-note { background: #fff4e9; border-left: 4px solid #d68a61; padding: 10px 14px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div>
+    <div class="eyebrow">ছবি তৈরির সহজ নির্দেশিকা · DEMO</div>
+    <h1>নিজের সেলফি থেকে পোষ্য কুকুরের সঙ্গে সুন্দর মুহূর্ত</h1>
+    <p>ইমপোর্ট করা যেকোনো টেক্সট, ইমেজ বা SVG ব্লক ক্লিক করে এডিট বা মুছে ফেলুন, এবং নিজের পছন্দের ভিজ্যুয়াল থিম বেছে নিন।</p>
+  </div>
+</section>
+<section class="page">
+  <h2>ধাপে ধাপে ছবি তৈরি</h2>
+  <p>প্রথমে একটি পরিষ্কার ও উজ্জ্বল আলোয় তোলা সাম্প্রতিক সেলফি বেছে নিন। মুখের উপর চুল বা অতিরিক্ত ফিল্টার না থাকলে ফলাফল ভালো হয়।</p>
+  <svg viewBox="0 0 320 140" width="320" height="140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="8" width="304" height="124" rx="14" fill="#e3eee9"/>
+    <circle cx="105" cy="70" r="32" fill="#d69a78"/>
+    <path d="M73 68q6-38 38-34 22 3 26 34-26-14-64 0" fill="#263f45"/>
+    <path d="M168 48h104M168 72h84M168 96h96" stroke="#26483c" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+  <ol>
+    <li>একটি পরিষ্কার সেলফি বেছে নিন।</li>
+    <li>নির্দিষ্ট প্রম্পট লিখে ছবি তৈরি করুন।</li>
+    <li>হাত, চোখ ও ছায়া যাচাই করে সংরক্ষণ করুন।</li>
+  </ol>
+  <div class="prompt">আপলোড করা সেলফিটিকে আমার চেহারার প্রধান রেফারেন্স হিসেবে ব্যবহার করুন। আমাকে সবুজ পার্কে আমার পোষ্য কুকুরের সঙ্গে স্বাভাবিক আলোয় হাঁটতে দেখান।</div>
+  <ul class="checklist">
+    <li>সেলফিতে মুখ স্পষ্ট ছিল।</li>
+    <li>কুকুরের রং ও আকার নির্দিষ্ট করেছি।</li>
+    <li>চূড়ান্ত ছবিটি সংরক্ষণ করেছি।</li>
+  </ul>
+</section>
+</body></html>`;
+
+  /* State */
+  let state = {
+    title: 'নিজের সেলফি থেকে পোষ্য কুকুরের সঙ্গে সুন্দর মুহূর্ত',
+    subtitle: 'ইমপোর্ট করা HTML গাইড এডিট ও রিফাইন করুন',
+    blocks: []
+  };
+  let importedCss = '';
+  let designMode = 'override'; // 'override' | 'preserve'
+  let coverImageUrl = '';
+  let pickedIdx = -1;
+  let zoom = 1;
+  let fontScale = 100;
+  let gapScale = 100;
+
+  /* ---------- Global Font Size Control ---------- */
+  function setFontScale(val) {
+    fontScale = Math.max(70, Math.min(150, Number(val) || 100));
+    $('#fontScaleSlider').value = String(fontScale);
+    $('#fontReadout').textContent = fontScale + '%';
+    $('#pages').style.setProperty('--fscale', String(fontScale / 100));
+    if (state.blocks.length) renderPreview();
+  }
+  $('#fontScaleSlider').addEventListener('input', e => setFontScale(e.target.value));
+  $('#fontDecBtn').onclick = () => setFontScale(fontScale - 4);
+  $('#fontIncBtn').onclick = () => setFontScale(fontScale + 4);
+  $('#fontResetBtn').onclick = () => setFontScale(100);
+
+  /* ---------- Global Paragraph & Block Spacing Control ---------- */
+  function setGapScale(val) {
+    gapScale = Math.max(50, Math.min(260, Number(val) || 100));
+    $('#gapScaleSlider').value = String(gapScale);
+    $('#gapReadout').textContent = (gapScale / 100).toFixed(1) + 'x';
+    $('#pages').style.setProperty('--gscale', String(gapScale / 100));
+    if (state.blocks.length) renderPreview();
+  }
+  $('#gapScaleSlider').addEventListener('input', e => setGapScale(e.target.value));
+  $('#gapDecBtn').onclick = () => setGapScale(gapScale - 15);
+  $('#gapIncBtn').onclick = () => setGapScale(gapScale + 15);
+  $('#gapResetBtn').onclick = () => setGapScale(100);
+
+  /* ---------- Accent Color Controls ---------- */
+  const DEFAULT_ACCENT = '#3582be';
+  const normalizeHex = v => /^#[0-9a-fA-F]{6}$/.test(String(v || '').trim()) ? String(v).trim().toLowerCase() : DEFAULT_ACCENT;
+
+  function setAccentColor(hex) {
+    const c = normalizeHex(hex);
+    $('#accentPick').value = c;
+    $('#accentHex').textContent = c;
+    $('#pages').style.setProperty('--acc', c);
+    document.querySelectorAll('.swatch-btn').forEach(btn => {
+      btn.classList.toggle('active', normalizeHex(btn.dataset.accent) === c);
+    });
+  }
+
+  $('#accentPick').addEventListener('input', e => setAccentColor(e.target.value));
+  document.querySelectorAll('.swatch-btn').forEach(btn => btn.addEventListener('click', () => setAccentColor(btn.dataset.accent)));
+  $('#resetAccent').onclick = () => setAccentColor(DEFAULT_ACCENT);
+
+  function applyThemeVars() {
+    const [cBg, cTx, cSub] = ($('#coverThemeSelect').value || '#122620|#f4faf7|#c7e3d9').split('|');
+    const bBg = $('#bodyBgSelect').value || '#ffffff';
+    const pagesEl = $('#pages');
+    pagesEl.style.setProperty('--cover-bg', cBg);
+    pagesEl.style.setProperty('--cover-tx', cTx);
+    pagesEl.style.setProperty('--cover-sub', cSub);
+    pagesEl.style.setProperty('--bg', bBg);
+  }
+  $('#coverThemeSelect').onchange = () => { applyThemeVars(); renderPreview(); };
+  $('#bodyBgSelect').onchange = () => { applyThemeVars(); renderPreview(); };
+
+  function setDesignMode(mode) {
+    designMode = mode;
+    $('#modeOverrideBtn').className = mode === 'override' ? 'sel' : '';
+    $('#modePreserveBtn').className = mode === 'preserve' ? 'sel' : '';
+    $('#importedCssStyle').textContent = mode === 'preserve' ? importedCss : '';
+    renderPreview();
+  }
+  $('#modeOverrideBtn').onclick = () => setDesignMode('override');
+  $('#modePreserveBtn').onclick = () => setDesignMode('preserve');
+
+  /* ---------- Cover Image Uploader ---------- */
+  $('#pimg').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !/^image\/(png|jpe?g|webp)$/i.test(file.type)) {
+      return say('#msg2', 'Please select a PNG, JPG, or WebP image.', 'err');
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      coverImageUrl = String(ev.target.result || '');
+      $('#imgThumb').src = coverImageUrl;
+      $('#imgPreviewWrap').hidden = false;
+      $('#resetPimg').hidden = false;
+      renderPreview();
+    };
+    reader.readAsDataURL(file);
+  });
+  function clearCoverImage() {
+    coverImageUrl = '';
+    $('#pimg').value = '';
+    $('#imgThumb').removeAttribute('src');
+    $('#imgPreviewWrap').hidden = true;
+    $('#resetPimg').hidden = true;
+    renderPreview();
+  }
+  $('#resetPimg').onclick = clearCoverImage;
+
+  /* ---------- Zoom Controls ---------- */
+  function applyZoom() {
+    const pagesEl = $('#pages');
+    pagesEl.style.transform = zoom === 1 ? 'none' : `scale(${zoom})`;
+    $('#zoomVal').textContent = Math.round(zoom * 100) + '%';
+    if (zoom < 1 && pagesEl.children.length) {
+      pagesEl.style.marginBottom = `-${Math.round((1 - zoom) * pagesEl.scrollHeight)}px`;
+    } else {
+      pagesEl.style.marginBottom = '0';
+    }
+  }
+  $('#zoomIn').onclick = () => { zoom = Math.min(1.2, +(zoom + 0.1).toFixed(2)); applyZoom(); };
+  $('#zoomOut').onclick = () => { zoom = Math.max(0.45, +(zoom - 0.1).toFixed(2)); applyZoom(); };
+  $('#zoomFit').onclick = () => {
+    const wrapW = $('#pagesWrap').clientWidth - 28;
+    zoom = wrapW < 794 ? Math.max(0.45, +(wrapW / 794).toFixed(2)) : 1;
+    applyZoom();
+  };
+
+  /* ---------- Smart HTML Parser -> Editable Blocks Array ---------- */
+  function parseHtmlToBlocks(rawHtml) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(String(rawHtml || ''), 'text/html');
+    importedCss = [...doc.querySelectorAll('style')].map(s => s.textContent || '').join('\n\n').trim();
+    if (designMode === 'preserve') $('#importedCssStyle').textContent = importedCss;
+
+    // Remove unsafe tags
+    doc.body.querySelectorAll('script, object, embed').forEach(n => n.remove());
+
+    let title = (doc.querySelector('title')?.textContent || '').trim();
+    let subtitle = '';
+    const blocks = [];
+
+    const pageSections = [...doc.body.querySelectorAll('section.page')];
+    const sources = pageSections.length ? pageSections : [doc.body];
+
+    sources.forEach((sec, sIdx) => {
+      if (sec.classList && sec.classList.contains('cover')) {
+        const h1 = sec.querySelector('h1');
+        const p = sec.querySelector('p');
+        if (h1 && !title) title = h1.textContent.trim();
+        else if (h1) title = h1.textContent.trim();
+        if (p) subtitle = p.textContent.trim();
+        const coverSvg = sec.querySelector('svg');
+        if (coverSvg) blocks.push({ type: 'svg', html: coverSvg.outerHTML, caption: 'Cover SVG Illustration' });
+        return;
+      }
+
+      if (sIdx > 0 && pageSections.length > 1) {
+        // Mark first block of subsequent imported pages with a page break
+        var nextBreak = true;
+      }
+
+      const walker = el => {
+        const tag = el.tagName?.toLowerCase();
+        if (!tag || el.classList?.contains('footer') || el.classList?.contains('foot')) return;
+
+        if (tag === 'h1' || tag === 'h2' || tag === 'h3') {
+          const txt = el.textContent.trim();
+          if (txt) { blocks.push({ type: tag, text: txt, pageBreak: !!nextBreak }); nextBreak = false; }
+        } else if (tag === 'p') {
+          const txt = el.innerHTML.trim();
+          if (txt) { blocks.push({ type: 'p', text: txt, pageBreak: !!nextBreak }); nextBreak = false; }
+        } else if (tag === 'ul' || tag === 'ol') {
+          const items = [...el.querySelectorAll('li')].map(li => li.textContent.trim()).filter(Boolean).join('\n');
+          if (items) {
+            const isCheck = el.classList.contains('checklist');
+            blocks.push({ type: isCheck ? 'check' : (tag === 'ol' ? 'num' : 'dot'), text: items, start: 1, pageBreak: !!nextBreak });
+            nextBreak = false;
+          }
+        } else if (tag === 'img') {
+          blocks.push({ type: 'img', src: el.getAttribute('src') || '', align: 'center', size: '75', caption: el.getAttribute('alt') || '', pageBreak: !!nextBreak });
+          nextBreak = false;
+        } else if (tag === 'svg') {
+          blocks.push({ type: 'svg', html: el.outerHTML, caption: 'Inline SVG Illustration', pageBreak: !!nextBreak });
+          nextBreak = false;
+        } else if (el.classList && (el.classList.contains('prompt') || el.classList.contains('note') || el.classList.contains('warn') || el.classList.contains('tip'))) {
+          const txt = el.textContent.trim();
+          if (txt) { blocks.push({ type: 'call', text: txt, pageBreak: !!nextBreak }); nextBreak = false; }
+        } else if (el.children && el.children.length > 0) {
+          [...el.children].forEach(walker);
+        } else {
+          const txt = el.textContent.trim();
+          if (txt) { blocks.push({ type: 'p', text: txt, pageBreak: !!nextBreak }); nextBreak = false; }
+        }
+      };
+
+      [...sec.children].forEach(walker);
+    });
+
+    if (!title) title = 'Imported User Guide';
+    state.title = title;
+    state.subtitle = subtitle;
+    state.blocks = blocks.length ? blocks : [{ type: 'p', text: 'Add or edit content blocks.' }];
+
+    $('#ctitle').value = state.title;
+    $('#csub').value = state.subtitle;
+    pickedIdx = -1;
+    closeTip();
+    renderPreview();
+  }
+
+  /* ---------- Render Preview ---------- */
+  function makeBlockElement(b, idx) {
+    let el;
+    if (b.type === 'spacer') {
+      el = document.createElement('div');
+      el.className = 'pdf-blk blk-spacer';
+      el.style.height = `${Math.max(8, parseInt(b.height, 10) || 24)}px`;
+    } else if (b.type === 'img') {
+      const align = ['left', 'center', 'right'].includes(b.align) ? b.align : 'center';
+      const size = ['25', '50', '75', '100'].includes(String(b.size)) ? String(b.size) : '75';
+      el = document.createElement('figure');
+      el.className = `pdf-blk blk-img align-${align} sz-${size}`;
+      el.innerHTML = (b.src ? `<img src="${b.src}" alt="${esc(b.caption || 'Image')}">` : '') +
+        (b.caption ? `<figcaption class="img-cap" dir="auto">${renderInline(b.caption)}</figcaption>` : '');
+    } else if (b.type === 'svg') {
+      el = document.createElement('figure');
+      el.className = 'pdf-blk blk-svg';
+      el.innerHTML = b.html + (b.caption ? `<figcaption class="img-cap" dir="auto">${esc(b.caption)}</figcaption>` : '');
+    } else if (b.type === 'h1') { el = document.createElement('h1'); el.className = 'pdf-blk blk-h1'; el.innerHTML = renderInline(b.text); }
+    else if (b.type === 'h2') { el = document.createElement('h2'); el.className = 'pdf-blk blk-h2'; el.innerHTML = renderInline(b.text); }
+    else if (b.type === 'h3') { el = document.createElement('h3'); el.className = 'pdf-blk blk-h3'; el.innerHTML = renderInline(b.text); }
+    else if (b.type === 'dot' || b.type === 'num' || b.type === 'check') {
+      el = document.createElement(b.type === 'num' ? 'ol' : 'ul');
+      el.className = 'pdf-blk blk-' + b.type;
+      if (b.type === 'num') {
+        const startNum = Math.max(1, parseInt(b.start, 10) || 1);
+        el.style.counterReset = `ug-step ${startNum - 1}`;
+      }
+      String(b.text || '').split('\n').map(s => s.trim()).filter(Boolean).forEach(line => {
+        const li = document.createElement('li');
+        li.innerHTML = renderInline(line);
+        el.appendChild(li);
+      });
+    } else if (b.type === 'call') {
+      el = document.createElement('div'); el.className = 'pdf-blk blk-call'; el.innerHTML = renderInline(b.text);
+    } else {
+      el = document.createElement('p'); el.className = 'pdf-blk blk-p'; el.innerHTML = renderInline(b.text);
+    }
+
+    if (b.extraSpace && Number(b.extraSpace) > 0 && b.type !== 'spacer') {
+      el.style.marginBottom = `calc(${Number(b.extraSpace)}px + (11px * var(--gscale)))`;
+    }
+
+    el.dataset.idx = String(idx);
+    el.setAttribute('dir', 'auto');
+    if (idx === pickedIdx) el.classList.add('sel');
+    el.addEventListener('click', e => { e.stopPropagation(); selectBlock(idx); });
+    el.addEventListener('dblclick', e => { e.stopPropagation(); openQuickListModal(idx); });
+    return el;
+  }
+
+  function createInteriorPage() {
+    const page = document.createElement('section');
+    page.className = 'page';
+    page.innerHTML = '<div class="page-top-bar"></div><div class="body"></div><div class="foot"><span dir="auto"></span><span></span></div>';
+    $('#pages').appendChild(page);
+    return page.querySelector('.body');
+  }
+
+  function applyFooters() {
+    const brand = $('#fbrand').value.trim();
+    const web = $('#fweb').value.trim();
+    const showNum = $('#fnum').checked;
+    const applyAll = $('#fapplyAll').checked;
+    const lhs = [brand, web].filter(Boolean).join(' | ');
+    const pages = [...$('#pages').querySelectorAll('.page')];
+    const total = pages.length;
+
+    pages.forEach((p, i) => {
+      const foot = p.querySelector('.foot');
+      if (!foot) return;
+      if (i === 0 || (!applyAll) || (!lhs && !showNum)) { foot.style.display = 'none'; return; }
+      foot.style.display = 'flex';
+      foot.children[0].textContent = lhs;
+      foot.children[1].textContent = showNum ? `Page ${i + 1} of ${total}` : '';
+    });
+  }
+
+  function renderReformatList() {
+    const wrap = $('#reformatWrap');
+    if (!state.blocks.length) { wrap.innerHTML = '<p class="hint">No blocks yet.</p>'; return; }
+    wrap.innerHTML = '';
+    state.blocks.forEach((b, i) => {
+      const item = document.createElement('div');
+      item.className = 'rf-item' + (i === pickedIdx ? ' sel' : '');
+      const plain = b.type === 'spacer'
+        ? `Blank Spacer (${Math.max(8, parseInt(b.height, 10) || 24)}px)`
+        : ((b.type === 'img' || b.type === 'svg') ? (b.caption || b.type.toUpperCase()) : stripTags(b.text));
+      const short = plain.length > 84 ? plain.slice(0, 84) + '…' : plain;
+      const gapBadge = b.extraSpace ? ` +${b.extraSpace}px` : '';
+      item.innerHTML = `<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><span class="rf-tag">#${i + 1} ${esc(b.type + gapBadge)}</span>${esc(short)}</div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          <button type="button" class="sm" data-qspace="${i}" title="Insert spacer below">+Space</button>
+          <button type="button" class="sm subtle-reset" data-qdel="${i}">Del</button>
+        </div>`;
+      item.onclick = e => {
+        if (e.target.closest('[data-qspace]')) {
+          e.stopPropagation();
+          state.blocks.splice(i + 1, 0, { type: 'spacer', height: 24 });
+          pickedIdx = i + 1;
+          renderPreview();
+          return;
+        }
+        if (e.target.closest('[data-qdel]')) {
+          e.stopPropagation();
+          state.blocks.splice(i, 1);
+          if (pickedIdx >= state.blocks.length) pickedIdx = -1;
+          closeTip();
+          renderPreview();
+          return;
+        }
+        selectBlock(i);
+      };
+      item.ondblclick = () => openQuickListModal(i);
+      wrap.appendChild(item);
+    });
+  }
+
+  function updatePlacementDropdowns() {
+    [$('#bodyImgPlace'), $('#newPagePlace')].filter(Boolean).forEach(sel => {
+      const prev = sel.value || 'end';
+      sel.innerHTML = `
+        <option value="end">Place: At end</option>
+        <option value="start">Place: At start</option>
+        <option value="after">Place: After selected</option>
+        <option value="before">Place: Before selected</option>
+      `;
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+    });
+  }
+
+  function renderPreview() {
+    applyThemeVars();
+    const container = $('#pages');
+    container.innerHTML = '';
+
+    // Cover Page
+    const cover = document.createElement('section');
+    cover.className = 'page cover';
+    const badgeTxt = $('#cbadge').value.trim() || 'USER GUIDE';
+    const titleTxt = state.title || $('#ctitle').value.trim() || 'User Guide';
+    const subTxt = state.subtitle || $('#csub').value.trim() || '';
+    const compTxt = $('#ccompanion').value.trim();
+    const pnameTxt = $('#pname').value.trim();
+    const authorTxt = $('#cauthor').value.trim();
+
+    cover.innerHTML = `
+      <span class="cover-badge" contenteditable="true" dir="auto">${esc(badgeTxt)}</span>
+      <h1 contenteditable="true" dir="auto">${esc(titleTxt)}</h1>
+      <p class="sub" contenteditable="true" dir="auto">${esc(subTxt)}</p>
+      ${coverImageUrl ? `<div class="cover-pic-wrap"><img src="${coverImageUrl}" alt="Cover image"></div>` : ''}
+      ${compTxt && pnameTxt ? `<div class="cover-for" dir="auto">${esc(compTxt)}</div><div class="cover-name" dir="auto">${esc(pnameTxt)}</div>` : ''}
+      ${authorTxt ? `<div class="cover-author" dir="auto">${esc(authorTxt)}</div>` : ''}
+    `;
+
+    cover.querySelector('.cover-badge').addEventListener('input', e => { $('#cbadge').value = e.target.textContent.trim(); });
+    cover.querySelector('h1').addEventListener('input', e => { state.title = e.target.textContent; $('#ctitle').value = state.title; });
+    cover.querySelector('.sub').addEventListener('input', e => { state.subtitle = e.target.textContent; $('#csub').value = state.subtitle; });
+    container.appendChild(cover);
+
+    // Interior Pages with real height pagination
+    let body = createInteriorPage();
+    state.blocks.forEach((b, idx) => {
+      if (b.pageBreak && body.children.length > 0) body = createInteriorPage();
+      const el = makeBlockElement(b, idx);
+      body.appendChild(el);
+      const maxH = body.clientHeight || 972;
+      if (body.scrollHeight > maxH && body.children.length > 1) {
+        body.removeChild(el);
+        body = createInteriorPage();
+        body.appendChild(el);
+      }
+    });
+
+    applyFooters();
+    renderReformatList();
+    updatePlacementDropdowns();
+
+    const total = container.querySelectorAll('.page').length;
+    $('#pageCountBadge').textContent = `${total} page${total === 1 ? '' : 's'}`;
+    applyZoom();
+  }
+
+  /* ---------- Floating Toolbar ---------- */
+  function selectBlock(idx) {
+    pickedIdx = idx;
+    document.querySelectorAll('.pdf-blk').forEach(el => el.classList.toggle('sel', Number(el.dataset.idx) === pickedIdx));
+    document.querySelectorAll('.rf-item').forEach((el, i) => el.classList.toggle('sel', i === pickedIdx));
+    const b = state.blocks[idx];
+    $('#tipStepWrap').style.display = (b && b.type === 'num') ? 'inline-flex' : 'none';
+    if (b && b.type === 'num') $('#tipStepStart').value = Math.max(1, parseInt(b.start, 10) || 1);
+    $('#tipPageBreak').textContent = (b && b.pageBreak) ? 'Remove Break' : 'Page Break';
+    $('#tip').style.display = 'flex';
+  }
+
+  function closeTip() {
+    pickedIdx = -1;
+    $('#tip').style.display = 'none';
+    document.querySelectorAll('.pdf-blk.sel, .rf-item.sel').forEach(el => el.classList.remove('sel'));
+  }
+
+  document.querySelectorAll('#tip button[data-as]').forEach(btn => {
+    btn.onclick = () => {
+      const as = btn.dataset.as;
+      if (as === 'x') return closeTip();
+      if (pickedIdx < 0 || !state.blocks[pickedIdx]) return;
+      if (as === 'del') {
+        state.blocks.splice(pickedIdx, 1);
+        closeTip();
+        renderPreview();
+        return;
+      }
+      if (state.blocks[pickedIdx].type === 'img' || state.blocks[pickedIdx].type === 'svg') return;
+      state.blocks[pickedIdx].type = as;
+      if (as === 'num' && !state.blocks[pickedIdx].start) state.blocks[pickedIdx].start = 1;
+      renderPreview();
+      selectBlock(pickedIdx);
+    };
+  });
+
+  $('#tipStepStart').addEventListener('input', () => {
+    if (pickedIdx < 0 || !state.blocks[pickedIdx]) return;
+    state.blocks[pickedIdx].start = Math.max(1, parseInt($('#tipStepStart').value, 10) || 1);
+    renderPreview();
+  });
+
+  $('#tipPageBreak').onclick = () => {
+    if (pickedIdx < 0 || !state.blocks[pickedIdx]) return;
+    state.blocks[pickedIdx].pageBreak = !state.blocks[pickedIdx].pageBreak;
+    $('#tipPageBreak').textContent = state.blocks[pickedIdx].pageBreak ? 'Remove Break' : 'Page Break';
+    renderPreview();
+  };
+
+  $('#tipSpacePlus').onclick = () => {
+    if (pickedIdx < 0 || !state.blocks[pickedIdx]) return;
+    const b = state.blocks[pickedIdx];
+    if (b.type === 'spacer') {
+      b.height = Math.min(240, (parseInt(b.height, 10) || 24) + 12);
+    } else {
+      b.extraSpace = Math.min(240, (parseInt(b.extraSpace, 10) || 0) + 12);
+    }
+    renderPreview();
+    selectBlock(pickedIdx);
+  };
+
+  $('#tipSpaceMinus').onclick = () => {
+    if (pickedIdx < 0 || !state.blocks[pickedIdx]) return;
+    const b = state.blocks[pickedIdx];
+    if (b.type === 'spacer') {
+      b.height = Math.max(8, (parseInt(b.height, 10) || 24) - 12);
+    } else {
+      b.extraSpace = Math.max(0, (parseInt(b.extraSpace, 10) || 0) - 12);
+    }
+    renderPreview();
+    selectBlock(pickedIdx);
+  };
+
+  $('#tipAddSpacer').onclick = () => {
+    if (pickedIdx < 0 || !state.blocks[pickedIdx]) return;
+    state.blocks.splice(pickedIdx + 1, 0, { type: 'spacer', height: 24 });
+    pickedIdx = pickedIdx + 1;
+    renderPreview();
+    selectBlock(pickedIdx);
+  };
+
+  /* ---------- Pop-up Block Quick List Editor Modal ---------- */
+  function openQuickListModal(focusIdx = -1) {
+    if (focusIdx >= 0) pickedIdx = focusIdx;
+    renderQuickModalList();
+    $('#rfModal').classList.add('open');
+    if (focusIdx >= 0) {
+      setTimeout(() => {
+        const target = $(`#rfModalList .blk-edit-row[data-idx="${focusIdx}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+    }
+  }
+  function closeQuickListModal() { $('#rfModal').classList.remove('open'); }
+  $('#openQuickModal').onclick = () => openQuickListModal(pickedIdx);
+  $('#closeRfModal').onclick = closeQuickListModal;
+  $('#rfModal').addEventListener('click', e => { if (e.target === $('#rfModal')) closeQuickListModal(); });
+
+  function renderQuickModalList() {
+    const list = $('#rfModalList');
+    if (!state.blocks.length) { list.innerHTML = '<p class="hint">No blocks yet.</p>'; return; }
+    list.innerHTML = '';
+    const total = state.blocks.length;
+
+    state.blocks.forEach((b, i) => {
+      const row = document.createElement('div');
+      row.className = 'blk-edit-row' + (i === pickedIdx ? ' sel' : '');
+      row.dataset.idx = String(i);
+      const isImg = b.type === 'img';
+      const isSvg = b.type === 'svg';
+      const isSpacer = b.type === 'spacer';
+      const isNum = b.type === 'num';
+
+      row.innerHTML = `
+        <div class="blk-edit-top">
+          <span class="rf-tag">#${i + 1} &bull; ${esc(b.type)}${b.pageBreak ? ' &bull; NEW PAGE' : ''}</span>
+          <div class="blk-edit-ctrl">
+            ${(!isImg && !isSvg && !isSpacer) ? `
+              <div class="modal-fmt-bar">
+                <button type="button" data-m-fmt="bold" data-m-idx="${i}"><strong>B</strong></button>
+                <button type="button" data-m-fmt="italic" data-m-idx="${i}"><em>I</em></button>
+                <button type="button" data-m-fmt="underline" data-m-idx="${i}"><u>U</u></button>
+                <button type="button" class="hi-btn" data-m-fmt="highlight" data-m-idx="${i}">Hi</button>
+              </div>
+              <select data-m-type="${i}">
+                <option value="h1"${b.type === 'h1' ? ' selected' : ''}>Section h1</option>
+                <option value="h2"${b.type === 'h2' ? ' selected' : ''}>Heading h2</option>
+                <option value="h3"${b.type === 'h3' ? ' selected' : ''}>Small h3</option>
+                <option value="p"${b.type === 'p' ? ' selected' : ''}>Text</option>
+                <option value="dot"${b.type === 'dot' ? ' selected' : ''}>Bullets</option>
+                <option value="num"${b.type === 'num' ? ' selected' : ''}>Steps</option>
+                <option value="check"${b.type === 'check' ? ' selected' : ''}>Checklist</option>
+                <option value="call"${b.type === 'call' ? ' selected' : ''}>Tip box</option>
+              </select>
+            ` : ''}
+            ${isNum ? `<label style="font-size:12px;">Start # <input type="number" min="1" max="999" data-m-start="${i}" value="${Math.max(1, parseInt(b.start, 10) || 1)}" style="width:52px;"></label>` : ''}
+            ${isSpacer
+              ? `<label style="font-size:12px;">Height (px) <input type="number" min="8" max="260" step="4" data-m-sh="${i}" value="${Math.max(8, parseInt(b.height, 10) || 24)}" style="width:62px;"></label>`
+              : `<label style="font-size:12px;">Space Below (px) <input type="number" min="0" max="240" step="4" data-m-gap="${i}" value="${Math.max(0, parseInt(b.extraSpace, 10) || 0)}" style="width:62px;"></label>`
+            }
+            <button type="button" class="sm" data-m-addsp="${i}" title="Insert blank spacer after this block">+ Spacer</button>
+            ${isImg ? `
+              <select data-m-align="${i}">
+                <option value="left"${b.align === 'left' ? ' selected' : ''}>Left</option>
+                <option value="center"${(!b.align || b.align === 'center') ? ' selected' : ''}>Center</option>
+                <option value="right"${b.align === 'right' ? ' selected' : ''}>Right</option>
+              </select>
+              <select data-m-size="${i}">
+                <option value="25"${String(b.size) === '25' ? ' selected' : ''}>25%</option>
+                <option value="50"${String(b.size) === '50' ? ' selected' : ''}>50%</option>
+                <option value="75"${(!b.size || String(b.size) === '75') ? ' selected' : ''}>75%</option>
+                <option value="100"${String(b.size) === '100' ? ' selected' : ''}>100%</option>
+              </select>
+            ` : ''}
+            <button type="button" class="sm" data-m-pb="${i}">${b.pageBreak ? 'Remove Break' : 'Page Break'}</button>
+            <button type="button" class="sm" data-m-up="${i}"${i === 0 ? ' disabled' : ''}>&uarr;</button>
+            <button type="button" class="sm" data-m-down="${i}"${i === total - 1 ? ' disabled' : ''}>&darr;</button>
+            <button type="button" class="sm subtle-reset" data-m-del="${i}">Delete</button>
+          </div>
+        </div>
+        ${isSpacer
+          ? `<div class="hint" style="padding:4px 6px;">Blank vertical spacer block (${Math.max(8, parseInt(b.height, 10) || 24)}px) — দুটো প্যারাগ্রাফের মাঝে ফাঁকা জায়গা তৈরি করে।</div>`
+          : isImg
+            ? `<input type="text" dir="auto" data-m-cap="${i}" value="${esc(b.caption || '')}" placeholder="Image caption (optional)...">`
+            : isSvg
+              ? `<textarea class="code" style="min-height:90px;" data-m-svg="${i}">${esc(b.html || '')}</textarea>`
+              : `<textarea dir="auto" data-m-text="${i}" style="min-height:90px;">${esc(b.text || '')}</textarea>`
+        }
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('[data-m-sh]').forEach(inp => inp.oninput = () => {
+      state.blocks[Number(inp.dataset.mSh)].height = Math.max(8, parseInt(inp.value, 10) || 24);
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-gap]').forEach(inp => inp.oninput = () => {
+      state.blocks[Number(inp.dataset.mGap)].extraSpace = Math.max(0, parseInt(inp.value, 10) || 0);
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-addsp]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.mAddsp);
+      state.blocks.splice(i + 1, 0, { type: 'spacer', height: 24 });
+      pickedIdx = i + 1;
+      renderPreview();
+      renderQuickModalList();
+    });
+
+    list.querySelectorAll('[data-m-type]').forEach(sel => sel.onchange = () => {
+      const i = Number(sel.dataset.mType);
+      state.blocks[i].type = sel.value;
+      if (sel.value === 'num' && !state.blocks[i].start) state.blocks[i].start = 1;
+      renderPreview(); renderQuickModalList();
+    });
+    list.querySelectorAll('[data-m-start]').forEach(inp => inp.oninput = () => {
+      state.blocks[Number(inp.dataset.mStart)].start = Math.max(1, parseInt(inp.value, 10) || 1);
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-align]').forEach(sel => sel.onchange = () => {
+      state.blocks[Number(sel.dataset.mAlign)].align = sel.value;
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-size]').forEach(sel => sel.onchange = () => {
+      state.blocks[Number(sel.dataset.mSize)].size = sel.value;
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-cap]').forEach(inp => inp.oninput = () => {
+      state.blocks[Number(inp.dataset.mCap)].caption = inp.value;
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-svg]').forEach(ta => ta.oninput = () => {
+      state.blocks[Number(ta.dataset.mSvg)].html = ta.value;
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-text]').forEach(ta => ta.oninput = () => {
+      state.blocks[Number(ta.dataset.mText)].text = ta.value;
+      renderPreview();
+    });
+    list.querySelectorAll('[data-m-fmt]').forEach(btn => {
+      btn.onmousedown = e => e.preventDefault();
+      btn.onclick = () => {
+        const i = Number(btn.dataset.mIdx);
+        const fmt = btn.dataset.mFmt;
+        const ta = list.querySelector(`textarea[data-m-text="${i}"]`);
+        if (!ta || ta.selectionStart === ta.selectionEnd) return;
+        const start = ta.selectionStart, end = ta.selectionEnd, sel = ta.value.slice(start, end);
+        let wrapped = sel;
+        if (fmt === 'bold') wrapped = `<strong>${sel}</strong>`;
+        else if (fmt === 'italic') wrapped = `<em>${sel}</em>`;
+        else if (fmt === 'underline') wrapped = `<u>${sel}</u>`;
+        else if (fmt === 'highlight') wrapped = `<mark style="background:${$('#hiColor').value || '#fff3a8'};color:#111c18;">${sel}</mark>`;
+        ta.value = ta.value.slice(0, start) + wrapped + ta.value.slice(end);
+        state.blocks[i].text = ta.value;
+        renderPreview();
+      };
+    });
+    list.querySelectorAll('[data-m-pb]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.mPb);
+      state.blocks[i].pageBreak = !state.blocks[i].pageBreak;
+      renderPreview(); renderQuickModalList();
+    });
+    list.querySelectorAll('[data-m-up]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.mUp);
+      if (i <= 0) return;
+      [state.blocks[i - 1], state.blocks[i]] = [state.blocks[i], state.blocks[i - 1]];
+      pickedIdx = i - 1;
+      renderPreview(); renderQuickModalList();
+    });
+    list.querySelectorAll('[data-m-down]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.mDown);
+      if (i >= state.blocks.length - 1) return;
+      [state.blocks[i + 1], state.blocks[i]] = [state.blocks[i], state.blocks[i + 1]];
+      pickedIdx = i + 1;
+      renderPreview(); renderQuickModalList();
+    });
+    list.querySelectorAll('[data-m-del]').forEach(btn => btn.onclick = () => {
+      state.blocks.splice(Number(btn.dataset.mDel), 1);
+      if (pickedIdx >= state.blocks.length) pickedIdx = -1;
+      renderPreview(); renderQuickModalList();
+    });
+  }
+
+  function getInsertIndex(selEl) {
+    const val = selEl ? selEl.value : 'end';
+    if (val === 'start') return 0;
+    if (val === 'before') return pickedIdx >= 0 ? pickedIdx : 0;
+    if (val === 'after') return pickedIdx >= 0 ? pickedIdx + 1 : state.blocks.length;
+    return state.blocks.length;
+  }
+
+  $('#addNewPageBtn').onclick = () => {
+    const title = $('#newPageTitle').value.trim();
+    const body = $('#newPageBody').value.trim();
+    if (!title && !body) return;
+    const newBlocks = [];
+    if (title) newBlocks.push({ type: 'h1', text: title, pageBreak: true });
+    if (body) newBlocks.push({ type: 'p', text: body, pageBreak: !title });
+    const at = getInsertIndex($('#newPagePlace'));
+    state.blocks.splice(at, 0, ...newBlocks);
+    pickedIdx = at;
+    $('#newPageTitle').value = '';
+    $('#newPageBody').value = '';
+    renderPreview();
+    renderQuickModalList();
+  };
+
+  /* ---------- Add New Image / Screenshot ---------- */
+  $('#addBodyImgBtn').onclick = () => {
+    const file = $('#bodyImgFile').files && $('#bodyImgFile').files[0];
+    if (!file || !/^image\/(png|jpe?g|webp)$/i.test(file.type)) {
+      return say('#msg2', 'Please select a PNG, JPG, or WebP screenshot.', 'err');
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const imgBlock = {
+        type: 'img',
+        src: String(ev.target.result || ''),
+        align: $('#bodyImgAlign').value || 'center',
+        size: $('#bodyImgSize').value || '75',
+        caption: $('#bodyImgCap').value.trim()
+      };
+      const at = getInsertIndex($('#bodyImgPlace'));
+      state.blocks.splice(at, 0, imgBlock);
+      pickedIdx = at;
+      $('#bodyImgFile').value = '';
+      $('#bodyImgCap').value = '';
+      renderPreview();
+      say('#msg2', 'Image inserted! Double-click it to resize, align, or delete.', 'ok');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  /* ---------- Raw HTML / SVG Source View Toggle ---------- */
+  $('#toggleRawBtn').onclick = () => {
+    const pane = $('#rawSourcePane');
+    const willOpen = pane.hidden;
+    pane.hidden = !willOpen;
+    if (willOpen) $('#liveRawEditor').value = $('#pages').innerHTML;
+  };
+  $('#closeRawBtn').onclick = () => { $('#rawSourcePane').hidden = true; };
+  $('#applyRawBtn').onclick = () => {
+    parseHtmlToBlocks($('#liveRawEditor').value);
+    $('#rawSourcePane').hidden = true;
+    say('#msg2', 'Raw HTML changes applied to visual blocks!', 'ok');
+  };
+
+  /* ---------- Cover & Footer Two-Way Sync ---------- */
+  ['cbadge', 'cauthor', 'ctitle', 'csub', 'ccompanion', 'pname', 'fbrand', 'fweb'].forEach(id => {
+    const el = $('#' + id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (id === 'ctitle') state.title = el.value;
+      if (id === 'csub') state.subtitle = el.value;
+      renderPreview();
+    });
+  });
+  if ($('#fnum')) $('#fnum').addEventListener('change', applyFooters);
+  if ($('#fapplyAll')) $('#fapplyAll').addEventListener('change', applyFooters);
+
+  document.querySelectorAll('[data-reset]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.reset;
+      const defaults = { cbadge: 'USER GUIDE', ccompanion: 'A companion guide for' };
+      $('#' + id).value = defaults[id] || '';
+      if (id === 'ctitle') state.title = '';
+      if (id === 'csub') state.subtitle = '';
+      renderPreview();
+    };
+  });
+
+  /* ---------- Import Controls ---------- */
+  $('#htmlFileInput').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      $('#rawHtmlInput').value = String(ev.target.result || '');
+      parseHtmlToBlocks($('#rawHtmlInput').value);
+      say('#msg2', `Imported ${state.blocks.length} editable blocks from ${file.name}!`, 'ok');
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+  $('#resetHtmlFile').onclick = () => { $('#htmlFileInput').value = ''; };
+
+  $('#parseHtmlBtn').onclick = () => {
+    const raw = $('#rawHtmlInput').value.trim();
+    if (!raw) return say('#msg2', 'Paste HTML code or upload a .html file first.', 'err');
+    parseHtmlToBlocks(raw);
+    say('#msg2', `Parsed ${state.blocks.length} editable blocks!`, 'ok');
+    $('#previewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  $('#loadDemoBtn').onclick = () => {
+    $('#rawHtmlInput').value = DEMO_HTML;
+    parseHtmlToBlocks(DEMO_HTML);
+    say('#msg2', 'Demo Multi-Page Guide loaded (বাংলা + English + SVG).', 'ok');
+  };
+
+  /* ---------- Export PDF & Standalone HTML ---------- */
+  $('#dlPdf').onclick = () => {
+    closeTip();
+    const prevZoom = zoom;
+    zoom = 1;
+    applyZoom();
+    const oldTitle = document.title;
+    document.title = state.title || 'User Guide';
+    window.print();
+    document.title = oldTitle;
+    zoom = prevZoom;
+    applyZoom();
+  };
+
+  $('#exportHtmlBtn').onclick = () => {
+    const [cBg, cTx, cSub] = ($('#coverThemeSelect').value || '#122620|#f4faf7|#c7e3d9').split('|');
+    const bBg = $('#bodyBgSelect').value || '#ffffff';
+    const acc = $('#accentPick').value || '#3582be';
+    const out = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(state.title || 'User Guide')}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --acc:${acc}; --bg:${bBg}; --ink:#1b2c25; --head:#122620; --soft:#eef5f2; --cover-bg:${cBg}; --cover-tx:${cTx}; --cover-sub:${cSub}; --fscale:${fontScale / 100}; --gscale:${gapScale / 100}; --font-pdf:"Noto Sans Bengali","Segoe UI",sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9edf0;font:calc(15px * var(--fscale))/1.62 var(--font-pdf);padding:20px 0}
+  .page{width:794px;height:1120px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden;margin:0 auto 24px;box-shadow:0 16px 42px rgba(0,0,0,.22)}
+  .page-top-bar{height:6px;width:100%;background:var(--acc)}
+  .body{padding:56px 68px 86px;height:1114px;overflow:hidden}
+  .foot{position:absolute;left:68px;right:68px;bottom:26px;display:flex;justify-content:space-between;font-size:calc(11.5px * var(--fscale));color:#546d64;border-top:1px solid #cfe0d9;padding-top:8px}
+  .page.cover{background:var(--cover-bg);color:var(--cover-tx);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:56px 64px;border-top:16px solid var(--acc);border-bottom:16px solid var(--acc)}
+  .cover-badge{background:#d2da7e;color:#10201a;font:800 calc(13px * var(--fscale))/1 var(--font-pdf);padding:10px 26px;border-radius:6px;margin-bottom:24px}
+  .cover h1{font:800 calc(36px * var(--fscale))/1.22 var(--font-pdf);color:var(--cover-tx);margin-bottom:14px}
+  .cover .sub{font:400 calc(17px * var(--fscale))/1.55 var(--font-pdf);color:var(--cover-sub);margin-bottom:24px}
+  .cover-pic-wrap img{max-width:350px;max-height:240px;border-radius:6px}
+  .blk-h1{font:800 calc(24px * var(--fscale))/1.26 var(--font-pdf);color:var(--head);border-bottom:3px solid var(--acc);padding:4px 0 7px;margin:calc(14px * var(--gscale)) 0 calc(11px * var(--gscale))}
+  .blk-h2{font:700 calc(19.5px * var(--fscale))/1.3 var(--font-pdf);color:var(--head);margin:calc(12px * var(--gscale)) 0 calc(8px * var(--gscale))}
+  .blk-h3{font:700 calc(16.5px * var(--fscale))/1.32 var(--font-pdf);color:var(--head);border-left:4px solid var(--acc);padding-left:11px;margin:calc(10px * var(--gscale)) 0 calc(7px * var(--gscale))}
+  .blk-p{margin:0 0 calc(11px * var(--gscale));white-space:pre-wrap}
+  .blk-dot,.blk-num,.blk-check{list-style:none;margin:0 0 calc(12px * var(--gscale));padding:0}
+  .blk-call{background:var(--soft);border-left:5px solid var(--acc);border-radius:8px;padding:10px 14px;margin:calc(6px * var(--gscale)) 0 calc(12px * var(--gscale))}
+  .blk-spacer{width:100%}
+  .blk-img img,.blk-svg svg{max-width:100%;height:auto;border-radius:8px}
+  @media print{@page{size:A4;margin:0}body{background:#fff;padding:0}.page{margin:0;box-shadow:none;break-after:page;page-break-after:always}.page:last-child{break-after:auto}}
+  ${designMode === 'preserve' ? importedCss : ''}
+</style>
+</head>
+<body>${$('#pages').innerHTML}</body>
+</html>`;
+    const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const slug = (state.title || 'user-guide').toLowerCase().replace(/[^a-z0-9\u0980-\u09FF]+/gi, '-').replace(/^-|-$/g, '') || 'user-guide';
+    a.download = slug + '.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say('#exportMsg', 'Standalone HTML exported!', 'ok');
+  };
+
+  /* ---------- Start New Project (Two-Tap Confirm) ---------- */
+  {
+    const btn = $('#fresh');
+    let timer;
+    const clearConfirm = () => { clearTimeout(timer); btn.textContent = 'Start New Project'; btn.classList.remove('confirm'); };
+    btn.onclick = () => {
+      if (!btn.classList.contains('confirm')) {
+        btn.textContent = 'Tap again to clear everything';
+        btn.classList.add('confirm');
+        timer = setTimeout(clearConfirm, 4000);
+        return;
+      }
+      clearConfirm();
+      closeTip();
+      clearCoverImage();
+      setFontScale(100);
+      setGapScale(100);
+      setAccentColor(DEFAULT_ACCENT);
+      $('#htmlFileInput').value = '';
+      $('#rawHtmlInput').value = '';
+      $('#cbadge').value = 'USER GUIDE';
+      $('#ccompanion').value = 'A companion guide for';
+      $('#cauthor').value = '';
+      $('#ctitle').value = '';
+      $('#csub').value = '';
+      $('#pname').value = '';
+      $('#fbrand').value = '';
+      $('#fweb').value = '';
+      state = { title: 'User Guide', subtitle: '', blocks: [] };
+      renderPreview();
+      say('#exportMsg', 'Workspace cleared.', 'ok');
+    };
+  }
+
+  /* ---------- Initialize with Demo ---------- */
+  $('#fbrand').value = 'Siva Prasad Mukherjee';
+  $('#loadDemoBtn').click();
+  setTimeout(() => $('#zoomFit').click(), 120);
+})();
+</script>
+</body>
+</html>
