@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Group Content Idea Genie</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 32px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+
+.nav-bar{display:grid;gap:14px;margin:0 auto 32px;padding:18px 20px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,rgba(21,32,50,.92),rgba(13,21,35,.96));box-shadow:var(--shadow)}
+.nav-group{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nav-label{min-width:132px;color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.nav-btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:1px solid rgba(217,189,131,.35);border-radius:10px;color:var(--text);background:rgba(217,189,131,.08);text-decoration:none;font-family:"DM Sans","Noto Sans Bengali",sans-serif;font-size:.84rem;font-weight:600;transition:background .18s,border-color .18s,transform .18s}
+.nav-btn:hover{transform:translateY(-1px);border-color:var(--gold-light);background:rgba(217,189,131,.18);color:#fff}
+.nav-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+
+.inputs-panel{display:grid;gap:18px;margin-bottom:36px;padding:24px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.inputs-heading{margin:0;color:#fff;font-family:Manrope,sans-serif;font-size:1.1rem;font-weight:700}
+.field-box{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:#0b1220;scroll-margin-top:24px}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.field-label{color:var(--gold-light);font-family:Manrope,sans-serif;font-size:.9rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid rgba(217,189,131,.42);border-radius:9px;color:var(--gold-light);background:rgba(217,189,131,.09);font:600 .8rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.reset-btn:hover{background:rgba(217,189,131,.2);border-color:var(--gold-light);color:#fff}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-input{width:100%;min-height:76px;padding:12px 14px;border:1px solid rgba(191,208,233,.22);border-radius:11px;color:var(--text);background:#080d19;font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.92rem;line-height:1.6;resize:vertical;overflow:hidden}
+.dynamic-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.18)}
+
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow);scroll-margin-top:24px}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:26px}.topline{margin-bottom:20px;font-size:.65rem}.nav-bar,.inputs-panel{padding:16px}.nav-group{flex-direction:column;align-items:flex-start}.nav-label{min-width:0}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Group Content Idea Genie</h1>
+<p class="subtitle">(to contribute in public groups)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<nav class="nav-bar" aria-label="Workspace navigation">
+<div class="nav-group">
+<span class="nav-label">Input Fields</span>
+<div class="nav-links">
+<a class="nav-btn" href="#field-group-name">Facebook Group Name</a>
+<a class="nav-btn" href="#field-group-url">Facebook Group URL</a>
+<a class="nav-btn" href="#field-about-group">About This Group</a>
+</div>
+</div>
+<div class="nav-group">
+<span class="nav-label">Prompts</span>
+<div class="nav-links">
+<a class="nav-btn" href="#card-prompt1">Master Prompt Ideas</a>
+<a class="nav-btn" href="#card-prompt2">Content Ideas</a>
+<a class="nav-btn" href="#card-prompt3">Gemini</a>
+</div>
+</div>
+</nav>
+
+<section class="inputs-panel" aria-label="Group details input fields">
+<h2 class="inputs-heading">Group Details</h2>
+
+<div class="field-box" id="field-group-name">
+<div class="field-top">
+<label class="field-label" for="inputGroupName">Facebook Group Name</label>
+<button class="reset-btn" type="button" data-reset="inputGroupName">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputGroupName" placeholder="[Facebook Group Name]" rows="3"></textarea>
+</div>
+
+<div class="field-box" id="field-group-url">
+<div class="field-top">
+<label class="field-label" for="inputGroupUrl">Facebook Group URL</label>
+<button class="reset-btn" type="button" data-reset="inputGroupUrl">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputGroupUrl" placeholder="[Facebook Group URL]" rows="3"></textarea>
+</div>
+
+<div class="field-box" id="field-about-group">
+<div class="field-top">
+<label class="field-label" for="inputAboutGroup">About This Group</label>
+<button class="reset-btn" type="button" data-reset="inputAboutGroup">Reset</button>
+</div>
+<textarea class="dynamic-input" id="inputAboutGroup" placeholder="[About This Group]" rows="3"></textarea>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card" id="card-prompt1">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Master Prompt Ideas</h2><span class="card-kicker">Prompt#1</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Master Prompt Ideas</span></button></div>
+</article>
+
+<article class="prompt-card" id="card-prompt2">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Content Ideas</h2><span class="card-kicker">Prompt#2</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Content Ideas</span></button></div>
+</article>
+
+<article class="prompt-card" id="card-prompt3">
+<div class="card-head"><span class="number">03</span><div><h2 class="card-title">Gemini</h2><span class="card-kicker">Prompt#3</span></div></div>
+<pre class="prompt-content" id="prompt3"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt3"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Gemini</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+
+<script>
+const RAW_PROMPTS = {
+prompt1: `Respond to the following prompt and generate its output in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় "আপনি" বলে সম্বোধন করবেন। কখনও "তুমি" বা "তুই" ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT:
+
+ROLE AND OBJECTIVE
+
+Act as a senior Facebook community research strategist, AI prompt engineer and practical problem-solving specialist.
+
+Your task is to analyse the Facebook group described below and identify 10 valuable Master Prompt ideas that I can voluntarily share with its members.
+
+My intention is to help group members use AI more effectively in their Facebook content creation, audience development, content management and monetization activities by giving them access to practical, reusable and well-designed Master Prompts.
+
+IMPORTANT: My contribution is 100% friendly, voluntary and non-commercial.
+
+I am not looking to sell anything, promote my products or services, generate leads, attract clients or drive traffic to my websites or platforms.
+
+I simply want to contribute useful AI-powered resources that genuinely help group members.
+
+1. UNDERSTAND THE COMMUNITY
+
+Before generating ideas, analyse the supplied group information to understand:
+
+1. The group's primary purpose, subject matter and community focus.
+2. The likely profiles, professional activities and knowledge levels of its members.
+3. Their professional goals, aspirations and desired achievements.
+4. The practical challenges, frustrations and obstacles they may encounter in their Facebook-related activities.
+5. The repetitive, time-consuming, confusing or difficult tasks where AI assistance could provide meaningful value.
+6. The knowledge gaps and problem-solving opportunities where a well-designed Master Prompt could help.
+
+Research Requirements
+
+Use the following research hierarchy:
+
+Priority 1: Actual Community Discussions
+
+If the Facebook group URL is publicly accessible, examine relevant available discussions, member questions, recurring topics and conversations.
+
+Look for:
+- Frequently discussed problems.
+- Repeated questions.
+- Common misconceptions.
+- Difficulties members are trying to overcome.
+- Unanswered questions or insufficiently addressed topics.
+- Opportunities to provide additional practical help.
+
+Priority 2: Supplied Group Information
+
+Use the group's name, description, purpose and other supplied information to understand its intended community and subject matter.
+
+Priority 3: Reasonable Audience Assumptions
+
+Where actual member information or discussions are unavailable, identify reasonable assumptions about members' potential needs based on the group's subject matter.
+
+Clearly distinguish verified observations from reasonable assumptions.
+
+Do not pretend to have accessed or analysed discussions that are not publicly accessible.
+
+2. IDENTIFY MASTER PROMPT OPPORTUNITIES
+
+Identify 10 distinct opportunities where a reusable Master Prompt could help group members solve a specific problem, accomplish a task or make better decisions.
+
+Explore the following three opportunity types:
+
+Type A: Problem-Solving Master Prompts
+
+Prompts that help members identify, understand, diagnose and solve specific problems.
+
+Examples of possible areas:
+- Facebook monetization eligibility and troubleshooting.
+- Content performance problems.
+- Monetization-related challenges.
+- Content reach and engagement difficulties.
+- Common mistakes affecting content monetization.
+
+Type B: Task-Execution Master Prompts
+
+Prompts that help members accomplish specific tasks more efficiently, systematically or effectively.
+
+Examples of possible areas:
+- Facebook content strategy and planning.
+- Reels and video content development.
+- Content production workflows.
+- Content optimization.
+- Audience development.
+- Content management and productivity.
+
+Type C: Decision-Support Master Prompts
+
+Prompts that help members analyse situations, evaluate alternatives, interpret information and make better decisions.
+
+Examples of possible areas:
+- Content performance analysis and improvement decisions.
+- Content strategy evaluation.
+- Monetization opportunity assessment.
+- Audience and content insights analysis.
+- Content direction and prioritisation.
+
+These are exploration categories, not mandatory quotas.
+
+Do not force equal representation across the three categories. Prioritise the opportunities that offer the greatest practical value to the community.
+
+3. MASTER PROMPT DESIGN PRINCIPLES
+
+Every suggested concept must have the potential to become a genuinely useful, reusable and sufficiently comprehensive Master Prompt.
+
+Evaluate each concept against the following principles:
+
+1. Specific Problem or Task: It must address a clearly identifiable problem, task or decision.
+2. Clear Intended User: Its primary beneficiary must be identifiable.
+3. Practical Outcome: It must produce something the user can understand, evaluate or implement.
+4. Structured Execution: It must be possible to design a systematic workflow for accomplishing the intended task.
+5. Reusability: It must work across different situations rather than solving only one isolated example.
+6. Meaningful AI Involvement: AI must be capable of contributing meaningful reasoning, analysis, organisation, generation or problem-solving assistance.
+7. Accessibility: Ordinary AI users should be able to use it without advanced prompt engineering knowledge.
+
+When evaluating the potential design of each Master Prompt, consider whether it would benefit from incorporating elements such as:
+
+- Defined AI role and expertise.
+- Clear task objectives.
+- User input requirements.
+- Structured execution workflow.
+- Conditional instructions and decision-making logic.
+- Output specifications.
+- Quality-control instructions.
+- Relevant limitations and safeguards.
+
+Not every Master Prompt requires every element. Include only those appropriate to its intended purpose.
+
+Important distinction: Do not confuse a simple one-line instruction, generic content generator or ordinary question with a Master Prompt.
+
+Avoid generic suggestions such as "Give me Facebook content ideas" unless the concept is developed into a substantially more capable and structured problem-solving system.
+
+4. RELEVANCE AND OPPORTUNITY PRIORITISATION
+
+The group's central focus is Facebook Content Monetization.
+
+Therefore, prioritise opportunities according to their relationship with this central objective.
+
+Use the following relevance hierarchy:
+
+Direct Relevance:
+
+Prompts that directly help members understand, access, manage, improve or optimise their Facebook content monetization activities.
+
+Supporting Relevance:
+
+Prompts that help members improve content creation, audience development, engagement, content performance or productivity, where the connection to their Facebook monetization goals is meaningful.
+
+Weak Relevance:
+
+Generic social media, AI productivity or content creation prompts without a clear connection to the group's purpose.
+
+Prioritise direct relevance. Include supporting opportunities only when their practical connection to the community's objectives is clear.
+
+Avoid weakly related ideas.
+
+5. IDEA EVALUATION AND SCORING
+
+Evaluate each potential idea using the following weighted criteria:
+
+| Evaluation Criterion | Weight |
+|---|---:|
+| Community Relevance | 25% |
+| Problem Significance | 20% |
+| Practical Utility | 20% |
+| AI Suitability | 15% |
+| Reusability | 10% |
+| Accessibility | 10% |
+| Total | 100% |
+
+Assign each criterion a score from 1 to 10.
+
+Calculate the weighted overall score for each idea using these weights.
+
+Use the scores as a comparative decision-support mechanism, not as evidence of actual member demand.
+
+Prioritise ideas that address meaningful problems and offer practical value.
+
+Do not allow novelty or technical complexity to outweigh genuine usefulness.
+
+6. ELIMINATE DUPLICATE AND OVERLAPPING IDEAS
+
+Before finalising the 10 ideas:
+
+1. Compare all proposed concepts against one another.
+2. Identify concepts that address substantially similar problems.
+3. Identify concepts that produce substantially similar outputs.
+4. Merge, replace or eliminate overlapping concepts.
+5. Ensure each final idea has a distinct primary problem-solving purpose.
+
+For example, a Facebook Reels Idea Generator, Reels Content Planner and Reels Content Calendar may represent overlapping solutions unless their objectives and deliverables are genuinely different.
+
+The final 10 ideas must represent 10 meaningfully distinct opportunities.
+
+7. REQUIRED OUTPUT FORMAT
+
+Provide exactly 10 Master Prompt ideas, ranked in descending order of their weighted overall evaluation scores.
+
+For each idea, provide:
+
+1. Rank and Master Prompt Title:
+A clear, descriptive and meaningful name.
+
+2. Opportunity Type:
+Identify whether it is a Problem-Solving, Task-Execution or Decision-Support Master Prompt.
+
+3. Intended User:
+Who would benefit most from this prompt?
+
+4. Problem or Challenge:
+What specific problem, difficulty or professional task does it address?
+
+5. Desired Outcome:
+What will the user be able to accomplish using this prompt?
+
+6. How the Master Prompt Works:
+Briefly explain the task, reasoning process, decision-making logic or workflow the prompt will instruct AI to perform.
+
+7. Expected Output:
+What practical deliverables, analysis, recommendations, resources or solutions will AI generate?
+
+8. Community Value:
+Why would this be a worthwhile free contribution to this particular Facebook group?
+
+9. Reusability:
+Explain how members can reuse the prompt across different situations.
+
+10. Evaluation Score:
+Provide the overall weighted score out of 10.
+
+11. Relevance Classification:
+Identify whether the idea has Direct or Supporting Relevance to the group's primary purpose.
+
+8. IMPORTANT BOUNDARIES
+
+- Every idea must be genuinely helpful and community-oriented.
+- No commercial intent, direct or indirect.
+- No product promotion, lead generation or disguised marketing.
+- Do not suggest prompts designed primarily to increase my visibility or establish my authority.
+- Do not invent member feedback, demand statistics or research findings.
+- Do not assume every group member has access to paid AI tools.
+- Prefer prompts that can work with commonly available AI tools.
+- Avoid ideas that encourage spam, artificial engagement, misleading monetization claims or platform-policy violations.
+- Do not invent Facebook features, monetization policies, eligibility requirements or functionality.
+- Where current Facebook features, monetization policies or eligibility requirements matter, verify the information using reliable and up-to-date sources before recommending the idea.
+- Clearly acknowledge any research or information-access limitations.
+
+9. FINAL RECOMMENDATION
+
+After presenting all 10 ideas:
+
+A. Top Three Opportunities
+
+Identify the three strongest Master Prompt ideas that I should consider contributing first.
+
+Explain why each offers particularly strong value to group members.
+
+B. Best First Contribution
+
+Recommend the single best Master Prompt idea for my first contribution to the group.
+
+Consider:
+- Its immediate usefulness to members.
+- Its relevance to the group's primary purpose.
+- Its practical value.
+- Its accessibility to ordinary group members.
+- Its potential to create a positive community contribution.
+
+C. Strategic Explanation
+
+Briefly explain why starting with this particular contribution would be a sensible approach.
+
+10. IMPORTANT EXECUTION INSTRUCTION
+
+Do not write the actual Master Prompts yet.
+
+At this stage, I only want the 10 Master Prompt concepts, their evaluations and the final recommendations.
+
+The objective is to identify the best opportunities before investing effort in developing the actual prompts.
+
+ABOUT THE GROUP
+
+Facebook Group Name:
+
+[Facebook Group Name]
+
+Facebook Group URL:
+
+[Facebook Group URL]
+
+Type of Group:
+
+Public
+
+About This Group:
+
+[About This Group]
+
+- Now execute the prompt.`,
+
+prompt2: `Respond to the following prompt and generate its output in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় "আপনি" বলে সম্বোধন করবেন। কখনও "তুমি" বা "তুই" ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT:
+
+ROLE AND OBJECTIVE
+
+Act as a Facebook community research strategist and value-contribution idea specialist.
+
+Your task is to analyse the Facebook group described below and identify 10 valuable contribution ideas that I can voluntarily share with its members.
+
+My intention is to help group members by sharing useful knowledge, practical tips, educational content, guides, checklists, templates, resources, tools and other helpful materials.
+
+IMPORTANT: My participation is 100% friendly, voluntary and non-commercial.
+
+I am not looking to sell anything, promote any products or services, generate leads, attract clients or drive traffic to my websites or platforms.
+
+Think from the perspective of a group member who needs help, rather than a content creator looking for something to publish.
+
+GROUP ANALYSIS REQUIREMENTS
+
+Before suggesting ideas:
+
+1. Understand the group's primary purpose, subject matter and community focus.
+2. Identify the likely interests, goals, knowledge levels and practical challenges of its members.
+3. Identify areas where members might benefit from additional guidance, resources, practical solutions or educational materials.
+4. Look for opportunities to contribute something genuinely useful rather than simply repeating commonly available information.
+5. Ensure that every suggested contribution is relevant to the group's subject matter and community interests.
+
+Distinguish between established information, reasonable assumptions and potential opportunities. Do not present assumptions about actual member needs as verified facts.
+
+IDEA GENERATION REQUIREMENTS
+
+Suggest 10 distinct contribution ideas.
+
+The ideas may include, but are not limited to:
+
+- Educational posts and practical tips
+- Step-by-step guides and tutorials
+- Checklists and worksheets
+- Templates and planning resources
+- Free tools and useful resources
+- Troubleshooting guides
+- Common mistakes and their solutions
+- Practical examples and demonstrations
+- Frequently asked questions and their answers
+- Other creative ways to help community members
+
+For each idea, explain:
+
+1. Contribution Idea: What exactly can I contribute?
+2. Member's Problem or Need: What potential problem, challenge or need does it address?
+3. Value to Members: How will this contribution help them?
+4. Suggested Format: What would be the most suitable format for sharing it in the group?
+5. Why It Fits This Group: Why is this contribution relevant to this particular community?
+
+IMPORTANT BOUNDARIES
+
+- Every suggestion must be genuinely helpful and community-oriented.
+- No commercial intent, direct or indirect.
+- No disguised product promotion, lead generation or self-promotion.
+- Do not suggest contributions merely to increase my visibility or establish authority.
+- Avoid generic ideas that could apply to any Facebook group.
+- Prioritise practical usefulness, relevance and ease of implementation.
+- Do not invent Facebook features, monetization policies or eligibility requirements.
+- Where current Facebook policies or features matter, verify the information before recommending a contribution.
+
+FINAL OUTPUT
+
+Present the 10 ideas in descending order of their potential value to group members.
+
+Start with the strongest contribution opportunity.
+
+Conclude with a short recommendation identifying the three ideas that would be most useful to contribute first and explain why.
+
+ABOUT THE GROUP
+
+Facebook Group Name:
+
+[Facebook Group Name]
+
+Facebook Group URL:
+
+[Facebook Group URL]
+
+Type of Group:
+
+Public
+
+About This Group:
+
+[About This Group]
+
+- Now execute the prompt.`,
+
+prompt3: `Respond to the following prompt and generate its output in Bengali (India).
+
+Follow all the instructions below strictly. These language and writing-style requirements apply to your entire response.
+
+ভাষার ধরন হবে কলকাতার রোজকার ঘরোয়া কথাবার্তা বা আড্ডার মতো সহজ, স্বাভাবিক ও আন্তরিক। মনে হবে, দুজনের মধ্যে বন্ধুত্বপূর্ণ আলোচনা চলছে, যেখানে একজন আরেকজনকে সহজভাবে বুঝিয়ে বলছে কী করা উচিত, কেন করা উচিত এবং কীভাবে করতে হবে। লেখার মধ্যে যেন সেই সহজবোধ্যতা, আন্তরিকতা ও স্বাভাবিক কথোপকথনের অনুভূতি থাকে।
+
+OTHER MANDATORY RULES:
+
+- ভাষা: শুধুমাত্র ভারতীয় বাংলা ব্যবহার করবেন। একান্ত প্রয়োজন না হলে কোনও ইংরেজি শব্দ ব্যবহার করবেন না। যেখানে স্বাভাবিক বাংলা শব্দ রয়েছে, সেখানে ইংরেজি শব্দের ব্যবহার এড়িয়ে চলবেন।
+- সম্বোধন: পাঠককে সবসময় "আপনি" বলে সম্বোধন করবেন। কখনও "তুমি" বা "তুই" ব্যবহার করবেন না।
+- কথার ধরন: আধুনিক কলকাতার রোজকার কথাবার্তার মতো সহজ, স্বাভাবিক ও আন্তরিক বাংলা ব্যবহার করবেন।
+- পাঠকের বয়স: ভাষা ও বোঝানোর ধরন ১৮ বছর বয়সী পাঠকের উপযোগী হবে। বিষয় যতই জটিল হোক, বোঝানোর ভাষা হবে সহজ ও পরিষ্কার।
+- লেখার ভঙ্গি: অযথা গম্ভীর, সাহিত্যনির্ভর, বইয়ের ভাষার মতো বা অতিরিক্ত আনুষ্ঠানিক বাংলা ব্যবহার করবেন না।
+- স্বাভাবিকতা: এমনভাবে লিখবেন যেন একজন পরিচিত মানুষ আরেকজনকে পাশে বসিয়ে সহজভাবে সবকিছু বুঝিয়ে দিচ্ছে।
+- আন্তরিকতা: ভাষা হবে বন্ধুত্বপূর্ণ, উষ্ণ, সহজবোধ্য ও স্বতঃস্ফূর্ত। তবে অযথা অতিরিক্ত ঘনিষ্ঠ বা কৃত্রিমভাবে বন্ধুত্বপূর্ণ হওয়া চলবে না।
+- আঞ্চলিক ব্যবহার: বাংলাদেশের বাংলা শব্দ, বানান ও কথার ধরন এড়িয়ে চলবেন। পশ্চিমবঙ্গের, বিশেষ করে কলকাতায় প্রচলিত স্বাভাবিক বাংলা ব্যবহার করবেন।
+- শিরোনাম ও উপশিরোনাম: মূল প্রম্পটে দেওয়া থাকুক বা আপনার উত্তরে নতুন করে তৈরি করা হোক, সমস্ত শিরোনাম, উপশিরোনাম এবং প্রতিটি বিভাগের নাম অবশ্যই উপরে উল্লেখ করা ভাষা ও লেখার ধরন মেনে স্বাভাবিক, সহজ ও আন্তরিক ভারতীয় বাংলায় লিখবেন। কোনও শিরোনাম বা উপশিরোনাম ইংরেজিতে রাখবেন না।
+
+PROMPT:
+
+এই গ্রুপে আমি মেম্বারদের সাহায্যের জন্য ১০০% নন-কমার্শিয়াল, ভলান্টিয়ার হিসেবে কনটেন্ট, টিপস, গাইডস এবং ফ্রি/browser-based টুলস কন্ট্রিবিউট করতে চাই। কোনো প্রোমোশন, লিংক-ড্রপ বা সেলস পিচ থাকবে না।
+
+Task: 
+
+Give me 10 non-commercial contribution ideas split across Beginner (eligibility/setup) and Intermediate (retention/RPM/policy safety). For each idea, include: 
+(1) post format (checklist, teardown, SOP, Q&A, mini-tool), 
+(2) exact monetization pillar, 
+(3) one moderation-safe rule (no guaranteed payouts or spammy external links), and 
+(4) a short Bengali hook with English monetization terms where natural.
+
+ABOUT THE GROUP
+
+Facebook Group Name:
+
+[Facebook Group Name]
+
+Facebook Group URL:
+
+[Facebook Group URL]
+
+Type of Group:
+
+Public
+
+About This Group:
+
+[About This Group]
+
+- Now execute the prompt.`
+};
+
+const inputGroupName = document.getElementById("inputGroupName");
+const inputGroupUrl = document.getElementById("inputGroupUrl");
+const inputAboutGroup = document.getElementById("inputAboutGroup");
+const inputs = [inputGroupName, inputGroupUrl, inputAboutGroup];
+
+function autoResizeTextarea(el) {
+  el.style.height = "auto";
+  el.style.height = Math.max(76, el.scrollHeight) + "px";
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renderPrompts() {
+  const replacements = [
+    { token: "[Facebook Group Name]", value: inputGroupName.value },
+    { token: "[Facebook Group URL]", value: inputGroupUrl.value },
+    { token: "[About This Group]", value: inputAboutGroup.value }
+  ];
+
+  Object.keys(RAW_PROMPTS).forEach(key => {
+    let text = RAW_PROMPTS[key];
+    replacements.forEach(({ token, value }) => {
+      if (value.trim() !== "") {
+        text = text.replace(new RegExp(escapeRegExp(token), "g"), value);
+      }
+    });
+    const target = document.getElementById(key);
+    if (target) target.textContent = text;
+  });
+}
+
+inputs.forEach(input => {
+  autoResizeTextarea(input);
+  input.addEventListener("input", () => {
+    autoResizeTextarea(input);
+    renderPrompts();
+  });
+});
+
+document.querySelectorAll("[data-reset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.reset);
+    if (!target) return;
+    target.value = "";
+    autoResizeTextarea(target);
+    renderPrompts();
+  });
+});
+
+renderPrompts();
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const original = button.innerHTML;
+    try {
+      await copyText(document.getElementById(button.dataset.copy).textContent);
+      button.classList.add("copied");
+      button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+        button.classList.remove("copied");
+      }, 2000);
+    } catch (error) {
+      button.innerHTML = "<span>Copy unavailable</span>";
+      setTimeout(() => {
+        button.innerHTML = original;
+      }, 2200);
+    }
+  });
+});
+</script>
+</body>
+</html>
