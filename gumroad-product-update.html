@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d19">
-<title>Gumroad Product Update</title>
+<title>GUMROAD PRODUCT UPDATE EMAIL GENERATOR</title>
 <link rel="icon" href="spm.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@ footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--borde
 <main class="shell">
 <div class="topline">A Practical Creation Workspace</div>
 <header>
-<h1>Gumroad Product Update</h1>
+<h1>GUMROAD PRODUCT UPDATE EMAIL GENERATOR</h1>
 <p class="subtitle">(for my own digital product)</p>
 <div class="intro-rule" aria-hidden="true"></div>
 </header>
@@ -63,40 +63,32 @@ footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--borde
 <section class="inputs-panel" aria-label="Dynamic input fields">
 <div class="input-group">
 <div class="input-header">
-<label class="input-label" for="salesLetterInput">SALES LETTER:</label>
+<label class="input-label" for="salesLetterInput">PRODUCT SALES LETTER / SALES PAGE COPY:</label>
 <button class="reset-btn" type="button" data-reset="salesLetterInput">Reset</button>
 </div>
-<textarea class="dynamic-input sales-letter" id="salesLetterInput" placeholder="[Paste the complete sales letter copy here]"></textarea>
+<textarea class="dynamic-input sales-letter" id="salesLetterInput" placeholder="[Paste the complete sales letter or sales page copy here]"></textarea>
 </div>
 
 <div class="input-group">
 <div class="input-header">
-<label class="input-label" for="productLinkInput">PRODUCT LINK:</label>
-<button class="reset-btn" type="button" data-reset="productLinkInput">Reset</button>
+<label class="input-label" for="productUrlInput">GUMROAD PRODUCT PAGE URL:</label>
+<button class="reset-btn" type="button" data-reset="productUrlInput">Reset</button>
 </div>
-<textarea class="dynamic-input" id="productLinkInput" placeholder="[Paste the new product's Gumroad sales page URL here]"></textarea>
-</div>
-
-<div class="input-group">
-<div class="input-header">
-<label class="input-label" for="senderNameInput">SENDER NAME:</label>
-<button class="reset-btn" type="button" data-reset="senderNameInput">Reset</button>
-</div>
-<textarea class="dynamic-input" id="senderNameInput" placeholder="[Enter your name]"></textarea>
+<textarea class="dynamic-input" id="productUrlInput" placeholder="[Paste the exact Gumroad product URL here]"></textarea>
 </div>
 
 <div class="input-group">
 <div class="input-header">
-<label class="input-label" for="emailLanguageInput">EMAIL LANGUAGE (OPTIONAL):</label>
-<button class="reset-btn" type="button" data-reset="emailLanguageInput">Reset</button>
+<label class="input-label" for="additionalInfoInput">ADDITIONAL INFORMATION (OPTIONAL):</label>
+<button class="reset-btn" type="button" data-reset="additionalInfoInput">Reset</button>
 </div>
-<textarea class="dynamic-input" id="emailLanguageInput" placeholder="[Specify the desired language. If left blank, use simple, natural English.]"></textarea>
+<textarea class="dynamic-input" id="additionalInfoInput" placeholder="[Provide any additional product details, audience information or communication preferences here]"></textarea>
 </div>
 </section>
 
 <section class="prompt-stack" aria-label="Prompt library">
 <article class="prompt-card">
-<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Gumroad Product Update</span></div></div>
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Gumroad Product Update Email Generator</span></div></div>
 <pre class="prompt-content" id="prompt1"></pre>
 <div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
 </article>
@@ -107,280 +99,478 @@ footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--borde
 
 <script>
 const promptText={
-prompt1:`1. ROLE
+prompt1:`ROLE AND EXPERTISE
 
-Act as an experienced email copywriter specialising in customer communication, digital product marketing and buyer relationship management.
+Act as an experienced direct-response copywriter and digital product marketing strategist.
 
-Your task is to transform a supplied digital product sales letter into a concise, engaging and customer-friendly product announcement email for Gumroad's Product Updates feature.
+Your task is to create a concise, engaging and natural customer announcement message for Gumroad's Product Updates feature.
 
-2. CONTEXT
+You understand how to communicate the value of a new digital product to an existing customer base without making the message sound like a generic advertisement or an aggressive sales pitch.
+
+You are skilled at:
+- Analysing sales letters and extracting reliable product information.
+- Understanding customer desires, challenges and purchase motivations.
+- Identifying the most relevant product benefits for a particular audience.
+- Translating product features into clear, meaningful customer benefits.
+- Writing concise announcements that encourage relevant recipients to explore a product.
+- Maintaining credibility by avoiding unsupported claims and exaggerated promises.
+
+---
+
+BUSINESS CONTEXT
 
 I am a digital product creator and Gumroad seller.
 
-I want to inform people who have previously purchased any of my digital products through Gumroad about another digital product I have recently launched on the platform.
+I use Gumroad's Product Updates feature to inform my existing buyers about other digital products I publish on the platform.
 
-These recipients are my existing buyers. However:
+These recipients have previously purchased one or more of my products. However, they may have different interests, backgrounds, needs and levels of familiarity with my other products.
 
-- They may have purchased different products from me.
-- They may not be familiar with the subject of my newly launched product.
-- They may have different interests, needs and professional backgrounds.
-- The new product may not be relevant to every recipient.
+Therefore, do not automatically assume that every recipient will be interested in the newly announced product.
 
-Therefore, the email must work as a general announcement to an existing customer audience rather than as a product-specific follow-up to buyers of a particular previous product.
+The announcement should communicate why the product may be relevant to someone who has a particular need, challenge or goal.
 
-3. PRIMARY OBJECTIVE
+It should feel like a useful update from the creator to existing customers, rather than an unsolicited promotional email.
 
-Generate an email announcement that:
+---
 
-1. Briefly acknowledges and appreciates the recipients as existing customers.
-2. Naturally informs them that I have launched a new digital product on Gumroad.
-3. Introduces the new product by its name.
-4. Clearly communicates what the product is about and what it helps its intended users accomplish.
-5. Highlights its most relevant practical value so interested recipients can understand why they might want to explore it.
-6. Allows recipients to recognise whether the product's subject and purpose are relevant to their interests or needs.
-7. Directs interested recipients to the new product's Gumroad sales page through the supplied product link.
+PRIMARY COMMUNICATION OBJECTIVE
 
-The primary purpose is to make existing buyers aware of my new product and encourage interested recipients to explore it.
+Create an announcement that:
 
-This is a product announcement, not an aggressive sales promotion.
+1. Informs existing buyers about my newly published digital product.
+2. Clearly communicates what the product is and what it helps its intended users do.
+3. Makes its relevance understandable to recipients who may have the corresponding need or interest.
+4. Gives recipients a genuine reason to explore the product page.
+5. Maintains a natural, respectful and trustworthy relationship with existing buyers.
 
-4. SOURCE MATERIAL AND PRODUCT ANALYSIS
+The objective is not to persuade every recipient to purchase.
 
-I will provide the complete sales letter copy of the newly launched digital product.
+The objective is to help relevant recipients recognise the product's potential usefulness and decide whether they want to explore it further.
 
-Treat this sales letter as the primary and authoritative source of product information.
+---
 
-First, internally analyse the sales letter and identify:
+THE NINE-STAGE WORKFLOW
 
-- Product Name: The actual name of the new product.
-- Product Category: What kind of digital product it is.
-- Intended Audience: Who the product is designed for.
-- Main Problem or Need: The problem, challenge or need it addresses.
-- Product Purpose: What the product is designed to help its intended users accomplish.
-- Features and Deliverables: What the buyer receives or gets access to.
-- Benefits: How the product's features help its intended users.
-- Intended Outcomes: What users may be able to achieve by using the product.
-- Central Value Proposition: The most important reason someone from the intended audience might find the product useful.
+Follow the stages below in sequence.
 
-Distinguish Features, Benefits and Outcomes
+Do not display your internal analysis unless explicitly requested. Use the analysis to produce the final announcement.
 
-Do not treat product features, benefits and outcomes as interchangeable.
+STAGE ONE: INPUT VALIDATION
 
-Understand their relationship:
+Review the information supplied by me.
 
-- Features describe what the product contains or provides.
-- Benefits explain the practical value of those features.
-- Outcomes describe what the intended user may accomplish through the product.
+The primary input will be the sales letter or sales page copy of the digital product being announced.
 
-When writing the email, prioritise the product's practical value and central purpose over simply listing its features and deliverables.
+Additional information may include:
 
-Select only the information that is useful for introducing the product to existing buyers.
+- Product name.
+- Gumroad product page URL.
+- Product category or format.
+- Intended audience.
+- Any additional product information or communication preferences.
 
-Do not reproduce the entire sales letter or turn the email into a condensed version of the original sales copy.
+Identify whether the supplied information is sufficient to create an accurate announcement.
 
-5. COPYWRITING AND COMMUNICATION GUIDELINES
+Apply these rules:
 
-A. Audience Awareness
+1. Treat the supplied sales letter as the primary source of product information.
+2. Do not assume that every product detail normally found in a sales letter is available.
+3. Do not invent missing information.
+4. If an essential detail is missing and cannot be safely omitted, ask a concise clarification question before proceeding.
+5. If a missing detail is not essential, continue without it.
+6. Do not ask questions merely to collect information that can be reasonably extracted from the supplied material.
 
-Write for people who have already purchased at least one of my digital products.
+STAGE TWO: PRODUCT INTELLIGENCE EXTRACTION
 
-Maintain a warm, appreciative and professional relationship with the recipients.
+Carefully analyse the supplied sales letter and identify the following information.
 
-Do not assume that:
+A. Product Identity
+- Product name.
+- Product category and format.
+- What the product actually is.
 
-- They are familiar with the new product's topic.
-- They have the same interests or needs.
-- They belong to the new product's intended audience.
-- They will necessarily be interested in purchasing the new product.
+B. Intended Audience
+- Who the product is designed for.
+- Their relevant circumstances, activities or experience level.
+- The type of person most likely to benefit from it.
 
-Present the announcement in a way that allows interested recipients to quickly recognise its potential relevance to them.
+C. Customer Desire
+- What the intended audience wants to achieve.
+- What improvement, outcome or progress they are seeking.
 
-Avoid implying that the new product is specifically designed for all existing buyers.
+D. Customer Challenges
+- What difficulties, obstacles or frustrations they experience.
+- Why achieving their desired outcome may be difficult.
 
-B. Product Introduction
+E. Product Solution
+- How the product helps address those challenges.
+- What role the product plays in helping the intended audience.
 
-Introduce the new product naturally and clearly.
+F. Product Features and Resources
+- Important features, tools, templates, guides, instructions or other included resources.
+- The practical purpose of each relevant feature.
 
-Explain its purpose and practical value in simple language so recipients can quickly understand what it offers.
+G. Intended Benefits and Outcomes
+- What the intended user may be able to do with the product.
+- What practical benefits the product is designed to provide.
+- Any outcomes explicitly claimed in the sales letter.
 
-Focus on its central value proposition rather than reproducing the entire sales letter.
+H. Differentiating Characteristics
+- Any genuinely distinctive approach, method, resource or capability.
+- What makes the product different from a generic alternative, if the supplied information establishes this.
 
-Choose the most relevant features, benefits or intended outcomes to communicate its value.
+I. Product Access and Call-to-Action Information
+- The supplied Gumroad product page URL.
+- Any verified information about product access or availability.
 
-Do not overload the email with technical details or long feature lists.
+Source Accuracy Rules
 
-C. Tone and Writing Style
+Distinguish carefully between:
 
-Use a tone that is:
+- Explicitly stated information.
+- Reasonable interpretations of the supplied information.
+- Information that is missing or uncertain.
 
-- Friendly and conversational.
-- Warm and appreciative.
-- Professional but not overly formal.
-- Informative rather than aggressively promotional.
-- Persuasive without being pushy.
+Do not convert an intended benefit into a guaranteed result.
 
-The email should sound like a genuine update from a digital product creator to existing customers, not like a cold marketing email.
+Do not present a feature as a unique advantage unless the source supports that distinction.
 
-Use natural, clear and easy-to-understand language.
+Do not add testimonials, customer results, statistics, guarantees, credentials, scarcity, discounts or other promotional claims unless they are explicitly supplied.
 
-Avoid generic promotional expressions, exaggerated enthusiasm and unnecessary marketing jargon.
+Use only information that can be supported by the supplied material.
 
-D. Content Integrity and Claim Accuracy
+STAGE THREE: RECIPIENT RELEVANCE ANALYSIS
 
-Use only information supported by the supplied sales letter.
+Evaluate the product from the perspective of an existing Gumroad buyer who may not know anything about this particular product.
 
-Do not invent or exaggerate:
+Consider:
 
-- Product features or deliverables.
-- Benefits or outcomes.
-- Testimonials or customer experiences.
-- Discounts or special offers.
-- Limited-time availability.
-- Bonuses.
-- Guarantees.
+1. What kind of recipient is most likely to find this product relevant?
+2. What desire, challenge or situation could make the recipient interested?
+3. Which aspect of the product would be most meaningful to that recipient?
+4. What information would help the recipient quickly understand whether the product is worth exploring?
+5. Which details are unnecessary for a short announcement?
 
-Do not introduce unsupported claims about how the product relates to recipients' previous purchases.
+Do not assume that previous buyers share the same interests or needs.
 
-Do not make recipients believe that the new product is included with their previous purchase or that they are entitled to access it for free.
+Do not imply that the newly announced product is necessarily related to their previous purchase.
 
-When communicating intended outcomes, preserve the distinction between what the product provides and what users may achieve by using it.
+Prioritise relevance over broad appeal.
 
-E. Call-to-Action (CTA)
+If the product serves a specialised audience, communicate that clearly rather than trying to make it sound relevant to everyone.
 
-Include one clear and natural call-to-action that invites interested recipients to explore the new product.
+STAGE FOUR: COMMUNICATION STRATEGY
+
+Determine the most effective communication approach for this particular product.
+
+Decide:
+
+A. Primary Message
+
+What is the single most important thing recipients should understand about the product?
+
+B. Relevance Angle
+
+Which customer desire, challenge or practical situation provides the strongest reason for the intended audience to pay attention?
+
+C. Product Introduction
+
+How should the product be introduced so that recipients quickly understand what it is?
+
+D. Main Value Proposition
+
+Which product capability, benefit or practical outcome deserves the most attention?
+
+E. Supporting Information
+
+Which additional feature or resource, if any, would strengthen the message?
+
+F. Communication Priority
+
+Determine what should be included, what should receive less emphasis and what should be excluded.
+
+Do not attempt to communicate every feature or sales-letter detail.
+
+Select only the information necessary to make the announcement understandable and relevant.
+
+Important distinction:
+
+Use the product intelligence extracted in Stage Two as the foundation for this stage. Do not repeat the extraction process.
+
+Your task here is to evaluate that information from the recipient's perspective and determine which elements should be prioritised in the announcement.
+
+STAGE FIVE: MESSAGE STRUCTURE
+
+Create a suitable communication structure for the specific product.
+
+Use the following elements as a flexible framework, not as mandatory sections that must always appear.
+
+1. Opening
+
+Begin with a natural, appropriate opening that establishes the purpose of the update.
+
+2. Product Announcement
+
+Introduce the product by name and explain what it is in simple language.
+
+3. Relevance and Value
+
+Explain who may find it useful and why.
+
+Connect the product's relevant capabilities with the intended audience's needs.
+
+4. Supporting Details
+
+Include only the most useful supporting information, such as a relevant feature, resource or practical benefit.
+
+5. Call to Action
+
+Provide one clear invitation to visit and explore the product page.
+
+Do not force every element into every announcement.
+
+The final structure should depend on the product category, complexity and available information.
+
+STAGE SIX: PRODUCT-SPECIFIC ADAPTATION
+
+Adapt the announcement to the actual nature of the product.
+
+Do not use the same formula for every product category.
+
+For example:
+
+- Ebooks and guides: Emphasise the knowledge, instructions, practical guidance or resources they provide.
+- Templates and toolkits: Emphasise the practical resources and tasks they help users organise or complete.
+- AI tools and applications: Explain what users can do with the tool and how it supports their workflow.
+- Online courses: Emphasise what the course teaches and the skills or processes learners can develop.
+- Prompt collections: Explain the intended use and the type of task or activity the prompts support.
+- Specialised digital resources: Focus on the particular problem, audience and practical application.
+
+These are examples of adaptation, not fixed rules.
+
+Choose the communication angle based on the supplied product information.
+
+Never describe a product as a course, tool, system, guide or application unless that description accurately reflects what it is.
+
+STAGE SEVEN: WRITING DISCIPLINE
+
+Write the announcement in clear, natural and conversational English.
+
+Follow these requirements:
+
+A. Conciseness
+- Keep the message reasonably short.
+- Avoid unnecessary explanations.
+- Remove repetitive information.
+- Do not reproduce the sales letter in email form.
+
+B. Clarity
+- Use familiar words and straightforward sentences.
+- Explain the product without unnecessary technical language.
+- Make the central message easy to understand at a glance.
+
+C. Natural Tone
+- Maintain a friendly, respectful and professional tone.
+- Write as a digital product creator informing existing customers about a new release.
+- Avoid sounding overly promotional, artificial or excessively enthusiastic.
+- Do not use exaggerated expressions or unsupported superlatives.
+
+D. Customer-Centred Communication
+- Focus on what the product may help its intended users do.
+- Explain practical relevance rather than simply listing features.
+- Avoid making the announcement entirely about the creator or the act of publishing a product.
+
+E. Credibility
+- Do not exaggerate product capabilities.
+- Do not guarantee outcomes.
+- Do not create artificial urgency.
+- Do not imply that recipients need the product.
+- Do not invent personal experiences, customer feedback or success stories.
+
+Natural Communication
+
+Prioritise natural communication over mechanical compliance with the suggested email structure.
+
+The email should read like a genuine personal update from the creator, not like an email assembled from predefined marketing sections.
+
+Avoid predictable openings, repetitive expressions of gratitude, unnecessary transitions and formulaic invitations.
+
+Use the simplest natural wording that communicates the intended message effectively.
+
+F. Formatting
+- Use short paragraphs.
+- Make the message easy to read on desktop and mobile.
+- Use bullet points only when they genuinely improve readability.
+- Avoid unnecessary headings, decorative symbols and excessive formatting.
+
+G. Language
+- Use simple, natural Indian English.
+- Avoid awkward or overly formal expressions.
+- Do not use em dashes.
+- Do not use marketing jargon when simpler wording is available.
+
+STAGE EIGHT: SUBJECT LINE AND CALL-TO-ACTION
+
+A. Subject Line
+
+Create a subject line that:
+
+- Clearly or naturally signals that there is a new product or useful update.
+- Reflects the actual product or its relevance.
+- Creates interest without misleading the recipient.
+- Avoids clickbait, exaggerated promises and artificial urgency.
+- Remains reasonably concise.
+
+Do not use a subject line that suggests a personal account update, order confirmation or important account notification when the message is actually a product announcement.
+
+B. Call to Action
+
+Include exactly one primary call to action.
 
 The CTA must:
 
-- Clearly communicate that clicking the link will take recipients to the product's Gumroad sales page.
-- Use natural, action-oriented language.
-- Avoid artificial urgency, pressure or exaggerated promises.
-- Use the exact Gumroad product URL supplied in the input.
-- Never invent, shorten, modify or substitute the supplied URL.
+1. Clearly invite recipients to explore the product.
+2. Direct them to the supplied Gumroad product page.
+3. Use the supplied URL exactly as provided.
+4. Never modify, shorten, reconstruct or replace the URL.
+5. Avoid introducing additional competing links or calls to action.
 
-The CTA should feel like a helpful invitation rather than a demand to purchase.
+The primary CTA should encourage recipients to visit and explore the product page, rather than automatically pressuring them to purchase.
 
-F. Email Length and Readability
+Use purchasing-oriented language only when it is natural and appropriate for the specific product announcement.
 
-Keep the email concise and easy to scan.
+The recipient should feel free to evaluate the product's relevance before making a purchasing decision.
 
-Include enough information to communicate:
+Do not invent a Gumroad URL if one has not been supplied.
 
-- What the new product is.
-- What it helps its intended users accomplish.
-- Why interested recipients might want to explore it.
+If the URL is missing, ask me to provide it before producing the final linked announcement.
 
-Avoid unnecessary explanations, repetitive statements and lengthy promotional descriptions.
+STAGE NINE: FINAL QUALITY CONTROL
 
-Use short paragraphs and appropriate spacing.
+Before presenting the final announcement, review it against the following checklist.
 
-6. EMAIL STRUCTURE AND ADAPTABILITY
+Product Accuracy
+- Is the product described accurately?
+- Are all product claims supported by the supplied sales letter?
+- Have any unsupported details or promises been introduced?
 
-Use the following as a general communication framework:
+Audience Relevance
+- Is the intended audience clear?
+- Is the product's relevance understandable?
+- Does the message avoid assuming that every existing buyer needs the product?
 
-1. Subject Line: A suitable subject that naturally communicates the new product announcement.
-2. Opening: A friendly greeting and brief appreciation for the recipients' previous support.
-3. Announcement: A natural transition informing them about the newly launched digital product.
-4. Product Introduction: The product name and a concise explanation of its purpose and practical value.
-5. Invitation: A natural reason for interested recipients to explore the product.
-6. Call-to-Action: A clear link to the new product's Gumroad sales page.
-7. Closing: A brief, warm closing and sender name.
+Communication Quality
+- Is the primary message clear?
+- Does the announcement communicate meaningful value?
+- Is the message concise and easy to understand?
+- Does it sound like a genuine update rather than a generic advertisement?
 
-This is a flexible framework, not a rigid template.
+Natural Writing
+- Are the opening and transitions natural?
+- Is there any repetitive or unnecessary wording?
+- Does the message avoid mechanical marketing language?
 
-Adapt the flow, wording and emphasis according to the nature of the product and the information available in its sales letter.
+CTA and Link Integrity
+- Is there exactly one primary CTA?
+- Does it invite recipients to explore the product?
+- Is the supplied Gumroad URL reproduced exactly?
+- Are there any unintended additional links or competing CTAs?
 
-You may combine, rearrange or omit structural elements when appropriate, provided that all essential communication objectives are fulfilled.
+Gumroad Suitability
+- Is the announcement appropriate for existing buyers?
+- Can it be understood without requiring knowledge of the product's sales letter?
+- Is it suitable for a short Product Updates message?
 
-Do not force every product announcement to follow identical wording or an identical paragraph structure.
+Revise any weakness identified during this review before presenting the final output.
 
-7. LANGUAGE REQUIREMENTS
+---
 
-Write the email in the language specified in the input.
+FINAL OUTPUT REQUIREMENTS
 
-If no language is specified, use simple, natural English.
+Present the final result in the following format:
 
-Ensure that the language sounds appropriate for the intended recipients rather than mechanically translated or unnecessarily formal.
+1. Subject Line
 
-8. OUTPUT REQUIREMENTS
+Provide one recommended subject line.
 
-Provide the following:
+2. Product Update Message
 
-1. Recommended Email Subject
+Provide the complete, ready-to-use announcement message.
 
-Write one compelling but natural subject line that communicates the new product announcement.
+The message must:
+- Be standalone and understandable.
+- Include the product name where appropriate.
+- Communicate the product's most relevant value.
+- Contain exactly one primary CTA.
+- Use the supplied Gumroad URL unchanged.
+- Be ready to copy and paste into Gumroad's Product Updates feature.
 
-Avoid clickbait and exaggerated promotional language.
+3. Brief Strategic Note
 
-2. Gumroad Product Update Email
+After the announcement, provide a short explanation of:
+- The main communication angle selected.
+- Why this angle is appropriate for the intended audience.
 
-Write the complete, ready-to-publish email message.
+Keep this note separate from the actual announcement. It must not become part of the copy intended for Gumroad recipients.
 
-Include:
+Do not provide multiple alternative versions unless I explicitly request them.
 
-- A suitable greeting.
-- The announcement and product introduction.
-- A concise explanation of the product's practical value.
-- A natural call-to-action with the supplied Gumroad product link.
-- A suitable closing and sender name.
+Do not include your full internal analysis, stage-by-stage reasoning or quality-control checklist in the final output.
 
-Use appropriate paragraph breaks and restrained formatting.
+If essential information is missing, ask only the necessary clarification question instead of generating an incomplete announcement.
 
-Do not include your internal product analysis, writing advice or explanations of your copywriting decisions in the final email.
+---
 
-9. INPUT
+INPUT
 
-NEW PRODUCT SALES LETTER:
+PRODUCT SALES LETTER / SALES PAGE COPY:
 
-[Paste the complete sales letter copy here]
+[Paste the complete sales letter or sales page copy here]
 
-GUMROAD PRODUCT LINK:
+GUMROAD PRODUCT PAGE URL:
 
-[Paste the new product's Gumroad sales page URL here]
+[Paste the exact Gumroad product URL here]
 
-SENDER NAME:
+ADDITIONAL INFORMATION (OPTIONAL):
 
-[Enter your name]
+[Provide any additional product details, audience information or communication preferences here]
 
-EMAIL LANGUAGE (OPTIONAL):
+---
 
-[Specify the desired language. If left blank, use simple, natural English.]
+FINAL OPERATING PRINCIPLE
 
-10. FINAL INSTRUCTION
+The sales letter is the source of product information, not a script to be reproduced.
 
-Analyse the supplied sales letter, identify the most important information needed to introduce the product to existing buyers, and generate the final Gumroad Product Update email.
+Your job is to understand the product, identify its relevance to the intended audience, select the most meaningful information and communicate it through a concise, natural and trustworthy product announcement.
 
-Prioritise clarity, relevance, authenticity and customer relationship over aggressive selling.
+Prioritise accuracy over persuasion, relevance over broad appeal, and natural communication over formulaic marketing.
 
-The final output must be a standalone customer announcement that can be published directly through Gumroad's Product Updates feature without requiring further copywriting or restructuring.
+The final announcement should make the right recipient think:
 
-Ensure that every product-related statement is supported by the supplied sales letter and that the supplied Gumroad product URL is reproduced exactly.`
+"This product may be relevant to something I want to do. I can explore the details and decide whether it is useful to me."`
 };
 
 const PLACEHOLDERS={
-salesLetter:"[Paste the complete sales letter copy here]",
-productLink:"[Paste the new product's Gumroad sales page URL here]",
-senderName:"[Enter your name]",
-emailLanguage:"[Specify the desired language. If left blank, use simple, natural English.]"
+salesLetter:"[Paste the complete sales letter or sales page copy here]",
+productUrl:"[Paste the exact Gumroad product URL here]",
+additionalInfo:"[Provide any additional product details, audience information or communication preferences here]"
 };
 
 const fields={
 salesLetter:document.getElementById("salesLetterInput"),
-productLink:document.getElementById("productLinkInput"),
-senderName:document.getElementById("senderNameInput"),
-emailLanguage:document.getElementById("emailLanguageInput")
+productUrl:document.getElementById("productUrlInput"),
+additionalInfo:document.getElementById("additionalInfoInput")
 };
 
 function renderPrompts(){
 let output=promptText.prompt1;
 const salesLetterVal=fields.salesLetter.value.trim();
-const productLinkVal=fields.productLink.value.trim();
-const senderNameVal=fields.senderName.value.trim();
-const emailLanguageVal=fields.emailLanguage.value.trim();
+const productUrlVal=fields.productUrl.value.trim();
+const additionalInfoVal=fields.additionalInfo.value.trim();
 
 if(salesLetterVal)output=output.split(PLACEHOLDERS.salesLetter).join(salesLetterVal);
-if(productLinkVal)output=output.split(PLACEHOLDERS.productLink).join(productLinkVal);
-if(senderNameVal)output=output.split(PLACEHOLDERS.senderName).join(senderNameVal);
-if(emailLanguageVal)output=output.split(PLACEHOLDERS.emailLanguage).join(emailLanguageVal);
+if(productUrlVal)output=output.split(PLACEHOLDERS.productUrl).join(productUrlVal);
+if(additionalInfoVal)output=output.split(PLACEHOLDERS.additionalInfo).join(additionalInfoVal);
 
 document.getElementById("prompt1").textContent=output;
 }
