@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat Captions</title>
+<!-- VERSION NOTE: v2. Added built-in animated backgrounds (8 themes, 3 shapes) so no upload is needed; video length is set by the words; added a simple beat sound for background videos. Upload your own video is still available as the second choice. -->
+<style>:root{--acc:#35e0c2;--acc2:#a5fff0;--bg:#060914;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--tx:#e9edf8;--mut:#9aa6c4;--ok:#3ddc97;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 10% -10%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 60%),radial-gradient(800px 700px at 100% 10%,rgba(124,92,255,.18),transparent 60%),linear-gradient(180deg,#060914,#0a1022 60%,#050812)}
+.bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.2px);background-size:90px 90px;opacity:.07}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 20px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.sig{width:46px;height:46px;overflow:visible}
+.sig .ring{animation:spin 8s linear infinite;transform-origin:23px 23px}
+.sig .play{animation:breathe 2.8s ease-in-out infinite;transform-origin:23px 23px}
+@keyframes breathe{0%,100%{transform:scale(.93)}50%{transform:scale(1.07)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bn{font-weight:800;font-size:22px}.bt{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:14px}
+.tabs button{background:none;border:0;color:var(--mut);font:600 14px system-ui,"Segoe UI",Arial;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04140f}
+main{max-width:1240px;margin:0 auto;padding:10px 20px 30px}
+.tab{display:none}.tab.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+.sticky{position:sticky;top:12px}
+@media(max-width:900px){.sticky{position:static}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;backdrop-filter:blur(8px);box-shadow:0 20px 50px -30px rgba(0,0,0,.8)}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}.sh h2{margin:0;font-size:19px}
+.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#04140f;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 22px color-mix(in srgb,var(--acc) 55%,transparent)}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:10px;font-weight:600}
+input[type=text],textarea{width:100%;margin-top:5px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px 13px;font:400 15px system-ui,"Segoe UI",Arial;outline:none;transition:.2s;resize:vertical}
+input[type=text]:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.hint b{color:var(--acc2)}
+.btn{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:9px 15px;font:600 14px system-ui,"Segoe UI",Arial;cursor:pointer;transition:.2s}
+.btn:hover{border-color:var(--acc);color:var(--acc2)}
+.btn.ghost{background:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:520px){.styles{grid-template-columns:repeat(2,1fr)}}
+.sb{border:1px solid var(--line);border-radius:14px;padding:8px;background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;font:600 12.5px system-ui,"Segoe UI",Arial;display:flex;align-items:center;gap:8px;text-align:left;transition:.2s}
+.sb i{width:28px;height:28px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sb:hover{color:var(--tx);transform:translateY(-2px)}
+.sb.on{color:var(--tx);border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.fm{display:flex;gap:8px;margin-bottom:12px}
+.fb{flex:1;border:1px solid var(--line);border-radius:14px;padding:9px 6px;background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;font:600 12.5px system-ui,"Segoe UI",Arial;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s}
+.fb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+.fb.on{color:#04140f;background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.big{width:100%;margin-top:6px;border:0;border-radius:16px;padding:17px;font:800 18px system-ui,"Segoe UI",Arial;color:#04140f;cursor:pointer;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 12px 34px -10px color-mix(in srgb,var(--acc) 75%,transparent);transition:.2s;position:relative;overflow:hidden}
+.big:hover{transform:translateY(-2px)}.big:disabled{opacity:.6;cursor:wait;transform:none}
+.big:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 3.4s ease-in-out infinite}
+@keyframes sheen{to{transform:translateX(120%)}}
+.stage{background:#000;border-radius:16px;display:grid;place-items:center;min-height:240px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+#cv,#rv{display:block;max-width:100%;max-height:66vh;width:auto;height:auto}
+#rv{background:#000}
+.prog{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:12px 0 4px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px}
+.pt{font-size:13px;color:var(--mut);min-height:20px}
+.err{color:var(--bad);font-size:13.5px;min-height:20px;margin-top:6px}
+.res{display:none}
+.rn{font-size:13px;color:var(--mut);margin:10px 0 0}
+.dy{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.dc{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dc h3{margin:0 0 8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ch{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35);color:#ffb3b3;position:relative}
+.ch:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:var(--bad);transform:scaleX(0);transform-origin:left;animation:strike 4s ease-in-out infinite}
+.ch:nth-child(2):after{animation-delay:.25s}.ch:nth-child(3):after{animation-delay:.5s}.ch:nth-child(4):after{animation-delay:.75s}.ch:nth-child(5):after{animation-delay:1s}
+@keyframes strike{0%,10%{transform:scaleX(0)}30%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.nw{font-size:13px;color:var(--ok);font-weight:700}
+.cmp{display:flex;gap:10px;justify-content:center}
+.cmp div{text-align:center;font-size:11.5px;color:var(--mut)}
+.cmp canvas{display:block;width:110px;height:auto;border-radius:6px;margin-bottom:4px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.cnt{font-size:34px;font-weight:800;color:var(--acc2);line-height:1.1}
+.cnt s{color:var(--mut);font-weight:600;font-size:24px}
+.rec{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--mut)}
+.rec li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.rec b{color:var(--tx)}
+.gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gc h3{margin:8px 0 4px;font-size:17px}.gc p{margin:0;color:var(--mut);font-size:14.5px}
+.gc .n{float:right;font-weight:800;color:var(--acc);font-size:26px;opacity:.7}
+.pg{max-width:820px;margin:0 auto}.pg h2{margin:6px 0 4px}.pg>p{color:var(--mut);margin:0 0 16px}
+.note{font-size:13px;color:var(--mut);border-left:3px solid var(--acc);padding:6px 12px;margin:14px 0;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}
+input[type=color]{width:52px;height:38px;border:0;background:none;padding:0;cursor:pointer}
+footer{max-width:1240px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);font-size:12.5px;text-align:center}
+footer p{margin:4px 0}footer a{color:var(--acc2)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ch:nth-child(6):after{animation-delay:1.25s}
+.drop{border:2px dashed color-mix(in srgb,var(--acc) 55%,transparent);border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;background:rgba(255,255,255,.03);transition:.2s;outline:none}
+.drop:hover,.drop.over,.drop:focus-visible{background:color-mix(in srgb,var(--acc) 12%,transparent);border-color:var(--acc)}
+.drop svg{width:46px;height:46px;stroke:var(--acc2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop b{display:block;font-size:17px;margin-top:6px}
+.drop span{font-size:13px;color:var(--mut)}
+.fi{display:none;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+.fi.on{display:flex}
+.fi b{color:var(--tx);overflow-wrap:anywhere}
+.fi i{font-style:normal;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc2);border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+@media(max-width:520px){.moods{grid-template-columns:1fr}}
+.mb{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;text-align:left;font:700 14px system-ui,"Segoe UI",Arial;transition:.2s;display:flex;gap:10px;align-items:center}
+.mb small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.mb:hover{color:var(--tx);transform:translateY(-2px)}
+.mb.on{color:var(--tx);border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:24px;width:24px;flex:none}
+.eq i{display:block;width:4px;border-radius:2px;background:var(--acc2);height:30%;opacity:.55}
+.mb.on .eq i{opacity:1;animation:eqb .9s ease-in-out infinite}
+.mb.on .eq i:nth-child(2){animation-delay:.2s}.mb.on .eq i:nth-child(3){animation-delay:.4s}.mb.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eqb{0%,100%{height:25%}50%{height:100%}}
+.tg{display:flex;align-items:center;gap:10px;margin:8px 0 12px;cursor:pointer;color:var(--tx);font-size:14px;font-weight:600}
+.tg input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 2px}
+.vl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:600}
+.vl b{color:var(--acc2)}
+#viz{width:100%;height:60px;display:block;border-radius:12px;background:rgba(0,0,0,.3);margin-top:12px}
+.emp{color:var(--mut);padding:36px 24px;text-align:center;font-size:14.5px}
+#cv,#rv,#pv{max-width:100%;max-height:min(66vh,560px);width:auto;height:auto}
+#pv{display:none}
+.cmp canvas{width:112px;height:auto}
+.sm{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.cp2{border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;font:700 13px system-ui,"Segoe UI",Arial;transition:.2s}
+.cp2:hover{color:var(--tx);border-color:var(--acc)}
+.cp2.on{color:#04140f;background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.lab{font-size:13px;font-weight:700;color:var(--acc2);margin:12px 0 4px;letter-spacing:.2px}
+.auto{width:100%;border:1.5px solid var(--acc);border-radius:16px;padding:14px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--tx);font:800 16px system-ui,"Segoe UI",Arial;cursor:pointer;margin-bottom:6px;transition:.2s}
+.auto:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--acc) 24%,transparent)}
+.auto:disabled{opacity:.6;cursor:wait;transform:none}
+.autoout{font-size:13.5px;color:var(--mut);min-height:20px;margin:2px 0 10px}
+.autoout b{color:var(--acc2)}
+.moods .mb{padding:9px 10px;font-size:13.5px}
+.moods .mb small{font-size:11.5px}
+#tl{display:none;width:100%;height:78px;border-radius:12px;background:rgba(0,0,0,.3);margin-top:10px}
+.tlt{font-size:12.5px;color:var(--mut);margin:6px 0 0;min-height:18px}
+.tlt b{color:var(--acc2)}
+.cmp canvas{width:140px}
+.sa{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font:900 15px system-ui,Arial;color:var(--acc2);flex:none}
+.mb.on .sa{background:var(--acc);color:#1a0b12}
+textarea#txt{min-height:120px;margin-top:0}
+.tcount{font-size:12px;color:var(--mut);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header class="hd">
+ <div class="brand">
+  <svg class="sig" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--acc2)"/><stop offset="1" stop-color="var(--acc)"/></linearGradient></defs><g class="ring"><circle cx="23" cy="23" r="20" fill="none" stroke="rgba(255,255,255,.22)" stroke-dasharray="4 6"/><circle cx="43" cy="23" r="2.6" fill="var(--acc2)"/></g><g class="play"><rect x="9" y="11" width="28" height="24" rx="7" fill="url(#pg)"/><path d="M15 19h16M15 24h10M15 29h13" stroke="#1a0b12" stroke-width="2.8" stroke-linecap="round" fill="none"/></g></svg>
+  <div><div class="bn" id="bn">Beat Captions</div><div class="bt" id="bt">Type the words. Every one lands on the beat.</div></div>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button data-t="studio" class="on">Studio</button>
+  <button data-t="guide">Easy Guide</button>
+  <button data-t="money">Make Money</button>
+  <!--BRANDTAB_START--><button data-t="brand">Brand</button><!--BRANDTAB_END-->
+ </nav>
+</header>
+<main>
+<section id="tab-studio" class="tab on">
+ <div class="studio">
+  <div>
+   <div class="card">
+    <div class="sh"><span class="num">1</span><h2>Pick your video</h2></div>
+    <div class="chips2" id="mode"></div>
+    <div id="bgbox">
+     <div class="lab">Background</div>
+     <div class="moods" id="bgs"></div>
+     <div class="lab">Shape</div>
+     <div class="chips2" id="fmt"></div>
+     <p class="hint">The background is drawn fresh by this page, so there is nothing to download or licence. The video's length is set by your words.</p>
+    </div>
+    <div id="vidbox" style="display:none">
+     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a video file">
+      <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="6"/><path d="M20 19v10l9-5z"/></svg>
+      <b>Drop a video here</b>
+      <span>or press to choose one. MP4 or WebM, up to 3 minutes.</span>
+     </div>
+     <input type="file" id="f-file" accept="video/*" hidden>
+     <div class="fi" id="fi"><b id="fn"></b><i id="fd"></i><span>Its picture and sound are kept. Captions are added on top.</span></div>
+     <p class="hint">Best with a video that has no words on screen. If your video already has words, the new captions will sit on top of them.</p>
+    </div>
+   </div>
+   <div class="card">
+    <div class="sh"><span class="num">2</span><h2>Type your words</h2></div>
+    <textarea id="txt" maxlength="4000" placeholder="Type or paste the words you want on screen. One idea per sentence works best."></textarea>
+    <div class="tcount" id="tcount"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="b-sample">Use sample words</button></div>
+    <div class="lab">How fast do the words come?</div>
+    <div class="chips2" id="pace"></div>
+    <div class="lab">Beat speed</div>
+    <div class="chips2" id="tempo"></div>
+    <p class="hint">This app does not listen to speech. You type the words, and it times them to a beat. With your own video, the beat is fitted to its scene changes.</p>
+   </div>
+   <div class="card">
+    <div class="sh"><span class="num">3</span><h2>Pick a caption style</h2></div>
+    <div class="moods" id="styles"></div>
+    <div class="lab">Where should the captions sit?</div>
+    <div class="chips2" id="pos"></div>
+    <div class="two">
+     <div><div class="lab">Size</div><div class="chips2" id="size"></div></div>
+     <div><div class="lab">Darken the video behind the words</div><div class="chips2" id="dimc"></div></div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="sh"><span class="num">4</span><h2>Sound</h2></div>
+    <div class="chips2" id="snd"></div>
+    <p class="hint" id="sndh"></p>
+   </div>
+  </div>
+  <div class="sticky">
+   <div class="card">
+    <div class="sh"><span class="num">5</span><h2>Make your video</h2></div>
+    <div class="stage" id="stage"><div class="emp" id="emp">Drop a video on the left to start.</div><canvas id="cv" width="16" height="9" style="display:none"></canvas><video id="pv" playsinline muted></video></div>
+    <div class="res" id="res"><div class="stage"><video id="rv" controls playsinline></video></div></div>
+    <canvas id="tl" width="900" height="78"></canvas>
+    <div class="tlt" id="tlt"></div>
+    <div class="prog" id="prog"><i id="pb"></i></div>
+    <div class="pt" id="pt">Your video will show here.</div>
+    <div class="err" id="err"></div>
+    <div class="sm" id="prevrow"><button class="btn" id="b-prev">Preview with sound</button></div>
+    <button class="big" id="b-make" style="margin-top:12px">Make my video</button>
+    <div class="row res" id="resrow"><button class="btn" id="b-play">Play video</button><button class="btn" id="b-dl">Download video</button><button class="btn ghost" id="b-edit">Change something</button></div>
+    <p class="rn" id="rn">The new video is recorded inside your browser, in real time, so a 20 second video takes about 20 seconds, plus a short scan first. Keep this tab open and in front while it works.</p>
+   </div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="sh"><h2>Why this is different</h2></div>
+  <div class="dy">
+   <div class="dc"><h3>The old way</h3><div class="chips"><span class="ch">Find footage</span><span class="ch">Open an editing app</span><span class="ch">Type each caption box</span><span class="ch">Pick fonts and colours</span><span class="ch">Drag every word to the beat</span><span class="ch">Add a pop to each word</span><span class="ch">Nudge, preview, repeat</span><span class="ch">Export</span></div><div class="nw">Now: pick, type, press.</div><p class="hint">Most people just put up with captions that appear whenever, because they think timing each word by hand is the only fix.</p></div>
+   <div class="dc"><h3>Captions that appear whenever vs on the beat</h3><div class="cmp"><div><canvas id="cp" width="280" height="130"></canvas>Appear whenever</div><div><canvas id="cs" width="280" height="130"></canvas>On the beat</div></div><p class="hint" style="text-align:center">A picture of the idea, not a recording.</p></div>
+   <div class="dc"><h3>Steps to a finished video</h3><div class="cnt"><s id="stOld">7</s> &rarr; <span id="stNew">3</span></div></div>
+   <div class="dc"><h3>Counted from this app's code</h3><ul class="rec" id="rec"></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="tab-guide" class="tab"><div class="pg">
+ <h2>Easy Guide</h2><p>Five small steps. No editing app. No timing by hand. No footage needed.</p>
+ <div class="gd">
+  <div class="gc"><span class="n">1</span><h3>Pick your video</h3><p>Choose a built-in background and a shape, and the app makes the video for you. Or press Use my own video and drop in a clip. Your own clip works best when it has no words on screen.</p></div>
+  <div class="gc"><span class="n">2</span><h3>Type your words</h3><p>Type or paste what you want on screen. Press Use sample words to see how it works. Pick how fast the words come and how fast the beat is. With a built-in background, the length of the video is set by your words.</p></div>
+  <div class="gc"><span class="n">3</span><h3>Pick a style and a place</h3><p>Choose one of 10 caption styles, or Mix it up. Then choose Top, Middle or Bottom, a size, and how much to darken the video behind the words.</p></div>
+  <div class="gc"><span class="n">4</span><h3>Choose the sound</h3><p>With a built-in background, choose a simple beat plus a pop on each word, the pops alone, or silence. With your own video, you can also keep its sound.</p></div>
+  <div class="gc"><span class="n">5</span><h3>Press the big button</h3><p>The app scans your video, lines the words up with the beats, and records the new video. Keep the tab open and in front until the bar finishes. Then press Download video.</p></div>
+ </div>
+ <div class="note"><b>Try this first:</b> press Preview with sound. You see and hear the captions before you record anything.</div>
+ <div class="gd" style="margin-top:14px">
+  <div class="gc"><h3>How do the words land on the beat?</h3><p>The app scans your video for scene changes, then lays out a beat that fits each scene exactly. Words are placed on those beats, and the first word of each scene lands right on the scene change.</p></div>
+  <div class="gc"><h3>What if my own video already has words on it?</h3><p>The new captions are drawn on top, so they will overlap the old words. Use a video with no words on screen, or pick a built-in background.</p></div>
+  <div class="gc"><h3>Does it listen to what is said in my video?</h3><p>No. It does not turn speech into text. You type the words, and the app times them to the beat, not to a voice.</p></div>
+  <div class="gc"><h3>How fast do the words come?</h3><p>Fill the video picks the slowest pace that still fits all your words. The other choices put a new word on every beat, every 2 beats or every 4 beats. The map under the picture shows where the words land.</p></div>
+  <div class="gc"><h3>What does the beat speed do?</h3><p>Chill, Steady and Fast set how quickly the beats come. Faster beats mean faster words. Each scene's beat is nudged a little so the scene starts on a beat.</p></div>
+  <div class="gc"><h3>Why does it take as long as my video?</h3><p>The new video is recorded in real time, inside your browser. A 20 second video takes about 20 seconds, plus a short scan first.</p></div>
+  <div class="gc"><h3>Is it MP4?</h3><p>In Chrome and Edge the new video is saved as MP4 with sound where the browser allows it, otherwise as WebM. Chrome or Edge is the safest choice.</p></div>
+  <div class="gc"><h3>Does it work on every video?</h3><p>It works best on videos with clear scene changes. A video with none still gets captions on a steady beat. Very slow computers may drop some frames while recording.</p></div>
+  <div class="gc"><h3>Is my video uploaded?</h3><p>No. Everything happens on your own computer, inside this page.</p></div>
+ </div>
+</div></section>
+
+<section id="tab-money" class="tab"><div class="pg">
+ <h2>Make Money Ideas</h2><p>Simple ways people use captioned short videos. No income is promised, and results vary.</p>
+ <div class="gd">
+  <div class="gc"><h3>Faceless quote and tip pages</h3><p>Post short videos where the words carry the message, so you never need to appear on camera. Many people watch with the sound off, and captions keep them reading.</p></div>
+  <div class="gc"><h3>Captioned promo clips for offers you share</h3><p>Type the hook for a product, bonus or page you promote, and put it on a short clip so your posts have a clear first line.</p></div>
+  <div class="gc"><h3>Fact, story and countdown videos</h3><p>Turn a list of facts or a short story into a video where each line lands on the beat. Try a different style for each topic.</p></div>
+  <div class="gc"><h3>Videos with no footage at all</h3><p>No camera and no clips? Pick a built-in background, type your words and make a finished video. It is a quick way to turn any tip, quote or hook into a post.</p></div>
+  <div class="gc"><h3>Intros and announcements</h3><p>Make a short opening clip for your own channel or a launch announcement, with a bold word slamming in on every beat.</p></div>
+ </div>
+ <div class="note">Read the upload and content rules of each platform before you post. Nothing here is a promise of views, sales or income.</div>
+</div></section>
+
+<!--BRANDPANEL_START--><section id="tab-brand" class="tab"><div class="pg">
+ <h2>Brand (master copy only)</h2><p>Change the name, tagline and colour. The whole app updates live. Then download your branded copy.</p>
+ <div class="card">
+  <label>App name<input type="text" id="br-name" maxlength="30"></label>
+  <label>Tagline<input type="text" id="br-tag" maxlength="70"></label>
+  <label>Accent colour</label>
+  <div class="sw" id="br-sw"></div>
+  <div class="row" style="margin-top:0"><input type="color" id="br-col"><span class="hint" id="br-hex"></span></div>
+  <button class="big" id="b-export">Download your branded app</button>
+  <p class="hint">The downloaded file has your branding built in and this Brand tab removed, so it cannot be rebranded again. Only this master file keeps the Brand tab.</p>
+ </div>
+</div></section><!--BRANDPANEL_END-->
+</main>
+<footer>
+ <p>No login, no API key, no subscription. Your video stays on your own computer.</p>
+ <p>Independent tool. Not affiliated with or endorsed by YouTube, TikTok, Instagram, Meta or any platform. All names are trademarks of their owners.</p>
+ <p>This app draws the words you type onto an animated background it makes itself, or onto a video file you choose, inside your browser. It does not turn speech into text. With your own video it finds scene changes by comparing the pictures and places the words on a beat built from them, so results are best on videos with clear scene changes. Saving with sound depends on your browser, and Chrome or Edge is recommended. Each platform has its own upload rules, so check them before you post. Results vary and nothing here promises views, sales or income.</p>
+ <p><a href="https://easysimplesystem.com/plr-license.html" target="_blank" rel="noopener">License</a></p>
+</footer>
+<script>
+/*CAPTURE_START*/const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;/*CAPTURE_END*/
+/*BRAND_START*/const BRAND={name:"Beat Captions",tag:"Type the words. Every one lands on the beat.",accent:"#ffc83d"};/*BRAND_END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mix(h,p){h=h.replace('#','');const n=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));return '#'+n.map(v=>Math.round(v+(255-v)*p).toString(16).padStart(2,'0')).join('')}
+const MAX_SEC=180,LOOK=.5,MAX_WORDS=400;
+const NAMES=["Pop Slam","Karaoke Glow","Neon Pulse","Typewriter Stack","Shake Impact","Highlight Box","Bounce Rise","Glitch Cut","Outline Fill","Cinema Subtitle"];
+const SUBS=["One big word at a time","The line shows, the word lights up","Glowing, pulses on the beat","Words stack up in a panel","Slams in with a shake","Word pops in a colour box","Colourful words bounce up","Red and cyan split","Outline fills with colour","Elegant film subtitle"];
+const PACES_V=[['fill','Fill the video'],['1','Every beat'],['2','Every 2 beats'],['4','Every 4 beats']];
+const PACES_B=[['1','Every beat'],['2','Every 2 beats'],['4','Every 4 beats']];
+const TEMPOS=[[90,'Chill'],[120,'Steady'],[140,'Fast']];
+const POS=[['top','Top'],['mid','Middle'],['bot','Bottom']];
+const SIZES=[[.82,'Small'],[1,'Normal'],[1.1,'Large']];
+const DIMS=[[0,'Off'],[.18,'Light'],[.34,'Medium']];
+const SNDV=[['keep',"Keep my video's sound"],['keeppop','Keep sound + pop on each word'],['pop','Pop on each word only'],['silent','Silent']];
+const SNDB=[['beat','Beat + pop on each word'],['pop','Pop on each word only'],['silent','Silent']];
+const BGS=[
+ {n:'Neon Night',s:'Purple, pink and cyan glow',d:'grid',p:[['#2a0b4d','#ff3d7f','#12d6ff'],['#04283a','#19e6b4','#4d7cff'],['#3a1204','#ffb02e','#ff3d3d']]},
+ {n:'Aurora',s:'Soft green and violet light',d:'none',p:[['#031a2b','#19e6b4','#7c4dff'],['#041f1a','#4dffb8','#2e8bff'],['#120a2b','#b04dff','#19e6b4']]},
+ {n:'Sunset Glow',s:'Warm orange and pink',d:'dots',p:[['#2b0a2a','#ff7a3d','#ff3d9a'],['#3a1204','#ffb02e','#ff5d3d'],['#1c0a3a','#ff5d8f','#ffb02e']]},
+ {n:'Deep Ocean',s:'Cool blues with waves',d:'waves',p:[['#021a33','#1e90ff','#00e5ff'],['#03122b','#2e5bff','#19e6b4'],['#02202a','#00bcd4','#4d7cff']]},
+ {n:'Candy Pop',s:'Bright and playful',d:'dots',p:[['#3a0a3a','#ff4da6','#ffe14d'],['#0a2a3a','#4dd2ff','#ff4da6'],['#2a0a3a','#b04dff','#ffe14d']]},
+ {n:'Midnight Gold',s:'Dark with golden light',d:'grid',p:[['#0a0a12','#ffc83d','#7a5cff'],['#120a0a','#ff9a3c','#ffc83d'],['#0a0a1a','#ffe14d','#4d7cff']]},
+ {n:'Clean Dark',s:'Calm, plain and classy',d:'none',p:[['#0a0a10','#3a3a58','#6a6a8c'],['#0d0d14','#443a58','#6a5a8c'],['#0a1014','#2e4a58','#4d7c8c']]},
+ {n:'Forest Mist',s:'Fresh greens',d:'none',p:[['#04140c','#2ea35a','#a8e6a0'],['#061a14','#19a37a','#7fe6c8'],['#0a1a0a','#6ab04a','#d4e68c']]}];
+const FMTS=[['v','Vertical 9:16',1080,1920],['s','Square 1:1',1080,1080],['w','Wide 16:9',1920,1080]];
+const SNDH={beat:"A simple computer-made beat plays under the words, with a small pop as each word lands. It is a simple beat, not a song.",keep:"The video's own sound is kept exactly as it is. If your video has no sound, the new video has none either.",keeppop:"Your video's sound stays, and a small pop plays as each word lands.",pop:"The video's own sound is removed, and a small pop plays as each word lands.",silent:"The new video has no sound at all."};
+const SAMPLE="Most videos fail in the first three seconds. Stop scrolling. Every single word here lands on the beat. Type your own words and watch them move.";
+const st={mode:'bg',bg:0,fmt:'v',style:0,pos:'mid',size:1,dim:.18,pace:'1',bpm:120,snd:'beat'};
+let CLK={on:false,t0:0,t:0},END={cb:null},VCS=null,DUR=0,FILE=null,srcUrl='',blobUrl='',blobName='',busy=false,showRes=false,previewing=false,AC=null,SCAN=null,PLAN=null,COMP={words:[],lines:[],over:0,endT:0},RUN=false,lastDraw=0,wp=0,live=null,MSN=null,VG=null;
+const RN_DEFAULT='The new video is recorded inside your browser, in real time, so a 20 second video takes about 20 seconds, plus a short scan first. Keep this tab open and in front while it works.';
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+
+function frameStats(){const dc=document.createElement('canvas');dc.width=48;dc.height=48;const dx=dc.getContext('2d',{willReadFrequently:true});
+ let prev=null,base=3,lastT=-9;const R={cuts:[],n:0,lum:0,sat:0,warm:0,mot:0};
+ R.sample=(v,t)=>{try{dx.drawImage(v,0,0,48,48);const d=dx.getImageData(0,0,48,48).data;let l=0,s=0,w=0;
+  for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);l+=.299*r+.587*g+.114*b;s+=mx?(mx-mn)/mx:0;w+=(r-b)/255}
+  const N=d.length/4;R.lum+=l/N;R.sat+=s/N;R.warm+=w/N;R.n++;
+  if(prev){let q=0;for(let i=0;i<d.length;i+=4)q+=Math.abs(d[i]-prev[i])+Math.abs(d[i+1]-prev[i+1])+Math.abs(d[i+2]-prev[i+2]);const df=q/(48*48*3);R.mot+=Math.min(df,40);
+   if(df>Math.max(7,base*3.2)&&t-lastT>.9&&t>.3){lastT=t;R.cuts.push(+t.toFixed(3))}else base=base*.94+Math.min(df,40)*.06}
+  prev=d}catch(e){}};
+ R.done=()=>{const n=Math.max(1,R.n);return{cuts:R.cuts,lum:R.lum/n,sat:R.sat/n,warm:R.warm/n,mot:R.mot/n,frames:R.n}};return R}
+async function scanVideo(v,onProg){
+ await rewind(v);v.muted=true;const R=frameStats();const rate=window.__scanRate||(DUR>90?8:4);let ok=false;
+ if('requestVideoFrameCallback' in v&&!window.__noRvfc){
+  try{v.playbackRate=rate}catch(e){}
+  await new Promise(res=>{let fin=false;const end=()=>{if(fin)return;fin=true;res()};
+   const cb=(now,meta)=>{if(fin)return;R.sample(v,meta.mediaTime);onProg(clamp(meta.mediaTime/DUR,0,1));v.requestVideoFrameCallback(cb)};
+   v.requestVideoFrameCallback(cb);v.onended=end;v.onerror=end;
+   v.play().catch(end);setTimeout(end,(DUR/rate+12)*1000)});
+  try{v.pause()}catch(e){}v.playbackRate=1;v.onended=null;v.onerror=null;ok=R.n>=Math.min(8,DUR*2)}
+ if(!ok){ // fallback: step through the video with seeks
+  const S2=frameStats();const step=Math.max(.1,DUR/500);for(let t=0;t<DUR;t+=step){try{v.currentTime=t}catch(e){}await waitEv(v,'seeked',900);S2.sample(v,t);onProg(t/DUR)}
+  Object.assign(R,S2);return S2.done()}
+ return R.done()}
+
+async function refineCuts(v,cuts,onProg){
+ const dc=document.createElement('canvas');dc.width=48;dc.height=48;const dx=dc.getContext('2d',{willReadFrequently:true});const out=[];
+ for(let ci=0;ci<cuts.length;ci++){const c=cuts[ci];let best=c,bd=-1,prev=null;
+  for(let t=Math.max(0,c-.6);t<=Math.min(DUR-.03,c+.6);t+=.034){try{v.currentTime=t}catch(e){}await waitEv(v,'seeked',700);
+   try{dx.drawImage(v,0,0,48,48);const d=dx.getImageData(0,0,48,48).data;if(prev){let q=0;for(let i=0;i<d.length;i+=4)q+=Math.abs(d[i]-prev[i])+Math.abs(d[i+1]-prev[i+1])+Math.abs(d[i+2]-prev[i+2]);if(q>bd){bd=q;best=v.currentTime}}prev=d}catch(e){}}
+  out.push({t:+best.toFixed(3),df:bd/(48*48*3)});onProg((ci+1)/cuts.length)}
+ const res=[];out.filter(o=>o.df>=15).map(o=>o.t).sort((a,b)=>a-b).forEach(t=>{if(!res.length||t-res[res.length-1]>.5)res.push(t)});return res}
+function readyVideo(v,url,ms){return new Promise(res=>{let done=false;const fin=ok=>{if(done)return;done=true;res(ok)};
+ v.onerror=()=>fin(false);
+ v.onloadedmetadata=()=>{if(v.duration===Infinity||isNaN(v.duration)){v.ontimeupdate=()=>{v.ontimeupdate=null;v.currentTime=0;fin(true)};v.currentTime=1e7}else fin(true)};
+ v.preload='auto';v.src=url;try{v.load()}catch(e){}
+ setTimeout(()=>fin(v.readyState>=1),ms||5000)})}
+const fmtT=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const waitEv=(el,ev,ms)=>new Promise(r=>{let d=false;const f=()=>{if(d)return;d=true;el.removeEventListener(ev,f);r()};el.addEventListener(ev,f);setTimeout(f,ms)});
+async function probe(v,url){
+ let ok=window.__forceMeasure?false:await readyVideo(v,url,2500);
+ if(ok&&isFinite(v.duration)&&v.duration>0)return{ok:true,dur:v.duration};
+ const code=v.error?v.error.code:0;
+ if(code===3||code===4)return{ok:false,why:'the browser could not decode it, code '+code};
+ v.onerror=null;v.ontimeupdate=null;v.onloadedmetadata=null;v.muted=true;
+ v.src=url;v.load();
+ try{await waitEv(v,'loadedmetadata',4000);v.playbackRate=16;await v.play();
+  await new Promise(res=>{let d=false;const f=()=>{if(d)return;d=true;res()};v.onended=f;v.onerror=f;setTimeout(f,30000)})}catch(e){}
+ const d=isFinite(v.duration)&&v.duration>0?v.duration:v.currentTime;
+ try{v.pause()}catch(e){}v.playbackRate=1;v.onended=null;v.onerror=null;
+ v.src=url;v.load();await waitEv(v,'loadeddata',4000);
+ if(!(d>0.2))return{ok:false,why:'could not find its length'};
+ return{ok:true,dur:d}}
+async function rewind(v){try{v.currentTime=0}catch(e){}await new Promise(r=>setTimeout(r,120));if(v.currentTime>.15||v.ended){v.src=srcUrl;v.load();await waitEv(v,'loadeddata',4000)}}
+function verifyPlayable(url){return new Promise(res=>{
+ if(window.__forceBadMp4)return res(false);
+ const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+ let done=false;const fin=ok=>{if(done)return;done=true;try{v.pause()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}res(ok)};
+ v.onerror=()=>fin(false);
+ const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});
+ const lit=()=>{try{x.drawImage(v,0,0,24,24);const d=x.getImageData(0,0,24,24).data;for(let i=0;i<d.length;i+=4){if(d[i]+d[i+1]+d[i+2]>14)return true}}catch(e){}return false};
+ let tries=0;
+ v.onloadeddata=()=>{v.play().then(()=>{const iv=setInterval(()=>{tries++;if(v.currentTime>.3&&lit()){clearInterval(iv);fin(true)}else if(tries>=14){clearInterval(iv);fin(false)}},250)}).catch(()=>fin(false))};
+ v.src=url;setTimeout(()=>fin(false),9000)})}
+function pickMime(webmOnly){const c=webmOnly?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=opus']:['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc1.42E01E,opus','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=opus'];if(!window.MediaRecorder)return'';for(const t of c){try{if(MediaRecorder.isTypeSupported(t))return t}catch(e){}}return''}
+
+/* ---------- Beat Lock: lay a beat grid that fits every scene exactly ---------- */
+function planFor(cuts,dur,bpm){
+ const b0=60/bpm,pts=[0,...cuts,dur],segs=[],beats=[];
+ for(let i=0;i<pts.length-1;i++){const s=pts[i],e=pts[i+1],seg=e-s;if(seg<.05)continue;
+  let best=1,bd=1e9;[Math.floor(seg/b0),Math.ceil(seg/b0)].forEach(c=>{if(c<1)return;const r=Math.abs(Math.log((seg/c)/b0));if(r<bd){bd=r;best=c}});
+  let d=seg/best;const ratio=d/b0;let whole=true;if(ratio<.8||ratio>1.28){d=b0*clamp(ratio,.8,1.28);whole=false}
+  const si=segs.length;segs.push({s,e,d,n:best,flex:Math.round((b0/d-1)*100),whole});
+  for(let k=0;s+k*d<e-.02;k++)beats.push({t:s+k*d,d,down:k%4===0,si,k})}
+ return{b0,segs,beats,cuts,dur}}
+
+/* ---------- put the typed words on the beats ---------- */
+function parseWords(){const raw=$('#txt').value.trim().split(/\s+/).filter(Boolean).slice(0,MAX_WORDS);return raw}
+function composeStep(step){
+ const W0=parseWords(),P=PLAN,words=[];let wi=0;const bySeg=P.segs.map(()=>[]);P.beats.forEach(b=>bySeg[b.si].push(b));
+ bySeg.forEach((bs,si)=>{bs.forEach((b,k)=>{if(k%step===0&&wi<W0.length)words.push({w:W0[wi++],t0:b.t,d:b.d,seg:si,first:k===0})})});
+ words.forEach((w,i)=>{const nx=words[i+1];w.t1=nx?nx.t0:Math.min(P.dur,w.t0+Math.min(4,step*2)*w.d)});
+ const lines=[];let cur=null;
+ words.forEach((w,i)=>{const prev=words[i-1];const brk=!cur||w.seg!==prev.seg||(cur.e-cur.s+1)>=5||/[.!?:;]$/.test(prev.w);
+  if(brk){cur={s:i,e:i};lines.push(cur)}else cur.e=i;w.line=lines.length-1});
+ return{words,lines,over:W0.length-wi,endT:words.length?words[words.length-1].t1:0,step}}
+function compose(){
+ if(st.pace==='fill'){for(let s=4;s>=1;s--){const r=composeStep(s);if(r.over===0||s===1)return r}}
+ return composeStep(+st.pace)}
+
+/* ---------- the 10 caption styles (design space: 720 wide portrait, 1280 wide landscape) ---------- */
+let c=null,W=720,H=1280;
+const words=[],lines=[];let WL=[],LN=[];
+const ease=x=>1-Math.pow(1-x,3),back=x=>{const k=1.9;return 1+(k+1)*Math.pow(x-1,3)+k*Math.pow(x-1,2)};
+const FONT=s=>`900 ${s}px Inter,"Arial Black",Arial,sans-serif`;
+const ACC=['#ffe14d','#ff5d8f','#37e6ff','#8dff6b','#ff9a3c'];
+function fit(txt,size,maxW){c.font=FONT(size);const w=c.measureText(txt).width;return w>maxW?size*maxW/w:size}
+function T(txt,x,y,size,fill,stroke,sw,font){c.font=font||FONT(size);c.textAlign='center';c.textBaseline='middle';if(stroke){c.lineJoin='round';c.lineWidth=sw||size*.12;c.strokeStyle=stroke;c.strokeText(txt,x,y)}c.fillStyle=fill;c.fillText(txt,x,y)}
+function lineOf(i){return LN[WL[i].line]||LN[0]}
+const WP=x=>Math.max(200,W-x);
+const S=[
+ (w,s)=>{const k=Math.min(1,s.f/.22),sc=.35+.65*back(k),sz=fit(w.toUpperCase(),170,WP(130));c.save();c.translate(W/2,H/2);c.scale(sc,sc);c.shadowColor='#000';c.shadowBlur=30;T(w.toUpperCase(),0,0,sz,s.i%3==2?ACC[0]:'#fff','#000',sz*.14);c.restore()},
+ (w,s)=>{const L=lineOf(s.i);const ws=[];for(let j=L.s;j<=L.e;j++)ws.push(j);c.font=FONT(66);const sp=20,wd=ws.map(j=>c.measureText(WL[j].w).width);const rows=[[],[]];let tot=wd.reduce((a,b)=>a+b+sp,0);const half=tot>W-110;let acc=0;ws.forEach((j,n)=>{(half&&acc>tot/2?rows[1]:rows[0]).push(n);acc+=wd[n]+sp});
+  const ru=rows.filter(r=>r.length).length;rows.forEach((r,ri)=>{if(!r.length)return;const rw=r.reduce((a,n)=>a+wd[n]+sp,-sp);let x=(W-rw)/2;const y=H/2+(ri-(ru-1)/2)*88;r.forEach(n=>{const j=ws[n],cur=j==s.i;c.font=FONT(66);c.textAlign='left';c.textBaseline='middle';c.save();if(cur){c.shadowColor='#ffe14d';c.shadowBlur=36;c.fillStyle='#ffe14d'}else{c.fillStyle=j<s.i?'#fff':'#ffffff66'}c.lineWidth=9;c.strokeStyle='#000b';c.lineJoin='round';c.strokeText(WL[j].w,x,y);c.fillText(WL[j].w,x,y);c.restore();x+=wd[n]+sp})})},
+ (w,s)=>{const sz=fit(w.toUpperCase(),150,WP(130)),p=Math.pow(1-s.bf,2);c.save();c.translate(W/2,H/2);const sc=1+.1*p;c.scale(sc,sc);c.shadowColor='#37e6ff';c.shadowBlur=30+60*p;c.font=FONT(sz);c.textAlign='center';c.textBaseline='middle';c.lineWidth=7;c.strokeStyle='#bff6ff';c.strokeText(w.toUpperCase(),0,0);c.shadowBlur=90*p+10;c.fillStyle='#37e6ff55';c.fillText(w.toUpperCase(),0,0);c.restore();c.save();c.globalAlpha=.25*p;c.strokeStyle='#37e6ff';c.lineWidth=4;c.strokeRect(60-30*p,H/2-130-30*p,W-120+60*p,260+60*p);c.restore()},
+ (w,s)=>{const L=lineOf(s.i);c.save();c.fillStyle='#000a';const ph=Math.min(5,L.e-L.s+1)*100+40;c.beginPath();c.roundRect(50,H/2-ph/2,W-100,ph,26);c.fill();c.restore();for(let j=L.s;j<=Math.min(s.i,L.e);j++){const n=j-L.s,cur=j==s.i,k=cur?ease(Math.min(1,s.f/.3)):1,y=H/2-((L.e-L.s)*100)/2+n*100-(1-k)*40;c.save();c.globalAlpha=k;c.textAlign='left';const sz=fit(WL[j].w,78,WP(180));c.font=FONT(sz);c.textBaseline='middle';c.fillStyle=cur?'#8dff6b':'#fff';c.fillText(WL[j].w,90,y);if(cur){const m=c.measureText(WL[j].w).width;c.fillRect(98+m,y-34,10,68*(s.f<.5?1:.2))}c.restore()}},
+ (w,s)=>{const k=Math.min(1,s.f/.14),sc=2.3-1.3*ease(k),sh=Math.pow(1-s.f,3)*22,dx=Math.sin(s.beat*91)*sh,dy=Math.cos(s.beat*77)*sh,sz=fit(w.toUpperCase(),190,WP(120));c.save();c.translate(W/2+dx,H/2+dy);c.scale(sc,sc);c.rotate(Math.sin(s.i*3.7)*.05);c.shadowColor='#ff3d3d';c.shadowBlur=40;T(w.toUpperCase(),0,0,sz,s.i%2?'#ff4d2e':'#fff','#000',sz*.15);c.restore();c.save();c.fillStyle='#fff';c.globalAlpha=.4*Math.pow(1-s.f,5);c.fillRect(-W*3,-H*3,W*7,H*7);c.restore()},
+ (w,s)=>{const L=lineOf(s.i);const pk=Math.min(1,s.f/.2),sc=.6+.4*back(pk);c.font=FONT(96);const m=c.measureText(w).width;let y=H/2+60;const prev=[];for(let j=L.s;j<s.i;j++)prev.push(WL[j].w);if(prev.length){T(prev.join(' '),W/2,y-130,fit(prev.join(' '),60,W-80),'#fff','#000',9)}
+  c.save();c.translate(W/2,y);c.scale(sc,sc);c.fillStyle=ACC[s.i%2?1:0];c.beginPath();c.roundRect(-m/2-30,-70,m+60,140,28);c.fill();T(w,0,4,fit(w,96,WP(190)),s.i%2?'#fff':'#1a1500');c.restore()},
+ (w,s)=>{const L=lineOf(s.i);const ws=[];for(let j=L.s;j<=L.e;j++)ws.push(j);const rows=[];let row=[],rw=0;c.font=FONT(84);ws.forEach(j=>{const wd=c.measureText(WL[j].w).width+24;if(rw+wd>W-90&&row.length){rows.push(row);row=[];rw=0}row.push([j,wd]);rw+=wd});rows.push(row);rows.forEach((r,ri)=>{const tw=r.reduce((a,b)=>a+b[1],0)-24;let x=(W-tw)/2;const y=H/2+(ri-(rows.length-1)/2)*135;r.forEach(([j,wd])=>{if(j>s.i){x+=wd;return}const cur=j==s.i,b=cur?Math.abs(Math.sin(Math.min(1,s.f*1.6)*Math.PI))*45:0,k=cur?ease(Math.min(1,s.f/.25)):1;c.save();c.globalAlpha=k;c.font=FONT(84);c.textAlign='left';c.textBaseline='middle';c.lineWidth=11;c.lineJoin='round';c.strokeStyle='#000c';c.fillStyle=ACC[j%5];c.strokeText(WL[j].w,x,y-b+(1-k)*60);c.fillText(WL[j].w,x,y-b+(1-k)*60);c.restore();x+=wd})})},
+ (w,s)=>{const sz=fit(w.toUpperCase(),160,WP(130)),dx=Math.pow(1-s.f,2)*34,jit=s.f<.3?(Math.sin(s.beat*140)*10):0;c.save();c.globalCompositeOperation='screen';[['#ff0033',-dx],['#00e5ff',dx],['#ffffff',0]].forEach(([col,o])=>{T(w.toUpperCase(),W/2+o+jit,H/2,sz,col)});c.restore();if(s.f<.35){c.save();for(let n=0;n<5;n++){const yy=H/2-110+((n*53+Math.floor(s.beat*30)*17)%220);c.fillStyle='#00e5ff';c.globalAlpha=.5;c.fillRect(((n*131)%200),yy,W-((n*97)%260),7)}c.restore()}},
+ (w,s)=>{const sz=fit(w.toUpperCase(),170,WP(130));c.font=FONT(sz);const m=c.measureText(w.toUpperCase()).width;const x0=W/2-m/2;c.save();c.lineWidth=7;c.lineJoin='round';c.strokeStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.shadowColor='#000';c.shadowBlur=14;c.strokeText(w.toUpperCase(),W/2,H/2);c.shadowBlur=0;c.beginPath();c.rect(x0-10,-H,(m+20)*Math.min(1,s.f*1.15),H*3);c.clip();const g=c.createLinearGradient(x0,0,x0+m,0);g.addColorStop(0,'#ff5d8f');g.addColorStop(1,'#ffb347');c.fillStyle=g;c.fillText(w.toUpperCase(),W/2,H/2);c.restore()},
+ (w,s)=>{const L=lineOf(s.i),a=ease(Math.min(1,s.la/.8));c.save();c.globalAlpha=a;const txt=[];for(let j=L.s;j<=L.e;j++)txt.push(j);const full=txt.map(j=>WL[j].w).join(' ');c.font='italic 600 46px Georgia,"Times New Roman",serif';const sc=Math.min(1.25,(W-90)/c.measureText(full).width);const fs=Math.min(60,46*sc);c.textBaseline='middle';c.textAlign='left';c.font=`italic 600 ${fs}px Georgia,"Times New Roman",serif`;let x=(W-c.measureText(full).width)/2;const y=H/2;txt.forEach(j=>{const cur=j==s.i;c.font=`${cur?'italic 800':'italic 500'} ${fs}px Georgia,"Times New Roman",serif`;c.fillStyle=cur?'#fff':'#ffffffb0';c.shadowColor='#000';c.shadowBlur=10;c.fillText(WL[j].w,x,y);x+=c.measureText(WL[j].w+' ').width});c.restore()}
+];
+const HALF=[170,150,190,300,200,190,200,190,170,60];
+
+/* ---------- drawing a frame: the video, a soft darkening, then the caption ---------- */
+const cvx=()=>$('#cv').getContext('2d');
+function capAt(T){const ws=COMP.words;if(!ws.length)return null;
+ if(wp>=ws.length||ws[wp].t0>T)wp=0;while(wp+1<ws.length&&ws[wp+1].t0<=T)wp++;
+ const w=ws[wp];if(w.t0>T||T>w.t1)return null;const el=T-w.t0,L=COMP.lines[w.line];
+ return{i:wp,f:Math.min(1,el/w.d),bf:(el/w.d)%1,beat:T*4,la:(T-ws[L.s].t0)/w.d}}
+function drawCaps(x,cw,ch,s,dim){
+ if(!s)return;c=x;const land=cw>=ch;W=land?1280:720;H=W*ch/cw;WL=COMP.words;LN=COMP.lines;
+ const k=cw/W,style=st.style==='mix'?(WL[s.i].line%S.length):st.style;
+ if(dim>0){x.save();x.fillStyle='rgba(0,0,0,'+dim+')';x.fillRect(0,0,cw,ch);x.restore()}
+ x.save();x.scale(k,k);
+ if(style===9){x.fillStyle='#000';x.fillRect(0,0,W,H*.094);x.fillRect(0,H-H*.094,W,H*.094)}
+ const Y={top:.2,mid:.5,bot:.78}[st.pos]*H;const lim=Math.max(0,H/2-HALF[style]*st.size-30);const dy=clamp(Y-H/2,-lim,lim);
+ x.translate(W/2,H/2+dy);x.scale(st.size,st.size);x.translate(-W/2,-H/2);
+ try{S[style](WL[s.i].w,s)}catch(e){console.warn(e)}
+ x.restore();x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0}
+const READY=()=>st.mode==='bg'||!!FILE;
+const curT=()=>st.mode==='bg'?CLK.t:$('#pv').currentTime;
+let bpp=0,BGC=null;
+function beatNow(Tm){if(!PLAN||!PLAN.beats.length)return null;const B=PLAN.beats;if(bpp>=B.length||B[bpp].t>Tm)bpp=0;while(bpp+1<B.length&&B[bpp+1].t<=Tm)bpp++;return B[bpp].t<=Tm?B[bpp]:null}
+function drawBg(x,cw,ch,Tm){
+ const th=BGS[st.bg]||BGS[0];let si=0;if(PLAN){for(let i=0;i<PLAN.segs.length;i++){if(PLAN.segs[i].s<=Tm)si=i}}const p=th.p[si%3],seg=PLAN?PLAN.segs[si]:null;
+ const bw=Math.max(64,Math.round(cw/4)),bh=Math.max(64,Math.round(ch/4));if(!BGC||BGC.width!==bw||BGC.height!==bh){BGC=document.createElement('canvas');BGC.width=bw;BGC.height=bh}
+ const b=BGC.getContext('2d'),t=Tm/2;const g=b.createLinearGradient(0,0,0,bh);g.addColorStop(0,p[0]);g.addColorStop(1,'#07070f');b.fillStyle=g;b.fillRect(0,0,bw,bh);
+ for(let i=0;i<4;i++){const px=bw*(.5+.38*Math.sin(t*.7+i*1.9)),py=bh*(.5+.38*Math.cos(t*.5+i*2.3)),r=Math.max(bw,bh)*(.34+.07*Math.sin(t+i));const rg=b.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,p[1+(i&1)]+'99');rg.addColorStop(1,p[1+(i&1)]+'00');b.fillStyle=rg;b.fillRect(px-r,py-r,r*2,r*2)}
+ const bt=beatNow(Tm);let z=1;if(bt){const f=(Tm-bt.t)/bt.d;if(f>=0&&f<1)z=1+.028*Math.pow(1-f,3)}
+ x.save();x.fillStyle='#000';x.fillRect(0,0,cw,ch);x.translate(cw/2,ch/2);x.scale(z,z);x.translate(-cw/2,-ch/2);x.imageSmoothingEnabled=true;x.drawImage(BGC,0,0,cw,ch);
+ const u=Math.max(cw,ch)/22;x.lineWidth=Math.max(1,cw/540);
+ if(th.d==='grid'){x.strokeStyle='rgba(255,255,255,.07)';x.beginPath();for(let gx=0;gx<=cw;gx+=u){x.moveTo(gx,0);x.lineTo(gx,ch)}for(let gy=0;gy<=ch;gy+=u){x.moveTo(0,gy);x.lineTo(cw,gy)}x.stroke()}
+ else if(th.d==='dots'){x.fillStyle='rgba(255,255,255,.09)';for(let gx=u/2;gx<cw;gx+=u)for(let gy=u/2;gy<ch;gy+=u){x.beginPath();x.arc(gx,gy,u*.07,0,7);x.fill()}}
+ else if(th.d==='waves'){x.strokeStyle='rgba(255,255,255,.09)';for(let n=0;n<7;n++){x.beginPath();for(let gx=0;gx<=cw;gx+=cw/40){const gy=ch*(.15+n*.12)+Math.sin(gx/cw*7+Tm*.9+n)*ch*.02;gx?x.lineTo(gx,gy):x.moveTo(gx,gy)}x.stroke()}}
+ x.restore();
+ if(seg&&si>0){const age=Tm-seg.s;if(age>=0&&age<.2){x.save();x.fillStyle='rgba(255,255,255,'+(.5*(1-age/.2)).toFixed(3)+')';x.fillRect(0,0,cw,ch);x.restore()}}}
+function drawFx(Tm,still){
+ const cv=$('#cv'),W0=cv.width,H0=cv.height,x=cv.getContext('2d'),v=$('#pv');
+ if(st.mode==='bg')drawBg(x,W0,H0,still?1.2:Tm);
+ else{x.save();x.fillStyle='#000';x.fillRect(0,0,W0,H0);try{x.drawImage(v,0,0,W0,H0)}catch(e){}x.restore()}
+ let s;if(still){const w0=COMP.words[0];if(w0){s={i:0,f:.55,bf:.5,beat:1.3,la:.8};}else s=null}else s=capAt(Tm);
+ drawCaps(x,W0,H0,s,st.mode==='bg'?0:st.dim)}
+function frameLoop(now){if(!RUN)return;requestAnimationFrame(frameLoop);if(now-lastDraw<14)return;lastDraw=now;
+ if(st.mode==='bg'&&CLK.on){CLK.t=Math.min(DUR,(performance.now()-CLK.t0)/1000);if(CLK.t>=DUR&&END.cb){const f=END.cb;END.cb=null;CLK.on=false;f()}}
+ const Tm=curT();drawFx(Tm,false);drawTl(Tm)}
+
+/* ---------- the map under the picture ---------- */
+function drawTl(Tm){const cv=$('#tl');if(!PLAN||cv.style.display==='none')return;const x=cv.getContext('2d'),W0=cv.width,H0=cv.height,acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#ffc83d',D=PLAN.dur,X=t=>8+(W0-16)*t/D;
+ x.clearRect(0,0,W0,H0);
+ PLAN.segs.forEach((s,i)=>{x.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)';x.fillRect(X(s.s),6,X(s.e)-X(s.s),H0-12)});
+ PLAN.beats.forEach(b=>{x.strokeStyle=b.down?mix(acc,.35):'rgba(255,255,255,.22)';x.lineWidth=b.down?2:1;x.beginPath();x.moveTo(X(b.t),b.down?18:H0-30);x.lineTo(X(b.t),H0-10);x.stroke()});
+ COMP.words.forEach(w=>{x.fillStyle=acc;x.fillRect(X(w.t0)-3,H0-9,6,6)});
+ PLAN.cuts.forEach(t=>{x.strokeStyle='#fff';x.globalAlpha=.8;x.lineWidth=2;x.beginPath();x.moveTo(X(t),4);x.lineTo(X(t),H0-4);x.stroke();x.globalAlpha=1;x.fillStyle='#fff';x.beginPath();x.arc(X(t),8,4,0,7);x.fill()});
+ if(Tm>0){x.strokeStyle=acc;x.lineWidth=2;x.beginPath();x.moveTo(X(Tm),0);x.lineTo(X(Tm),H0);x.stroke()}}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function showPlan(){if(!PLAN)return;const cv=$('#tl');cv.style.display='block';drawTl(0);const n=PLAN.cuts.length;
+ const nw=parseWords().length;let msg;
+ if(st.mode==='bg'){msg='<b>Length '+mmss(DUR)+'</b>, set by your words and pace. A new scene starts every 8 beats, and its first word lands on the beat.';if(!nw)msg='Type some words and the length is set for you.'}
+ else{msg=SCAN?(n?'<b>'+n+' scene change'+(n===1?'':'s')+'</b> found. The first word of each scene lands right on the cut.':'<b>No scene changes</b> found, so the words run on a steady beat.'):'Press Preview or Make and the app will scan the video for its scene changes.';
+  if(!nw)msg+=' Type some words to see them on the map.';
+  else{if(COMP.over>0)msg+=' Your words need more beats than this video has, so the last '+COMP.over+' word'+(COMP.over===1?' is':'s are')+' left out. Try fewer words or a faster beat speed.';
+   else if(COMP.endT<DUR-2)msg+=st.pace==='fill'?' Your words finish at '+mmss(COMP.endT)+', then the video plays on without captions. Add more words to fill the rest.':' Your words finish at '+mmss(COMP.endT)+'. Choose Fill the video to use the slowest pace that still fits all your words.'}}
+ $('#tlt').innerHTML=msg}
+
+/* ---------- scan, then plan ---------- */
+async function ensureScan(){
+ if(st.mode==='bg')return true;
+ if(SCAN)return true;if(!FILE)return false;
+ const prog=$('#prog'),pb=$('#pb'),pt=$('#pt');prog.style.display='block';pb.style.width='0';pt.textContent='Scanning your video for scene changes...';
+ const v=$('#pv');let s;const run=async()=>{try{return await scanVideo(v,p=>{pb.style.width=(p*100)+'%';pt.textContent='Scanning your video for scene changes... '+Math.round(p*100)+'%'})}catch(e){return null}};
+ window.__scanRate=0;s=await run();
+ if(s&&s.frames<Math.max(8,DUR*2)){pt.textContent='Your computer is busy, so the scan is going slower to be accurate...';window.__scanRate=2;const s2=await run();window.__scanRate=0;if(s2&&s2.frames>s.frames)s=s2}
+ if(s&&s.cuts.length&&s.cuts.length<=30){try{pt.textContent='Fine-tuning each scene change...';const r=await refineCuts(v,s.cuts,p=>{pb.style.width=(p*100)+'%'});s.cuts=r}catch(e){}}
+ else if(s&&s.cuts.length>30){s.cuts=[]}
+ prog.style.display='none';pb.style.width='0';await rewind(v);
+ if(!s){$('#err').textContent='The scan could not finish. Please try again, or try a different video.';return false}
+ SCAN=s;window.__scan=s;pt.textContent='Found '+s.cuts.length+' scene change'+(s.cuts.length===1?'':'s')+'.';return true}
+function bgPlan(){const nw=parseWords().length,step=st.pace==='fill'?1:+st.pace,b0=60/st.bpm;DUR=Math.max(3,(nw*step+2)*b0);const cuts=[];for(let k=1;k*8*b0<DUR-2*b0;k++)cuts.push(+(k*8*b0).toFixed(4));return cuts}
+function replan(){if(!READY())return;let cuts;if(st.mode==='bg')cuts=bgPlan();else cuts=SCAN?SCAN.cuts:[];PLAN=planFor(cuts,DUR,st.bpm);COMP=compose();wp=0;bpp=0;window.__plan=PLAN;window.__comp=COMP;showPlan();const n=parseWords().length;$('#tcount').textContent=n?n+' word'+(n===1?'':'s')+(n>=MAX_WORDS?' (the limit)':''):''}
+
+/* ---------- sound: the video's own sound, an optional beat, and an optional pop on every word ---------- */
+function getVG(ctx){if(!MSN){MSN=ctx.createMediaElementSource($('#pv'));VG=ctx.createGain();MSN.connect(VG)}return VG}
+function popAt(ctx,dest,t,accent,g0){const g=ctx.createGain();g.connect(dest);const o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(accent?1100:760,t);o.frequency.exponentialRampToValueAtTime(accent?260:200,t+.09);g.gain.setValueAtTime((accent?.5:.34)*(g0||1),t);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);o.start(t);o.stop(t+.15);
+ const n=ctx.createBufferSource(),len=Math.floor(ctx.sampleRate*.02),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);n.buffer=buf;const ng=ctx.createGain();ng.gain.value=(accent?.22:.14)*(g0||1);n.connect(ng);ng.connect(dest);n.start(t)}
+function kickAt(ctx,dest,t,down){const g=ctx.createGain();g.connect(dest);const o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(down?170:150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(down?.85:.65,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);o.start(t);o.stop(t+.32)}
+function hatAt(ctx,dest,t){const len=Math.floor(ctx.sampleRate*.05),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const s=ctx.createBufferSource();s.buffer=buf;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;const g=ctx.createGain();g.gain.value=.2;s.connect(hp);hp.connect(g);g.connect(dest);s.start(t)}
+function clapAt(ctx,dest,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=330;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.14)}
+function Audio2(ctx,dests,lat){
+ const bg=st.mode==='bg',keep=!bg&&(st.snd==='keep'||st.snd==='keeppop'),pop=st.snd==='keeppop'||st.snd==='pop'||st.snd==='beat',beat=bg&&st.snd==='beat';
+ const out=ctx.createGain();out.gain.value=beat?.6:.9;dests.forEach(d=>out.connect(d));
+ let vg=null;const v=$('#pv');if(!bg){vg=getVG(ctx);vg.gain.value=keep?1:0;vg.connect(out);v.muted=!keep}
+ const S={stopped:false,nw:0,nb:0,timer:0,faded:false};
+ const pump=()=>{if(S.stopped)return;if(ctx.state!=='running')ctx.resume();const vt=curT(),now=ctx.currentTime;
+  if(pop)while(S.nw<COMP.words.length){const w=COMP.words[S.nw];if(w.t0-vt>LOOK)break;S.nw++;if(w.t0<vt-.3)continue;popAt(ctx,out,now+lat+Math.max(.01,w.t0-vt),w.first,beat?.8:1)}
+  if(beat)while(S.nb<PLAN.beats.length){const b=PLAN.beats[S.nb];if(b.t-vt>LOOK)break;S.nb++;if(b.t<vt-.3)continue;const t=now+lat+Math.max(.01,b.t-vt);kickAt(ctx,out,t,b.down);hatAt(ctx,out,t+b.d*.5);if(b.k%2===1)clapAt(ctx,out,t)}
+  if(bg&&!S.faded&&DUR-vt<=.3&&vt>0){S.faded=true;const t=ctx.currentTime;try{out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.0001,t+Math.max(.1,DUR-vt))}catch(e){}}};
+ S.start=()=>{pump();S.timer=setInterval(pump,40)};
+ S.stop=len=>{if(S.stopped)return;S.stopped=true;clearInterval(S.timer);const t=ctx.currentTime;try{out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(.0001,t+len)}catch(e){}setTimeout(()=>{try{if(vg)vg.disconnect(out);out.disconnect()}catch(e){}v.muted=true},len*1000+400)};
+ return S}
+
+/* ---------- loading a video ---------- */
+async function loadFile(f){
+ if(!f||busy)return;const err=$('#err');err.textContent='';
+ if(!/^video\//.test(f.type)&&!/\.(mp4|webm|m4v|mov)$/i.test(f.name)){err.textContent='That does not look like a video file. Please choose an MP4 or WebM video.';return}
+ if(previewing)stopPreview(true);hideResult();SCAN=null;PLAN=null;COMP={words:[],lines:[],over:0,endT:0};$('#tl').style.display='none';$('#tlt').innerHTML='';
+ if(srcUrl)URL.revokeObjectURL(srcUrl);srcUrl=URL.createObjectURL(f);
+ const v=$('#pv');
+ const r=await probe(v,srcUrl);
+ if(!r.ok){FILE=null;$('#fi').classList.remove('on');$('#emp').style.display='block';$('#cv').style.display='none';err.textContent='Your browser could not open that video ('+r.why+'). If it came from an older Plain To Pretty Video, make it again with the newest version, which checks that its video plays. Or try a different video.';return}
+ if(r.dur>MAX_SEC){FILE=null;$('#fi').classList.remove('on');$('#emp').style.display='block';$('#cv').style.display='none';err.textContent='That video is longer than 3 minutes. Please choose a shorter one.';return}
+ DUR=r.dur;v.muted=true;FILE=f;SCAN=null;
+ const vw=v.videoWidth||1280,vh=v.videoHeight||720,sc=Math.min(1,1920/Math.max(vw,vh)),cv=$('#cv');VCS={w:Math.max(2,Math.round(vw*sc/2)*2),h:Math.max(2,Math.round(vh*sc/2)*2)};if(st.mode==='video'){cv.width=VCS.w;cv.height=VCS.h;$('#emp').style.display='none';cv.style.display='block'}
+ $('#fn').textContent=f.name;$('#fd').textContent=fmtT(DUR);$('#fi').classList.add('on');
+ replan();if(st.mode==='video')await drawStill();
+ $('#pt').textContent='Loaded. Type your words, pick a style, then press Make my video.'}
+async function drawStill(){if(st.mode==='bg'){drawFx(.05,true);return}const v=$('#pv');try{v.currentTime=.05}catch(e){}await waitEv(v,'seeked',700);drawFx(.05,true)}
+function redraw(){if(READY()&&!previewing&&!busy&&!showRes)drawFx(0.05,true)}
+
+/* ---------- preview and record ---------- */
+function srcStart(){if(st.mode==='bg'){CLK.t=0;CLK.t0=performance.now();CLK.on=true;return Promise.resolve()}return $('#pv').play()}
+function srcHalt(){if(st.mode==='bg'){CLK.on=false;END.cb=null}else{try{$('#pv').pause()}catch(e){}}}
+function srcRewind(){if(st.mode==='bg'){CLK.t=0;return Promise.resolve()}return rewind($('#pv'))}
+function srcEnded(){return new Promise(r=>{if(st.mode==='bg')END.cb=r;else $('#pv').onended=r})}
+function stopPreview(quiet){if(!previewing)return;previewing=false;RUN=false;srcHalt();if(live){live.stop(.25);live=null}$('#pv').onended=null;srcRewind().then(()=>{drawStill();drawTl(0)});$('#b-prev').textContent='Preview with sound'}
+function needWords(){if(!parseWords().length){$('#err').textContent='Type your words first, or press Use sample words.';return true}return false}
+async function togglePreview(){
+ if(busy)return;if(previewing){stopPreview();return}
+ if(st.mode==='video'&&!FILE){$('#err').textContent='Drop a video first.';return}if(needWords())return;
+ $('#err').textContent='';
+ const b=$('#b-prev');b.disabled=true;if(!await ensureScan()){b.disabled=false;return}b.disabled=false;replan();
+ const ctx=ac();await srcRewind();previewing=true;b.textContent='Stop preview';
+ live=Audio2(ctx,[ctx.destination],0);const S=live;
+ try{await srcStart()}catch(e){stopPreview();return}
+ S.start();RUN=true;requestAnimationFrame(frameLoop);
+ srcEnded().then(()=>{if(previewing){stopPreview()}})}
+async function makeIt(webmOnly){
+ if(busy)return;const err=$('#err');
+ if(st.mode==='video'&&!FILE){err.textContent='Drop a video first.';return}if(needWords())return;
+ const ctx=ac();const mime=pickMime(webmOnly),v=$('#pv'),cv=$('#cv'),btn=$('#b-make');
+ if(!mime||!cv.captureStream){err.textContent='This browser cannot record a video with sound. Please open this app in Chrome or Edge.';return}
+ err.textContent='';if(previewing)stopPreview(true);hideResult();busy=true;btn.disabled=true;btn.textContent='Working... keep this tab open';
+ if(!await ensureScan()){busy=false;btn.disabled=false;btn.textContent='Make my video';return}
+ replan();v.muted=true;await srcRewind();
+ const mdest=ctx.createMediaStreamDestination(),stream=new MediaStream(cv.captureStream(30).getVideoTracks());
+ mdest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+ let rec;const chunks=[];
+ try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:192000})}catch(e){busy=false;btn.disabled=false;btn.textContent='Make my video';err.textContent='Recording could not start in this browser. Please try Chrome or Edge.';return}
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);
+ live=Audio2(ctx,[mdest,ctx.destination],.085);const S=live;
+ const prog=$('#prog'),pb=$('#pb'),pt=$('#pt');prog.style.display='block';
+ const ended=srcEnded();
+ drawFx(0,true);rec.start(500);
+ try{await srcStart()}catch(e){busy=false;btn.disabled=false;btn.textContent='Make my video';err.textContent='The video could not play, so nothing was recorded. Please try again.';try{rec.stop()}catch(x){}S.stop(.1);live=null;return}
+ S.start();RUN=true;requestAnimationFrame(frameLoop);
+ const dur=DUR;let tick=true;(function f(){if(!tick)return;requestAnimationFrame(f);const Tm=curT();pb.style.width=(100*clamp(Tm/dur,0,1))+'%';pt.textContent='Recording... about '+Math.max(0,Math.ceil(dur-Tm))+'s left'})();
+ await ended;tick=false;await new Promise(r=>setTimeout(r,300));
+ RUN=false;srcHalt();if(rec.state!=='inactive')rec.stop();await done;
+ S.stop(.05);live=null;v.onended=null;
+ prog.style.display='none';pb.style.width='0';busy=false;btn.disabled=false;btn.textContent='Make my video';
+ const ext=/mp4/.test(mime)?'mp4':'webm',blob=new Blob(chunks,{type:mime.split(';')[0]});
+ if(!blob.size){err.textContent='No video was recorded. Please try again in Chrome or Edge.';pt.textContent='';srcRewind();return}
+ if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(blob);
+ const fellBack=!!webmOnly;
+ if(ext==='mp4'){pt.textContent='Checking that your video plays...';const good=await verifyPlayable(blobUrl);
+  if(!good&&pickMime(true)){URL.revokeObjectURL(blobUrl);blobUrl='';pt.textContent='Your browser could not play the MP4 it just made, so it is recording again as WebM...';return makeIt(true)}}
+ const base=st.mode==='bg'?(parseWords().slice(0,3).join(' ').replace(/[^A-Za-z0-9 _-]+/g,'').trim().replace(/\s+/g,'-')||'captions'):((FILE.name||'video').replace(/\.[^.]+$/,'').replace(/[^A-Za-z0-9 _-]+/g,'').trim().replace(/\s+/g,'-')||'video');blobName=base+'-beat-captions.'+ext;
+ const rv=$('#rv');showRes=true;const ok=await readyVideo(rv,blobUrl);
+ rv.onplay=()=>{$('#b-play').textContent='Pause'};rv.onpause=()=>{$('#b-play').textContent='Play video'};rv.onended=()=>{$('#b-play').textContent='Play video'};
+ $('#b-play').style.display=ok?'':'none';$('#b-play').textContent='Play video';
+ if(ok){$('#stage').style.display='none';$('#res').style.display='block'}
+ $('#resrow').style.display='flex';$('#prevrow').style.display='none';
+ pt.textContent=ok?'Your video is ready. Press Play video to check it, then download.':'Your video is ready. Your browser cannot preview it here, so press Download video and play it in your video player.';
+ $('#rn').textContent=fellBack?'Your browser could not play the MP4 it made, so this one is saved as WebM with sound. WebM plays in Chrome and uploads to YouTube. For other apps you may need a free video converter.':/mp4a/.test(mime)?'Saved as MP4 with sound. Check each platform\'s upload rules before you post.':ext==='mp4'?'Saved as MP4 with sound. If an app or player will not open it, play it in Chrome or Edge, or run it through any free video converter. Check each platform\'s upload rules before you post.':'Your browser saved this as WebM with sound, which plays in any modern browser and uploads to YouTube. For an MP4 file, open this app in Chrome or Edge.';
+ window.__lastVideo={ext,size:blob.size,mime,cuts:PLAN.cuts.slice(),dur,fellBack,mode:st.mode,bg:st.bg,fmt:st.fmt,style:st.style,pos:st.pos,snd:st.snd,words:COMP.words.map(w=>({w:w.w,t0:+w.t0.toFixed(3)}))}}
+function hideResult(){if(!showRes)return;showRes=false;try{$('#rv').pause()}catch(e){}$('#res').style.display='none';$('#resrow').style.display='none';$('#prevrow').style.display='flex';$('#stage').style.display='grid';$('#rn').textContent=RN_DEFAULT}
+$('#b-edit').onclick=()=>{hideResult();$('#pt').textContent='Change the words, style or sound, then make it again.';drawStill()};
+$('#b-play').onclick=async()=>{const v=$('#rv');if(!v.paused){v.pause();return}try{if(v.duration&&v.currentTime>=v.duration-.1)v.currentTime=0;await v.play()}catch(e){$('#err').textContent='Your browser would not play it here. Press Download video and open the file.'}};
+$('#b-dl').onclick=()=>{if(!blobUrl)return;const a=document.createElement('a');a.href=blobUrl;a.download=blobName;document.body.appendChild(a);a.click();a.remove()};
+$('#b-make').onclick=()=>makeIt(false);$('#b-prev').onclick=togglePreview;
+
+/* ---------- UI ---------- */
+function chips(id,list,get,set){const box=$(id);box.innerHTML='';list.forEach(([val,label])=>{const b=document.createElement('button');b.className='cp2'+(get()==val?' on':'');b.textContent=label;b.onclick=()=>{if(busy)return;set(val);$$(id+' .cp2').forEach(x=>x.classList.toggle('on',x===b))};box.appendChild(b)})}
+function build(){
+ const box=$('#styles');box.innerHTML='';
+ NAMES.map((n,i)=>[i,n,SUBS[i],String(i+1)]).concat([['mix','Mix it up','A new style on every line','*']]).forEach(([id,n,sub,tag])=>{const b=document.createElement('button');b.className='mb'+(id===st.style?' on':'');b.dataset.s=id;b.innerHTML='<span class="sa">'+(id==='mix'?'\u2728':tag)+'</span><span>'+n+'<small>'+sub+'</small></span>';
+  b.onclick=()=>{if(busy)return;st.style=id;$$('#styles .mb').forEach(x=>x.classList.toggle('on',x===b));redraw()};box.appendChild(b)});
+ chips('#tempo',TEMPOS,()=>st.bpm,v=>{st.bpm=+v;replan();redraw()});
+ chips('#pos',POS,()=>st.pos,v=>{st.pos=v;redraw()});
+ chips('#size',SIZES,()=>st.size,v=>{st.size=+v;redraw()});
+ chips('#dimc',DIMS,()=>st.dim,v=>{st.dim=+v;redraw()});
+ $('#stOld').textContent=$$('.dc .ch').length;
+ $('#rec').innerHTML=[['Caption styles',NAMES.length],['Caption positions',POS.length],['Beat speeds',TEMPOS.length],['Built-in backgrounds',BGS.length],['Video shapes',FMTS.length],['Sound choices',SNDV.length+SNDB.length],['Fonts or files downloaded','0'],['Uploads of your video','0'],['Servers needed','0']].map(r=>'<li><span>'+r[0]+'</span><b>'+r[1]+'</b></li>').join('')}
+function renderPace(){chips('#pace',st.mode==='bg'?PACES_B:PACES_V,()=>st.pace,v=>{st.pace=v;if(st.mode==='bg')st.paceB=v;else st.paceV=v;replan();redraw()})}
+function renderSnd(){chips('#snd',st.mode==='bg'?SNDB:SNDV,()=>st.snd,v=>{st.snd=v;if(st.mode==='bg')st.sndB=v;else st.sndV=v;$('#sndh').textContent=SNDH[v]});$('#sndh').textContent=SNDH[st.snd]}
+st.paceB='1';st.paceV='fill';st.sndB='beat';st.sndV='keep';
+function setMode(m){
+ if(busy)return;if(previewing)stopPreview(true);hideResult();st.mode=m;st.pace=m==='bg'?st.paceB:st.paceV;st.snd=m==='bg'?st.sndB:st.sndV;
+ $('#bgbox').style.display=m==='bg'?'block':'none';$('#vidbox').style.display=m==='bg'?'none':'block';
+ $$('#mode .cp2').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+ const cv=$('#cv');
+ if(m==='bg'){const f=FMTS.find(x=>x[0]===st.fmt);cv.width=f[2];cv.height=f[3];$('#emp').style.display='none';cv.style.display='block';$('#pt').textContent='Type your words, pick a background and a style, then press Make my video.'}
+ else if(FILE&&VCS){cv.width=VCS.w;cv.height=VCS.h;$('#emp').style.display='none';cv.style.display='block'}
+ else{$('#emp').style.display='block';cv.style.display='none';$('#tl').style.display='none';$('#tlt').innerHTML='';PLAN=null;COMP={words:[],lines:[],over:0,endT:0}}
+ renderPace();renderSnd();replan();if(m==='bg'||FILE)drawStill()}
+(function(){const box=$('#mode');[['bg','Built-in background'],['video','Use my own video']].forEach(([id,n])=>{const b=document.createElement('button');b.className='cp2'+(id===st.mode?' on':'');b.dataset.m=id;b.textContent=n;b.onclick=()=>setMode(id);box.appendChild(b)});
+ const bb=$('#bgs');BGS.forEach((t,i)=>{const b=document.createElement('button');b.className='mb'+(i===st.bg?' on':'');const p=t.p[0];b.innerHTML='<span class="sa" style="background:linear-gradient(135deg,'+p[1]+','+p[2]+');color:#fff"></span><span>'+t.n+'<small>'+t.s+'</small></span>';b.onclick=()=>{if(busy)return;st.bg=i;$$('#bgs .mb').forEach(x=>x.classList.toggle('on',x===b));redraw()};bb.appendChild(b)});
+ chips('#fmt',FMTS.map(f=>[f[0],f[1]]),()=>st.fmt,v=>{st.fmt=v;if(st.mode==='bg'){const f=FMTS.find(x=>x[0]===v);$('#cv').width=f[2];$('#cv').height=f[3];replan();redraw()}})})();
+build();
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+b.dataset.t))});
+const drop=$('#drop'),fi=$('#f-file');
+drop.onclick=()=>{if(!busy)fi.click()};drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!busy)fi.click()}};
+fi.onchange=()=>{if(fi.files&&fi.files[0])loadFile(fi.files[0]);fi.value=''};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadFile(f)});
+window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+$('#txt').value=SAMPLE;
+$('#txt').oninput=()=>{$('#err').textContent='';if(READY()){replan();redraw()}else $('#tcount').textContent=parseWords().length+' words'};
+$('#b-sample').onclick=()=>{$('#txt').value=SAMPLE;$('#txt').oninput()};
+$('#tcount').textContent=parseWords().length+' words';
+setMode('bg');
+
+/* ---------- picture of the idea ---------- */
+function cmpPics(t){const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#ffc83d',cuts=[.22,.47,.71],a=$('#cp'),b=$('#cs');
+ [[a,false],[b,true]].forEach(([cv,lock])=>{if(!cv)return;const x=cv.getContext('2d'),W0=cv.width,H0=cv.height;x.clearRect(0,0,W0,H0);
+  cuts.forEach(p=>{x.strokeStyle='#fff';x.globalAlpha=.7;x.lineWidth=2;x.beginPath();x.moveTo(W0*p,8);x.lineTo(W0*p,H0-8);x.stroke();x.globalAlpha=1});
+  const N=34;for(let i=0;i<N;i++){const px=8+(W0-16)*i/(N-1);let amp;if(lock){const near=Math.min(...cuts.map(p=>Math.abs(px/W0-p)));amp=near<.02?1:.28+.18*Math.abs(Math.sin(i*1.7+t*3))}else amp=.2+.5*Math.abs(Math.sin(i*2.3+Math.cos(i)*3));
+   const h=amp*(H0-30);x.fillStyle=lock&&amp===1?mix(acc,.5):(lock?acc:'#667');x.fillRect(px-2,H0/2-h/2,4,h)}})}
+(function draw(now){requestAnimationFrame(draw);cmpPics(now/1000)})(0);
+
+/* ---------- brand ---------- */
+const CUR={name:BRAND.name,tag:BRAND.tag,accent:BRAND.accent};
+function applyBrand(b){$('#bn').textContent=b.name;$('#bt').textContent=b.tag;document.title=b.name;const r=document.documentElement.style;r.setProperty('--acc',b.accent);r.setProperty('--acc2',mix(b.accent,.45))}
+applyBrand(CUR);
+if($('#tab-brand')){
+ $('#br-name').value=CUR.name;$('#br-tag').value=CUR.tag;$('#br-col').value=CUR.accent;$('#br-hex').textContent=CUR.accent;
+ ['#ff5d8f','#a78bfa','#35e0c2','#ffb02e','#37a8ff','#ff7a3d'].forEach(c=>{const b=document.createElement('button');b.style.background=c;b.title=c;b.onclick=()=>{CUR.accent=c;$('#br-col').value=c;$('#br-hex').textContent=c;applyBrand(CUR)};$('#br-sw').appendChild(b)});
+ $('#br-name').oninput=e=>{CUR.name=e.target.value||BRAND.name;applyBrand(CUR)};
+ $('#br-tag').oninput=e=>{CUR.tag=e.target.value;applyBrand(CUR)};
+ $('#br-col').oninput=e=>{CUR.accent=e.target.value;$('#br-hex').textContent=e.target.value;applyBrand(CUR)};
+ /*EXPORT_START*/
+ $('#b-export').onclick=()=>{
+  const C='<!'+'--';let s=PRISTINE;
+  s=s.replace(/\/\*BRAND_START\*\/[\s\S]*?\/\*BRAND_END\*\//,()=>'/*BRAND_START*/const BRAND='+JSON.stringify(CUR)+';/*BRAND_END*/');
+  s=s.replace(new RegExp(C+'BRANDTAB_START-->[\\s\\S]*?'+C+'BRANDTAB_END-->'),'');
+  s=s.replace(new RegExp(C+'BRANDPANEL_START-->[\\s\\S]*?'+C+'BRANDPANEL_END-->'),'');
+  s=s.replace(/\/\*EXPORT_START\*\/[\s\S]*?\/\*EXPORT_END\*\//,'');
+  s=s.replace(/\/\*CAPTURE_START\*\/[\s\S]*?\/\*CAPTURE_END\*\//,'const PRISTINE="";');
+  const esc=CUR.name.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  s=s.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc+'</title>');
+  s=s.replace(new RegExp(C+' VERSION NOTE:[\\s\\S]*?-->'),'');
+  const nm=(CUR.name||'app').replace(/[^A-Za-z0-9 ]+/g,'').trim().replace(/\s+/g,'-')||'app';
+  const b=new Blob([s],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm+'-branded.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+ /*EXPORT_END*/
+}
+</script>
+</body>
+</html>
+
