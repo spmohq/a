@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Product Catalog &amp; Portfolio Builder</title>
+  <link rel="icon" href="spm.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #26483c;
+      --primary-light: #356353;
+      --accent: #fa72dc;
+      --blue: #3582be;
+      --lime: #d2da7e;
+      --sage: #5d8d7f;
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --text: #1c2421;
+      --muted: #55645e;
+      --border: #d8e0dd;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(38, 72, 60, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      border-bottom: 4px solid var(--lime);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand h1 { font-size: 1.32rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 0.86rem; color: var(--lime); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1.1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--lime); color: var(--primary); }
+    .btn-primary:hover { background: #c5ce6f; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-danger { background: #e11d48; color: #fff; padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+    .btn-danger:hover { background: #be123c; }
+    .btn-reset {
+      background: #eef2f0;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.52rem;
+      font-size: 0.74rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-reset:hover { background: #dfe6e3; }
+
+    /* Main Layout */
+    .app-container {
+      max-width: 1440px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 1050px) {
+      .app-container { grid-template-columns: 1fr; }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-header {
+      background: #f9fbfa;
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .panel-header h2 { font-size: 1.02rem; color: var(--primary); font-weight: 700; }
+    .panel-body { padding: 1.2rem; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 0.95rem; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+    }
+    label { font-size: 0.88rem; font-weight: 600; color: var(--primary); }
+    .field-hint { font-size: 0.77rem; color: var(--muted); margin-top: 3px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sage); }
+    textarea { resize: vertical; min-height: 70px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+
+    .form-section-box {
+      background: #f8fbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .form-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.45rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f3;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 0.75rem 0.35rem;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      background: #fff;
+      border-bottom-color: var(--primary);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--sage);
+      background: #f4f9f7;
+      border-radius: 10px;
+      padding: 1.35rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 0.9rem;
+    }
+    .dropzone:hover, .dropzone.dragover { background: #e7f2ee; border-color: var(--primary); }
+    .dropzone p { font-size: 0.92rem; color: var(--primary); font-weight: 600; }
+    .dropzone span { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 3px; }
+
+    .compress-box {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+
+    /* Product Cards in Editor */
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .product-card-edit {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 0.7rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .prod-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .prod-meta-inputs { display: flex; flex-direction: column; gap: 0.42rem; }
+    .prod-meta-inputs input, .prod-meta-inputs select {
+      padding: 0.38rem 0.55rem;
+      font-size: 0.82rem;
+    }
+    .prod-opt-box {
+      background: #f4f8f6;
+      border: 1px dashed var(--sage);
+      border-radius: 7px;
+      padding: 0.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.15rem;
+    }
+    .prod-opt-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .prod-card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.25rem;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .move-btns { display: flex; gap: 0.25rem; align-items: center; }
+    .size-badge {
+      font-size: 0.7rem;
+      background: #eef2f0;
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Preview */
+    .preview-toolbar { display: flex; align-items: center; gap: 0.45rem; }
+    .device-btn {
+      padding: 0.32rem 0.72rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .device-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .preview-stage {
+      background: #dfe5e2;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      min-height: 740px;
+    }
+    .preview-iframe {
+      width: 100%;
+      height: 740px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      transition: width 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .preview-iframe.mobile { width: 390px; max-width: 100%; }
+    .preview-iframe.tablet { width: 768px; max-width: 100%; }
+
+    .app-footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      border-left: 4px solid var(--lime);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Business Product Catalog Builder (Auto Base64)</h1>
+      <p>সোশ্যাল মিডিয়া সেলিং ও অনলাইন অর্ডারের জন্য ১০০% মোবাইল রেসপন্সিভ প্রোডাক্ট পোর্টফোলিও HTML জেনারেটর</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" onclick="copyHTML()">HTML কোড কপি</button>
+      <button class="btn btn-primary" onclick="downloadHTML()">ক্যাটালগ HTML ডাউনলোড</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-container">
+  <!-- LEFT EDITOR PANEL -->
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('products', this)">১. প্রোডাক্ট (<span id="prodCount">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('business', this)">২. বিজনেস ও ফুটার</button>
+      <button class="tab-btn" onclick="switchTab('sticky', this)">৩. অর্ডার ও স্টিকি বার</button>
+      <button class="tab-btn" onclick="switchTab('design', this)">৪. থিম</button>
+    </div>
+
+    <div class="panel-body">
+      <!-- TAB 1: PRODUCTS -->
+      <div id="tab-products" class="tab-pane active">
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <p>এখানে ক্লিক করুন বা প্রোডাক্টের ছবিগুলো ড্র্যাগ করে ছাড়ুন</p>
+          <span>JPG, PNG, WebP সাপোর্টেড • একসাথে একাধিক প্রোডাক্ট যোগ করা যাবে</span>
+        </div>
+
+        <div class="compress-box">
+          <div class="grid-2">
+            <div>
+              <label for="maxWidth" style="font-size:0.78rem;">ছবির সর্বোচ্চ প্রস্থ</label>
+              <select id="maxWidth" style="padding:0.32rem; font-size:0.8rem; margin-top:4px;">
+                <option value="1000" selected>1000px (ব্যালেন্সড - সেরা)</option>
+                <option value="800">800px (খুব দ্রুত লোডিং)</option>
+                <option value="1200">1200px (হাই কোয়ালিটি)</option>
+              </select>
+            </div>
+            <div>
+              <label for="imgQuality" style="font-size:0.78rem;">কম্প্রেশন কোয়ালিটি</label>
+              <select id="imgQuality" style="padding:0.32rem; font-size:0.8rem; margin-top:4px;">
+                <option value="0.82">High (82%)</option>
+                <option value="0.75" selected>Balanced (75%)</option>
+                <option value="0.65">Compact (65%)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:6px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; color:var(--muted); font-size:0.75rem;">
+            <span>✅ Auto Base64 Converter সক্রিয়: প্রতিটি ছবি HTML-এ <code>data:image/...;base64,...</code> হিসেবে এম্বেড হবে।</span>
+            <button type="button" class="btn-reset" onclick="reconvertAllToBase64()">সব ছবি পুনরায় Base64 করুন</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+          <span style="font-size:0.84rem; color:var(--muted);" id="totalSizeInfo">মোট আনুমানিক সাইজ: 0 KB</span>
+          <button class="btn-reset" onclick="clearAllProducts()" id="clearBtn" style="display:none;">সব মুছুন</button>
+        </div>
+
+        <div class="product-list" id="productList">
+          <div style="text-align:center; padding:2rem 1rem; color:var(--muted); font-size:0.88rem;">
+            এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।<br>উপরের বক্সে ক্লিক করে ছবি আপলোড করুন, তারপর দাম, বিবরণ ও অপশনাল ডেডিকেটেড পেজ লিংক বসান।
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BUSINESS & FOOTER -->
+      <div id="tab-business" class="tab-pane">
+        <div class="form-group">
+          <div class="label-row">
+            <label for="bizName">ব্র্যান্ড / দোকানের নাম</label>
+            <button class="btn-reset" onclick="resetField('bizName', 'ঐতিহ্য হ্যান্ডলুম বুটিক')">Reset</button>
+          </div>
+          <input type="text" id="bizName" value="ঐতিহ্য হ্যান্ডলুম বুটিক" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="bizTagline">ট্যাগলাইন / মূল অফার</label>
+            <button class="btn-reset" onclick="resetField('bizTagline', 'খাঁটি তাঁত ও হ্যান্ডক্রাফটেড কালেকশন — সারা ভারতে হোম ডেলিভারি')">Reset</button>
+          </div>
+          <input type="text" id="bizTagline" value="খাঁটি তাঁত ও হ্যান্ডক্রাফটেড কালেকশন — সারা ভারতে হোম ডেলিভারি" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="offerBanner">টপ প্রোমো / অ্যানাউন্সমেন্ট ব্যানার (ঐচ্ছিক)</label>
+            <button class="btn-reset" onclick="resetField('offerBanner', '🔥 সীমিত সময়ের অফার: ২টি প্রোডাক্ট অর্ডারে ফ্রি ডেলিভারি!')">Reset</button>
+          </div>
+          <input type="text" id="offerBanner" value="🔥 সীমিত সময়ের অফার: ২টি প্রোডাক্ট অর্ডারে ফ্রি ডেলিভারি!" oninput="updatePreview()">
+          <div class="field-hint">ফাঁকা রাখলে ব্যানারটি দেখাবে না।</div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="bizBio">সংক্ষিপ্ত পরিচয় / কেন কিনবেন</label>
+            <button class="btn-reset" onclick="resetField('bizBio', 'সরাসরি কারিগরদের কাছ থেকে সংগ্রহ করা প্রতিটি প্রোডাক্ট আমরা যত্নসহকারে আপনাদের কাছে পৌঁছে দিই। পছন্দ হলে এক ক্লিকেই WhatsApp বা Messenger-এ অর্ডার করুন।')">Reset</button>
+          </div>
+          <textarea id="bizBio" oninput="updatePreview()">সরাসরি কারিগরদের কাছ থেকে সংগ্রহ করা প্রতিটি প্রোডাক্ট আমরা যত্নসহকারে আপনাদের কাছে পৌঁছে দিই। পছন্দ হলে এক ক্লিকেই WhatsApp বা Messenger-এ অর্ডার করুন।</textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <div class="label-row">
+              <label for="currencySymbol">কারেন্সি চিহ্ন</label>
+              <button class="btn-reset" onclick="resetField('currencySymbol', '₹')">Reset</button>
+            </div>
+            <input type="text" id="currencySymbol" value="₹" oninput="updatePreview()">
+          </div>
+          <div class="form-group">
+            <div class="label-row">
+              <label for="socialLink">ফেসবুক পেজ / ইনস্টাগ্রাম লিংক</label>
+              <button class="btn-reset" onclick="resetField('socialLink', '')">Reset</button>
+            </div>
+            <input type="url" id="socialLink" placeholder="https://facebook.com/..." oninput="updatePreview()">
+          </div>
+        </div>
+
+        <div class="form-section-box">
+          <div class="form-section-title">
+            <span>ফুটার কপিরাইট (জেনারেটেড HTML-এর জন্য)</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0.7rem;">
+            <div class="label-row">
+              <label for="clientCopyright">ক্লায়েন্ট / বিজনেস ওনারের নাম</label>
+              <button class="btn-reset" onclick="resetField('clientCopyright', '')">Reset</button>
+            </div>
+            <input type="text" id="clientCopyright" placeholder="ফাঁকা রাখলে ব্র্যান্ডের নামই ব্যবহৃত হবে" oninput="updatePreview()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <div class="label-row">
+              <label for="copyrightNote">অতিরিক্ত কপিরাইট লাইন</label>
+              <button class="btn-reset" onclick="resetField('copyrightNote', 'সর্বস্বত্ব সংরক্ষিত।')">Reset</button>
+            </div>
+            <input type="text" id="copyrightNote" value="সর্বস্বত্ব সংরক্ষিত।" oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ORDER & STICKY BAR -->
+      <div id="tab-sticky" class="tab-pane">
+        <div class="form-section-box">
+          <div class="form-section-title">
+            <span>প্রোডাক্ট কার্ডের বাটনসমূহ</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0.7rem;">
+            <div class="label-row">
+              <label for="cardBtnText">অর্ডার বাটনের লেখা</label>
+              <button class="btn-reset" onclick="resetField('cardBtnText', 'অর্ডার করুন (WhatsApp)')">Reset</button>
+            </div>
+            <input type="text" id="cardBtnText" value="অর্ডার করুন (WhatsApp)" oninput="updatePreview()">
+          </div>
+          <div class="form-group" style="margin-bottom:0.5rem;">
+            <div class="label-row">
+              <label for="defaultDetailsBtnText">ডিফল্ট বিস্তারিত পেজ বাটনের লেখা (ঐচ্ছিক)</label>
+              <button class="btn-reset" onclick="resetField('defaultDetailsBtnText', 'বিস্তারিত দেখুন')">Reset</button>
+            </div>
+            <input type="text" id="defaultDetailsBtnText" value="বিস্তারিত দেখুন" oninput="updatePreview()">
+          </div>
+          <div class="field-hint">
+            * কোনো প্রোডাক্টে ডেডিকেটেড পেজ লিংক না দিলে সেখানে বিস্তারিত বাটন দেখাবে না—শুধু অর্ডার বাটনই থাকবে।
+          </div>
+        </div>
+
+        <div class="form-section-box">
+          <div class="form-section-title">
+            <span>Sticky Bar with Space at Bottom</span>
+            <label style="display:flex; align-items:center; gap:0.4rem; font-weight:600; font-size:0.84rem; margin:0;">
+              <input type="checkbox" id="enableStickyBar" checked onchange="updatePreview()" style="width:auto;">
+              চালু রাখো
+            </label>
+          </div>
+          <p class="field-hint" style="margin-bottom:0.85rem;">
+            বাইয়ার্সদের দ্রুত অর্ডার ও জিজ্ঞাসার জন্য নিচে স্টিকি বার থাকবে এবং ফুটার যেন ঢাকা না পড়ে সেজন্য নিচে পর্যাপ্ত ফাঁকা জায়গা থাকবে।
+          </p>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="stickyText">স্টিকি বারের CTA বার্তা</label>
+              <button class="btn-reset" onclick="resetField('stickyText', 'অর্ডার বা বিস্তারিত জানতে যোগাযোগ করুন:')">Reset</button>
+            </div>
+            <input type="text" id="stickyText" value="অর্ডার বা বিস্তারিত জানতে যোগাযোগ করুন:" oninput="updatePreview()">
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="waNumber">হোয়াটসঅ্যাপ নম্বর</label>
+                <button class="btn-reset" onclick="resetField('waNumber', '')">Reset</button>
+              </div>
+              <input type="text" id="waNumber" placeholder="919800000000" oninput="updatePreview()">
+              <div class="field-hint">কান্ট্রি কোডসহ (যেমন: 91...)</div>
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="waBtnLabel">WhatsApp বাটন টেক্সট</label>
+                <button class="btn-reset" onclick="resetField('waBtnLabel', 'WhatsApp অর্ডার')">Reset</button>
+              </div>
+              <input type="text" id="waBtnLabel" value="WhatsApp অর্ডার" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="waMessage">সাধারণ WhatsApp অটো-মেসেজ</label>
+              <button class="btn-reset" onclick="resetField('waMessage', 'নমস্কার, আপনার প্রোডাক্ট ক্যাটালগ দেখে যোগাযোগ করছি।')">Reset</button>
+            </div>
+            <input type="text" id="waMessage" value="নমস্কার, আপনার প্রোডাক্ট ক্যাটালগ দেখে যোগাযোগ করছি।" oninput="updatePreview()">
+          </div>
+
+          <hr style="border:none; border-top:1px dashed var(--border); margin:0.85rem 0;">
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="messengerLink">মেসেঞ্জার লিংক / ইউজারনেম</label>
+              <button class="btn-reset" onclick="resetField('messengerLink', '')">Reset</button>
+            </div>
+            <input type="text" id="messengerLink" placeholder="যেমন: yourpage বা https://m.me/yourpage" oninput="updatePreview()">
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <div class="label-row">
+              <label for="messengerBtnLabel">Messenger বাটন টেক্সট</label>
+              <button class="btn-reset" onclick="resetField('messengerBtnLabel', 'Messenger')">Reset</button>
+            </div>
+            <input type="text" id="messengerBtnLabel" value="Messenger" oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: DESIGN -->
+      <div id="tab-design" class="tab-pane">
+        <div class="form-group">
+          <label for="catalogTheme">ক্যাটালগ থিম</label>
+          <select id="catalogTheme" onchange="updatePreview()">
+            <option value="emerald">ফরেস্ট এমারেল্ড (বিশ্বাসযোগ্য ও প্রিমিয়াম)</option>
+            <option value="minimal">মডার্ন মিনিমাল (ই-কমার্স স্টোর লুক)</option>
+            <option value="dark">লাক্সারি ডার্ক (জুয়েলারি/ফ্যাশন/গ্যাজেটের জন্য)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="aspectRatio">প্রোডাক্ট ছবির অনুপাত</label>
+          <select id="aspectRatio" onchange="updatePreview()">
+            <option value="4/5">4:5 (ফ্যাশন / শাড়ি / পোর্ট্রেট প্রোডাক্ট - সেরা)</option>
+            <option value="1/1" selected>1:1 (স্কোয়ার - সব ধরনের প্রোডাক্টের জন্য)</option>
+            <option value="4/3">4:3 (ল্যান্ডস্কেপ / গ্যাজেট / প্যাকেজ)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; margin-top:0.8rem;">
+          <input type="checkbox" id="showFilter" checked onchange="updatePreview()" style="width:auto;">
+          <label for="showFilter" style="margin:0; font-weight:500;">ক্যাটাগরি ফিল্টার বাটন দেখাও</label>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+          <input type="checkbox" id="showSearch" checked onchange="updatePreview()" style="width:auto;">
+          <label for="showSearch" style="margin:0; font-weight:500;">প্রোডাক্ট সার্চ বক্স দেখাও</label>
+        </div>
+
+        <div class="form-group" style="margin-top:1rem;">
+          <div class="label-row">
+            <label for="fileName">ডাউনলোড ফাইলের নাম</label>
+            <button class="btn-reset" onclick="resetField('fileName', 'product-catalog')">Reset</button>
+          </div>
+          <input type="text" id="fileName" value="product-catalog">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT LIVE PREVIEW PANEL -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2>লাইভ প্রিভিউ (১০০% মোবাইল রেসপন্সিভ)</h2>
+      <div class="preview-toolbar">
+        <button class="device-btn active" onclick="setPreviewMode('desktop', this)">ডেস্কটপ</button>
+        <button class="device-btn" onclick="setPreviewMode('tablet', this)">ট্যাবলেট</button>
+        <button class="device-btn" onclick="setPreviewMode('mobile', this)">মোবাইল</button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <iframe id="previewFrame" class="preview-iframe" title="Catalog Live Preview"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="app-footer">
+  © <span id="appYear"></span> Siva Prasad Mukherjee • Offline Business Product Catalog Builder
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  document.getElementById('appYear').textContent = new Date().getFullYear();
+
+  let products = [];
+  let previewTimer = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function setPreviewMode(mode, btn) {
+    document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const frame = document.getElementById('previewFrame');
+    frame.className = 'preview-iframe ' + (mode === 'desktop' ? '' : mode);
+  }
+
+  function resetField(id, defaultVal) {
+    document.getElementById(id).value = defaultVal;
+    updatePreview();
+  }
+
+  // Drag & Drop
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFiles(e.target.files);
+    fileInput.value = '';
+  });
+
+  function estimateKB(dataUrl) {
+    return Math.round((dataUrl.length * 3) / 4 / 1024);
+  }
+
+  async function compressImage(file, maxWidth, quality) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/webp', quality);
+          const fallback = dataUrl.startsWith('data:image/webp') ? dataUrl : canvas.toDataURL('image/jpeg', quality);
+          resolve({ dataUrl: fallback });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFiles(fileList) {
+    const maxWidth = parseInt(document.getElementById('maxWidth').value, 10);
+    const quality = parseFloat(document.getElementById('imgQuality').value);
+    const imageFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    if (!imageFiles.length) return;
+
+    showToast(`${imageFiles.length}টি প্রোডাক্ট ছবি প্রসেস হচ্ছে...`);
+    for (const file of imageFiles) {
+      const res = await compressImage(file, maxWidth, quality);
+      const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
+      const codeNum = String(products.length + 101);
+      products.push({
+        id: 'pr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        src: res.dataUrl,
+        name: cleanName,
+        code: 'P-' + codeNum,
+        category: 'নতুন কালেকশন',
+        price: '990',
+        oldPrice: '',
+        badge: '',
+        stock: 'In Stock',
+        desc: '',
+        detailUrl: '',
+        detailLabel: '',
+        sizeKB: estimateKB(res.dataUrl)
+      });
+    }
+    renderProductList();
+    updatePreview();
+    showToast(`${imageFiles.length}টি প্রোডাক্ট যোগ হয়েছে!`);
+  }
+
+  function renderProductList() {
+    const list = document.getElementById('productList');
+    document.getElementById('prodCount').textContent = products.length;
+    const totalKB = products.reduce((sum, p) => sum + p.sizeKB, 0);
+    document.getElementById('totalSizeInfo').textContent =
+      `মোট আনুমানিক সাইজ: ${totalKB > 1024 ? (totalKB/1024).toFixed(2) + ' MB' : totalKB + ' KB'}`;
+    document.getElementById('clearBtn').style.display = products.length ? 'inline-block' : 'none';
+
+    if (!products.length) {
+      list.innerHTML = `<div style="text-align:center; padding:2rem 1rem; color:var(--muted); font-size:0.88rem;">
+        এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।<br>উপরের বক্সে ক্লিক করে ছবি আপলোড করুন, তারপর দাম, বিবরণ ও অপশনাল ডেডিকেটেড পেজ লিংক বসান।
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = products.map((p, idx) => `
+      <div class="product-card-edit">
+        <img src="${p.src}" class="prod-thumb" alt="product">
+        <div class="prod-meta-inputs">
+          <input type="text" value="${escapeAttr(p.name)}" placeholder="প্রোডাক্টের নাম" oninput="updateProd(${idx}, 'name', this.value)">
+          <div class="grid-2">
+            <input type="text" value="${escapeAttr(p.price)}" placeholder="বিক্রয় মূল্য (যেমন: 990)" oninput="updateProd(${idx}, 'price', this.value)">
+            <input type="text" value="${escapeAttr(p.oldPrice)}" placeholder="পূর্বের দাম (ঐচ্ছিক)" oninput="updateProd(${idx}, 'oldPrice', this.value)">
+          </div>
+          <div class="grid-2">
+            <input type="text" value="${escapeAttr(p.category)}" placeholder="ক্যাটাগরি" oninput="updateProd(${idx}, 'category', this.value)">
+            <input type="text" value="${escapeAttr(p.code)}" placeholder="কোড (যেমন: P-101)" oninput="updateProd(${idx}, 'code', this.value)">
+          </div>
+          <div class="grid-2">
+            <input type="text" value="${escapeAttr(p.badge)}" placeholder="ব্যাজ (যেমন: Best Seller)" oninput="updateProd(${idx}, 'badge', this.value)">
+            <select onchange="updateProd(${idx}, 'stock', this.value)">
+              <option value="In Stock" ${p.stock==='In Stock'?'selected':''}>In Stock</option>
+              <option value="Limited Stock" ${p.stock==='Limited Stock'?'selected':''}>Limited Stock</option>
+              <option value="Sold Out" ${p.stock==='Sold Out'?'selected':''}>Sold Out</option>
+            </select>
+          </div>
+          <input type="text" value="${escapeAttr(p.desc)}" placeholder="সংক্ষিপ্ত বিবরণ / সাইজ / কাপড় (ঐচ্ছিক)" oninput="updateProd(${idx}, 'desc', this.value)">
+          <div class="prod-opt-box">
+            <span class="prod-opt-label">🔗 ডেডিকেটেড প্রোডাক্ট পেজ (ঐচ্ছিক — ফাঁকা থাকলে বাটন দেখাবে না)</span>
+            <input type="url" value="${escapeAttr(p.detailUrl)}" placeholder="পেজ URL (যেমন: https://example.com/product-details)" oninput="updateProd(${idx}, 'detailUrl', this.value)">
+            <input type="text" value="${escapeAttr(p.detailLabel)}" placeholder="বাটনের লেখা (ঐচ্ছিক, ডিফল্ট: বিস্তারিত দেখুন)" oninput="updateProd(${idx}, 'detailLabel', this.value)">
+          </div>
+          <div class="prod-card-actions">
+            <div class="move-btns">
+              <button class="btn-reset" onclick="moveProd(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>▲</button>
+              <button class="btn-reset" onclick="moveProd(${idx}, 1)" ${idx === products.length - 1 ? 'disabled' : ''}>▼</button>
+              <span class="size-badge">Base64 • ${p.sizeKB} KB</span>
+            </div>
+            <button class="btn btn-danger" onclick="removeProd(${idx})">মুছুন</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updateProd(idx, field, val) {
+    products[idx][field] = val;
+    debouncedPreview();
+  }
+  function moveProd(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= products.length) return;
+    [products[idx], products[target]] = [products[target], products[idx]];
+    renderProductList();
+    updatePreview();
+  }
+  function removeProd(idx) {
+    products.splice(idx, 1);
+    renderProductList();
+    updatePreview();
+  }
+  function clearAllProducts() {
+    if (!confirm('সব প্রোডাক্ট তালিকা থেকে মুছে ফেলবেন?')) return;
+    products = [];
+    renderProductList();
+    updatePreview();
+  }
+
+  function escapeAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function normalizeMessengerUrl(raw) {
+    const v = (raw || '').trim();
+    if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    if (/^m\.me\//i.test(v)) return 'https://' + v;
+    return 'https://m.me/' + v.replace(/^@/, '');
+  }
+  function normalizeExternalUrl(raw) {
+    const v = (raw || '').trim();
+    if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    return 'https://' + v;
+  }
+  function debouncedPreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 250);
+  }
+
+  function generateCatalogHTML() {
+    const rawBizName = document.getElementById('bizName').value.trim() || 'আমাদের প্রোডাক্ট ক্যাটালগ';
+    const bizName = escapeHtml(rawBizName);
+    const bizTagline = escapeHtml(document.getElementById('bizTagline').value.trim());
+    const offerBanner = escapeHtml(document.getElementById('offerBanner').value.trim());
+    const bizBio = escapeHtml(document.getElementById('bizBio').value.trim());
+    const currency = escapeHtml(document.getElementById('currencySymbol').value.trim() || '₹');
+    const socialLink = document.getElementById('socialLink').value.trim();
+
+    const clientCopy = document.getElementById('clientCopyright').value.trim();
+    const copyrightOwner = escapeHtml(clientCopy || rawBizName);
+    const copyrightNote = escapeHtml(document.getElementById('copyrightNote').value.trim());
+
+    const cardBtnText = escapeHtml(document.getElementById('cardBtnText').value.trim() || 'অর্ডার করুন');
+    const defaultDetailsBtnText = escapeHtml(document.getElementById('defaultDetailsBtnText').value.trim() || 'বিস্তারিত দেখুন');
+    const enableSticky = document.getElementById('enableStickyBar').checked;
+    const stickyText = escapeHtml(document.getElementById('stickyText').value.trim());
+    const waNum = document.getElementById('waNumber').value.trim().replace(/[^0-9]/g, '');
+    const waLabel = escapeHtml(document.getElementById('waBtnLabel').value.trim() || 'WhatsApp অর্ডার');
+    const waMsg = document.getElementById('waMessage').value.trim() || ('নমস্কার, "' + rawBizName + '"-এর ক্যাটালগ দেখে যোগাযোগ করছি।');
+    const messengerUrl = normalizeMessengerUrl(document.getElementById('messengerLink').value);
+    const messengerLabel = escapeHtml(document.getElementById('messengerBtnLabel').value.trim() || 'Messenger');
+
+    const stickyButtons = [];
+    if (waNum) {
+      stickyButtons.push(`<a class="ct-sb-btn ct-sb-wa" href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${waLabel}</a>`);
+    }
+    if (messengerUrl) {
+      stickyButtons.push(`<a class="ct-sb-btn ct-sb-msg" href="${escapeAttr(messengerUrl)}" target="_blank" rel="noopener">${messengerLabel}</a>`);
+    }
+    const hasActiveSticky = enableSticky && (stickyButtons.length > 0 || stickyText);
+
+    const theme = document.getElementById('catalogTheme').value;
+    const ratio = document.getElementById('aspectRatio').value;
+    const showFilter = document.getElementById('showFilter').checked;
+    const showSearch = document.getElementById('showSearch').checked;
+    const yearNow = new Date().getFullYear();
+
+    const themes = {
+      emerald: {
+        bg: '#f5f7f6', surface: '#ffffff', text: '#1a2420', muted: '#54665f',
+        accent: '#26483c', highlight: '#d2da7e', border: '#dce4e0',
+        heroBg: '#26483c', heroText: '#ffffff', heroMuted: '#d2da7e',
+        priceColor: '#1e5b44'
+      },
+      minimal: {
+        bg: '#f9f9f9', surface: '#ffffff', text: '#111111', muted: '#666666',
+        accent: '#111111', highlight: '#3582be', border: '#e5e5e5',
+        heroBg: '#ffffff', heroText: '#111111', heroMuted: '#3582be',
+        priceColor: '#111111'
+      },
+      dark: {
+        bg: '#101211', surface: '#181c1a', text: '#f1f5f3', muted: '#a0aea8',
+        accent: '#d2da7e', highlight: '#fa72dc', border: '#272e2b',
+        heroBg: '#141816', heroText: '#ffffff', heroMuted: '#d2da7e',
+        priceColor: '#d2da7e'
+      }
+    };
+    const t = themes[theme];
+
+    const catalogData = products.length ? products : [
+      { src: 'https://placehold.co/600x600/26483c/d2da7e?text=Product+1', name: 'হ্যান্ডলুম কটন শাড়ি', code: 'P-101', category: 'শাড়ি', price: '1450', oldPrice: '1850', badge: 'Best Seller', stock: 'In Stock', desc: 'খাঁটি সুতির আরামদায়ক শাড়ি, সাথে ব্লাউজ পিস।', detailUrl: 'https://example.com/saree-details', detailLabel: 'বিস্তারিত দেখুন' },
+      { src: 'https://placehold.co/600x600/3582be/ffffff?text=Product+2', name: 'ডিজাইনার কুর্তি সেট', code: 'P-102', category: 'কুর্তি', price: '980', oldPrice: '', badge: 'New Arrival', stock: 'Limited Stock', desc: 'সাইজ: M, L, XL • পার্টি ও উৎসবের জন্য উপযুক্ত।', detailUrl: '', detailLabel: '' },
+      { src: 'https://placehold.co/600x600/5d8d7f/ffffff?text=Product+3', name: 'হ্যান্ডক্রাফটেড জুয়েলারি', code: 'P-103', category: 'জুয়েলারি', price: '450', oldPrice: '600', badge: 'Hot Deal', stock: 'In Stock', desc: 'অ্যান্টি-টার্নিশ ফিনিশ, হালকা ওজন।', detailUrl: '', detailLabel: '' }
+    ];
+
+    const categories = ['সব প্রোডাক্ট', ...new Set(catalogData.map(p => (p.category || 'অন্যান্য').trim()).filter(Boolean))];
+    const filterButtonsHTML = (showFilter && categories.length > 2) ? `
+      <div class="ct-filters">
+        ${categories.map((c, i) => `<button class="ct-filter-btn ${i===0?'active':''}" data-filter="${escapeAttr(c)}">${escapeHtml(c)}</button>`).join('')}
+      </div>
+    ` : '';
+
+    function buildOrderHref(p) {
+      const msg = `নমস্কার, আমি এই প্রোডাক্টটি অর্ডার করতে চাই:\n• নাম: ${p.name}\n• কোড: ${p.code || 'N/A'}\n• দাম: ${currency}${p.price}`;
+      if (waNum) return `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+      if (messengerUrl) return messengerUrl;
+      return '#';
+    }
+
+    const stickyBarHTML = hasActiveSticky ? `
+  <div class="ct-sticky-bar" role="region" aria-label="Order bar">
+    <div class="ct-sticky-inner">
+      ${stickyText ? `<span class="ct-sticky-text">${stickyText}</span>` : ''}
+      <div class="ct-sticky-actions">${stickyButtons.join('')}</div>
+    </div>
+  </div>` : '';
+
+    return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${bizName} | Product Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: ${t.bg};
+      --surface: ${t.surface};
+      --text: ${t.text};
+      --muted: ${t.muted};
+      --accent: ${t.accent};
+      --border: ${t.border};
+      --hero-bg: ${t.heroBg};
+      --hero-text: ${t.heroText};
+      --hero-muted: ${t.heroMuted};
+      --price: ${t.priceColor};
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      ${hasActiveSticky ? 'padding-bottom: 105px;' : ''}
+    }
+    img { max-width: 100%; display: block; }
+    .ct-promo {
+      background: #111815;
+      color: #d2da7e;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+    }
+    .ct-hero {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 3rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .ct-hero-inner { max-width: 780px; margin: 0 auto; }
+    .ct-tagline {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--hero-muted);
+      margin-bottom: 0.45rem;
+    }
+    .ct-hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.7rem;
+    }
+    .ct-bio { font-size: 0.98rem; opacity: 0.92; max-width: 620px; margin: 0 auto; }
+    .ct-social-btn {
+      display: inline-block;
+      margin-top: 1.1rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--hero-muted);
+      color: var(--hero-text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .ct-container { max-width: 1280px; margin: 0 auto; padding: 1.75rem 1rem 3rem; }
+    .ct-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+    .ct-search {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.65rem 1rem;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .ct-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .ct-filter-btn {
+      padding: 0.42rem 1.05rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ct-filter-btn.active, .ct-filter-btn:hover {
+      background: var(--accent);
+      color: ${theme === 'dark' ? '#111' : '#fff'};
+      border-color: var(--accent);
+    }
+
+    /* Grid */
+    .ct-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    @media (max-width: 960px) { .ct-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .ct-grid { grid-template-columns: 1fr; } }
+
+    .ct-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .ct-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,0.1); }
+    .ct-card.hidden { display: none; }
+    .ct-img-wrap {
+      position: relative;
+      aspect-ratio: ${ratio};
+      overflow: hidden;
+      background: #e9eeec;
+      cursor: zoom-in;
+    }
+    .ct-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .ct-card:hover .ct-img-wrap img { transform: scale(1.04); }
+    .ct-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 99px;
+    }
+    .ct-stock-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.68);
+      color: #fff;
+    }
+    .ct-stock-tag.sold { background: #dc2626; }
+    .ct-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+    .ct-cat { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .ct-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .ct-price-row { display: flex; align-items: baseline; gap: 0.55rem; margin-bottom: 0.45rem; }
+    .ct-price { font-size: 1.25rem; font-weight: 700; color: var(--price); }
+    .ct-old-price { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+    .ct-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.9rem; flex: 1; }
+    .ct-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .ct-detail-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.56rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .ct-detail-btn:hover {
+      background: var(--accent);
+      color: ${theme === 'dark' ? '#111' : '#fff'};
+    }
+    .ct-order-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      background: #1fa855;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
+    }
+    .ct-order-btn:hover { opacity: 0.92; }
+    .ct-order-btn.disabled { background: #9ca3af; pointer-events: none; }
+
+    /* Lightbox */
+    .ct-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,14,12,0.93);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.25rem;
+      z-index: 9999;
+    }
+    .ct-lightbox.open { display: flex; }
+    .ct-lb-img { max-width: 92vw; max-height: 75vh; border-radius: 10px; object-fit: contain; }
+    .ct-lb-close {
+      position: fixed; top: 18px; right: 18px;
+      background: rgba(255,255,255,0.18); color: #fff; border: none;
+      border-radius: 50%; width: 42px; height: 42px; font-size: 1.4rem; cursor: pointer;
+    }
+    .ct-lb-info { color: #fff; text-align: center; margin-top: 0.9rem; max-width: 600px; }
+
+    /* Footer */
+    .ct-footer {
+      text-align: center;
+      padding: 1.85rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Sticky Bar with Space at Bottom */
+    .ct-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0 12px 12px;
+      z-index: 950;
+      pointer-events: none;
+    }
+    .ct-sticky-inner {
+      pointer-events: auto;
+      max-width: 960px;
+      margin: 0 auto;
+      background: ${theme === 'dark' ? 'rgba(24,28,26,0.96)' : 'rgba(255,255,255,0.97)'};
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.16);
+      backdrop-filter: blur(8px);
+    }
+    .ct-sticky-text { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .ct-sticky-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .ct-sb-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 0.88rem; font-weight: 700;
+      padding: 0.48rem 1.1rem; border-radius: 99px; color: #fff;
+    }
+    .ct-sb-wa { background: #1fa855; }
+    .ct-sb-msg { background: #0084ff; }
+    @media (max-width: 600px) {
+      .ct-sticky-inner { flex-direction: column; text-align: center; }
+      .ct-sticky-actions { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  ${offerBanner ? `<div class="ct-promo">${offerBanner}</div>` : ''}
+  <section class="ct-hero">
+    <div class="ct-hero-inner">
+      ${bizTagline ? `<div class="ct-tagline">${bizTagline}</div>` : ''}
+      <h1>${bizName}</h1>
+      ${bizBio ? `<p class="ct-bio">${bizBio}</p>` : ''}
+      ${socialLink ? `<a class="ct-social-btn" href="${escapeAttr(socialLink)}" target="_blank" rel="noopener">আমাদের পেজ দেখুন</a>` : ''}
+    </div>
+  </section>
+
+  <main class="ct-container">
+    <div class="ct-controls">
+      ${showSearch ? `<input type="text" id="ctSearch" class="ct-search" placeholder="প্রোডাক্টের নাম বা কোড লিখে খুঁজুন...">` : ''}
+      ${filterButtonsHTML}
+    </div>
+
+    <div class="ct-grid" id="ctGrid">
+      ${catalogData.map((p, idx) => {
+        const isSold = p.stock === 'Sold Out';
+        const dUrl = normalizeExternalUrl(p.detailUrl);
+        const dLabel = escapeHtml((p.detailLabel || '').trim() || defaultDetailsBtnText);
+        return `
+        <article class="ct-card" data-cat="${escapeAttr((p.category || 'অন্যান্য').trim())}" data-search="${escapeAttr((p.name + ' ' + (p.code || '') + ' ' + (p.category || '')).toLowerCase())}">
+          <div class="ct-img-wrap" onclick="openLB(${idx})">
+            <img src="${p.src}" alt="${escapeAttr(p.name)}" loading="lazy">
+            ${p.badge ? `<span class="ct-badge">${escapeHtml(p.badge)}</span>` : ''}
+            ${p.stock && p.stock !== 'In Stock' ? `<span class="ct-stock-tag ${isSold?'sold':''}">${escapeHtml(p.stock)}</span>` : ''}
+          </div>
+          <div class="ct-body">
+            <div class="ct-cat">${escapeHtml(p.category || 'কালেকশন')}${p.code ? ' • কোড: ' + escapeHtml(p.code) : ''}</div>
+            <h2 class="ct-title">${escapeHtml(p.name)}</h2>
+            <div class="ct-price-row">
+              <span class="ct-price">${currency}${escapeHtml(p.price)}</span>
+              ${p.oldPrice ? `<span class="ct-old-price">${currency}${escapeHtml(p.oldPrice)}</span>` : ''}
+            </div>
+            ${p.desc ? `<p class="ct-desc">${escapeHtml(p.desc)}</p>` : `<div style="flex:1;"></div>`}
+            <div class="ct-btn-group">
+              ${dUrl ? `<a class="ct-detail-btn" href="${escapeAttr(dUrl)}" target="_blank" rel="noopener">${dLabel}</a>` : ''}
+              <a class="ct-order-btn ${isSold?'disabled':''}" href="${isSold ? '#' : buildOrderHref(p)}" target="_blank" rel="noopener">
+                ${isSold ? 'স্টক শেষ (Sold Out)' : cardBtnText}
+              </a>
+            </div>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>
+  </main>
+
+  <div class="ct-lightbox" id="ctLB" onclick="if(event.target===this)closeLB()">
+    <button class="ct-lb-close" onclick="closeLB()">&times;</button>
+    <img id="ctLBImg" class="ct-lb-img" src="" alt="">
+    <div class="ct-lb-info">
+      <h3 id="ctLBTitle"></h3>
+      <p id="ctLBDesc"></p>
+    </div>
+  </div>
+
+  <footer class="ct-footer">
+    © ${yearNow} ${copyrightOwner}${copyrightNote ? '. ' + copyrightNote : ''}
+  </footer>
+
+  ${stickyBarHTML}
+
+  <script>
+    const lbItems = ${JSON.stringify(catalogData.map(p => ({ src: p.src, title: p.name + ' (' + currency + p.price + ')', desc: p.desc || '' })))};
+    function openLB(i) {
+      document.getElementById('ctLBImg').src = lbItems[i].src;
+      document.getElementById('ctLBTitle').textContent = lbItems[i].title;
+      document.getElementById('ctLBDesc').textContent = lbItems[i].desc;
+      document.getElementById('ctLB').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLB() {
+      document.getElementById('ctLB').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+    let activeCat = 'সব প্রোডাক্ট';
+    let searchTerm = '';
+    function applyFilters() {
+      document.querySelectorAll('.ct-card').forEach(card => {
+        const matchCat = activeCat === 'সব প্রোডাক্ট' || card.getAttribute('data-cat') === activeCat;
+        const matchSearch = !searchTerm || card.getAttribute('data-search').includes(searchTerm);
+        card.classList.toggle('hidden', !(matchCat && matchSearch));
+      });
+    }
+    document.querySelectorAll('.ct-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ct-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+    const searchEl = document.getElementById('ctSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', e => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+    }
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function updatePreview() {
+    document.getElementById('previewFrame').srcdoc = generateCatalogHTML();
+  }
+
+  function downloadHTML() {
+    const html = generateCatalogHTML();
+    const fname = (document.getElementById('fileName').value.trim() || 'product-catalog')
+      .replace(/[^a-zA-Z0-9-_]/g, '-') + '.html';
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    showToast(`${fname} ডাউনলোড হয়েছে!`);
+  }
+
+  function copyHTML() {
+    navigator.clipboard.writeText(generateCatalogHTML()).then(() => {
+      showToast('সম্পূর্ণ ক্যাটালগ HTML কোড কপি হয়েছে!');
+    }).catch(() => {
+      showToast('কপি করতে সমস্যা হয়েছে, অনুগ্রহ করে ডাউনলোড করুন।');
+    });
+  }
+
+  function isBase64DataUrl(s) {
+    return typeof s === 'string' && /^data:image\/[a-zA-Z0-9.+-]+;base64,/.test(s);
+  }
+
+  async function reconvertAllToBase64() {
+    if (!products.length) {
+      showToast('আগে অন্তত একটি ছবি আপলোড করুন।');
+      return;
+    }
+    const maxWidth = parseInt(document.getElementById('maxWidth').value, 10);
+    const quality = parseFloat(document.getElementById('imgQuality').value);
+    showToast('সব ছবি Base64-এ পুনরায় কনভার্ট হচ্ছে...');
+    for (let i = 0; i < products.length; i++) {
+      const p = products[i];
+      if (!p.src) continue;
+      const converted = await new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const webp = canvas.toDataURL('image/webp', quality);
+          resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(p.src);
+        img.src = p.src;
+      });
+      p.src = converted;
+      p.sizeKB = estimateKB(converted);
+    }
+    renderProductList();
+    updatePreview();
+    showToast('সব ছবি Base64 হিসেবে আপডেট হয়েছে!');
+  }
+
+  updatePreview();
+</script>
+</body>
+</html>
