@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilt Pill Overlay Studio Pro — Complete Offline App</title>
+  <link rel="icon" href="spm.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --p-forest: #26483c;
+      --p-pink: #fa72dc;
+      --p-blue: #3582be;
+      --p-lime: #d2da7e;
+      --p-sage: #5d8d7f;
+      --bg: #0e1815;
+      --panel: #16241f;
+      --panel-2: #1e322b;
+      --text: #f3f7f5;
+      --muted: #b6c8c1;
+      --border: rgba(210, 218, 126, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      background: radial-gradient(circle at top left, rgba(53, 130, 190, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom right, rgba(250, 114, 220, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, var(--p-forest), #1a342b);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--p-lime); box-shadow: 0 0 0 4px rgba(93, 141, 127, 0.35);
+    }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .toolbar-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(210, 218, 126, 0.16); color: var(--p-lime);
+      border: 1px solid rgba(210, 218, 126, 0.35);
+    }
+    .app-grid {
+      max-width: 1400px; margin: 0 auto; padding: 16px;
+      display: grid; grid-template-columns: minmax(330px, 460px) 1fr; gap: 16px;
+    }
+    @media (max-width: 980px) { .app-grid { grid-template-columns: 1fr; } }
+
+    .controls {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+      max-height: calc(100vh - 110px); overflow-y: auto;
+    }
+    @media (max-width: 980px) { .controls { max-height: none; } }
+
+    .card {
+      background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; padding: 12px;
+    }
+    .card-title {
+      font-size: 0.9rem; font-weight: 700; color: var(--p-lime);
+      margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    textarea, input[type="text"], select, input[type="file"] {
+      width: 100%; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 18, 15, 0.75); color: var(--text); padding: 8px 10px;
+      font-family: inherit; font-size: 0.92rem;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .field-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    .mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07);
+      color: var(--text); border-radius: 7px; padding: 4px 8px; font-size: 0.76rem; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--p-pink); color: var(--p-pink); }
+    .mini-btn.active { background: var(--p-blue); border-color: var(--p-blue); color: #fff; }
+
+    .inline-check {
+      display: flex; align-items: center; gap: 7px; font-size: 0.84rem;
+      color: var(--text); cursor: pointer;
+    }
+    .palette-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .swatch {
+      width: 24px; height: 24px; border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.35); cursor: pointer;
+    }
+    .emoji-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .emoji-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
+      color: #fff; border-radius: 7px; padding: 3px 7px; font-size: 0.95rem; cursor: pointer;
+    }
+    .layer-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+    .layer-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 8px; background: rgba(10, 18, 15, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.83rem; cursor: pointer;
+    }
+    .layer-item.selected { border-color: var(--p-lime); background: rgba(210, 218, 126, 0.12); }
+
+    .btn-primary, .btn-accent, .btn-batch {
+      width: 100%; border: none; border-radius: 11px; padding: 11px 14px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 800; cursor: pointer; color: #fff;
+    }
+    .btn-accent { background: linear-gradient(135deg, var(--p-pink), #b84aa0); }
+    .btn-primary { background: linear-gradient(135deg, var(--p-blue), var(--p-sage)); }
+    .btn-batch { background: linear-gradient(135deg, #26483c, var(--p-lime)); color: #0e1815; }
+
+    .stage-panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .canvas-wrap {
+      width: 100%; display: flex; justify-content: center; align-items: center;
+      background: repeating-conic-gradient(#1b2924 0% 25%, #131e1a 0% 50%) 50% / 24px 24px;
+      border-radius: 14px; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden;
+    }
+    canvas {
+      max-width: 100%; max-height: 76vh; width: auto; height: auto; border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); touch-action: none; cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .hint { font-size: 0.83rem; color: var(--muted); text-align: center; }
+    footer {
+      text-align: center; padding: 16px; color: var(--muted);
+      font-size: 0.86rem; border-top: 1px solid var(--border); margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Tilt Pill Overlay Studio Pro</h1>
+    </div>
+    <div class="toolbar-top">
+      <button class="mini-btn" id="undoBtn" type="button" title="Ctrl+Z">Undo</button>
+      <button class="mini-btn" id="redoBtn" type="button" title="Ctrl+Y">Redo</button>
+      <span class="badge" id="fontStatusBadge">Font: Checking...</span>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    <section class="controls">
+      <!-- 1. Photo, Pan/Zoom & Ratio -->
+      <div class="card">
+        <div class="card-title">
+          <span>১. ছবি, প্যান/জুম ও রেশিও</span>
+          <button class="mini-btn" id="resetPhotoBtn" type="button">Reset</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" />
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="ratioSelect">ডাউনলোড রেশিও</label>
+            <select id="ratioSelect">
+              <option value="original">Original</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="4:5" selected>4:5 Portrait</option>
+              <option value="3:4">3:4 Classic</option>
+              <option value="9:16">9:16 Reels/Story</option>
+              <option value="16:9">16:9 Landscape</option>
+              <option value="1.91:1">1.91:1 Banner</option>
+            </select>
+          </div>
+          <div>
+            <label for="fitMode">ফিট মোড</label>
+            <select id="fitMode">
+              <option value="cover" selected>Cover Crop</option>
+              <option value="contain-blur">Blur Backdrop</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="photoZoom">জুম (<span id="zoomVal">100</span>%)</label>
+            <input type="range" id="photoZoom" min="100" max="220" value="100" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="mini-btn" id="dragPhotoToggle" style="width:100%;padding:8px;">Drag Photo: OFF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Multi-Layer Text Overlay -->
+      <div class="card">
+        <div class="card-title">
+          <span>২. মাল্টি-লেয়ার টেক্সট ওভারলে</span>
+          <div style="display:flex;gap:4px;">
+            <button class="mini-btn" id="addLayerBtn" type="button">+ Layer</button>
+            <button class="mini-btn" id="dupLayerBtn" type="button">Dup</button>
+            <button class="mini-btn" id="delLayerBtn" type="button">Del</button>
+          </div>
+        </div>
+
+        <div class="layer-list" id="layerList"></div>
+
+        <div class="row-3">
+          <button type="button" class="mini-btn" id="moveLayerUpBtn">↑ Up (z)</button>
+          <button type="button" class="mini-btn" id="moveLayerDownBtn">↓ Down (z)</button>
+          <button type="button" class="mini-btn" id="centerLayerBtn">Center</button>
+        </div>
+
+        <div class="row-3" style="margin-top:8px;">
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="bn">বাংলা</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+          <select id="pillStyle">
+            <option value="solid" selected>Solid Block</option>
+            <option value="translucent">Translucent</option>
+            <option value="split">Line Pills</option>
+            <option value="gradient">Gradient</option>
+          </select>
+          <select id="quickKitSelect">
+            <option value="">Quick Kit...</option>
+            <option value="bn-gm">বাংলা: শুভ সকাল</option>
+            <option value="bn-gn">বাংলা: শুভ রাত্রি</option>
+            <option value="en-gn">EN: Good Night</option>
+            <option value="hi-gm">हिन्दी: सुप्रभात</option>
+            <option value="promo">Promo Offer</option>
+          </select>
+        </div>
+
+        <div class="field-head" style="margin-top:8px;">
+          <label for="overlayText" style="margin:0;">টেক্সট (Auto-Wrap)</label>
+          <button class="mini-btn" id="clearTextBtn" type="button">Clear</button>
+        </div>
+        <textarea id="overlayText"></textarea>
+
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="emojiInput">ইমোজি (ঐচ্ছিক)</label>
+            <input type="text" id="emojiInput" placeholder="😴" />
+          </div>
+          <div>
+            <label for="tiltAngle">টিল্ট (<span id="tiltVal">-9°</span>)</label>
+            <input type="range" id="tiltAngle" min="-25" max="25" value="-9" />
+          </div>
+        </div>
+
+        <div class="emoji-chips">
+          <button type="button" class="emoji-chip" data-e="😴">😴</button>
+          <button type="button" class="emoji-chip" data-e="🌙">🌙</button>
+          <button type="button" class="emoji-chip" data-e="✨">✨</button>
+          <button type="button" class="emoji-chip" data-e="🙏">🙏</button>
+          <button type="button" class="emoji-chip" data-e="❤️">❤️</button>
+          <button type="button" class="emoji-chip" data-e="🔥">🔥</button>
+        </div>
+
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="fontSize">ফন্ট (<span id="fontVal">54</span>px)</label>
+            <input type="range" id="fontSize" min="22" max="110" value="54" />
+          </div>
+          <div>
+            <label for="pillRadius">বক্স রাউন্ড (<span id="radiusVal">0</span>px)</label>
+            <input type="range" id="pillRadius" min="0" max="48" value="0" />
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="textColor">টেক্সট কালার</label>
+            <input type="color" id="textColor" value="#ffffff" style="width:100%;height:34px;border:none;background:transparent;" />
+          </div>
+          <div>
+            <label for="boxColor">বক্স কালার</label>
+            <input type="color" id="boxColor" value="#243856" style="width:100%;height:34px;border:none;background:transparent;" />
+          </div>
+        </div>
+
+        <div class="palette-row">
+          <button type="button" class="swatch" style="background:#ffffff" data-tcolor="#ffffff"></button>
+          <button type="button" class="swatch" style="background:#d2da7e" data-tcolor="#d2da7e"></button>
+          <button type="button" class="swatch" style="background:#fef08a" data-tcolor="#fef08a"></button>
+          <button type="button" class="swatch" style="background:#fa72dc" data-tcolor="#fa72dc"></button>
+          <button type="button" class="swatch" style="background:#26483c" data-bcolor="#26483c"></button>
+          <button type="button" class="swatch" style="background:#3582be" data-bcolor="#3582be"></button>
+          <button type="button" class="swatch" style="background:#243856" data-bcolor="#243856"></button>
+        </div>
+
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="strokeWidth">স্ট্রোক (<span id="strokeVal">0</span>px)</label>
+            <input type="range" id="strokeWidth" min="0" max="10" value="0" />
+          </div>
+          <div>
+            <label for="shadowBlur">শ্যাডো (<span id="shadowVal">18</span>)</label>
+            <input type="range" id="shadowBlur" min="0" max="45" value="18" />
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-top:8px;">
+          <label class="inline-check"><input type="checkbox" id="showEmoji" checked /> ইমোজি দেখান</label>
+          <label class="inline-check"><input type="checkbox" id="autoFit" checked /> Auto Fit</label>
+        </div>
+      </div>
+
+      <!-- 3. Logo & Guides -->
+      <div class="card">
+        <div class="card-title">
+          <span>৩. লোগো, গাইড ও সেফ-জোন</span>
+          <button class="mini-btn" id="removeLogoBtn" type="button">Remove</button>
+        </div>
+        <input type="file" id="logoInput" accept="image/*" />
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="logoSize">সাইজ (<span id="logoSizeVal">96</span>px)</label>
+            <input type="range" id="logoSize" min="32" max="260" value="96" />
+          </div>
+          <div>
+            <label for="logoRound">রাউন্ড (<span id="logoRoundVal">50</span>%)</label>
+            <input type="range" id="logoRound" min="0" max="50" value="50" />
+          </div>
+        </div>
+        <div class="row-2" style="margin-top:8px;">
+          <label class="inline-check"><input type="checkbox" id="showGuides" checked /> Smart Guides</label>
+          <label class="inline-check"><input type="checkbox" id="showSafeZone" /> Safe Zone</label>
+        </div>
+      </div>
+
+      <!-- 4. Presets & Draggable Watermark -->
+      <div class="card">
+        <div class="card-title">
+          <span>৪. প্রিসেট ও ওয়াটারমার্ক</span>
+          <button class="mini-btn" id="savePresetBtn" type="button">Save Preset</button>
+        </div>
+        <div class="row-2">
+          <select id="presetSelect"><option value="">Saved Presets...</option></select>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="mini-btn" id="exportPresetsBtn" style="flex:1;">JSON ↓</button>
+            <button type="button" class="mini-btn" id="importPresetsBtn" style="flex:1;">JSON ↑</button>
+          </div>
+        </div>
+        <input type="file" id="presetFileInput" accept=".json" style="display:none;" />
+
+        <div style="margin-top:8px;">
+          <div class="field-head">
+            <label class="inline-check" style="margin:0;"><input type="checkbox" id="watermarkToggle" /> Watermark (Drag & Place)</label>
+            <button type="button" class="mini-btn" id="resetWatermarkPosBtn">Reset Pos</button>
+          </div>
+          <input type="text" id="watermarkText" value="Siva Prasad Mukherjee" style="margin-top:6px;" />
+        </div>
+      </div>
+
+      <!-- 5. Export -->
+      <div class="card">
+        <div class="card-title"><span>৫. এক্সপোর্ট ও ব্যাচ ডাউনলোড</span></div>
+        <div class="row-2">
+          <div>
+            <label for="exportFormat">ফরম্যাট</label>
+            <select id="exportFormat">
+              <option value="image/png" selected>PNG</option>
+              <option value="image/jpeg">JPG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+          <div>
+            <label for="exportQuality">কোয়ালিটি (<span id="qualVal">94</span>%)</label>
+            <input type="range" id="exportQuality" min="50" max="100" value="94" />
+          </div>
+        </div>
+        <button type="button" class="btn-accent" id="downloadBtn" style="margin-top:8px;">ডাউনলোড (Current Ratio)</button>
+        <button type="button" class="btn-batch" id="batchDownloadBtn" style="margin-top:8px;">Batch Export (4:5 + 1:1 + 9:16)</button>
+      </div>
+    </section>
+
+    <section class="stage-panel">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="1080" height="1350"></canvas>
+      </div>
+      <div class="hint">টেক্সট লেয়ার, লোগো ও ওয়াটারমার্ক—তিনটিই ড্র্যাগ করে প্লেস করা যায়। Drag Photo চালু করলে মূল ছবিও প্যান করা যাবে।</div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Siva Prasad Mukherjee — Offline Browser Studio Pro</footer>
+
+  <script>
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const $ = (id) => document.getElementById(id);
+
+    function makeLayer(overrides = {}) {
+      return {
+        id: "L" + Math.random().toString(36).slice(2, 7),
+        lang: "en",
+        pillStyle: "solid",
+        text: "Good night\neveryone",
+        emoji: "😴",
+        showEmoji: true,
+        autoFit: true,
+        tilt: -9,
+        fontSize: 54,
+        pillRadius: 0,
+        textColor: "#ffffff",
+        boxColor: "#243856",
+        strokeWidth: 0,
+        shadowBlur: 18,
+        pos: { x: 0.42, y: 0.78 },
+        ...overrides
+      };
+    }
+
+    const state = {
+      photo: null,
+      logo: null,
+      ratio: "4:5",
+      fitMode: "cover",
+      photoZoom: 1,
+      photoPan: { x: 0, y: 0 },
+      dragPhotoMode: false,
+      layers: [makeLayer()],
+      selectedLayerId: null,
+      logoPos: { x: 0.89, y: 0.10 },
+      logoSize: 96,
+      logoRound: 50,
+      logoOpacity: 0.95,
+      showGuides: true,
+      showSafeZone: false,
+      watermark: false,
+      watermarkText: "Siva Prasad Mukherjee",
+      watermarkPos: { x: 0.5, y: 0.96 },
+      exportFormat: "image/png",
+      exportQuality: 0.94,
+      activeDrag: null,
+      dragOffset: { x: 0, y: 0 },
+      lastLayerRects: {},
+      lastLogoRect: null,
+      lastWatermarkRect: null,
+      activeGuides: { v: null, h: null }
+    };
+    state.selectedLayerId = state.layers[0].id;
+
+    const history = { stack: [], index: -1 };
+    function pushHistory() {
+      const snap = JSON.stringify({
+        ratio: state.ratio, fitMode: state.fitMode, photoZoom: state.photoZoom, photoPan: state.photoPan,
+        layers: state.layers, selectedLayerId: state.selectedLayerId,
+        logoPos: state.logoPos, logoSize: state.logoSize, logoRound: state.logoRound,
+        watermark: state.watermark, watermarkText: state.watermarkText, watermarkPos: state.watermarkPos
+      });
+      if (history.stack[history.index] === snap) return;
+      history.stack = history.stack.slice(0, history.index + 1);
+      history.stack.push(snap);
+      history.index++;
+    }
+    function applyHistory(dir) {
+      const next = history.index + dir;
+      if (next < 0 || next >= history.stack.length) return;
+      history.index = next;
+      const d = JSON.parse(history.stack[next]);
+      Object.assign(state, d);
+      syncUI();
+      render();
+    }
+
+    function getSelectedLayer() {
+      return state.layers.find((l) => l.id === state.selectedLayerId) || state.layers[0];
+    }
+
+    function getDims(ratio = state.ratio) {
+      if (ratio === "original" && state.photo) return { w: state.photo.naturalWidth, h: state.photo.naturalHeight };
+      const map = { "1:1": [1080, 1080], "4:5": [1080, 1350], "3:4": [1080, 1440], "9:16": [1080, 1920], "16:9": [1920, 1080], "1.91:1": [1200, 628] };
+      const [w, h] = map[ratio] || [1080, 1350];
+      return { w, h };
+    }
+
+    function getFont(lang) {
+      if (lang === "bn") return '"Noto Sans Bengali", "Plus Jakarta Sans", sans-serif';
+      if (lang === "hi") return '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif';
+      return '"Plus Jakarta Sans", "Noto Sans Bengali", sans-serif';
+    }
+
+    function hexRgba(hex, a) {
+      const c = hex.replace("#", "");
+      const n = parseInt(c, 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.arcTo(x + w, y, x + w, y + h, rad);
+      c.arcTo(x + w, y + h, x, y + h, rad);
+      c.arcTo(x, y + h, x, y, rad);
+      c.arcTo(x, y, x + w, y, rad);
+      c.closePath();
+    }
+
+    function wrapLines(ctxRef, rawText, maxWidth) {
+      const out = [];
+      rawText.split("\n").forEach((para) => {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+        let line = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = line + " " + words[i];
+          if (ctxRef.measureText(test).width <= maxWidth) line = test;
+          else { out.push(line); line = words[i]; }
+        }
+        out.push(line);
+      });
+      return out;
+    }
+
+    function drawPhoto(w, h) {
+      if (!state.photo) {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, "#26483c"); g.addColorStop(0.55, "#192d26"); g.addColorStop(1, "#3582be");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.font = `700 ${Math.round(w * 0.035)}px "Noto Sans Bengali", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("বাম দিক থেকে ছবি আপলোড করুন", w / 2, h * 0.35);
+        return;
+      }
+      const img = state.photo;
+      const imgR = img.naturalWidth / img.naturalHeight;
+      const outR = w / h;
+      const z = state.photoZoom;
+      const px = state.photoPan.x * w;
+      const py = state.photoPan.y * h;
+
+      if (state.fitMode === "contain-blur") {
+        ctx.save();
+        ctx.filter = "blur(28px) brightness(0.75)";
+        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        ctx.drawImage(img, (w - img.naturalWidth * s) / 2, (h - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+        ctx.restore();
+        let dw = w, dh = h;
+        if (imgR > outR) dh = w / imgR; else dw = h * imgR;
+        ctx.drawImage(img, (w - dw * z) / 2 + px, (h - dh * z) / 2 + py, dw * z, dh * z);
+      } else {
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgR > outR) { sw = img.naturalHeight * outR; sx = (img.naturalWidth - sw) / 2; }
+        else { sh = img.naturalWidth / outR; sy = (img.naturalHeight - sh) / 2; }
+        ctx.save();
+        ctx.translate(w / 2 + px, h / 2 + py);
+        ctx.scale(z, z);
+        ctx.drawImage(img, sx, sy, sw, sh, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+    }
+
+    function drawLayer(layer, w, h) {
+      const emoji = layer.showEmoji ? layer.emoji.trim() : "";
+      const scale = Math.max(w, h) / 1200;
+      let fs = Math.round(layer.fontSize * scale);
+      const font = getFont(layer.lang);
+      const maxBoxW = w * 0.84;
+
+      ctx.save();
+      ctx.font = `800 ${fs}px ${font}`;
+      let lines = wrapLines(ctx, layer.text, maxBoxW - fs);
+      if (layer.autoFit && lines.length > 4) {
+        fs = Math.max(Math.round(22 * scale), Math.round(fs * 0.82));
+        ctx.font = `800 ${fs}px ${font}`;
+        lines = wrapLines(ctx, layer.text, maxBoxW - fs);
+      }
+      if (!lines.length && !emoji) { ctx.restore(); return; }
+
+      const padX = Math.round(fs * 0.42);
+      const padY = Math.round(fs * 0.22);
+      const gapY = Math.round(fs * 0.16);
+      const lineH = fs * 1.18;
+
+      const metrics = lines.map((t) => ({ t, w: ctx.measureText(t).width }));
+      const emojiW = emoji ? ctx.measureText(emoji).width + fs * 0.35 : 0;
+      const maxW = metrics.length ? Math.max(...metrics.map((m) => m.w)) : 0;
+      const totalW = Math.min(maxBoxW, maxW + emojiW + padX * 2);
+      const totalH = (metrics.length || 1) * lineH + Math.max(0, metrics.length - 1) * gapY + padY * 2;
+
+      const cx = layer.pos.x * w;
+      const cy = layer.pos.y * h;
+      const angle = (layer.tilt * Math.PI) / 180;
+
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+
+      const rad = layer.pillRadius * scale;
+      let bgFill = hexRgba(layer.boxColor, layer.pillStyle === "translucent" ? 0.78 : 0.96);
+      if (layer.pillStyle === "gradient") {
+        const grad = ctx.createLinearGradient(-totalW / 2, -totalH / 2, totalW / 2, totalH / 2);
+        grad.addColorStop(0, layer.boxColor);
+        grad.addColorStop(1, "#fa72dc");
+        bgFill = grad;
+      }
+
+      if (layer.pillStyle === "split" && metrics.length) {
+        let curY = -totalH / 2 + padY;
+        metrics.forEach((m, idx) => {
+          const bw = m.w + padX * 1.6 + (idx === metrics.length - 1 ? emojiW : 0);
+          const bx = -totalW / 2;
+          ctx.fillStyle = bgFill;
+          roundRect(ctx, bx, curY, bw, lineH, rad); ctx.fill();
+          drawLayerText(m.t, idx === metrics.length - 1 ? emoji : "", m.w, bx + padX * 0.75, curY + lineH / 2 + 2, fs, layer);
+          curY += lineH + gapY;
+        });
+      } else {
+        ctx.shadowColor = "rgba(0,0,0,0.35)";
+        ctx.shadowBlur = layer.shadowBlur * scale;
+        ctx.shadowOffsetY = 8 * scale;
+        ctx.fillStyle = bgFill;
+        roundRect(ctx, -totalW / 2, -totalH / 2, totalW, totalH, rad); ctx.fill();
+        ctx.shadowColor = "transparent";
+
+        let curY = -totalH / 2 + padY + lineH / 2;
+        metrics.forEach((m, idx) => {
+          drawLayerText(m.t, idx === metrics.length - 1 ? emoji : "", m.w, -totalW / 2 + padX * 0.85, curY + 2, fs, layer);
+          curY += lineH + gapY;
+        });
+      }
+
+      state.lastLayerRects[layer.id] = { cx, cy, w: totalW, h: totalH, angle };
+      ctx.restore();
+    }
+
+    function drawLayerText(text, emoji, textW, x, y, fs, layer) {
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      if (layer.strokeWidth > 0) {
+        ctx.lineWidth = layer.strokeWidth;
+        ctx.strokeStyle = "#0e1815";
+        ctx.strokeText(text, x, y);
+      }
+      ctx.fillStyle = layer.textColor;
+      ctx.fillText(text, x, y);
+      if (emoji) ctx.fillText(emoji, x + textW + fs * 0.25, y);
+    }
+
+    function drawLogo(w, h) {
+      if (!state.logo) { state.lastLogoRect = null; return; }
+      const size = Math.min(state.logoSize, Math.min(w, h) * 0.32);
+      const x = state.logoPos.x * w - size / 2;
+      const y = state.logoPos.y * h - size / 2;
+      ctx.save();
+      ctx.globalAlpha = state.logoOpacity;
+      roundRect(ctx, x, y, size, size, (size * state.logoRound) / 100);
+      ctx.clip();
+      ctx.drawImage(state.logo, x, y, size, size);
+      ctx.restore();
+      state.lastLogoRect = { x, y, w: size, h: size };
+    }
+
+    function drawGuidesAndSafeZone(w, h) {
+      if (state.showSafeZone && h > w) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(250, 114, 220, 0.55)";
+        ctx.setLineDash([8, 8]);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(w * 0.06, h * 0.14, w * 0.88, h * 0.72);
+        ctx.restore();
+      }
+      if (!state.showGuides || !state.activeDrag || state.activeDrag === "photo") return;
+      ctx.save();
+      ctx.strokeStyle = "#d2da7e";
+      ctx.lineWidth = Math.max(2, w * 0.0025);
+      ctx.setLineDash([12, 10]);
+      if (state.activeGuides.v !== null) { const vx = state.activeGuides.v * w; ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, h); ctx.stroke(); }
+      if (state.activeGuides.h !== null) { const hy = state.activeGuides.h * h; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(w, hy); ctx.stroke(); }
+      ctx.restore();
+    }
+
+    function drawWatermark(w, h, forExport = false) {
+      if (!state.watermark || !state.watermarkText.trim()) { state.lastWatermarkRect = null; return; }
+      const text = state.watermarkText.trim();
+      const fs = Math.round(Math.min(w, h) * 0.024);
+      ctx.save();
+      ctx.font = `700 ${fs}px "Plus Jakarta Sans", "Noto Sans Bengali", sans-serif`;
+      const tw = ctx.measureText(text).width;
+      const padX = fs * 0.65;
+      const th = fs * 1.35;
+      const cx = state.watermarkPos.x * w;
+      const cy = state.watermarkPos.y * h;
+      const x = cx - (tw + padX * 2) / 2;
+      const y = cy - th / 2;
+
+      if (!forExport) {
+        ctx.fillStyle = "rgba(14, 24, 21, 0.45)";
+        roundRect(ctx, x, y, tw + padX * 2, th, 8);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "rgba(255,255,255,0.68)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, cx, cy + 1);
+      ctx.restore();
+
+      state.lastWatermarkRect = { x, y, w: tw + padX * 2, h: th };
+    }
+
+    function render(forExport = false, ratioOverride = null) {
+      const { w, h } = getDims(ratioOverride || state.ratio);
+      canvas.width = w; canvas.height = h;
+      drawPhoto(w, h);
+      state.layers.forEach((l) => drawLayer(l, w, h));
+      drawLogo(w, h);
+      drawWatermark(w, h, forExport);
+      if (!forExport) drawGuidesAndSafeZone(w, h);
+    }
+
+    function toCanvas(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
+    }
+
+    function snap(nx, ny) {
+      const t = 0.028;
+      let v = null, h = null;
+      if (Math.abs(nx - 0.5) <= t) { nx = 0.5; v = 0.5; }
+      for (const y of [0.25, 0.5, 0.75]) { if (Math.abs(ny - y) <= t) { ny = y; h = y; break; } }
+      state.activeGuides = { v, h };
+      return { x: nx, y: ny };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const pt = toCanvas(e);
+      if (state.dragPhotoMode && state.photo) {
+        state.activeDrag = "photo";
+        state.dragOffset = { x: pt.x - state.photoPan.x * canvas.width, y: pt.y - state.photoPan.y * canvas.height };
+        canvas.setPointerCapture(e.pointerId); return;
+      }
+      const wr = state.lastWatermarkRect;
+      if (state.watermark && wr && pt.x >= wr.x && pt.x <= wr.x + wr.w && pt.y >= wr.y && pt.y <= wr.y + wr.h) {
+        state.activeDrag = "watermark";
+        state.dragOffset = { x: pt.x - state.watermarkPos.x * canvas.width, y: pt.y - state.watermarkPos.y * canvas.height };
+        canvas.setPointerCapture(e.pointerId); return;
+      }
+      const lr = state.lastLogoRect;
+      if (lr && pt.x >= lr.x && pt.x <= lr.x + lr.w && pt.y >= lr.y && pt.y <= lr.y + lr.h) {
+        state.activeDrag = "logo";
+        state.dragOffset = { x: pt.x - state.logoPos.x * canvas.width, y: pt.y - state.logoPos.y * canvas.height };
+        canvas.setPointerCapture(e.pointerId); return;
+      }
+      for (let i = state.layers.length - 1; i >= 0; i--) {
+        const l = state.layers[i];
+        const b = state.lastLayerRects[l.id];
+        if (!b) continue;
+        const dx = pt.x - b.cx, dy = pt.y - b.cy;
+        const lx = dx * Math.cos(-b.angle) - dy * Math.sin(-b.angle);
+        const ly = dx * Math.sin(-b.angle) + dy * Math.cos(-b.angle);
+        if (Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2) {
+          state.selectedLayerId = l.id;
+          state.activeDrag = "layer";
+          state.dragOffset = { x: pt.x - l.pos.x * canvas.width, y: pt.y - l.pos.y * canvas.height };
+          syncUI(); canvas.setPointerCapture(e.pointerId); return;
+        }
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.activeDrag) return;
+      const pt = toCanvas(e);
+      if (state.activeDrag === "photo") {
+        state.photoPan = { x: (pt.x - state.dragOffset.x) / canvas.width, y: (pt.y - state.dragOffset.y) / canvas.height };
+      } else if (state.activeDrag === "watermark") {
+        const nx = Math.min(0.94, Math.max(0.06, (pt.x - state.dragOffset.x) / canvas.width));
+        const ny = Math.min(0.96, Math.max(0.04, (pt.y - state.dragOffset.y) / canvas.height));
+        state.watermarkPos = snap(nx, ny);
+      } else if (state.activeDrag === "logo") {
+        const nx = Math.min(0.94, Math.max(0.06, (pt.x - state.dragOffset.x) / canvas.width));
+        const ny = Math.min(0.94, Math.max(0.06, (pt.y - state.dragOffset.y) / canvas.height));
+        state.logoPos = snap(nx, ny);
+      } else if (state.activeDrag === "layer") {
+        const l = getSelectedLayer();
+        const nx = Math.min(0.94, Math.max(0.06, (pt.x - state.dragOffset.x) / canvas.width));
+        const ny = Math.min(0.94, Math.max(0.06, (pt.y - state.dragOffset.y) / canvas.height));
+        l.pos = snap(nx, ny);
+      }
+      render(false);
+    });
+
+    canvas.addEventListener("pointerup", () => {
+      if (state.activeDrag) pushHistory();
+      state.activeDrag = null; state.activeGuides = { v: null, h: null }; render(false);
+    });
+
+    function renderLayerList() {
+      const list = $("layerList"); list.innerHTML = "";
+      [...state.layers].reverse().forEach((l, revIdx) => {
+        const div = document.createElement("div");
+        div.className = "layer-item" + (l.id === state.selectedLayerId ? " selected" : "");
+        const preview = (l.text || "Empty").replace(/\n/g, " ").slice(0, 22);
+        div.innerHTML = `<span>#${state.layers.length - revIdx} ${preview}</span><span>${l.lang.toUpperCase()}</span>`;
+        div.onclick = () => { state.selectedLayerId = l.id; syncUI(); render(); };
+        list.appendChild(div);
+      });
+    }
+
+    function syncUI() {
+      const l = getSelectedLayer();
+      $("langSelect").value = l.lang; $("pillStyle").value = l.pillStyle;
+      $("overlayText").value = l.text; $("emojiInput").value = l.emoji;
+      $("showEmoji").checked = l.showEmoji; $("autoFit").checked = l.autoFit;
+      $("tiltAngle").value = l.tilt; $("tiltVal").textContent = `${l.tilt}°`;
+      $("fontSize").value = l.fontSize; $("fontVal").textContent = l.fontSize;
+      $("pillRadius").value = l.pillRadius; $("radiusVal").textContent = l.pillRadius;
+      $("textColor").value = l.textColor; $("boxColor").value = l.boxColor;
+      $("strokeWidth").value = l.strokeWidth; $("strokeVal").textContent = l.strokeWidth;
+      $("shadowBlur").value = l.shadowBlur; $("shadowVal").textContent = l.shadowBlur;
+      $("photoZoom").value = Math.round(state.photoZoom * 100); $("zoomVal").textContent = Math.round(state.photoZoom * 100);
+      $("logoSize").value = state.logoSize; $("logoSizeVal").textContent = state.logoSize;
+      $("logoRound").value = state.logoRound; $("logoRoundVal").textContent = state.logoRound;
+      $("watermarkToggle").checked = state.watermark;
+      $("watermarkText").value = state.watermarkText;
+      renderLayerList();
+    }
+
+    // Layer actions
+    $("addLayerBtn").onclick = () => {
+      const nl = makeLayer({ text: "New Caption", emoji: "✨", pos: { x: 0.5, y: 0.5 } });
+      state.layers.push(nl); state.selectedLayerId = nl.id; syncUI(); pushHistory(); render();
+    };
+    $("dupLayerBtn").onclick = () => {
+      const cur = getSelectedLayer();
+      const nl = makeLayer({ ...cur, id: "L" + Math.random().toString(36).slice(2, 7), pos: { x: Math.min(0.85, cur.pos.x + 0.06), y: Math.min(0.85, cur.pos.y + 0.08) } });
+      state.layers.push(nl); state.selectedLayerId = nl.id; syncUI(); pushHistory(); render();
+    };
+    $("delLayerBtn").onclick = () => {
+      if (state.layers.length <= 1) return;
+      state.layers = state.layers.filter((x) => x.id !== state.selectedLayerId);
+      state.selectedLayerId = state.layers[state.layers.length - 1].id; syncUI(); pushHistory(); render();
+    };
+    $("moveLayerUpBtn").onclick = () => {
+      const i = state.layers.findIndex((x) => x.id === state.selectedLayerId);
+      if (i < state.layers.length - 1) { [state.layers[i], state.layers[i + 1]] = [state.layers[i + 1], state.layers[i]]; syncUI(); pushHistory(); render(); }
+    };
+    $("moveLayerDownBtn").onclick = () => {
+      const i = state.layers.findIndex((x) => x.id === state.selectedLayerId);
+      if (i > 0) { [state.layers[i], state.layers[i - 1]] = [state.layers[i - 1], state.layers[i]]; syncUI(); pushHistory(); render(); }
+    };
+    $("centerLayerBtn").onclick = () => { getSelectedLayer().pos = { x: 0.5, y: 0.5 }; pushHistory(); render(); };
+
+    // Quick Kits
+    $("quickKitSelect").onchange = (e) => {
+      const l = getSelectedLayer();
+      const kits = {
+        "bn-gm": { lang: "bn", text: "শুভ সকাল\nসবাইকে", emoji: "🌸", boxColor: "#26483c" },
+        "bn-gn": { lang: "bn", text: "শুভ রাত্রি\nসবাইকে", emoji: "😴", boxColor: "#243856" },
+        "en-gn": { lang: "en", text: "Good night\neveryone", emoji: "😴", boxColor: "#243856" },
+        "hi-gm": { lang: "hi", text: "सुप्रभात\nसभी को", emoji: "🙏", boxColor: "#3582be" },
+        "promo": { lang: "en", text: "Special Offer\nLimited Stock", emoji: "🔥", boxColor: "#fa72dc" }
+      };
+      if (kits[e.target.value]) { Object.assign(l, kits[e.target.value]); syncUI(); pushHistory(); render(); }
+      e.target.value = "";
+    };
+
+    // Bind layer controls
+    const bindLayer = (id, key, fn) => $(id).addEventListener("input", (e) => { getSelectedLayer()[key] = fn(e); renderLayerList(); render(); });
+    bindLayer("langSelect", "lang", (e) => e.target.value);
+    bindLayer("pillStyle", "pillStyle", (e) => e.target.value);
+    bindLayer("overlayText", "text", (e) => e.target.value);
+    bindLayer("emojiInput", "emoji", (e) => e.target.value);
+    $("showEmoji").onchange = (e) => { getSelectedLayer().showEmoji = e.target.checked; render(); };
+    $("autoFit").onchange = (e) => { getSelectedLayer().autoFit = e.target.checked; render(); };
+    $("tiltAngle").oninput = (e) => { getSelectedLayer().tilt = Number(e.target.value); $("tiltVal").textContent = `${e.target.value}°`; render(); };
+    $("fontSize").oninput = (e) => { getSelectedLayer().fontSize = Number(e.target.value); $("fontVal").textContent = e.target.value; render(); };
+    $("pillRadius").oninput = (e) => { getSelectedLayer().pillRadius = Number(e.target.value); $("radiusVal").textContent = e.target.value; render(); };
+    $("textColor").oninput = (e) => { getSelectedLayer().textColor = e.target.value; render(); };
+    $("boxColor").oninput = (e) => { getSelectedLayer().boxColor = e.target.value; render(); };
+    $("strokeWidth").oninput = (e) => { getSelectedLayer().strokeWidth = Number(e.target.value); $("strokeVal").textContent = e.target.value; render(); };
+    $("shadowBlur").oninput = (e) => { getSelectedLayer().shadowBlur = Number(e.target.value); $("shadowVal").textContent = e.target.value; render(); };
+
+    document.querySelectorAll("[data-tcolor]").forEach((el) => el.onclick = () => { getSelectedLayer().textColor = el.dataset.tcolor; $("textColor").value = el.dataset.tcolor; render(); });
+    document.querySelectorAll("[data-bcolor]").forEach((el) => el.onclick = () => { getSelectedLayer().boxColor = el.dataset.bcolor; $("boxColor").value = el.dataset.bcolor; render(); });
+    document.querySelectorAll(".emoji-chip").forEach((el) => el.onclick = () => { const l = getSelectedLayer(); l.emoji = el.dataset.e; l.showEmoji = true; syncUI(); render(); });
+
+    // Photo & Logo
+    $("photoInput").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { state.photo = img; state.photoPan = { x: 0, y: 0 }; state.photoZoom = 1; syncUI(); render(); }; img.src = r.result; }; r.readAsDataURL(f); };
+    $("logoInput").onchange = (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { state.logo = img; render(); }; img.src = r.result; }; r.readAsDataURL(f); };
+    $("ratioSelect").onchange = (e) => { state.ratio = e.target.value; pushHistory(); render(); };
+    $("fitMode").onchange = (e) => { state.fitMode = e.target.value; pushHistory(); render(); };
+    $("photoZoom").oninput = (e) => { state.photoZoom = Number(e.target.value) / 100; $("zoomVal").textContent = e.target.value; render(); };
+    $("dragPhotoToggle").onclick = (e) => { state.dragPhotoMode = !state.dragPhotoMode; e.target.textContent = `Drag Photo: ${state.dragPhotoMode ? "ON" : "OFF"}`; e.target.classList.toggle("active", state.dragPhotoMode); };
+    $("resetPhotoBtn").onclick = () => { state.photo = null; state.photoZoom = 1; state.photoPan = { x: 0, y: 0 }; $("photoInput").value = ""; syncUI(); render(); };
+    $("removeLogoBtn").onclick = () => { state.logo = null; $("logoInput").value = ""; render(); };
+    $("logoSize").oninput = (e) => { state.logoSize = Number(e.target.value); $("logoSizeVal").textContent = e.target.value; render(); };
+    $("logoRound").oninput = (e) => { state.logoRound = Number(e.target.value); $("logoRoundVal").textContent = e.target.value; render(); };
+    $("showGuides").onchange = (e) => { state.showGuides = e.target.checked; render(); };
+    $("showSafeZone").onchange = (e) => { state.showSafeZone = e.target.checked; render(); };
+    $("clearTextBtn").onclick = () => { getSelectedLayer().text = ""; syncUI(); render(); };
+
+    // Watermark & Export
+    $("watermarkToggle").onchange = (e) => { state.watermark = e.target.checked; pushHistory(); render(); };
+    $("watermarkText").oninput = (e) => { state.watermarkText = e.target.value; render(); };
+    $("resetWatermarkPosBtn").onclick = () => { state.watermarkPos = { x: 0.5, y: 0.96 }; pushHistory(); render(); };
+    $("exportFormat").onchange = (e) => { state.exportFormat = e.target.value; };
+    $("exportQuality").oninput = (e) => { state.exportQuality = Number(e.target.value) / 100; $("qualVal").textContent = e.target.value; };
+
+    function triggerDownload(ratio, mime, suffix) {
+      const prevRatio = state.ratio;
+      render(true, ratio);
+      const ext = mime.includes("jpeg") ? "jpg" : mime.includes("webp") ? "webp" : "png";
+      const a = document.createElement("a");
+      a.download = `overlay-${suffix}.${ext}`;
+      a.href = canvas.toDataURL(mime, state.exportQuality);
+      a.click();
+      state.ratio = prevRatio;
+      render(false);
+    }
+
+    $("downloadBtn").onclick = () => triggerDownload(state.ratio, state.exportFormat, state.ratio.replace(":", "x"));
+    $("batchDownloadBtn").onclick = () => {
+      ["4:5", "1:1", "9:16"].forEach((r, idx) => setTimeout(() => triggerDownload(r, state.exportFormat, r.replace(":", "x")), idx * 350));
+    };
+
+    // Presets (localStorage)
+    const PRESET_KEY = "spm_overlay_presets_v1";
+    function loadPresets() {
+      const data = JSON.parse(localStorage.getItem(PRESET_KEY) || "{}");
+      const sel = $("presetSelect");
+      sel.innerHTML = `<option value="">Saved Presets (${Object.keys(data).length})</option>`;
+      Object.keys(data).forEach((k) => { const o = document.createElement("option"); o.value = k; o.textContent = k; sel.appendChild(o); });
+    }
+    $("savePresetBtn").onclick = () => {
+      const name = prompt("প্রিসেটের নাম লিখুন:", "My Preset");
+      if (!name) return;
+      const data = JSON.parse(localStorage.getItem(PRESET_KEY) || "{}");
+      data[name] = { ratio: state.ratio, fitMode: state.fitMode, layers: state.layers, logoPos: state.logoPos, logoSize: state.logoSize, logoRound: state.logoRound, watermark: state.watermark, watermarkText: state.watermarkText, watermarkPos: state.watermarkPos };
+      localStorage.setItem(PRESET_KEY, JSON.stringify(data));
+      loadPresets();
+    };
+    $("presetSelect").onchange = (e) => {
+      const data = JSON.parse(localStorage.getItem(PRESET_KEY) || "{}");
+      const p = data[e.target.value];
+      if (!p) return;
+      Object.assign(state, p); state.selectedLayerId = state.layers[0]?.id || null;
+      $("ratioSelect").value = state.ratio; syncUI(); pushHistory(); render();
+    };
+    $("exportPresetsBtn").onclick = () => {
+      const blob = new Blob([localStorage.getItem(PRESET_KEY) || "{}"], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "overlay-presets.json"; a.click();
+    };
+    $("importPresetsBtn").onclick = () => $("presetFileInput").click();
+    $("presetFileInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { localStorage.setItem(PRESET_KEY, r.result); loadPresets(); }; r.readAsText(f);
+    };
+
+    // Undo / Redo
+    $("undoBtn").onclick = () => applyHistory(-1);
+    $("redoBtn").onclick = () => applyHistory(1);
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); applyHistory(e.shiftKey ? 1 : -1); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); applyHistory(1); }
+    });
+
+    // Offline font status check
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const loaded = [...document.fonts].some((f) => f.status === "loaded" && f.family.includes("Bengali"));
+        $("fontStatusBadge").textContent = loaded ? "Font: Noto Cached" : "Font: System Fallback";
+      });
+    }
+
+    $("yr").textContent = new Date().getFullYear();
+    loadPresets();
+    syncUI();
+    pushHistory();
+    render();
+  </script>
+</body>
+</html>
