@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Page HTML Editor v1.7 (Import · Edit · Export HTML)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2326483c'/%3E%3Cpath d='M16 18h32M16 32h22M16 46h28' stroke='%23d2da7e' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='40' r='10' fill='%23fa72dc'/%3E%3Cpath d='M43 40l2 2 5-5' stroke='%2312231d' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Couleurs aléatoires 185 Dark UI Palette */
+  :root {
+    --forest: #26483c;
+    --blue: #3582be;
+    --sage: #5d8d7f;
+    --lime: #d2da7e;
+    --pink: #fa72dc;
+
+    --canvas: #0b1412;
+    --bg-glow: #183028;
+    --card: #12231d;
+    --card-2: #0d1a16;
+    --line: #2a4c40;
+    --tx: #f3faf7;
+    --mu: #a9c7bc;
+    --err: #ff8c9b;
+    --ok: #d2da7e;
+
+    --font-ui: "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Bengali", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: radial-gradient(ellipse at 50% -10%, var(--bg-glow) 0%, var(--forest) 34%, var(--canvas) 78%);
+    background-attachment: fixed;
+    color: var(--tx);
+    font: 16px/1.6 var(--font-ui);
+    min-height: 100vh;
+    padding: 20px 14px 104px;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 20px; }
+  .logo-ring {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px; border-radius: 18px;
+    background: rgba(53, 130, 190, 0.16); border: 1px solid rgba(210, 218, 126, 0.4); margin-bottom: 8px;
+  }
+  h1.app-title { font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.2; }
+  .badge-v2 {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; background: var(--pink); color: #1c0517;
+    padding: 3px 10px; border-radius: 999px; vertical-align: middle; margin-left: 8px;
+  }
+  header p { color: var(--mu); font-size: 15px; max-width: 780px; margin: 6px auto 0; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  }
+  .card.priority { border-color: var(--lime); box-shadow: 0 0 34px -16px rgba(210, 218, 126, 0.45); }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .ui-h2 { font-size: 18.5px; font-weight: 700; color: var(--tx); }
+  .step-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #0c1915; background: var(--lime);
+    padding: 3px 9px; border-radius: 999px; margin-right: 8px; vertical-align: middle;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .span-2 { grid-column: 1 / -1; }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .span-2 { grid-column: auto; } }
+  .field { margin-bottom: 10px; }
+  .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+  label { font-size: 13.5px; font-weight: 600; color: var(--mu); }
+  .hint { font-size: 12.5px; color: var(--mu); }
+
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%; font: 15px/1.5 var(--font-ui); color: var(--tx); background: var(--card-2);
+    border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(210, 218, 126, 0.18); }
+  textarea.code { font-family: var(--font-code); font-size: 13px; min-height: 150px; resize: vertical; }
+  textarea.code.tall { min-height: 340px; }
+
+  .font-ctrl-box {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  .font-slider-wrap { flex: 1 1 180px; display: flex; align-items: center; gap: 8px; }
+  .font-slider-wrap input[type="range"] { flex: 1; accent-color: var(--lime); cursor: pointer; }
+  .font-readout {
+    min-width: 92px; text-align: center; font-size: 13.5px; font-weight: 800; color: var(--lime);
+    background: rgba(210, 218, 126, 0.12); border: 1px solid rgba(210, 218, 126, 0.35); border-radius: 8px; padding: 4px 8px;
+  }
+
+  .accent-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 11px; padding: 8px 12px;
+  }
+  .accent-row input[type="color"] { width: 40px; height: 32px; border: 1px solid var(--line); border-radius: 7px; background: #09120f; padding: 2px; cursor: pointer; }
+  .swatch-btn { width: 26px; height: 26px; padding: 0; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); cursor: pointer; }
+  .swatch-btn.active { border-color: #fff; box-shadow: 0 0 0 2px var(--lime); }
+  .accent-hex { font-family: var(--font-code); font-size: 13px; color: var(--mu); }
+
+  .upload-box, .add-img-bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--card-2); border: 1px dashed var(--sage); border-radius: 12px; padding: 10px 12px;
+  }
+  .add-img-bar { margin-top: 10px; }
+  .upload-box input[type="file"], .add-img-bar input[type="file"] {
+    flex: 1 1 200px; background: #09120f; border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; color: var(--mu); font-size: 13px;
+  }
+  .add-img-bar select, .add-img-bar input[type="text"] { width: auto; padding: 6px 9px; font-size: 12.5px; }
+  .toggle-row { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--tx); font-size: 13.5px; font-weight: 600; }
+  .toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--lime); }
+
+  button {
+    font: 700 13.5px var(--font-ui); color: var(--tx); background: #1a322a;
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 13px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--lime); background: #224036; }
+  button.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  button.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.lime-btn { background: var(--lime); border-color: var(--lime); color: #0e1e18; }
+  button.subtle-reset { color: var(--pink); border-color: rgba(250,114,220,0.35); background: rgba(250,114,220,0.08); }
+  button.confirm { background: var(--pink) !important; border-color: var(--pink) !important; color: #1c0517 !important; }
+  button.big {
+    display: block; width: 100%; font-size: 16.5px; font-weight: 800; padding: 13px 18px; border: 0; border-radius: 13px;
+    background: linear-gradient(135deg, var(--lime) 0%, #b7cb60 100%); color: #0e1e18;
+  }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .two button { padding: 11px; border: 2px solid var(--line); background: var(--card-2); color: var(--mu); font-weight: 800; }
+  .two button.sel { border-color: var(--lime); background: rgba(210, 218, 126, 0.15); color: var(--lime); }
+  .msg { font-size: 13.5px; margin-top: 8px; min-height: 20px; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+
+  #previewControls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin-bottom: 12px;
+  }
+  .zoom-group { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mu); flex-wrap: wrap; }
+
+  #pagesWrap {
+    width: 100%; overflow-x: auto; background: #08100d; border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px 14px; margin-bottom: 14px;
+  }
+
+  /* Sales Page Editable Canvas */
+  #pages {
+    --acc: #3582be;
+    --bg: #fdfbf7;
+    --ink: #1f2430;
+    --head: #1f2430;
+    --soft: rgba(200, 155, 60, 0.08);
+    --fscale: 1;
+    --gscale: 1;
+    --font-pdf: "Noto Sans Bengali", "Inter", system-ui, sans-serif;
+
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    font: calc(16.5px * var(--fscale)) / 1.7 var(--font-pdf);
+    transform-origin: top center;
+  }
+  .sp-topbar { height: 6px; width: 100%; background: var(--acc); }
+  .sp-body { padding: 30px 32px 26px; }
+  .sp-foot {
+    border-top: 1px solid rgba(0,0,0,0.12);
+    padding: 14px 32px 22px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: calc(12.5px * var(--fscale)); color: #546d64;
+  }
+  .sp-foot-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .sp-foot-links a { color: var(--acc); text-decoration: none; font-weight: 600; }
+  .sp-foot-links a:hover { text-decoration: underline; }
+
+  .pdf-blk { cursor: pointer; border-radius: 6px; transition: outline-color 0.12s, background 0.12s; overflow-wrap: anywhere; }
+  .pdf-blk:hover { outline: 2px dashed var(--acc); outline-offset: 3px; background: rgba(53, 130, 190, 0.05); }
+  .pdf-blk.sel { outline: 3px solid var(--acc) !important; outline-offset: 3px; background: rgba(53, 130, 190, 0.1); cursor: text; }
+  .pdf-blk mark { padding: 0 3px; border-radius: 3px; }
+
+  h1.blk-h1 { font: 800 calc(32px * var(--fscale))/1.22 var(--font-pdf); color: var(--head); border-bottom: 3px solid var(--acc); padding-bottom: 8px; margin: calc(16px * var(--gscale)) 0 calc(12px * var(--gscale)); }
+  h2.blk-h2 { font: 700 calc(24px * var(--fscale))/1.28 var(--font-pdf); color: var(--head); margin: calc(16px * var(--gscale)) 0 calc(10px * var(--gscale)); }
+  h3.blk-h3 { font: 700 calc(19px * var(--fscale))/1.34 var(--font-pdf); color: var(--head); border-left: 4px solid var(--acc); padding-left: 11px; margin: calc(12px * var(--gscale)) 0 calc(8px * var(--gscale)); }
+  p.blk-p { font: 400 calc(16.5px * var(--fscale))/1.72 var(--font-pdf); color: var(--ink); margin: 0 0 calc(14px * var(--gscale)); white-space: pre-wrap; }
+  ul.blk-dot, ol.blk-num, ul.blk-check { list-style: none; margin: 0 0 calc(14px * var(--gscale)); padding: 0; }
+  ul.blk-dot li, ol.blk-num li, ul.blk-check li { position: relative; padding: calc(2px * var(--gscale)) 0 calc(2px * var(--gscale)) 28px; margin-bottom: 6px; }
+  ul.blk-dot li::before { content: ""; position: absolute; left: 6px; top: 11px; width: 7px; height: 7px; border-radius: 2px; background: var(--acc); transform: rotate(45deg); }
+  ul.blk-check li::before { content: "✓"; position: absolute; left: 4px; top: 0; color: var(--acc); font-weight: 800; }
+  ol.blk-num { counter-reset: ug-step; }
+  ol.blk-num li { counter-increment: ug-step; padding-left: 34px; }
+  ol.blk-num li::before { content: counter(ug-step); position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--acc); color: #fff; font: 700 12px/22px var(--font-pdf); text-align: center; }
+  div.blk-call { background: var(--soft); border-left: 5px solid var(--acc); border-radius: 8px; padding: 14px 18px; margin: calc(10px * var(--gscale)) 0 calc(16px * var(--gscale)); white-space: pre-wrap; }
+  .blk-spacer { width: 100%; height: 24px; border: 1px dashed rgba(84,109,100,0.3); border-radius: 6px; margin: 6px 0; cursor: pointer; }
+  .blk-img { margin: 14px 0 18px; display: flex; flex-direction: column; cursor: pointer; }
+  .blk-img.align-left { align-items: flex-start; }
+  .blk-img.align-center { align-items: center; }
+  .blk-img.align-right { align-items: flex-end; }
+  .blk-img img { max-width: 100%; height: auto; border-radius: 8px; }
+  .blk-img.sz-25 img { width: 25%; } .blk-img.sz-50 img { width: 50%; } .blk-img.sz-75 img { width: 75%; } .blk-img.sz-100 img { width: 100%; }
+  .img-cap { margin-top: 6px; font-size: calc(12.5px * var(--fscale)); color: #546d64; }
+  .blk-raw { margin: 14px 0 18px; border-radius: 8px; cursor: pointer; }
+  .blk-cta {
+    margin: calc(16px * var(--gscale)) 0 calc(20px * var(--gscale));
+    display: flex; flex-direction: column; cursor: pointer;
+  }
+  .blk-cta.align-left { align-items: flex-start; }
+  .blk-cta.align-center { align-items: center; }
+  .blk-cta.align-right { align-items: flex-end; }
+  .cta-btn-link {
+    display: inline-block; text-decoration: none; font-weight: 800;
+    padding: 13px 26px; border-radius: 10px; line-height: 1.35;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .cta-btn-link.sz-sm { font-size: calc(14.5px * var(--fscale)); padding: 10px 20px; }
+  .cta-btn-link.sz-md { font-size: calc(16.5px * var(--fscale)); padding: 13px 26px; }
+  .cta-btn-link.sz-lg { font-size: calc(19px * var(--fscale)); padding: 16px 34px; }
+  .cta-btn-link.style-solid { color: #ffffff; }
+  .cta-btn-link.style-outline { background: transparent; border: 2px solid currentColor; }
+  .cta-btn-link.style-soft { background: rgba(53, 130, 190, 0.14); }
+  .cta-btn-link:hover { transform: translateY(-1px); opacity: 0.94; }
+  .cta-sub { margin-top: 6px; font-size: calc(12.5px * var(--fscale)); color: #546d64; }
+  .blk-cta a { pointer-events: none; }
+  .pdf-blk a { color: var(--acc); text-decoration: underline; font-weight: 600; }
+  .b64-placeholder-box {
+    font-family: var(--font-code); font-size: 12.5px; background: #fff7e6; color: #7c4a03;
+    border: 1px dashed #d97706; border-radius: 8px; padding: 12px; width: 100%; word-break: break-all;
+  }
+  .b64-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .b64-preview-box {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px; min-height: 110px; display: flex; align-items: center; justify-content: center;
+  }
+  .b64-preview-box img { max-width: 100%; max-height: 240px; border-radius: 8px; }
+
+  #rfCard { margin-top: 14px; margin-bottom: 0; }
+  #reformatWrap { display: flex; flex-direction: column; gap: 7px; max-height: 280px; overflow-y: auto; }
+  .rf-item {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+    cursor: pointer; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .rf-item.sel { border-color: var(--lime); outline: 2px solid var(--lime); background: #183027; }
+  .rf-tag {
+    display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+    background: var(--forest); color: var(--lime); border: 1px solid rgba(210,218,126,0.35);
+    padding: 2px 7px; border-radius: 5px; margin-right: 8px; white-space: nowrap;
+  }
+  .rf-type-sel {
+    width: auto !important; padding: 3px 7px !important; font-size: 12px !important;
+    border-radius: 7px !important; background: #09120f !important; color: var(--lime) !important;
+    border-color: var(--line) !important; font-weight: 700;
+  }
+
+  #tip {
+    position: fixed; left: 50%; top: 14px; transform: translateX(-50%); display: none; gap: 6px; flex-wrap: wrap;
+    justify-content: center; align-items: center; width: max-content; max-width: 96vw;
+    background: #0e1c17; border: 2px solid var(--lime); border-radius: 16px; padding: 10px 14px; z-index: 70;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+  }
+  #tip button { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+  #tip button[data-as="del"] { background: #6b233c; border-color: #9e385c; color: #ffd8e6; }
+  .tip-sep { width: 1px; height: 22px; background: var(--line); }
+  #hiColor { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 7px; background: #09120f; cursor: pointer; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(5,10,8,0.84); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 90; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { width: min(96vw, 1080px); height: min(92vh, 900px); background: var(--card); border: 2px solid var(--lime); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; }
+  .modal-body { flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .blk-edit-row { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .blk-edit-row.sel { border-color: var(--lime); }
+  .blk-edit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .blk-edit-ctrl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .blk-edit-ctrl select, .blk-edit-ctrl input[type="number"] { width: auto; padding: 4px 8px; font-size: 12.5px; }
+  .pos-input { width: 64px !important; text-align: center; font-weight: 700; color: var(--lime) !important; }
+  .img-ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: rgba(38,72,60,0.28); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; }
+  .img-ctrl-row label { font-size: 12px; color: var(--lime); margin: 0; }
+  .img-ctrl-row select { width: auto; padding: 5px 8px; font-size: 12.5px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  footer { color: var(--mu); font-size: 13px; text-align: center; margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(45,81,68,0.6); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo-ring" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d2da7e" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+      </svg>
+    </div>
+    <h1 class="app-title">Sales Page HTML Editor <span class="badge-v2">v1.7</span></h1>
+    <p>আপনার সেলস পেজ HTML আপলোড বা ইনসার্ট করুন, প্যারাগ্রাফ/হেডিং/ছবি এডিট করুন এবং সরাসরি <strong>Edited HTML</strong> ডাউনলোড করুন।</p>
+  </header>
+
+  <!-- Priority Controls -->
+  <section class="card priority">
+    <div class="card-head" style="margin-bottom:8px;">
+      <h2 class="ui-h2"><span class="step-tag">Priority</span> Global Font Size, Paragraph Spacing, Footer &amp; Image</h2>
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="font-ctrl-box">
+        <strong style="font-size:13px;color:var(--lime);">Font Size:</strong>
+        <button type="button" class="sm" id="fontDecBtn">A-</button>
+        <div class="font-slider-wrap"><input type="range" id="fontScaleSlider" min="70" max="150" step="2" value="100"></div>
+        <button type="button" class="sm" id="fontIncBtn">A+</button>
+        <span class="font-readout" id="fontReadout">100%</span>
+        <button type="button" class="sm subtle-reset" id="fontResetBtn">Reset</button>
+      </div>
+      <div class="font-ctrl-box">
+        <strong style="font-size:13px;color:var(--pink);">Paragraph Gap:</strong>
+        <button type="button" class="sm" id="gapDecBtn">Gap-</button>
+        <div class="font-slider-wrap"><input type="range" id="gapScaleSlider" min="50" max="260" step="10" value="100"></div>
+        <button type="button" class="sm" id="gapIncBtn">Gap+</button>
+        <span class="font-readout" id="gapReadout">1.0x</span>
+        <button type="button" class="sm subtle-reset" id="gapResetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div style="background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;">
+      <div class="label-row" style="margin-bottom:8px;">
+        <strong style="font-size:13px;color:var(--lime);">Footer Settings (1 Copyright + 4 Legal Pages)</strong>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+          <label class="toggle-row"><input id="fapplyAll" type="checkbox" checked><span>Show Footer in Export</span></label>
+          <label class="toggle-row"><input id="autoSplitBr" type="checkbox" checked><span>Auto-split &lt;br&gt; Headings</span></label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="fcopy">1. Copyright Statement (Left Footer)</label>
+        <input id="fcopy" type="text" dir="auto" placeholder="© 2026 Siva Prasad Mukherjee. All rights reserved.">
+      </div>
+      <div class="grid-2" style="gap:8px;">
+        <div style="display:flex;gap:6px;">
+          <input id="l1name" type="text" dir="auto" placeholder="Legal Page 1 Name (e.g. Privacy Policy)">
+          <input id="l1url" type="text" dir="ltr" placeholder="https://... link">
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="l2name" type="text" dir="auto" placeholder="Legal Page 2 Name (e.g. Terms)">
+          <input id="l2url" type="text" dir="ltr" placeholder="https://... link">
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="l3name" type="text" dir="auto" placeholder="Legal Page 3 Name (e.g. Refund Policy)">
+          <input id="l3url" type="text" dir="ltr" placeholder="https://... link">
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="l4name" type="text" dir="auto" placeholder="Legal Page 4 Name (e.g. Disclaimer)">
+          <input id="l4url" type="text" dir="ltr" placeholder="https://... link">
+        </div>
+      </div>
+    </div>
+
+    <div class="add-img-bar">
+      <span style="font-size:12.5px;font-weight:700;color:var(--lime);">Insert Image:</span>
+      <input type="file" id="bodyImgFile" accept="image/png,image/jpeg,image/webp">
+      <select id="bodyImgAlign"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select>
+      <select id="bodyImgSize"><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100" selected>100%</option></select>
+      <select id="bodyImgPlace"><option value="end">At end</option><option value="start">At start</option><option value="after">After selected</option><option value="before">Before selected</option></select>
+      <input type="text" id="bodyImgCap" dir="auto" placeholder="Alt / Caption..." style="flex:1 1 140px;">
+      <button type="button" class="sm main" id="addBodyImgBtn">+ Insert Image</button>
+      <button type="button" class="sm lime-btn" id="addBase64PlaceholderBtn" title="Inserts <img src='data:IMAGE_MIME_TYPE;base64,[image's base64 code]' alt='[alt text]' />">+ Base64 Placeholder</button>
+      <button type="button" class="sm" id="openBase64ModalBtn" style="border-color:var(--lime);color:var(--lime);">Paste Base64 Code</button>
+      <button type="button" class="sm lime-btn" id="openCtaModalBtn">+ Button / CTA Link</button>
+    </div>
+  </section>
+
+  <!-- Step 1: Page Meta & Accent -->
+  <section class="card">
+    <div class="card-head"><h2 class="ui-h2"><span class="step-tag">Step 1</span> Page Title &amp; Accent</h2></div>
+    <div class="grid-2">
+      <div class="field"><label for="ctitle">HTML &lt;title&gt;</label><input id="ctitle" type="text" dir="auto" value="Your Sales Page"></div>
+      <div class="field"><label for="cauthor">Author / Brand</label><input id="cauthor" type="text" dir="auto" value="Siva Prasad Mukherjee"></div>
+      <div class="field span-2">
+        <div class="accent-row">
+          <input id="accentPick" type="color" value="#3582be">
+          <button type="button" class="swatch-btn active" data-accent="#3582be" style="background:#3582be"></button>
+          <button type="button" class="swatch-btn" data-accent="#26483c" style="background:#26483c"></button>
+          <button type="button" class="swatch-btn" data-accent="#5d8d7f" style="background:#5d8d7f"></button>
+          <button type="button" class="swatch-btn" data-accent="#fa72dc" style="background:#fa72dc"></button>
+          <button type="button" class="swatch-btn" data-accent="#d2da7e" style="background:#d2da7e"></button>
+          <span class="accent-hex" id="accentHex">#3582be</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Upload / Insert Sales Page HTML -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="ui-h2"><span class="step-tag">Step 2</span> Upload or Insert Sales Page HTML</h2>
+      <button type="button" class="sm main" id="insertSnippetBtn">Insert Sample Block</button>
+    </div>
+    <div class="upload-box" style="margin-bottom:10px;">
+      <label for="htmlFileInput" style="color:var(--lime);margin:0;">Upload .html File:</label>
+      <input type="file" id="htmlFileInput" accept=".html,.htm">
+      <button type="button" class="sm subtle-reset" id="resetHtmlFile">Clear</button>
+    </div>
+    <div class="field">
+      <div class="label-row">
+        <label for="rawHtmlInput">অথবা Sales Page HTML / Fragment পেস্ট করুন</label>
+        <button type="button" class="sm main" id="insertAtCursorBtn">Insert into Current Blocks</button>
+      </div>
+      <textarea id="rawHtmlInput" class="code" dir="ltr" placeholder="<!DOCTYPE html>... অথবা <div class='cf-wrap'>...</div>"></textarea>
+    </div>
+    <div class="two">
+      <button type="button" id="modeOverrideBtn" class="sel">Clean Editor Style (Override)</button>
+      <button type="button" id="modePreserveBtn">Preserve Original &lt;style&gt;</button>
+    </div>
+    <button type="button" class="big" id="parseHtmlBtn">LOAD / PARSE HTML FOR EDITING</button>
+    <div class="msg" id="msg2" role="status"></div>
+  </section>
+
+  <!-- Preview & Export -->
+  <section class="card" id="previewCard">
+    <div class="card-head">
+      <h2 class="ui-h2">Live Sales Page Editor</h2>
+      <span id="blockCountBadge" style="font-size:13px;font-weight:700;color:var(--lime);">0 blocks</span>
+    </div>
+    <div id="previewControls">
+      <span class="hint">Click block to select/edit text &bull; Drag text &amp; use <strong>B/I/U/Hi</strong> &bull; <strong>Double-click</strong> for Block Quick List</span>
+      <div class="zoom-group">
+        <button type="button" class="sm main" id="openQuickModal">Block Quick List</button>
+        <button type="button" class="sm" id="toggleRawBtn">Source HTML</button>
+        <button type="button" class="sm" id="zoomOut">-</button>
+        <span id="zoomVal">100%</span>
+        <button type="button" class="sm" id="zoomIn">+</button>
+        <button type="button" class="sm" id="zoomFit">Fit</button>
+      </div>
+    </div>
+
+    <div id="rawSourcePane" hidden style="margin-bottom:14px;">
+      <div class="label-row">
+        <label for="liveRawEditor">Full Source HTML Editor</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="sm lime-btn" id="insertBase64SourceBtn">+ Base64 Placeholder in Source</button>
+          <button type="button" class="sm main" id="applyRawBtn">Apply Source HTML</button>
+        </div>
+      </div>
+      <textarea id="liveRawEditor" class="code tall" dir="ltr" spellcheck="false"></textarea>
+    </div>
+
+    <div id="pagesWrap">
+      <div id="pages">
+        <div class="sp-topbar"></div>
+        <div class="sp-body" id="spBody"></div>
+        <div class="sp-foot" id="spFoot"><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button type="button" class="big" id="exportHtmlBtn" style="flex:1 1 260px;">Download Edited HTML File</button>
+      <button type="button" class="main" id="copyHtmlBtn" style="padding:13px 18px;border-radius:13px;">Copy Edited HTML</button>
+      <button type="button" class="subtle-reset" id="fresh" style="padding:13px 18px;border-radius:13px;">Reset</button>
+    </div>
+    <div class="msg" id="exportMsg" role="status"></div>
+
+    <div class="card" id="rfCard">
+      <h2 class="ui-h2" style="font-size:16px;margin-bottom:6px;">Block Quick List</h2>
+      <div id="reformatWrap"></div>
+    </div>
+  </section>
+
+  <footer>&copy; <span id="yr"></span> Siva Prasad Mukherjee &bull; Sales Page HTML Editor v1.7</footer>
+</div>
+
+<div id="tip" role="toolbar">
+  <button type="button" data-fmt="bold" onmousedown="event.preventDefault()"><strong>B</strong></button>
+  <button type="button" data-fmt="italic" onmousedown="event.preventDefault()"><em>I</em></button>
+  <button type="button" data-fmt="underline" onmousedown="event.preventDefault()"><u>U</u></button>
+  <button type="button" data-fmt="highlight" onmousedown="event.preventDefault()" style="background:#fff3a8;color:#111c18;">Hi</button>
+  <button type="button" id="tipLinkBtn" onmousedown="event.preventDefault()" style="background:#3582be;color:#fff;border-color:#3582be;">Link</button>
+  <input type="color" id="hiColor" value="#fff3a8" title="Highlight color">
+  <span class="tip-sep"></span>
+  <button type="button" data-as="h1">H1</button>
+  <button type="button" data-as="h2">H2</button>
+  <button type="button" data-as="h3">H3</button>
+  <button type="button" data-as="p">Para</button>
+  <button type="button" data-as="dot">Bullets</button>
+  <button type="button" data-as="num">Steps</button>
+  <button type="button" data-as="check">Check</button>
+  <button type="button" data-as="call">Callout</button>
+  <span class="tip-sep"></span>
+  <button type="button" id="tipSpacePlus">+ Space</button>
+  <button type="button" id="tipSpaceMinus">- Space</button>
+  <button type="button" id="tipAddSpacer">+ Spacer</button>
+  <button type="button" data-as="del">Remove</button>
+  <button type="button" data-as="x">Close</button>
+</div>
+
+<div class="modal-backdrop" id="b64Modal">
+  <div class="modal-box" style="height:auto;max-height:90vh;">
+    <div class="modal-head">
+      <h2 class="ui-h2">Paste Base64 Image Code</h2>
+      <button type="button" class="sm" id="closeB64Modal">Close</button>
+    </div>
+    <div class="modal-body" style="gap:12px;">
+      <div class="grid-2">
+        <div class="field" style="margin:0;">
+          <label for="b64Mime">MIME Type (যদি শুধু raw base64 দেন)</label>
+          <select id="b64Mime">
+            <option value="image/png" selected>image/png</option>
+            <option value="image/jpeg">image/jpeg</option>
+            <option value="image/webp">image/webp</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="b64Alt">Alt Text / Caption</label>
+          <input id="b64Alt" type="text" dir="auto" placeholder="ছবির বিবরণ...">
+        </div>
+      </div>
+      <div class="field" style="margin:0;">
+        <div class="label-row">
+          <label for="b64Input">Base64 Code বা সম্পূর্ণ data:image/... URI পেস্ট করুন</label>
+          <button type="button" class="sm subtle-reset" id="b64ClearBtn">Clear</button>
+        </div>
+        <textarea id="b64Input" class="code" dir="ltr" style="min-height:140px;" placeholder="data:image/png;base64,iVBORw0KGgo... অথবা শুধু iVBORw0KGgo..."></textarea>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="b64Align" style="width:auto;"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select>
+          <select id="b64Size" style="width:auto;"><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100" selected>100%</option></select>
+          <select id="b64Place" style="width:auto;"><option value="replace">Replace selected/placeholder</option><option value="end">At end</option><option value="start">At start</option><option value="after">After selected</option><option value="before">Before selected</option></select>
+        </div>
+        <div class="b64-preview-box" id="b64PreviewBox"><span class="hint">Live Image Preview</span></div>
+      </div>
+      <div class="row" style="margin-top:4px;">
+        <button type="button" class="big" id="b64ApplyBtn">Apply Base64 Image to Page</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="linkModal">
+  <div class="modal-box" style="height:auto;max-height:85vh;">
+    <div class="modal-head">
+      <h2 class="ui-h2">Insert / Edit Text Link</h2>
+      <button type="button" class="sm" id="closeLinkModal">Close</button>
+    </div>
+    <div class="modal-body" style="gap:12px;">
+      <div class="field" style="margin:0;">
+        <label for="linkTextInp">Link Text</label>
+        <input id="linkTextInp" type="text" dir="auto" placeholder="যেমন: এখানে ক্লিক করুন">
+      </div>
+      <div class="field" style="margin:0;">
+        <label for="linkUrlInp">Destination URL (https://... বা #anchor)</label>
+        <input id="linkUrlInp" type="text" dir="ltr" placeholder="https://example.com">
+      </div>
+      <div class="row" style="margin-top:4px;">
+        <label class="toggle-row"><input id="linkNewTab" type="checkbox" checked><span>Open in new tab</span></label>
+        <button type="button" class="sm subtle-reset" id="removeLinkBtn">Remove Link</button>
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <button type="button" class="big" id="applyLinkBtn">Apply Link to Selected Text</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="ctaModal">
+  <div class="modal-box" style="height:auto;max-height:90vh;">
+    <div class="modal-head">
+      <h2 class="ui-h2">Add / Edit Clickable CTA Button</h2>
+      <button type="button" class="sm" id="closeCtaModal">Close</button>
+    </div>
+    <div class="modal-body" style="gap:12px;">
+      <div class="grid-2">
+        <div class="field" style="margin:0;">
+          <label for="ctaLabelInp">Button Text</label>
+          <input id="ctaLabelInp" type="text" dir="auto" placeholder="যেমন: এখনই সংগ্রহ করুন">
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="ctaUrlInp">Button URL (https://... বা #checkout)</label>
+          <input id="ctaUrlInp" type="text" dir="ltr" placeholder="https://spm.graphy.com/...">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field" style="margin:0;">
+          <label for="ctaStyleSel">Button Style</label>
+          <select id="ctaStyleSel">
+            <option value="solid" selected>Solid Fill</option>
+            <option value="outline">Outline</option>
+            <option value="soft">Soft Tint</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="ctaSizeSel">Button Size</label>
+          <select id="ctaSizeSel">
+            <option value="sm">Small</option>
+            <option value="md" selected>Medium</option>
+            <option value="lg">Large</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="ctaAlignSel" style="width:auto;"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select>
+          <input type="color" id="ctaColorPick" value="#3582be" title="Button color" style="width:44px;height:34px;border-radius:7px;background:#09120f;border:1px solid var(--line);">
+          <select id="ctaPlaceSel" style="width:auto;"><option value="end">At end</option><option value="start">At start</option><option value="after">After selected</option><option value="before">Before selected</option><option value="replace">Replace selected CTA</option></select>
+        </div>
+        <div class="field" style="margin:0;">
+          <input id="ctaNoteInp" type="text" dir="auto" placeholder="Optional sub-text (যেমন: Instant Access)">
+        </div>
+      </div>
+      <div class="b64-preview-box" id="ctaPreviewBox"></div>
+      <div class="row" style="margin-top:4px;">
+        <button type="button" class="big" id="ctaApplyBtn">Save Button to Page</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="rfModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 class="ui-h2">Block Quick List Editor</h2>
+      <button type="button" class="sm" id="closeRfModal">Close</button>
+    </div>
+    <div class="modal-body" id="rfModalList"></div>
+  </div>
+</div>
+
+<style id="importedCssStyle"></style>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const say = (sel, text, cls) => { const el = $(sel); if (el) { el.className = 'msg ' + (cls || ''); el.textContent = text; } };
+  $('#yr').textContent = new Date().getFullYear();
+
+  const BASE64_PLACEHOLDER_SRC = "data:IMAGE_MIME_TYPE;base64,[image's base64 code]";
+  const BASE64_PLACEHOLDER_TAG = `<img src="${BASE64_PLACEHOLDER_SRC}" alt="[alt text]" />`;
+
+  let originalHeadLinks = '';
+  let importedStyle = '';
+  let designMode = 'override';
+  let blocks = [];
+  let pickedIdx = -1;
+  let fontScale = 100;
+  let gapScale = 100;
+  let zoom = 1;
+  let savedRange = null;
+
+  function saveSelectionInEditor() {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0);
+    if ($('#spBody').contains(range.commonAncestorContainer)) {
+      savedRange = range.cloneRange();
+    }
+  }
+
+  function restoreSelectionInEditor() {
+    if (!savedRange) return false;
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedRange);
+    return true;
+  }
+
+  document.addEventListener('selectionchange', saveSelectionInEditor);
+
+  // Double-escaped inline tag unescaper & safe renderer (fixes &lt;i&gt; and &lt;mark&gt; rendering as text)
+  function unescapeSafeInlineTags(str) {
+    return String(str || '')
+      .replace(/&lt;(\/?(?:strong|b|em|i|u|mark|br|a|span)\b[\s\S]*?)&gt;/gi, (m, inner) => {
+        return '<' + inner.replace(/&quot;/g, '"').replace(/&#39;/g, "'") + '>';
+      });
+  }
+
+  function renderInline(raw) {
+    const decoded = unescapeSafeInlineTags(String(raw || ''));
+    // Match both tags with attributes and bare tags like <i>, <b>, <mark>, <em>, <strong>, <u>, <br>
+    if (/<\/?(strong|b|em|i|u|mark|br|a|span)(\s|>|\/)/i.test(decoded)) {
+      return decoded
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    }
+    return esc(decoded).replace(/\n/g, '<br>');
+  }
+
+  function syncBlockFromDom(blkEl, idx) {
+    const b = blocks[idx];
+    if (!b || ['img', 'raw', 'spacer', 'cta'].includes(b.type)) return;
+    if (['dot', 'num', 'check'].includes(b.type)) {
+      const lines = [...blkEl.querySelectorAll('li')].map(li => li.innerHTML.trim()).filter(Boolean);
+      b.text = lines.join('\n');
+    } else {
+      b.text = blkEl.innerHTML.trim();
+    }
+  }
+
+  function moveBlock(fromIdx, toPlace1Based) {
+    const maxPos = blocks.length;
+    if (maxPos < 2) return;
+    const targetPos = Math.max(1, Math.min(maxPos, parseInt(toPlace1Based, 10) || (fromIdx + 1)));
+    const toIdx = targetPos - 1;
+    if (toIdx === fromIdx) return;
+    const [moved] = blocks.splice(fromIdx, 1);
+    blocks.splice(toIdx, 0, moved);
+    pickedIdx = toIdx;
+    render();
+  }
+
+  function parseSalesHtml(rawHtml, appendMode = false) {
+    const cleanedHtml = unescapeSafeInlineTags(rawHtml);
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(String(cleanedHtml || ''), 'text/html');
+    const titleEl = doc.querySelector('title');
+    if (titleEl && titleEl.textContent.trim() && !appendMode) $('#ctitle').value = titleEl.textContent.trim();
+
+    if (!appendMode) {
+      importedStyle = [...doc.querySelectorAll('style')].map(s => s.textContent || '').join('\n\n').trim();
+      originalHeadLinks = [...doc.head.querySelectorAll('link')].map(l => l.outerHTML).join('\n');
+      $('#importedCssStyle').textContent = designMode === 'preserve' ? importedStyle : '';
+    }
+
+    doc.body.querySelectorAll('script, object, embed').forEach(n => n.remove());
+    const root = doc.querySelector('.cf-wrap') || doc.body;
+    const shouldSplit = $('#autoSplitBr').checked;
+    const parsed = [];
+
+    [...root.children].forEach(el => {
+      const tag = el.tagName.toLowerCase();
+      const img = tag === 'img' ? el : (el.children.length === 1 && el.querySelector('img') ? el.querySelector('img') : null);
+      if (img) {
+        const align = (el.style?.textAlign || 'left');
+        const w = img.style?.width || '100%';
+        const size = w.includes('25') ? '25' : w.includes('50') ? '50' : w.includes('75') ? '75' : '100';
+        parsed.push({ type: 'img', src: img.getAttribute('src') || '', caption: img.getAttribute('alt') || '', align, size, extraSpace: 0 });
+        return;
+      }
+      if (tag === 'p' && shouldSplit && el.innerHTML.includes('<br>')) {
+        const parts = el.innerHTML.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+        parts.forEach((part, idx) => {
+          const plain = part.replace(/<[^>]+>/g, '').trim();
+          const isShortHeading = idx === 0 && plain.length > 0 && plain.length <= 75 && !/[।.!?]$/.test(plain);
+          parsed.push({ type: isShortHeading ? 'h2' : 'p', text: part, extraSpace: 0 });
+        });
+        return;
+      }
+      if (['h1','h2','h3'].includes(tag)) {
+        parsed.push({ type: tag, text: el.innerHTML.trim(), extraSpace: 0 });
+      } else if (tag === 'p') {
+        parsed.push({ type: 'p', text: el.innerHTML.trim(), extraSpace: 0 });
+      } else if (tag === 'ul' || tag === 'ol') {
+        const items = [...el.querySelectorAll('li')].map(li => li.innerHTML.trim()).filter(Boolean).join('\n');
+        const t = el.classList.contains('cf-bullet-check') ? 'check' : (tag === 'ol' ? 'num' : 'dot');
+        parsed.push({ type: t, text: items, extraSpace: 0 });
+      } else if (el.classList.contains('cf-cta-wrap') || (tag === 'a' && el.dataset.cta === '1')) {
+        const a = tag === 'a' ? el : el.querySelector('a');
+        if (a) {
+          parsed.push({
+            type: 'cta',
+            label: a.textContent.trim() || 'Click Here',
+            url: a.getAttribute('href') || '#',
+            style: el.dataset.style || 'solid',
+            size: el.dataset.size || 'md',
+            align: el.dataset.align || 'center',
+            color: el.dataset.color || $('#accentPick').value || '#3582be',
+            note: el.querySelector('.cta-sub')?.textContent.trim() || '',
+            extraSpace: 0
+          });
+        } else {
+          parsed.push({ type: 'raw', html: el.outerHTML, extraSpace: 0 });
+        }
+      } else if (el.classList.contains('cf-callout')) {
+        parsed.push({ type: 'call', text: el.innerHTML.trim(), extraSpace: 0 });
+      } else {
+        parsed.push({ type: 'raw', html: el.outerHTML, extraSpace: 0 });
+      }
+    });
+
+    blocks = appendMode ? blocks.concat(parsed) : parsed;
+    pickedIdx = -1;
+    $('#tip').style.display = 'none';
+    render();
+    say('#msg2', `Loaded ${blocks.length} blocks.`, 'ok');
+  }
+
+  function makeBlockEl(b, i) {
+    let el;
+    if (b.type === 'spacer') {
+      el = document.createElement('div');
+      el.className = 'pdf-blk blk-spacer';
+      el.style.height = `${b.height || 24}px`;
+    } else if (b.type === 'img') {
+      el = document.createElement('figure');
+      el.className = `pdf-blk blk-img align-${b.align || 'center'} sz-${b.size || '100'}`;
+      const isPlaceholder = String(b.src || '').includes('IMAGE_MIME_TYPE') || String(b.src || '').includes("[image's base64 code]");
+      if (isPlaceholder) {
+        el.innerHTML = `<div class="b64-placeholder-box">${esc(`<img src="${b.src}" alt="${b.caption || '[alt text]'}" />`)}
+          <div class="b64-actions"><button type="button" class="sm lime-btn" data-edit-b64="${i}">Paste Base64 Here</button></div>
+        </div>`;
+        const b64Btn = el.querySelector('[data-edit-b64]');
+        if (b64Btn) b64Btn.onclick = ev => { ev.stopPropagation(); openBase64Modal(i); };
+      } else {
+        el.innerHTML = `<img src="${b.src}" alt="${esc(b.caption || '')}">${b.caption ? `<figcaption class="img-cap">${esc(b.caption)}</figcaption>` : ''}`;
+      }
+    } else if (b.type === 'cta') {
+      el = document.createElement('div');
+      el.className = `pdf-blk blk-cta align-${b.align || 'center'}`;
+      const col = b.color || $('#accentPick').value || '#3582be';
+      const st = b.style || 'solid';
+      const inlineStyle = st === 'solid'
+        ? `background:${col};color:#ffffff;border:2px solid ${col};`
+        : (st === 'outline' ? `background:transparent;color:${col};border:2px solid ${col};` : `background:${col}22;color:${col};border:2px solid ${col}55;`);
+      el.innerHTML = `<a href="${esc(b.url || '#')}" class="cta-btn-link sz-${b.size || 'md'} style-${st}" style="${inlineStyle}">${esc(b.label || 'Click Here')}</a>` +
+        (b.note ? `<div class="cta-sub">${esc(b.note)}</div>` : '');
+    } else if (b.type === 'raw') {
+      el = document.createElement('div');
+      el.className = 'pdf-blk blk-raw';
+      el.innerHTML = unescapeSafeInlineTags(b.html);
+    } else if (['h1','h2','h3'].includes(b.type)) {
+      el = document.createElement(b.type);
+      el.className = `pdf-blk blk-${b.type}`;
+      el.innerHTML = renderInline(b.text);
+    } else if (['dot','num','check'].includes(b.type)) {
+      el = document.createElement(b.type === 'num' ? 'ol' : 'ul');
+      el.className = `pdf-blk blk-${b.type}`;
+      String(b.text || '').split('\n').map(s => s.trim()).filter(Boolean).forEach(line => {
+        const li = document.createElement('li');
+        li.innerHTML = renderInline(line);
+        el.appendChild(li);
+      });
+    } else if (b.type === 'call') {
+      el = document.createElement('div'); el.className = 'pdf-blk blk-call'; el.innerHTML = renderInline(b.text);
+    } else {
+      el = document.createElement('p'); el.className = 'pdf-blk blk-p'; el.innerHTML = renderInline(b.text);
+    }
+    if (b.extraSpace && b.type !== 'spacer') el.style.marginBottom = `calc(${b.extraSpace}px + (14px * var(--gscale)))`;
+    el.dataset.idx = String(i);
+    el.setAttribute('dir', 'auto');
+    if (i === pickedIdx) {
+      el.classList.add('sel');
+      if (!['img', 'raw', 'spacer'].includes(b.type)) {
+        el.setAttribute('contenteditable', 'true');
+      }
+    }
+    el.addEventListener('input', () => {
+      syncBlockFromDom(el, i);
+      renderQuickList();
+    });
+    el.onclick = e => {
+      e.stopPropagation();
+      if (pickedIdx !== i) {
+        selectBlock(i);
+      } else {
+        $('#tip').style.display = 'flex';
+      }
+    };
+    el.ondblclick = e => { e.stopPropagation(); openModal(i); };
+    return el;
+  }
+
+  function getLegalLinks() {
+    const list = [];
+    for (let i = 1; i <= 4; i++) {
+      const name = $(`#l${i}name`).value.trim();
+      const url = $(`#l${i}url`).value.trim();
+      if (name && url) list.push({ name, url });
+    }
+    return list;
+  }
+
+  function applyFooter() {
+    const foot = $('#spFoot');
+    const show = $('#fapplyAll').checked;
+    const lhs = $('#fcopy').value.trim();
+    const links = getLegalLinks();
+    foot.style.display = show && (lhs || links.length) ? 'flex' : 'none';
+    foot.children[0].textContent = lhs;
+    foot.children[1].className = 'sp-foot-links';
+    foot.children[1].innerHTML = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join('');
+  }
+
+  function render() {
+    const body = $('#spBody');
+    body.innerHTML = '';
+    blocks.forEach((b, i) => body.appendChild(makeBlockEl(b, i)));
+    applyFooter();
+    $('#blockCountBadge').textContent = `${blocks.length} blocks`;
+    renderQuickList();
+  }
+
+  const BLOCK_TYPES = ['h1','h2','h3','p','dot','num','check','call','cta','spacer','img','raw'];
+
+  function changeBlockType(idx, nextType) {
+    const b = blocks[idx];
+    if (!b || !BLOCK_TYPES.includes(nextType)) return;
+    if (nextType === 'spacer') {
+      blocks[idx] = { type: 'spacer', height: b.height || 24 };
+    } else if (nextType === 'img') {
+      blocks[idx] = {
+        type: 'img',
+        src: b.src || "data:IMAGE_MIME_TYPE;base64,[image's base64 code]",
+        caption: b.caption || (b.text || '').replace(/<[^>]+>/g, '').trim() || '[alt text]',
+        align: b.align || 'center',
+        size: b.size || '100',
+        extraSpace: b.extraSpace || 0
+      };
+    } else if (nextType === 'cta') {
+      blocks[idx] = {
+        type: 'cta',
+        label: (b.text || b.caption || '').replace(/<[^>]+>/g, '').trim() || 'এখনই ক্লিক করুন',
+        url: b.url || 'https://',
+        style: b.style || 'solid',
+        size: b.size || 'md',
+        align: b.align || 'center',
+        color: b.color || $('#accentPick').value || '#3582be',
+        note: b.note || '',
+        extraSpace: b.extraSpace || 0
+      };
+    } else if (nextType === 'raw') {
+      blocks[idx] = {
+        type: 'raw',
+        html: b.html || (b.text ? `<p>${b.text}</p>` : '<p>নতুন টেক্সট...</p>'),
+        extraSpace: b.extraSpace || 0
+      };
+    } else {
+      const seedText = (b.text || '').trim() || (b.html || '').replace(/<[^>]+>/g, '').trim() || b.caption || 'নতুন প্যারাগ্রাফ লিখুন...';
+      blocks[idx] = {
+        type: nextType,
+        text: seedText,
+        extraSpace: b.extraSpace || 0
+      };
+    }
+    pickedIdx = idx;
+    render();
+  }
+
+  function renderQuickList() {
+    const wrap = $('#reformatWrap');
+    wrap.innerHTML = '';
+    blocks.forEach((b, i) => {
+      const txt = b.type === 'spacer' ? `Spacer (${b.height || 24}px)` : (b.type === 'img' ? (b.caption || 'Image') : (b.type === 'cta' ? `[Button: ${b.label || 'CTA'} -> ${b.url || '#'}]` : (b.text || b.html || '').replace(/<[^>]+>/g, '')));
+      const opts = BLOCK_TYPES.map(t => `<option value="${t}"${b.type === t ? ' selected' : ''}>${t}</option>`).join('');
+      const item = document.createElement('div');
+      item.className = 'rf-item' + (i === pickedIdx ? ' sel' : '');
+      item.innerHTML = `<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;"><span class="rf-tag">#${i+1}</span>${esc(txt.slice(0, 90))}</div>
+        <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+          <select class="rf-type-sel" data-rftype="${i}" title="Change block type / property">${opts}</select>
+          <button type="button" class="sm" data-sp="${i}">+Space</button>
+          <button type="button" class="sm subtle-reset" data-del="${i}">Del</button>
+        </div>`;
+      const sel = item.querySelector('[data-rftype]');
+      sel.onclick = e => e.stopPropagation();
+      sel.onchange = e => { e.stopPropagation(); changeBlockType(i, e.target.value); };
+      item.onclick = e => {
+        if (e.target.dataset.sp) { blocks.splice(i+1, 0, { type: 'spacer', height: 24 }); pickedIdx = i+1; return render(); }
+        if (e.target.dataset.del) { blocks.splice(i, 1); if (pickedIdx >= blocks.length) pickedIdx = -1; return render(); }
+        selectBlock(i);
+      };
+      wrap.appendChild(item);
+    });
+  }
+
+  function selectBlock(i) {
+    pickedIdx = i;
+    render();
+    $('#tip').style.display = 'flex';
+  }
+
+  // Inline Text Formatting (Bold, Italic, Underline, Highlight)
+  document.querySelectorAll('#tip button[data-fmt]').forEach(btn => {
+    btn.onclick = () => {
+      if (pickedIdx < 0) return;
+      const fmt = btn.dataset.fmt;
+      const blkEl = $(`#spBody .pdf-blk[data-idx="${pickedIdx}"]`);
+      if (!blkEl) return;
+
+      blkEl.setAttribute('contenteditable', 'true');
+      blkEl.focus();
+      restoreSelectionInEditor();
+
+      const sel = window.getSelection();
+      const hasTextSelection = sel && !sel.isCollapsed && blkEl.contains(sel.anchorNode);
+
+      if (fmt === 'bold') {
+        if (hasTextSelection) document.execCommand('bold', false, null);
+      } else if (fmt === 'italic') {
+        if (hasTextSelection) document.execCommand('italic', false, null);
+      } else if (fmt === 'underline') {
+        if (hasTextSelection) document.execCommand('underline', false, null);
+      } else if (fmt === 'highlight') {
+        const hiColor = $('#hiColor')?.value || '#fff3a8';
+        if (hasTextSelection) {
+          const range = sel.getRangeAt(0);
+          const mark = document.createElement('mark');
+          mark.style.background = hiColor;
+          mark.style.padding = '0 3px';
+          mark.style.borderRadius = '3px';
+          try {
+            range.surroundContents(mark);
+          } catch {
+            document.execCommand('hiliteColor', false, hiColor);
+          }
+          sel.removeAllRanges();
+        }
+      }
+
+      syncBlockFromDom(blkEl, pickedIdx);
+      saveSelectionInEditor();
+      renderQuickList();
+    };
+  });
+
+  document.querySelectorAll('#tip button[data-as]').forEach(btn => {
+    btn.onclick = () => {
+      const as = btn.dataset.as;
+      if (as === 'x') { pickedIdx = -1; $('#tip').style.display = 'none'; return render(); }
+      if (pickedIdx < 0) return;
+      if (as === 'del') { blocks.splice(pickedIdx, 1); pickedIdx = -1; $('#tip').style.display = 'none'; return render(); }
+      if (!['img','raw','spacer'].includes(blocks[pickedIdx].type)) blocks[pickedIdx].type = as;
+      render();
+    };
+  });
+
+  $('#tipSpacePlus').onclick = () => { if (pickedIdx < 0) return; const b = blocks[pickedIdx]; if (b.type === 'spacer') b.height = (b.height||24)+12; else b.extraSpace = (b.extraSpace||0)+12; render(); };
+  $('#tipSpaceMinus').onclick = () => { if (pickedIdx < 0) return; const b = blocks[pickedIdx]; if (b.type === 'spacer') b.height = Math.max(8,(b.height||24)-12); else b.extraSpace = Math.max(0,(b.extraSpace||0)-12); render(); };
+  $('#tipAddSpacer').onclick = () => { if (pickedIdx < 0) return; blocks.splice(pickedIdx+1, 0, { type: 'spacer', height: 24 }); pickedIdx++; render(); };
+
+  function openModal(idx) {
+    if (idx >= 0) pickedIdx = idx;
+    const list = $('#rfModalList');
+    list.innerHTML = '';
+    const total = blocks.length;
+
+    blocks.forEach((b, i) => {
+      const row = document.createElement('div');
+      row.className = 'blk-edit-row' + (i === pickedIdx ? ' sel' : '');
+      const imgControls = b.type === 'img'
+        ? `<div class="img-ctrl-row">
+            <label>Align:</label>
+            <select data-imgalign="${i}">
+              <option value="left"${(b.align||'left')==='left'?' selected':''}>Left</option>
+              <option value="center"${b.align==='center'?' selected':''}>Center</option>
+              <option value="right"${b.align==='right'?' selected':''}>Right</option>
+            </select>
+            <label>Size:</label>
+            <select data-imgsize="${i}">
+              <option value="25"${b.size==='25'?' selected':''}>25%</option>
+              <option value="50"${b.size==='50'?' selected':''}>50%</option>
+              <option value="75"${b.size==='75'?' selected':''}>75%</option>
+              <option value="100"${(b.size||'100')==='100'?' selected':''}>100%</option>
+            </select>
+            <input type="text" data-cap="${i}" value="${esc(b.caption||'')}" placeholder="Alt / Caption" style="flex:1 1 180px;padding:5px 9px;font-size:13px;">
+          </div>`
+        : '';
+
+      const modalOpts = BLOCK_TYPES.map(t => `<option value="${t}"${b.type === t ? ' selected' : ''}>${t}</option>`).join('');
+      row.innerHTML = `<div class="blk-edit-top">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="rf-tag">#${i+1}</span>
+            <select class="rf-type-sel" data-mtype="${i}" title="Change block property">${modalOpts}</select>
+          </div>
+          <div class="blk-edit-ctrl">
+            <span class="hint">Pos #</span>
+            <input type="number" class="pos-input" min="1" max="${total}" value="${i+1}" data-posinp="${i}" title="নতুন অবস্থান নাম্বার লিখে Move চাপুন">
+            <button type="button" class="sm main" data-move="${i}">Move</button>
+            <button type="button" class="sm" data-up="${i}">&uarr;</button>
+            <button type="button" class="sm" data-dn="${i}">&darr;</button>
+            <button type="button" class="sm subtle-reset" data-dl="${i}">Delete</button>
+          </div>
+        </div>
+        ${b.type === 'spacer'
+          ? `<div class="hint">Spacer (${b.height||24}px)</div>`
+          : b.type === 'img'
+            ? imgControls
+            : b.type === 'cta'
+              ? `<div class="img-ctrl-row">
+                  <input type="text" data-ctalabel="${i}" value="${esc(b.label||'')}" placeholder="Button Text" style="flex:1 1 160px;padding:5px 9px;font-size:13px;">
+                  <input type="text" data-ctaurl="${i}" value="${esc(b.url||'')}" placeholder="https://..." style="flex:1 1 200px;padding:5px 9px;font-size:13px;">
+                  <button type="button" class="sm lime-btn" data-ctaedit="${i}">Customize</button>
+                </div>`
+              : `<textarea data-tx="${i}" style="min-height:80px;">${esc(b.text || b.html || '')}</textarea>`}`;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('[data-tx]').forEach(ta => ta.oninput = () => {
+      const b = blocks[Number(ta.dataset.tx)];
+      if (b.type === 'raw') b.html = ta.value; else b.text = ta.value;
+      render();
+    });
+    list.querySelectorAll('[data-cap]').forEach(inp => inp.oninput = () => {
+      blocks[Number(inp.dataset.cap)].caption = inp.value; render();
+    });
+    list.querySelectorAll('[data-imgalign]').forEach(sel => sel.onchange = () => {
+      blocks[Number(sel.dataset.imgalign)].align = sel.value; render();
+    });
+    list.querySelectorAll('[data-imgsize]').forEach(sel => sel.onchange = () => {
+      blocks[Number(sel.dataset.imgsize)].size = sel.value; render();
+    });
+    list.querySelectorAll('[data-move]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.move);
+      const inp = list.querySelector(`[data-posinp="${i}"]`);
+      const nextPos = parseInt(inp?.value, 10);
+      if (!isNaN(nextPos)) { moveBlock(i, nextPos); openModal(Math.max(0, Math.min(blocks.length - 1, nextPos - 1))); }
+    });
+    list.querySelectorAll('[data-posinp]').forEach(inp => inp.onkeydown = e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const i = Number(inp.dataset.posinp);
+        const nextPos = parseInt(inp.value, 10);
+        if (!isNaN(nextPos)) { moveBlock(i, nextPos); openModal(Math.max(0, Math.min(blocks.length - 1, nextPos - 1))); }
+      }
+    });
+    list.querySelectorAll('[data-up]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.up); if (i > 0) { moveBlock(i, i); openModal(i - 1); }
+    });
+    list.querySelectorAll('[data-dn]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.dn); if (i < blocks.length - 1) { moveBlock(i, i + 2); openModal(i + 1); }
+    });
+    list.querySelectorAll('[data-mtype]').forEach(sel => sel.onchange = () => {
+      const i = Number(sel.dataset.mtype);
+      changeBlockType(i, sel.value);
+      openModal(i);
+    });
+    list.querySelectorAll('[data-ctalabel]').forEach(inp => inp.oninput = () => {
+      blocks[Number(inp.dataset.ctalabel)].label = inp.value; render();
+    });
+    list.querySelectorAll('[data-ctaurl]').forEach(inp => inp.oninput = () => {
+      blocks[Number(inp.dataset.ctaurl)].url = inp.value; render();
+    });
+    list.querySelectorAll('[data-ctaedit]').forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.ctaedit);
+      $('#rfModal').classList.remove('open');
+      openCtaModal(i);
+    });
+    list.querySelectorAll('[data-dl]').forEach(btn => btn.onclick = () => {
+      blocks.splice(Number(btn.dataset.dl), 1); openModal(-1); render();
+    });
+
+    $('#rfModal').classList.add('open');
+  }
+
+  $('#openQuickModal').onclick = () => openModal(pickedIdx);
+  $('#closeRfModal').onclick = () => $('#rfModal').classList.remove('open');
+
+  function setFontScale(v) { fontScale = Math.max(70, Math.min(150, Number(v)||100)); $('#fontScaleSlider').value = fontScale; $('#fontReadout').textContent = fontScale+'%'; $('#pages').style.setProperty('--fscale', fontScale/100); }
+  function setGapScale(v) { gapScale = Math.max(50, Math.min(260, Number(v)||100)); $('#gapScaleSlider').value = gapScale; $('#gapReadout').textContent = (gapScale/100).toFixed(1)+'x'; $('#pages').style.setProperty('--gscale', gapScale/100); }
+  $('#fontScaleSlider').oninput = e => setFontScale(e.target.value);
+  $('#fontDecBtn').onclick = () => setFontScale(fontScale - 4);
+  $('#fontIncBtn').onclick = () => setFontScale(fontScale + 4);
+  $('#fontResetBtn').onclick = () => setFontScale(100);
+  $('#gapScaleSlider').oninput = e => setGapScale(e.target.value);
+  $('#gapDecBtn').onclick = () => setGapScale(gapScale - 15);
+  $('#gapIncBtn').onclick = () => setGapScale(gapScale + 15);
+  $('#gapResetBtn').onclick = () => setGapScale(100);
+
+  function setAccent(hex) { $('#accentPick').value = hex; $('#accentHex').textContent = hex; $('#pages').style.setProperty('--acc', hex); }
+  $('#accentPick').oninput = e => setAccent(e.target.value);
+  document.querySelectorAll('.swatch-btn').forEach(b => b.onclick = () => setAccent(b.dataset.accent));
+
+  $('#modeOverrideBtn').onclick = () => { designMode = 'override'; $('#modeOverrideBtn').className = 'sel'; $('#modePreserveBtn').className = ''; $('#importedCssStyle').textContent = ''; };
+  $('#modePreserveBtn').onclick = () => { designMode = 'preserve'; $('#modePreserveBtn').className = 'sel'; $('#modeOverrideBtn').className = ''; $('#importedCssStyle').textContent = importedStyle; };
+
+  $('#htmlFileInput').onchange = e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { $('#rawHtmlInput').value = String(ev.target.result || ''); parseSalesHtml($('#rawHtmlInput').value, false); };
+    r.readAsText(f, 'utf-8');
+  };
+  $('#resetHtmlFile').onclick = () => { $('#htmlFileInput').value = ''; };
+  $('#parseHtmlBtn').onclick = () => { if (!$('#rawHtmlInput').value.trim()) return say('#msg2', 'HTML আপলোড বা পেস্ট করুন।', 'err'); parseSalesHtml($('#rawHtmlInput').value, false); };
+  $('#insertAtCursorBtn').onclick = () => { if (!$('#rawHtmlInput').value.trim()) return say('#msg2', 'ইনসার্ট করার মতো HTML দিন।', 'err'); parseSalesHtml($('#rawHtmlInput').value, true); };
+  $('#insertSnippetBtn').onclick = () => {
+    blocks.push({ type: 'call', text: '<strong>বিশেষ নোট:</strong> আপনার স্কিল অনুযায়ী বাস্তব সমস্যার সমাধান তৈরি করুন।', extraSpace: 8 });
+    render();
+  };
+
+  $('#addBodyImgBtn').onclick = () => {
+    const f = $('#bodyImgFile').files?.[0]; if (!f) return say('#msg2', 'একটি ছবি নির্বাচন করুন।', 'err');
+    const r = new FileReader();
+    r.onload = ev => {
+      const imgBlk = { type: 'img', src: String(ev.target.result||''), align: $('#bodyImgAlign').value, size: $('#bodyImgSize').value, caption: $('#bodyImgCap').value.trim(), extraSpace: 0 };
+      const at = $('#bodyImgPlace').value === 'start' ? 0 : ($('#bodyImgPlace').value === 'before' && pickedIdx>=0 ? pickedIdx : ($('#bodyImgPlace').value === 'after' && pickedIdx>=0 ? pickedIdx+1 : blocks.length));
+      blocks.splice(at, 0, imgBlk);
+      $('#bodyImgFile').value = ''; $('#bodyImgCap').value = '';
+      render();
+    };
+    r.readAsDataURL(f);
+  };
+
+  // New: Insert Base64 Image Placeholder block
+  $('#addBase64PlaceholderBtn').onclick = () => {
+    const cap = $('#bodyImgCap').value.trim() || '[alt text]';
+    const imgBlk = {
+      type: 'img',
+      src: BASE64_PLACEHOLDER_SRC,
+      align: $('#bodyImgAlign').value,
+      size: $('#bodyImgSize').value,
+      caption: cap,
+      extraSpace: 0
+    };
+    const at = $('#bodyImgPlace').value === 'start' ? 0 : ($('#bodyImgPlace').value === 'before' && pickedIdx>=0 ? pickedIdx : ($('#bodyImgPlace').value === 'after' && pickedIdx>=0 ? pickedIdx+1 : blocks.length));
+    blocks.splice(at, 0, imgBlk);
+    pickedIdx = at;
+    render();
+    say('#msg2', 'Base64 Image Placeholder যুক্ত করা হয়েছে।', 'ok');
+  };
+
+  // New: Insert Base64 Placeholder directly inside Source HTML textarea at cursor
+  $('#insertBase64SourceBtn').onclick = () => {
+    const ta = $('#liveRawEditor');
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+    ta.value = ta.value.slice(0, start) + BASE64_PLACEHOLDER_TAG + ta.value.slice(end);
+    ta.focus();
+    ta.setSelectionRange(start + BASE64_PLACEHOLDER_TAG.length, start + BASE64_PLACEHOLDER_TAG.length);
+  };
+
+  ['fcopy','l1name','l1url','l2name','l2url','l3name','l3url','l4name','l4url','fapplyAll'].forEach(id => $('#'+id).addEventListener('input', applyFooter));
+  $('#fapplyAll').addEventListener('change', applyFooter);
+
+  function buildEditedHtml() {
+    const acc = $('#accentPick').value || '#3582be';
+    const title = $('#ctitle').value.trim() || 'Edited Sales Page';
+    const bodyHtml = blocks.map(b => {
+      const sp = b.extraSpace ? `margin-bottom:${Number(b.extraSpace) + Math.round(16 * (gapScale/100))}px;` : `margin-bottom:${Math.round(16 * (gapScale/100))}px;`;
+      if (b.type === 'spacer') return `<div style="height:${b.height||24}px;"></div>`;
+      if (b.type === 'img') {
+        const isPlaceholder = String(b.src || '').includes('IMAGE_MIME_TYPE') || String(b.src || '').includes("[image's base64 code]");
+        if (isPlaceholder) {
+          return `<div style="text-align:${b.align||'left'};margin:0 0 20px;"><img src="${b.src}" alt="${esc(b.caption||'[alt text]')}" style="width:${b.size||'100'}%;max-width:100%;height:auto;border-radius:8px;" /></div>`;
+        }
+        return `<div style="text-align:${b.align||'left'};margin:0 0 20px;"><img src="${b.src}" alt="${esc(b.caption||'')}" style="width:${b.size||'100'}%;max-width:100%;height:auto;border-radius:8px;"></div>`;
+      }
+      if (b.type === 'cta') {
+        const col = b.color || acc;
+        const st = b.style || 'solid';
+        const pad = b.size === 'sm' ? '10px 20px' : (b.size === 'lg' ? '16px 34px' : '13px 26px');
+        const fs = b.size === 'sm' ? '14.5px' : (b.size === 'lg' ? '19px' : '16.5px');
+        const btnCss = st === 'solid'
+          ? `background:${col};color:#ffffff;border:2px solid ${col};`
+          : (st === 'outline' ? `background:transparent;color:${col};border:2px solid ${col};` : `background:${col}22;color:${col};border:2px solid ${col}55;`);
+        const sub = b.note ? `<div style="margin-top:6px;font-size:12.5px;color:#546d64;">${esc(b.note)}</div>` : '';
+        return `<div class="cf-cta-wrap" data-cta="1" data-style="${esc(st)}" data-size="${esc(b.size||'md')}" data-align="${esc(b.align||'center')}" data-color="${esc(col)}" style="text-align:${b.align||'center'};${sp}"><a href="${esc(b.url||'#')}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;font-weight:800;font-size:${fs};padding:${pad};border-radius:10px;${btnCss}">${esc(b.label||'Click Here')}</a>${sub}</div>`;
+      }
+      if (b.type === 'raw') return unescapeSafeInlineTags(b.html);
+      if (['h1','h2','h3'].includes(b.type)) return `<${b.type} class="cf-${b.type}" style="${sp}">${renderInline(b.text)}</${b.type}>`;
+      if (['dot','num','check'].includes(b.type)) {
+        const tag = b.type === 'num' ? 'ol' : 'ul';
+        const lis = String(b.text||'').split('\n').map(s=>s.trim()).filter(Boolean).map(x=>`<li>${renderInline(x)}</li>`).join('');
+        return `<${tag} class="cf-list${b.type==='check'?' cf-bullet-check':''}" style="${sp}">${lis}</${tag}>`;
+      }
+      if (b.type === 'call') return `<div class="cf-callout" style="border-left-color:${acc};${sp}">${renderInline(b.text)}</div>`;
+      return `<p class="cf-para" style="${sp}">${renderInline(b.text)}</p>`;
+    }).join('\n');
+
+    const footShow = $('#fapplyAll').checked;
+    const footLeft = $('#fcopy').value.trim();
+    const links = getLegalLinks();
+    const footRightHtml = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="color:${acc};text-decoration:none;font-weight:600;">${esc(l.name)}</a>`).join('');
+    const footHtml = footShow && (footLeft || links.length)
+      ? `<footer style="max-width:700px;margin:28px auto 40px;padding:14px 28px;border-top:1px solid rgba(0,0,0,0.12);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#546d64;"><span>${esc(footLeft)}</span><nav style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">${footRightHtml}</nav></footer>` : '';
+
+    return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+${originalHeadLinks || '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">'}
+<style>
+  ${designMode === 'preserve' && importedStyle ? importedStyle : `*{box-sizing:border-box}body{margin:0;background:#fdfbf7;color:#1f2430;font-family:'Noto Sans Bengali','Inter',sans-serif;font-size:${(16.5*fontScale/100).toFixed(2)}px;line-height:1.7}.cf-wrap{max-width:700px;margin:0 auto;padding:28px}.cf-callout{border-left:4px solid ${acc};background:rgba(0,0,0,0.035);border-radius:8px;padding:18px 22px}.cf-list{padding-left:26px}.cf-bullet-check li{list-style:none}mark{padding:0 3px;border-radius:3px}`}
+</style>
+</head>
+<body>
+  <div class="cf-wrap">
+${bodyHtml}
+  </div>
+${footHtml}
+</body>
+</html>`;
+  }
+
+  $('#toggleRawBtn').onclick = () => {
+    const p = $('#rawSourcePane');
+    p.hidden = !p.hidden;
+    if (!p.hidden) $('#liveRawEditor').value = buildEditedHtml();
+  };
+  $('#applyRawBtn').onclick = () => { parseSalesHtml($('#liveRawEditor').value, false); $('#rawSourcePane').hidden = true; };
+
+  $('#exportHtmlBtn').onclick = () => {
+    const html = buildEditedHtml();
+    const hasPlaceholder = html.includes('IMAGE_MIME_TYPE') || html.includes("[image's base64 code]");
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sales-page-edited.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say('#exportMsg', hasPlaceholder ? 'sales-page-edited.html ডাউনলোড হয়েছে (নোট: Base64 প্লেসহোল্ডারটি আসল কোড দিয়ে রিপ্লেস করতে ভুলবেন না)।' : 'sales-page-edited.html ডাউনলোড হয়েছে।', 'ok');
+  };
+
+  $('#copyHtmlBtn').onclick = async () => {
+    try { await navigator.clipboard.writeText(buildEditedHtml()); say('#exportMsg', 'Edited HTML কপি হয়েছে।', 'ok'); }
+    catch { say('#exportMsg', 'কপি করা যায়নি; Source HTML থেকে কপি করুন।', 'err'); }
+  };
+
+  $('#zoomIn').onclick = () => { zoom = Math.min(1.2, +(zoom+0.1).toFixed(2)); $('#pages').style.transform = `scale(${zoom})`; $('#zoomVal').textContent = Math.round(zoom*100)+'%'; };
+  $('#zoomOut').onclick = () => { zoom = Math.max(0.5, +(zoom-0.1).toFixed(2)); $('#pages').style.transform = `scale(${zoom})`; $('#zoomVal').textContent = Math.round(zoom*100)+'%'; };
+  $('#zoomFit').onclick = () => { const w = $('#pagesWrap').clientWidth - 28; zoom = w < 780 ? Math.max(0.5, +(w/780).toFixed(2)) : 1; $('#pages').style.transform = `scale(${zoom})`; $('#zoomVal').textContent = Math.round(zoom*100)+'%'; };
+
+  $('#fresh').onclick = () => { blocks = []; pickedIdx = -1; $('#rawHtmlInput').value = ''; render(); say('#exportMsg', 'রিসেট হয়েছে।', 'ok'); };
+
+  let b64TargetIdx = -1;
+  function normalizeBase64Src(raw, mime) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return '';
+    if (trimmed.startsWith('data:image/')) return trimmed;
+    const clean = trimmed.replace(/\s+/g, '');
+    return `data:${mime || 'image/png'};base64,${clean}`;
+  }
+  function updateB64Preview() {
+    const uri = normalizeBase64Src($('#b64Input').value, $('#b64Mime').value);
+    const box = $('#b64PreviewBox');
+    if (!uri || uri.includes('IMAGE_MIME_TYPE')) {
+      box.innerHTML = '<span class="hint">Live Image Preview</span>';
+      return;
+    }
+    box.innerHTML = `<img src="${uri}" alt="Preview">`;
+  }
+  function openBase64Modal(idx = -1) {
+    b64TargetIdx = idx;
+    const target = idx >= 0 && blocks[idx] ? blocks[idx] : (pickedIdx >= 0 && blocks[pickedIdx]?.type === 'img' ? blocks[pickedIdx] : null);
+    if (target) {
+      const isPh = String(target.src || '').includes('IMAGE_MIME_TYPE');
+      $('#b64Input').value = isPh ? '' : (target.src || '');
+      $('#b64Alt').value = target.caption || '';
+      $('#b64Align').value = target.align || 'center';
+      $('#b64Size').value = target.size || '100';
+      $('#b64Place').value = 'replace';
+    } else {
+      $('#b64Input').value = '';
+      $('#b64Alt').value = $('#bodyImgCap').value.trim() || '';
+      $('#b64Align').value = $('#bodyImgAlign').value || 'center';
+      $('#b64Size').value = $('#bodyImgSize').value || '100';
+      $('#b64Place').value = pickedIdx >= 0 ? 'after' : 'end';
+    }
+    updateB64Preview();
+    $('#b64Modal').classList.add('open');
+  }
+  $('#openBase64ModalBtn').onclick = () => openBase64Modal(-1);
+  $('#closeB64Modal').onclick = () => $('#b64Modal').classList.remove('open');
+  $('#b64Input').oninput = updateB64Preview;
+  $('#b64Mime').onchange = updateB64Preview;
+  $('#b64ClearBtn').onclick = () => { $('#b64Input').value = ''; updateB64Preview(); };
+  $('#b64ApplyBtn').onclick = () => {
+    const uri = normalizeBase64Src($('#b64Input').value, $('#b64Mime').value);
+    if (!uri) return say('#msg2', 'আগে Base64 কোড পেস্ট করুন।', 'err');
+    const blk = {
+      type: 'img',
+      src: uri,
+      caption: $('#b64Alt').value.trim(),
+      align: $('#b64Align').value,
+      size: $('#b64Size').value,
+      extraSpace: 0
+    };
+    const place = $('#b64Place').value;
+    if (place === 'replace' && b64TargetIdx >= 0 && blocks[b64TargetIdx]) {
+      blocks[b64TargetIdx] = blk;
+      pickedIdx = b64TargetIdx;
+    } else if (place === 'replace' && pickedIdx >= 0 && blocks[pickedIdx]?.type === 'img') {
+      blocks[pickedIdx] = blk;
+    } else if (place === 'start') {
+      blocks.unshift(blk); pickedIdx = 0;
+    } else if (place === 'before' && pickedIdx >= 0) {
+      blocks.splice(pickedIdx, 0, blk);
+    } else if (place === 'after' && pickedIdx >= 0) {
+      blocks.splice(pickedIdx + 1, 0, blk); pickedIdx = pickedIdx + 1;
+    } else {
+      blocks.push(blk); pickedIdx = blocks.length - 1;
+    }
+    $('#b64Modal').classList.remove('open');
+    render();
+    say('#msg2', 'Base64 ছবি পেজে যুক্ত হয়েছে।', 'ok');
+  };
+
+
+  // Text Link Modal
+  let linkAnchorEl = null;
+  $('#tipLinkBtn').onclick = () => {
+    if (pickedIdx < 0) return;
+    const blkEl = $(`#spBody .pdf-blk[data-idx="${pickedIdx}"]`);
+    if (!blkEl) return;
+    blkEl.setAttribute('contenteditable', 'true');
+    blkEl.focus();
+    restoreSelectionInEditor();
+    const sel = window.getSelection();
+    linkAnchorEl = null;
+    let initialText = '';
+    let initialUrl = 'https://';
+    let initialNewTab = true;
+
+    if (sel && sel.rangeCount) {
+      const node = sel.anchorNode;
+      const a = node?.nodeType === 1 ? node.closest('a') : node?.parentElement?.closest('a');
+      if (a && blkEl.contains(a)) {
+        linkAnchorEl = a;
+        initialText = a.textContent || '';
+        initialUrl = a.getAttribute('href') || '';
+        initialNewTab = a.getAttribute('target') === '_blank';
+      } else if (!sel.isCollapsed) {
+        initialText = sel.toString();
+      }
+    }
+    $('#linkTextInp').value = initialText;
+    $('#linkUrlInp').value = initialUrl;
+    $('#linkNewTab').checked = initialNewTab;
+    $('#linkModal').classList.add('open');
+  };
+  $('#closeLinkModal').onclick = () => $('#linkModal').classList.remove('open');
+  $('#removeLinkBtn').onclick = () => {
+    if (linkAnchorEl) {
+      const txt = document.createTextNode(linkAnchorEl.textContent || '');
+      linkAnchorEl.replaceWith(txt);
+      linkAnchorEl = null;
+      const blkEl = $(`#spBody .pdf-blk[data-idx="${pickedIdx}"]`);
+      if (blkEl) { syncBlockFromDom(blkEl, pickedIdx); render(); }
+    }
+    $('#linkModal').classList.remove('open');
+  };
+  $('#applyLinkBtn').onclick = () => {
+    const url = $('#linkUrlInp').value.trim();
+    const text = $('#linkTextInp').value.trim() || url;
+    if (!url) return;
+    const blkEl = $(`#spBody .pdf-blk[data-idx="${pickedIdx}"]`);
+    if (!blkEl) return;
+    const targetAttr = $('#linkNewTab').checked ? ' target="_blank" rel="noopener noreferrer"' : '';
+    if (linkAnchorEl) {
+      linkAnchorEl.href = url;
+      linkAnchorEl.textContent = text;
+      if ($('#linkNewTab').checked) { linkAnchorEl.target = '_blank'; linkAnchorEl.rel = 'noopener noreferrer'; }
+      else { linkAnchorEl.removeAttribute('target'); linkAnchorEl.removeAttribute('rel'); }
+    } else {
+      blkEl.focus();
+      restoreSelectionInEditor();
+      const sel = window.getSelection();
+      const html = `<a href="${esc(url)}"${targetAttr}>${esc(text)}</a>`;
+      if (sel && sel.rangeCount && !sel.isCollapsed && blkEl.contains(sel.anchorNode)) {
+        document.execCommand('insertHTML', false, html);
+      } else {
+        blkEl.insertAdjacentHTML('beforeend', (blkEl.innerHTML.trim() ? ' ' : '') + html);
+      }
+    }
+    syncBlockFromDom(blkEl, pickedIdx);
+    $('#linkModal').classList.remove('open');
+    render();
+  };
+
+  // CTA Button Modal
+  let ctaEditIdx = -1;
+  function updateCtaPreview() {
+    const col = $('#ctaColorPick').value || '#3582be';
+    const st = $('#ctaStyleSel').value;
+    const sz = $('#ctaSizeSel').value;
+    const align = $('#ctaAlignSel').value;
+    const label = $('#ctaLabelInp').value.trim() || 'এখনই ক্লিক করুন';
+    const note = $('#ctaNoteInp').value.trim();
+    const btnCss = st === 'solid'
+      ? `background:${col};color:#ffffff;border:2px solid ${col};`
+      : (st === 'outline' ? `background:transparent;color:${col};border:2px solid ${col};` : `background:${col}22;color:${col};border:2px solid ${col}55;`);
+    $('#ctaPreviewBox').innerHTML = `<div style="width:100%;display:flex;flex-direction:column;align-items:${align==='left'?'flex-start':(align==='right'?'flex-end':'center')};">
+      <span class="cta-btn-link sz-${sz} style-${st}" style="${btnCss}">${esc(label)}</span>
+      ${note ? `<span class="cta-sub">${esc(note)}</span>` : ''}
+    </div>`;
+  }
+  function openCtaModal(idx = -1) {
+    ctaEditIdx = idx;
+    const b = idx >= 0 && blocks[idx]?.type === 'cta' ? blocks[idx] : null;
+    $('#ctaLabelInp').value = b ? b.label : 'এখনই সংগ্রহ করুন';
+    $('#ctaUrlInp').value = b ? b.url : 'https://';
+    $('#ctaStyleSel').value = b ? b.style : 'solid';
+    $('#ctaSizeSel').value = b ? b.size : 'md';
+    $('#ctaAlignSel').value = b ? b.align : 'center';
+    $('#ctaColorPick').value = b ? b.color : ($('#accentPick').value || '#3582be');
+    $('#ctaNoteInp').value = b ? b.note : '';
+    $('#ctaPlaceSel').value = b ? 'replace' : (pickedIdx >= 0 ? 'after' : 'end');
+    updateCtaPreview();
+    $('#ctaModal').classList.add('open');
+  }
+  $('#openCtaModalBtn').onclick = () => openCtaModal(-1);
+  $('#closeCtaModal').onclick = () => $('#ctaModal').classList.remove('open');
+  ['ctaLabelInp','ctaUrlInp','ctaStyleSel','ctaSizeSel','ctaAlignSel','ctaColorPick','ctaNoteInp'].forEach(id => {
+    $('#'+id).addEventListener('input', updateCtaPreview);
+    $('#'+id).addEventListener('change', updateCtaPreview);
+  });
+  $('#ctaApplyBtn').onclick = () => {
+    const blk = {
+      type: 'cta',
+      label: $('#ctaLabelInp').value.trim() || 'Click Here',
+      url: $('#ctaUrlInp').value.trim() || '#',
+      style: $('#ctaStyleSel').value,
+      size: $('#ctaSizeSel').value,
+      align: $('#ctaAlignSel').value,
+      color: $('#ctaColorPick').value || '#3582be',
+      note: $('#ctaNoteInp').value.trim(),
+      extraSpace: 0
+    };
+    const place = $('#ctaPlaceSel').value;
+    if (place === 'replace' && ctaEditIdx >= 0 && blocks[ctaEditIdx]) {
+      blocks[ctaEditIdx] = blk; pickedIdx = ctaEditIdx;
+    } else if (place === 'start') {
+      blocks.unshift(blk); pickedIdx = 0;
+    } else if (place === 'before' && pickedIdx >= 0) {
+      blocks.splice(pickedIdx, 0, blk);
+    } else if (place === 'after' && pickedIdx >= 0) {
+      blocks.splice(pickedIdx + 1, 0, blk); pickedIdx = pickedIdx + 1;
+    } else {
+      blocks.push(blk); pickedIdx = blocks.length - 1;
+    }
+    $('#ctaModal').classList.remove('open');
+    render();
+    say('#msg2', 'Clickable CTA Button পেজে যুক্ত হয়েছে।', 'ok');
+  };
+
+  $('#fcopy').value = `© ${new Date().getFullYear()} Siva Prasad Mukherjee. All rights reserved.`;
+  applyFooter();
+})();
+</script>
+</body>
+</html>
