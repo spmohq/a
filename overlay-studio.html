@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilt Pill Overlay Studio — Offline Browser App</title>
+  <link rel="icon" href="spm.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --p-forest: #26483c;
+      --p-pink: #fa72dc;
+      --p-blue: #3582be;
+      --p-lime: #d2da7e;
+      --p-sage: #5d8d7f;
+      --bg: #0f1916;
+      --panel: #172621;
+      --panel-2: #1f332c;
+      --text: #f3f7f5;
+      --muted: #b6c8c1;
+      --border: rgba(210, 218, 126, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      background: radial-gradient(circle at top left, rgba(53, 130, 190, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom right, rgba(250, 114, 220, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--p-forest), #1b352c);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--p-lime); box-shadow: 0 0 0 4px rgba(93, 141, 127, 0.35);
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+
+    .badge {
+      font-size: 0.8rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(210, 218, 126, 0.16); color: var(--p-lime);
+      border: 1px solid rgba(210, 218, 126, 0.35);
+    }
+
+    .app-grid {
+      max-width: 1320px; margin: 0 auto; padding: 18px;
+      display: grid; grid-template-columns: minmax(320px, 435px) 1fr; gap: 18px;
+    }
+    @media (max-width: 960px) { .app-grid { grid-template-columns: 1fr; } }
+
+    .controls {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .card {
+      background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; padding: 12px;
+    }
+
+    .card-title {
+      font-size: 0.92rem; font-weight: 700; color: var(--p-lime);
+      margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+
+    textarea, input[type="text"], select, input[type="file"] {
+      width: 100%; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 18, 15, 0.72); color: var(--text); padding: 9px 11px;
+      font-family: inherit; font-size: 0.95rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07);
+      color: var(--text); border-radius: 7px; padding: 4px 8px; font-size: 0.78rem; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--p-pink); color: var(--p-pink); }
+
+    .inline-check {
+      display: flex; align-items: center; gap: 8px; font-size: 0.88rem;
+      color: var(--text); margin-top: 8px; cursor: pointer;
+    }
+
+    .palette-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.35); cursor: pointer;
+    }
+
+    .emoji-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .emoji-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
+      color: #fff; border-radius: 8px; padding: 4px 8px; font-size: 1rem; cursor: pointer;
+    }
+
+    .btn-primary, .btn-accent {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 16px;
+      font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; color: #fff;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--p-blue), var(--p-sage)); }
+    .btn-accent { background: linear-gradient(135deg, var(--p-pink), #b84aa0); }
+
+    .stage-panel {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center;
+    }
+
+    .canvas-wrap {
+      width: 100%; display: flex; justify-content: center; align-items: center;
+      background: repeating-conic-gradient(#1b2924 0% 25%, #131e1a 0% 50%) 50% / 24px 24px;
+      border-radius: 14px; padding: 14px; border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden;
+    }
+
+    canvas {
+      max-width: 100%; height: auto; border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); touch-action: none; cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+
+    .hint { font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    footer {
+      text-align: center; padding: 18px; color: var(--muted);
+      font-size: 0.88rem; border-top: 1px solid var(--border); margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Tilt Pill Overlay Studio</h1>
+    </div>
+    <span class="badge">Smart Guides • Drag Logo • Text Color</span>
+  </header>
+
+  <main class="app-grid">
+    <section class="controls">
+      <!-- 1. Image & Aspect Ratio -->
+      <div class="card">
+        <div class="card-title">
+          <span>১. ছবি ও অ্যাসপেক্ট রেশিও</span>
+          <button class="mini-btn" id="resetPhotoBtn" type="button">Reset</button>
+        </div>
+        <label for="photoInput">ছবি আপলোড করুন (JPG / PNG / WebP)</label>
+        <input type="file" id="photoInput" accept="image/*" />
+
+        <div class="row-2" style="margin-top: 10px;">
+          <div>
+            <label for="ratioSelect">ডাউনলোড রেশিও</label>
+            <select id="ratioSelect">
+              <option value="original">Original (মূল ছবি)</option>
+              <option value="1:1">1:1 (Square Post)</option>
+              <option value="4:5" selected>4:5 (IG / FB Portrait)</option>
+              <option value="3:4">3:4 (Classic Portrait)</option>
+              <option value="9:16">9:16 (Reels / Story / Shorts)</option>
+              <option value="16:9">16:9 (YouTube / Landscape)</option>
+              <option value="1.91:1">1.91:1 (Link / Ad Banner)</option>
+            </select>
+          </div>
+          <div>
+            <label for="fitMode">ফিট মোড</label>
+            <select id="fitMode">
+              <option value="cover" selected>Cover (Crop to Fill)</option>
+              <option value="contain-blur">Blur Backdrop Fit</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Text Overlay -->
+      <div class="card">
+        <div class="card-title">
+          <span>২. টেক্সট ওভারলে (BN / EN / HI)</span>
+          <button class="mini-btn" id="resetTextBtn" type="button">Reset</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="langSelect">ভাষা / ফন্ট</label>
+            <select id="langSelect">
+              <option value="en">English</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pillStyle">বক্স স্টাইল</label>
+            <select id="pillStyle">
+              <option value="solid" selected>Solid Tilt Block</option>
+              <option value="translucent">Translucent Tilt</option>
+              <option value="split">Line-by-Line Pills</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-head" style="margin-top: 10px;">
+          <label for="overlayText" style="margin:0;">ওভারলে টেক্সট</label>
+          <button class="mini-btn" id="clearTextBtn" type="button">Clear</button>
+        </div>
+        <textarea id="overlayText">Good night
+everyone</textarea>
+
+        <div class="row-2" style="margin-top: 10px;">
+          <div>
+            <div class="field-head">
+              <label for="emojiInput" style="margin:0;">ইমোজি (ঐচ্ছিক)</label>
+              <button class="mini-btn" id="clearEmojiBtn" type="button">None</button>
+            </div>
+            <input type="text" id="emojiInput" value="😴" />
+          </div>
+          <div>
+            <label for="tiltAngle">টিল্ট অ্যাঙ্গেল (<span id="tiltVal">-9°</span>)</label>
+            <input type="range" id="tiltAngle" min="-25" max="25" value="-9" />
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-top: 10px;">
+          <label class="inline-check" style="margin:0;">
+            <input type="checkbox" id="showEmoji" checked />
+            <span>ইমোজি দেখান</span>
+          </label>
+          <label class="inline-check" style="margin:0;">
+            <input type="checkbox" id="showGuides" checked />
+            <span>সেন্টার/মিডল গাইড</span>
+          </label>
+        </div>
+
+        <div class="emoji-chips">
+          <button type="button" class="emoji-chip" data-e="😴">😴</button>
+          <button type="button" class="emoji-chip" data-e="🌙">🌙</button>
+          <button type="button" class="emoji-chip" data-e="✨">✨</button>
+          <button type="button" class="emoji-chip" data-e="🙏">🙏</button>
+          <button type="button" class="emoji-chip" data-e="❤️">❤️</button>
+          <button type="button" class="emoji-chip" data-e="🌸">🌸</button>
+          <button type="button" class="emoji-chip" data-e="🔥">🔥</button>
+        </div>
+
+        <div class="row-2" style="margin-top: 10px;">
+          <div>
+            <label for="fontSize">ফন্ট সাইজ (<span id="fontVal">54</span>px)</label>
+            <input type="range" id="fontSize" min="24" max="110" value="54" />
+          </div>
+          <div>
+            <label for="textColor">টেক্সট কালার</label>
+            <input type="color" id="textColor" value="#ffffff" style="width:100%;height:38px;border:none;background:transparent;" />
+          </div>
+        </div>
+
+        <div class="palette-row" title="Quick Text Colors">
+          <button type="button" class="swatch" style="background:#ffffff" data-tcolor="#ffffff"></button>
+          <button type="button" class="swatch" style="background:#d2da7e" data-tcolor="#d2da7e"></button>
+          <button type="button" class="swatch" style="background:#fef08a" data-tcolor="#fef08a"></button>
+          <button type="button" class="swatch" style="background:#fa72dc" data-tcolor="#fa72dc"></button>
+          <button type="button" class="swatch" style="background:#111827" data-tcolor="#111827"></button>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <label for="boxColor">বক্স ব্যাকগ্রাউন্ড রঙ</label>
+          <input type="color" id="boxColor" value="#243856" style="width:100%;height:38px;border:none;background:transparent;" />
+          <div class="palette-row">
+            <button type="button" class="swatch" style="background:#243856" data-bcolor="#243856"></button>
+            <button type="button" class="swatch" style="background:#26483c" data-bcolor="#26483c"></button>
+            <button type="button" class="swatch" style="background:#3582be" data-bcolor="#3582be"></button>
+            <button type="button" class="swatch" style="background:#fa72dc" data-bcolor="#fa72dc"></button>
+            <button type="button" class="swatch" style="background:#5d8d7f" data-bcolor="#5d8d7f"></button>
+            <button type="button" class="swatch" style="background:#111827" data-bcolor="#111827"></button>
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-top: 10px;">
+          <button type="button" class="mini-btn" id="centerTextBtn" style="padding:8px;">টেক্সট সেন্টারে আনুন</button>
+          <button type="button" class="mini-btn" id="sampleBnBtn" style="padding:8px;">বাংলা নমুনা</button>
+        </div>
+      </div>
+
+      <!-- 3. Logo Upload, Drag, Resize & Round -->
+      <div class="card">
+        <div class="card-title">
+          <span>৩. লোগো আপলোড, ড্র্যাগ, রিসাইজ ও রাউন্ড</span>
+          <button class="mini-btn" id="removeLogoBtn" type="button">Remove</button>
+        </div>
+        <label for="logoInput">লোগো ফাইল নির্বাচন করুন</label>
+        <input type="file" id="logoInput" accept="image/*" />
+
+        <div class="row-2" style="margin-top: 10px;">
+          <div>
+            <label for="logoSize">লোগো সাইজ (<span id="logoSizeVal">96</span>px)</label>
+            <input type="range" id="logoSize" min="32" max="260" value="96" />
+          </div>
+          <div>
+            <label for="logoRound">রাউন্ডনেস (<span id="logoRoundVal">50</span>%)</label>
+            <input type="range" id="logoRound" min="0" max="50" value="50" />
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-top: 8px;">
+          <div>
+            <label for="logoOpacity">অপাসিটি (<span id="logoOpVal">95</span>%)</label>
+            <input type="range" id="logoOpacity" min="20" max="100" value="95" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="mini-btn" id="snapLogoBtn" style="width:100%;padding:9px;">Top-Right Snap</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-accent" id="downloadBtn">ডাউনলোড (PNG)</button>
+      <button type="button" class="btn-primary" id="downloadJpgBtn">ডাউনলোড (JPG High Quality)</button>
+    </section>
+
+    <section class="stage-panel">
+      <div class="canvas-wrap">
+        <canvas id="stage" width="1080" height="1350"></canvas>
+      </div>
+      <div class="hint">টেক্সট বক্স ও লোগো দুটোই ড্র্যাগ করে বসানো যায়। টেক্সট ড্র্যাগ করলে সেন্টার ও মিডল গাইড লাইনে অটো-স্ন্যাপ হয় (ডাউনলোডে গাইড লাইন আসে না)।</div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="yr"></span> Siva Prasad Mukherjee — Offline Browser Studio
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+
+    const state = {
+      photo: null,
+      logo: null,
+      ratio: "4:5",
+      fitMode: "cover",
+      lang: "en",
+      pillStyle: "solid",
+      text: "Good night\neveryone",
+      emoji: "😴",
+      showEmoji: true,
+      showGuides: true,
+      tilt: -9,
+      fontSize: 54,
+      textColor: "#ffffff",
+      boxColor: "#243856",
+      textPos: { x: 0.42, y: 0.78 },
+      logoPos: { x: 0.89, y: 0.10 }, // normalized center 0..1
+      logoSize: 96,
+      logoRound: 50,
+      logoOpacity: 0.95,
+      activeDrag: null, // 'text' | 'logo' | null
+      dragOffset: { x: 0, y: 0 },
+      lastTextRect: null,
+      lastLogoRect: null,
+      activeGuides: { v: null, h: null }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function getOutputDimensions() {
+      if (state.ratio === "original") {
+        if (state.photo) return { w: state.photo.naturalWidth, h: state.photo.naturalHeight };
+        return { w: 1080, h: 1350 };
+      }
+      const map = {
+        "1:1": [1080, 1080],
+        "4:5": [1080, 1350],
+        "3:4": [1080, 1440],
+        "9:16": [1080, 1920],
+        "16:9": [1920, 1080],
+        "1.91:1": [1200, 628]
+      };
+      const [w, h] = map[state.ratio] || [1080, 1350];
+      return { w, h };
+    }
+
+    function getFontFamily() {
+      if (state.lang === "bn") return '"Noto Sans Bengali", "Plus Jakarta Sans", sans-serif';
+      if (state.lang === "hi") return '"Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif';
+      return '"Plus Jakarta Sans", "Noto Sans Bengali", sans-serif';
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+    }
+
+    function drawRoundedRectPath(c, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + radius, y);
+      c.arcTo(x + w, y, x + w, y + h, radius);
+      c.arcTo(x + w, y + h, x, y + h, radius);
+      c.arcTo(x, y + h, x, y, radius);
+      c.arcTo(x, y, x + w, y, radius);
+      c.closePath();
+    }
+
+    function drawPhoto(w, h) {
+      if (!state.photo) {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#26483c");
+        grad.addColorStop(0.55, "#192d26");
+        grad.addColorStop(1, "#3582be");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.font = `700 ${Math.round(w * 0.036)}px "Noto Sans Bengali", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("বাম দিক থেকে ছবি আপলোড করুন", w / 2, h * 0.36);
+        return;
+      }
+      const img = state.photo;
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const outRatio = w / h;
+
+      if (state.fitMode === "contain-blur") {
+        ctx.save();
+        ctx.filter = "blur(28px) brightness(0.75)";
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const bw = img.naturalWidth * scale;
+        const bh = img.naturalHeight * scale;
+        ctx.drawImage(img, (w - bw) / 2, (h - bh) / 2, bw, bh);
+        ctx.restore();
+
+        let dw = w, dh = h;
+        if (imgRatio > outRatio) dh = w / imgRatio;
+        else dw = h * imgRatio;
+        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      } else {
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgRatio > outRatio) {
+          sw = img.naturalHeight * outRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / outRatio;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      }
+    }
+
+    function drawLogo(w, h) {
+      if (!state.logo) { state.lastLogoRect = null; return; }
+      const size = Math.min(state.logoSize, Math.min(w, h) * 0.32);
+      const cx = state.logoPos.x * w;
+      const cy = state.logoPos.y * h;
+      const x = cx - size / 2;
+      const y = cy - size / 2;
+      const radius = (size * state.logoRound) / 100;
+
+      ctx.save();
+      ctx.globalAlpha = state.logoOpacity;
+      drawRoundedRectPath(ctx, x, y, size, size, radius);
+      ctx.clip();
+      ctx.drawImage(state.logo, x, y, size, size);
+      ctx.restore();
+
+      state.lastLogoRect = { x, y, w: size, h: size };
+    }
+
+    function drawTextOverlay(w, h) {
+      const lines = state.text.split("\n").map((l) => l.trim()).filter(Boolean);
+      const emoji = state.showEmoji ? state.emoji.trim() : "";
+      if (!lines.length && !emoji) { state.lastTextRect = null; return; }
+
+      const scaleFactor = Math.max(w, h) / 1200;
+      const fs = Math.round(state.fontSize * scaleFactor);
+      const font = getFontFamily();
+      const padX = Math.round(fs * 0.42);
+      const padY = Math.round(fs * 0.22);
+      const gapY = Math.round(fs * 0.16);
+
+      ctx.save();
+      ctx.font = `800 ${fs}px ${font}`;
+
+      const lineMetrics = lines.map((line) => ({ text: line, width: ctx.measureText(line).width }));
+      const emojiWidth = emoji ? ctx.measureText(emoji).width + fs * 0.35 : 0;
+      const maxLineW = lineMetrics.length ? Math.max(...lineMetrics.map((m) => m.width)) : 0;
+      const totalW = maxLineW + emojiWidth + padX * 2;
+      const lineH = fs * 1.18;
+      const totalH = (lineMetrics.length || 1) * lineH + Math.max(0, lineMetrics.length - 1) * gapY + padY * 2;
+
+      const cx = state.textPos.x * w;
+      const cy = state.textPos.y * h;
+      const angleRad = (state.tilt * Math.PI) / 180;
+
+      ctx.translate(cx, cy);
+      ctx.rotate(angleRad);
+
+      const alpha = state.pillStyle === "translucent" ? 0.78 : 0.96;
+      const fillColor = hexToRgba(state.boxColor, alpha);
+
+      if (state.pillStyle === "split" && lineMetrics.length > 0) {
+        let curY = -totalH / 2 + padY;
+        lineMetrics.forEach((m, idx) => {
+          const bw = m.width + padX * 1.7 + (idx === lineMetrics.length - 1 ? emojiWidth : 0);
+          const bx = -totalW / 2;
+          ctx.fillStyle = fillColor;
+          ctx.fillRect(bx, curY, bw, lineH);
+
+          ctx.fillStyle = state.textColor;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(m.text, bx + padX * 0.75, curY + lineH / 2 + 2);
+          if (idx === lineMetrics.length - 1 && emoji) {
+            ctx.fillText(emoji, bx + padX * 0.75 + m.width + fs * 0.25, curY + lineH / 2 + 2);
+          }
+          curY += lineH + gapY;
+        });
+      } else {
+        ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+        ctx.shadowBlur = 18 * scaleFactor;
+        ctx.shadowOffsetY = 8 * scaleFactor;
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(-totalW / 2, -totalH / 2, totalW, totalH);
+
+        ctx.shadowColor = "transparent";
+        ctx.fillStyle = state.textColor;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+
+        let curY = -totalH / 2 + padY + lineH / 2;
+        lineMetrics.forEach((m, idx) => {
+          const xText = -totalW / 2 + padX * 0.85;
+          ctx.fillText(m.text, xText, curY + 2);
+          if (idx === lineMetrics.length - 1 && emoji) {
+            ctx.fillText(emoji, xText + m.width + fs * 0.25, curY + 2);
+          }
+          curY += lineH + gapY;
+        });
+      }
+
+      state.lastTextRect = { cx, cy, w: totalW, h: totalH, angle: angleRad };
+      ctx.restore();
+    }
+
+    function drawGuides(w, h) {
+      if (!state.showGuides || state.activeDrag !== "text") return;
+      ctx.save();
+      ctx.strokeStyle = "#d2da7e";
+      ctx.lineWidth = Math.max(2, w * 0.0025);
+      ctx.setLineDash([12, 10]);
+
+      if (state.activeGuides.v !== null) {
+        const vx = state.activeGuides.v * w;
+        ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, h); ctx.stroke();
+      }
+      if (state.activeGuides.h !== null) {
+        const hy = state.activeGuides.h * h;
+        ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(w, hy); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function render(forExport = false) {
+      const { w, h } = getOutputDimensions();
+      canvas.width = w;
+      canvas.height = h;
+      drawPhoto(w, h);
+      drawTextOverlay(w, h);
+      drawLogo(w, h);
+      if (!forExport) drawGuides(w, h);
+    }
+
+    function toCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function hitTestLogo(pt) {
+      const r = state.lastLogoRect;
+      return r && pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h;
+    }
+
+    function hitTestText(pt) {
+      const b = state.lastTextRect;
+      if (!b) return false;
+      const dx = pt.x - b.cx, dy = pt.y - b.cy;
+      const cos = Math.cos(-b.angle), sin = Math.sin(-b.angle);
+      const lx = dx * cos - dy * sin, ly = dx * sin + dy * cos;
+      return Math.abs(lx) <= b.w / 2 && Math.abs(ly) <= b.h / 2;
+    }
+
+    function applySmartGuides(normX, normY) {
+      const threshold = 0.028;
+      const vTargets = [0.5];
+      const hTargets = [0.25, 0.5, 0.75];
+      let vGuide = null, hGuide = null;
+
+      for (const t of vTargets) {
+        if (Math.abs(normX - t) <= threshold) { normX = t; vGuide = t; break; }
+      }
+      for (const t of hTargets) {
+        if (Math.abs(normY - t) <= threshold) { normY = t; hGuide = t; break; }
+      }
+      state.activeGuides = { v: vGuide, h: hGuide };
+      return { x: normX, y: normY };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const pt = toCanvasCoords(e);
+      if (hitTestLogo(pt)) {
+        state.activeDrag = "logo";
+        state.dragOffset = { x: pt.x - state.logoPos.x * canvas.width, y: pt.y - state.logoPos.y * canvas.height };
+        canvas.setPointerCapture(e.pointerId);
+      } else if (hitTestText(pt)) {
+        state.activeDrag = "text";
+        state.dragOffset = { x: pt.x - state.textPos.x * canvas.width, y: pt.y - state.textPos.y * canvas.height };
+        canvas.setPointerCapture(e.pointerId);
+      }
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!state.activeDrag) return;
+      const pt = toCanvasCoords(e);
+      let nx = Math.min(0.94, Math.max(0.06, (pt.x - state.dragOffset.x) / canvas.width));
+      let ny = Math.min(0.94, Math.max(0.06, (pt.y - state.dragOffset.y) / canvas.height));
+
+      if (state.activeDrag === "logo") {
+        state.logoPos = { x: nx, y: ny };
+      } else if (state.activeDrag === "text") {
+        state.textPos = applySmartGuides(nx, ny);
+      }
+      render(false);
+    });
+
+    canvas.addEventListener("pointerup", () => {
+      state.activeDrag = null;
+      state.activeGuides = { v: null, h: null };
+      render(false);
+    });
+
+    // Inputs
+    $("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { const img = new Image(); img.onload = () => { state.photo = img; render(); }; img.src = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    $("logoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { const img = new Image(); img.onload = () => { state.logo = img; render(); }; img.src = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    $("ratioSelect").addEventListener("change", (e) => { state.ratio = e.target.value; render(); });
+    $("fitMode").addEventListener("change", (e) => { state.fitMode = e.target.value; render(); });
+    $("langSelect").addEventListener("change", (e) => { state.lang = e.target.value; render(); });
+    $("pillStyle").addEventListener("change", (e) => { state.pillStyle = e.target.value; render(); });
+    $("overlayText").addEventListener("input", (e) => { state.text = e.target.value; render(); });
+    $("emojiInput").addEventListener("input", (e) => { state.emoji = e.target.value; render(); });
+    $("showEmoji").addEventListener("change", (e) => { state.showEmoji = e.target.checked; render(); });
+    $("showGuides").addEventListener("change", (e) => { state.showGuides = e.target.checked; render(); });
+
+    $("tiltAngle").addEventListener("input", (e) => { state.tilt = Number(e.target.value); $("tiltVal").textContent = `${state.tilt}°`; render(); });
+    $("fontSize").addEventListener("input", (e) => { state.fontSize = Number(e.target.value); $("fontVal").textContent = state.fontSize; render(); });
+    $("textColor").addEventListener("input", (e) => { state.textColor = e.target.value; render(); });
+    $("boxColor").addEventListener("input", (e) => { state.boxColor = e.target.value; render(); });
+
+    document.querySelectorAll("[data-tcolor]").forEach((el) => {
+      el.addEventListener("click", () => { state.textColor = el.dataset.tcolor; $("textColor").value = state.textColor; render(); });
+    });
+    document.querySelectorAll("[data-bcolor]").forEach((el) => {
+      el.addEventListener("click", () => { state.boxColor = el.dataset.bcolor; $("boxColor").value = state.boxColor; render(); });
+    });
+    document.querySelectorAll(".emoji-chip").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.emoji = el.dataset.e; $("emojiInput").value = state.emoji;
+        state.showEmoji = true; $("showEmoji").checked = true; render();
+      });
+    });
+
+    $("logoSize").addEventListener("input", (e) => { state.logoSize = Number(e.target.value); $("logoSizeVal").textContent = state.logoSize; render(); });
+    $("logoRound").addEventListener("input", (e) => { state.logoRound = Number(e.target.value); $("logoRoundVal").textContent = state.logoRound; render(); });
+    $("logoOpacity").addEventListener("input", (e) => { state.logoOpacity = Number(e.target.value) / 100; $("logoOpVal").textContent = e.target.value; render(); });
+    $("snapLogoBtn").addEventListener("click", () => { state.logoPos = { x: 0.89, y: 0.10 }; render(); });
+
+    $("clearTextBtn").addEventListener("click", () => { state.text = ""; $("overlayText").value = ""; render(); });
+    $("clearEmojiBtn").addEventListener("click", () => { state.emoji = ""; $("emojiInput").value = ""; render(); });
+    $("centerTextBtn").addEventListener("click", () => { state.textPos = { x: 0.5, y: 0.5 }; render(); });
+    $("sampleBnBtn").addEventListener("click", () => {
+      state.lang = "bn"; $("langSelect").value = "bn";
+      state.text = "শুভ রাত্রি\nসবাইকে"; $("overlayText").value = state.text; render();
+    });
+
+    $("resetPhotoBtn").addEventListener("click", () => { state.photo = null; $("photoInput").value = ""; render(); });
+    $("removeLogoBtn").addEventListener("click", () => { state.logo = null; $("logoInput").value = ""; render(); });
+
+    $("resetTextBtn").addEventListener("click", () => {
+      state.lang = "en"; $("langSelect").value = "en";
+      state.text = "Good night\neveryone"; $("overlayText").value = state.text;
+      state.emoji = "😴"; $("emojiInput").value = "😴";
+      state.showEmoji = true; $("showEmoji").checked = true;
+      state.tilt = -9; $("tiltAngle").value = -9; $("tiltVal").textContent = "-9°";
+      state.fontSize = 54; $("fontSize").value = 54; $("fontVal").textContent = "54";
+      state.textColor = "#ffffff"; $("textColor").value = "#ffffff";
+      state.boxColor = "#243856"; $("boxColor").value = "#243856";
+      state.textPos = { x: 0.42, y: 0.78 }; render();
+    });
+
+    function exportImage(type) {
+      render(true);
+      const link = document.createElement("a");
+      const ext = type === "image/jpeg" ? "jpg" : "png";
+      link.download = `overlay-${state.ratio.replace(":", "x")}.${ext}`;
+      link.href = canvas.toDataURL(type, 0.94);
+      link.click();
+      render(false);
+    }
+
+    $("downloadBtn").addEventListener("click", () => exportImage("image/png"));
+    $("downloadJpgBtn").addEventListener("click", () => exportImage("image/jpeg"));
+
+    $("yr").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
