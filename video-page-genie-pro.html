@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Page Template Builder (Offline Ready)</title>
+<style>
+  :root {
+    --bg-app: #f4f1ea;
+    --bg-panel: #ffffff;
+    --bg-topbar: #1B1F3B;
+    --text-main: #1f2430;
+    --text-muted: #5a6275;
+    --accent-gold: #C89B3C;
+    --accent-gold-hover: #b5892f;
+    --accent-navy: #1B1F3B;
+    --border-color: #e2dcd0;
+    --input-bg: #fdfbf7;
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top Action Bar */
+  .topbar {
+    background: var(--bg-topbar);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--accent-gold);
+    color: var(--accent-navy);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn-gold {
+    background: var(--accent-gold);
+    color: #1B1F3B;
+  }
+  .btn-gold:hover {
+    background: var(--accent-gold-hover);
+  }
+
+  .btn-ghost-dark {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .btn-ghost-dark:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border-color: var(--border-color);
+  }
+  .btn-outline:hover {
+    background: var(--bg-app);
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Workspace Split Screen */
+  .workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Left Panel - Editor */
+  .editor-panel {
+    width: 420px;
+    max-width: 100%;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 18px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--accent-navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  input[type="text"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="url"]:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.2);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  select {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.2);
+  }
+
+  .file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .file-label:hover {
+    opacity: 0.9;
+  }
+  .file-label input[type="file"] {
+    display: none;
+  }
+
+  /* Toggle Switch */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 3px 0;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 21px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #d0c8b8;
+    border-radius: 21px;
+    transition: 0.2s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 15px;
+    width: 15px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+
+  .switch input:checked + .slider {
+    background: var(--accent-gold);
+  }
+
+  .switch input:checked + .slider:before {
+    transform: translateX(17px);
+  }
+
+  /* Color Picker */
+  .color-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 4px 6px;
+    background: var(--input-bg);
+  }
+
+  .color-input-wrap input[type="color"] {
+    border: none;
+    background: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .color-input-wrap span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-main);
+  }
+
+  /* Range Slider */
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-gold);
+    cursor: pointer;
+  }
+
+  /* Right Panel - Preview & Code */
+  .preview-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #e9e4da;
+  }
+
+  .preview-toolbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tab-group {
+    display: inline-flex;
+    background: var(--bg-app);
+    padding: 3px;
+    border-radius: 8px;
+    gap: 2px;
+  }
+
+  .tab-btn {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: #fff;
+    color: var(--accent-navy);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .viewport-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .vp-btn {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .vp-btn.active {
+    background: var(--accent-navy);
+    color: #fff;
+    border-color: var(--accent-navy);
+  }
+
+  .preview-stage {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow: auto;
+  }
+
+  .iframe-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+    background: #fdfbf7;
+    border: 1px solid #d4ccc0;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px -12px rgba(27, 31, 59, 0.25);
+    transition: width 0.25s ease;
+  }
+
+  .code-view-wrap {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+    overflow: hidden;
+    gap: 10px;
+  }
+
+  .code-view-wrap.active {
+    display: flex;
+  }
+
+  .code-area {
+    flex: 1;
+    width: 100%;
+    background: #1B1F3B;
+    color: #f4f1ea;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #2A2F55;
+    resize: none;
+    overflow: auto;
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--accent-navy);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    border-left: 4px solid var(--accent-gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 1000;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Responsive Stacking for Mobile/Tablet */
+  @media (max-width: 900px) {
+    body {
+      height: auto;
+      overflow: auto;
+    }
+    .workspace {
+      flex-direction: column;
+      overflow: visible;
+    }
+    .editor-panel {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border-color);
+      overflow-y: visible;
+    }
+    .preview-stage {
+      min-height: 540px;
+      padding: 12px;
+    }
+    .code-view-wrap {
+      min-height: 480px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Action Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">Offline</span>
+      <h1>Sales Page Template Builder</h1>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost-dark" id="btnSaveDraft" title="Save current state to browser localStorage">Save Draft</button>
+      <button type="button" class="btn btn-ghost-dark" id="btnLoadDraft" title="Load saved draft from browser localStorage">Load Draft</button>
+      <button type="button" class="btn btn-ghost-dark" id="btnReset" title="Reset all fields to original placeholders">Reset</button>
+      <button type="button" class="btn btn-gold" id="btnDownload">Download .html</button>
+    </div>
+  </header>
+
+  <!-- Split Screen Workspace -->
+  <main class="workspace">
+
+    <!-- Left Panel: Controls / Editor -->
+    <aside class="editor-panel" aria-label="Template Editor Controls">
+
+      <!-- Content Section -->
+      <section class="section-card">
+        <div class="section-title">
+          <span>Header &amp; Copy</span>
+          <span class="field-hint">Placeholders kept until edited</span>
+        </div>
+
+        <div class="toggle-row">
+          <span>Show Header Image / Placeholder</span>
+          <label class="switch">
+            <input type="checkbox" id="chkShowHeaderImg" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="field" id="headerImgFieldWrap">
+          <label for="inpHeaderImg">Header Image (URL or Local Upload)</label>
+          <input type="text" id="inpHeaderImg" placeholder="[Header Image]" value="[Header Image]">
+          <div class="file-upload-row">
+            <label class="file-label">
+              Upload Image
+              <input type="file" id="inpHeaderImgFile" accept="image/*">
+            </label>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearImg">Keep Placeholder</button>
+          </div>
+          <span class="field-hint">Uploaded images are embedded offline as Base64 data URIs.</span>
+        </div>
+
+        <div class="field" id="headerSpacerWrap" style="display:none;">
+          <label for="inpHeaderSpacer">Top Space (When Image Hidden): <strong id="lblHeaderSpacer">40px</strong></label>
+          <input type="range" id="inpHeaderSpacer" min="0" max="160" step="4" value="40">
+        </div>
+
+        <div class="field">
+          <label for="inpPageHeader">Page Header</label>
+          <input type="text" id="inpPageHeader" value="[Page Header]">
+        </div>
+
+        <div class="field">
+          <label for="inpPageSubHeader">Page Sub Header</label>
+          <textarea id="inpPageSubHeader">[Page Sub Header]</textarea>
+        </div>
+
+        <div class="field">
+          <label for="inpSubHeaderSize">Sub Header Font Size: <strong id="lblSubHeaderSize">16.5px</strong></label>
+          <input type="range" id="inpSubHeaderSize" min="14" max="32" step="0.5" value="16.5">
+        </div>
+
+        <div class="field">
+          <label for="inpVideo">YouTube URL or Video ID</label>
+          <input type="text" id="inpVideo" placeholder="LQDT39WpCJk or full YouTube URL" value="LQDT39WpCJk">
+        </div>
+
+        <div class="toggle-row">
+          <span>Privacy Mode (youtube-nocookie.com)</span>
+          <label class="switch">
+            <input type="checkbox" id="chkNoCookie" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>Autoplay</span>
+          <label class="switch">
+            <input type="checkbox" id="chkAutoplay">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>Mute</span>
+          <label class="switch">
+            <input type="checkbox" id="chkMute">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Buttons & Footer Section -->
+      <section class="section-card">
+        <div class="section-title">
+          <span>Buttons &amp; Footer</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="inpBtn1Text">Button 1 Text</label>
+            <input type="text" id="inpBtn1Text" value="See It In Action">
+          </div>
+          <div class="field">
+            <label for="inpBtn1Url">Button 1 Link</label>
+            <input type="url" id="inpBtn1Url" value="https://example.com">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="inpBtn2Text">Button 2 Text</label>
+            <input type="text" id="inpBtn2Text" value="Collect Tools">
+          </div>
+          <div class="field">
+            <label for="inpBtn2Url">Button 2 Link</label>
+            <input type="url" id="inpBtn2Url" value="https://example.com">
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span>Use HTML Code in Footer</span>
+          <label class="switch">
+            <input type="checkbox" id="chkFooterHtml">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="inpFooter">Footer Copyright Text</label>
+          <textarea id="inpFooter" rows="2">কপিরাইট © শিবপ্রসাদ মুখার্জি । সর্বস্বত্ব সংরক্ষিত।</textarea>
+          <span class="field-hint">Turn on "Use HTML Code in Footer" above to use links (&lt;a&gt;), &lt;br&gt;, &lt;strong&gt;, etc.</span>
+        </div>
+      </section>
+
+      <!-- Theme & Export Options -->
+      <section class="section-card">
+        <div class="section-title">
+          <span>Theme &amp; Offline Settings</span>
+        </div>
+
+        <div class="field">
+          <label for="inpFontFamily">Font Family</label>
+          <select id="inpFontFamily">
+            <option value="system">System Default (100% Offline)</option>
+            <option value="Noto Sans Bengali">Noto Sans Bengali (বাংলা)</option>
+            <option value="Inter">Inter</option>
+            <option value="Poppins">Poppins</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Playfair Display">Playfair Display</option>
+          </select>
+          <span class="field-hint">Selecting Noto Sans Bengali or another web font automatically adds its Google Fonts link to the exported HTML.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Page Background</label>
+            <div class="color-input-wrap">
+              <input type="color" id="inpBgColor" value="#fdfbf7">
+              <span id="lblBgColor">#fdfbf7</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Body Text</label>
+            <div class="color-input-wrap">
+              <input type="color" id="inpTextColor" value="#1f2430">
+              <span id="lblTextColor">#1f2430</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Button Background / Accent</label>
+            <div class="color-input-wrap">
+              <input type="color" id="inpAccentColor" value="#C89B3C">
+              <span id="lblAccentColor">#C89B3C</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Button Text Color</label>
+            <div class="color-input-wrap">
+              <input type="color" id="inpBtnTextColor" value="#fdfbf7">
+              <span id="lblBtnTextColor">#fdfbf7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inpMaxWidth">Container Max Width: <strong id="lblMaxWidth">700px</strong></label>
+          <input type="range" id="inpMaxWidth" min="600" max="900" step="10" value="700">
+        </div>
+
+        <div class="toggle-row">
+          <span>Include Google Fonts <code>&lt;link&gt;</code></span>
+          <label class="switch">
+            <input type="checkbox" id="chkGoogleFonts">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <span class="field-hint">Auto-enabled when a web font (like Noto Sans Bengali) is selected. Keep off for 100% offline system fonts.</span>
+      </section>
+
+    </aside>
+
+    <!-- Right Panel: Live Preview & HTML Code -->
+    <section class="preview-panel" aria-label="Live Preview and Export Code">
+      <div class="preview-toolbar">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="tab-btn active" id="tabPreview" role="tab" aria-selected="true">Live Preview</button>
+          <button type="button" class="tab-btn" id="tabCode" role="tab" aria-selected="false">HTML Code</button>
+        </div>
+
+        <div class="viewport-group" id="viewportControls">
+          <button type="button" class="vp-btn active" data-width="100%">Desktop</button>
+          <button type="button" class="vp-btn" data-width="768px">Tablet</button>
+          <button type="button" class="vp-btn" data-width="390px">Mobile</button>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btnCopyCode" style="display:none;">Copy Code</button>
+      </div>
+
+      <!-- Tab 1: Live Preview -->
+      <div class="preview-stage" id="previewStage">
+        <iframe
+          id="previewFrame"
+          class="iframe-frame"
+          title="Sales Page Live Preview"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+
+      <!-- Tab 2: HTML Code -->
+      <div class="code-view-wrap" id="codeViewWrap">
+        <textarea id="codeOutput" class="code-area" readonly aria-label="Generated HTML Code"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'cf_sales_page_builder_draft_v1';
+
+      var DEFAULT_STATE = {
+        showHeaderImg: true,
+        headerSpacer: 40,
+        headerImg: '[Header Image]',
+        pageHeader: '[Page Header]',
+        pageSubHeader: '[Page Sub Header]',
+        subHeaderSize: 16.5,
+        videoInput: 'LQDT39WpCJk',
+        noCookie: true,
+        autoplay: false,
+        mute: false,
+        btn1Text: 'See It In Action',
+        btn1Url: 'https://example.com',
+        btn2Text: 'Collect Tools',
+        btn2Url: 'https://example.com',
+        footerText: 'কপিরাইট © শিবপ্রসাদ মুখার্জি । সর্বস্বত্ব সংরক্ষিত।',
+        footerHtml: false,
+        fontFamily: 'system',
+        bgColor: '#fdfbf7',
+        textColor: '#1f2430',
+        accentColor: '#C89B3C',
+        btnTextColor: '#fdfbf7',
+        maxWidth: 700,
+        includeGoogleFonts: false
+      };
+
+      var FONT_CONFIG = {
+        'system': {
+          css: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+          googleParam: ''
+        },
+        'Noto Sans Bengali': {
+          css: "'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          googleParam: 'family=Noto+Sans+Bengali:wght@400;500;600;700'
+        },
+        'Inter': {
+          css: "'Inter', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          googleParam: 'family=Inter:wght@400;500;600;700'
+        },
+        'Poppins': {
+          css: "'Poppins', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          googleParam: 'family=Poppins:wght@400;500;600;700'
+        },
+        'Roboto': {
+          css: "'Roboto', -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+          googleParam: 'family=Roboto:wght@400;500;700'
+        },
+        'Playfair Display': {
+          css: "'Playfair Display', Georgia, \"Times New Roman\", serif",
+          googleParam: 'family=Playfair+Display:wght@400;600;700'
+        }
+      };
+
+      // Cache DOM elements
+      var els = {
+        showHeaderImg: document.getElementById('chkShowHeaderImg'),
+        headerImgFieldWrap: document.getElementById('headerImgFieldWrap'),
+        headerSpacerWrap: document.getElementById('headerSpacerWrap'),
+        headerSpacer: document.getElementById('inpHeaderSpacer'),
+        lblHeaderSpacer: document.getElementById('lblHeaderSpacer'),
+        headerImg: document.getElementById('inpHeaderImg'),
+        headerImgFile: document.getElementById('inpHeaderImgFile'),
+        btnClearImg: document.getElementById('btnClearImg'),
+        pageHeader: document.getElementById('inpPageHeader'),
+        pageSubHeader: document.getElementById('inpPageSubHeader'),
+        subHeaderSize: document.getElementById('inpSubHeaderSize'),
+        lblSubHeaderSize: document.getElementById('lblSubHeaderSize'),
+        videoInput: document.getElementById('inpVideo'),
+        noCookie: document.getElementById('chkNoCookie'),
+        autoplay: document.getElementById('chkAutoplay'),
+        mute: document.getElementById('chkMute'),
+        btn1Text: document.getElementById('inpBtn1Text'),
+        btn1Url: document.getElementById('inpBtn1Url'),
+        btn2Text: document.getElementById('inpBtn2Text'),
+        btn2Url: document.getElementById('inpBtn2Url'),
+        footerText: document.getElementById('inpFooter'),
+        footerHtml: document.getElementById('chkFooterHtml'),
+        fontFamily: document.getElementById('inpFontFamily'),
+        bgColor: document.getElementById('inpBgColor'),
+        lblBgColor: document.getElementById('lblBgColor'),
+        textColor: document.getElementById('inpTextColor'),
+        lblTextColor: document.getElementById('lblTextColor'),
+        accentColor: document.getElementById('inpAccentColor'),
+        lblAccentColor: document.getElementById('lblAccentColor'),
+        btnTextColor: document.getElementById('inpBtnTextColor'),
+        lblBtnTextColor: document.getElementById('lblBtnTextColor'),
+        maxWidth: document.getElementById('inpMaxWidth'),
+        lblMaxWidth: document.getElementById('lblMaxWidth'),
+        includeGoogleFonts: document.getElementById('chkGoogleFonts'),
+        btnSaveDraft: document.getElementById('btnSaveDraft'),
+        btnLoadDraft: document.getElementById('btnLoadDraft'),
+        btnReset: document.getElementById('btnReset'),
+        btnDownload: document.getElementById('btnDownload'),
+        tabPreview: document.getElementById('tabPreview'),
+        tabCode: document.getElementById('tabCode'),
+        viewportControls: document.getElementById('viewportControls'),
+        btnCopyCode: document.getElementById('btnCopyCode'),
+        previewStage: document.getElementById('previewStage'),
+        previewFrame: document.getElementById('previewFrame'),
+        codeViewWrap: document.getElementById('codeViewWrap'),
+        codeOutput: document.getElementById('codeOutput'),
+        toast: document.getElementById('toast')
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 2400);
+      }
+
+      // Extract YouTube video ID from ID or URL
+      function extractYouTubeId(input) {
+        var val = (input || '').trim();
+        if (!val) return '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return val;
+        var match = val.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        return match ? match[1] : val;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getState() {
+        return {
+          showHeaderImg: els.showHeaderImg.checked,
+          headerSpacer: parseInt(els.headerSpacer.value, 10) || 0,
+          headerImg: els.headerImg.value.trim() || '[Header Image]',
+          pageHeader: els.pageHeader.value,
+          pageSubHeader: els.pageSubHeader.value,
+          subHeaderSize: parseFloat(els.subHeaderSize.value) || 16.5,
+          videoInput: els.videoInput.value.trim(),
+          noCookie: els.noCookie.checked,
+          autoplay: els.autoplay.checked,
+          mute: els.mute.checked,
+          btn1Text: els.btn1Text.value,
+          btn1Url: els.btn1Url.value.trim() || '#',
+          btn2Text: els.btn2Text.value,
+          btn2Url: els.btn2Url.value.trim() || '#',
+          footerText: els.footerText.value,
+          footerHtml: els.footerHtml.checked,
+          fontFamily: els.fontFamily.value || 'system',
+          bgColor: els.bgColor.value,
+          textColor: els.textColor.value,
+          accentColor: els.accentColor.value,
+          btnTextColor: els.btnTextColor.value,
+          maxWidth: parseInt(els.maxWidth.value, 10) || 700,
+          includeGoogleFonts: els.includeGoogleFonts.checked
+        };
+      }
+
+      function updateHeaderImgUi() {
+        var show = els.showHeaderImg.checked;
+        els.headerImgFieldWrap.style.display = show ? 'flex' : 'none';
+        els.headerSpacerWrap.style.display = show ? 'none' : 'flex';
+      }
+
+      function applyState(state) {
+        var s = Object.assign({}, DEFAULT_STATE, state || {});
+        els.showHeaderImg.checked = s.showHeaderImg !== false;
+        els.headerSpacer.value = s.headerSpacer;
+        els.lblHeaderSpacer.textContent = s.headerSpacer + 'px';
+        els.headerImg.value = s.headerImg;
+        els.pageHeader.value = s.pageHeader;
+        els.pageSubHeader.value = s.pageSubHeader;
+        els.subHeaderSize.value = s.subHeaderSize;
+        els.lblSubHeaderSize.textContent = s.subHeaderSize + 'px';
+        els.videoInput.value = s.videoInput;
+        els.noCookie.checked = !!s.noCookie;
+        els.autoplay.checked = !!s.autoplay;
+        els.mute.checked = !!s.mute;
+        els.btn1Text.value = s.btn1Text;
+        els.btn1Url.value = s.btn1Url;
+        els.btn2Text.value = s.btn2Text;
+        els.btn2Url.value = s.btn2Url;
+        els.footerText.value = s.footerText;
+        els.footerHtml.checked = !!s.footerHtml;
+        els.fontFamily.value = FONT_CONFIG[s.fontFamily] ? s.fontFamily : 'system';
+        els.bgColor.value = s.bgColor;
+        els.lblBgColor.textContent = s.bgColor;
+        els.textColor.value = s.textColor;
+        els.lblTextColor.textContent = s.textColor;
+        els.accentColor.value = s.accentColor;
+        els.lblAccentColor.textContent = s.accentColor;
+        els.btnTextColor.value = s.btnTextColor;
+        els.lblBtnTextColor.textContent = s.btnTextColor;
+        els.maxWidth.value = s.maxWidth;
+        els.lblMaxWidth.textContent = s.maxWidth + 'px';
+        els.includeGoogleFonts.checked = !!s.includeGoogleFonts;
+        updateHeaderImgUi();
+        renderOutput();
+      }
+
+      function buildTemplateHtml(s) {
+        var videoId = extractYouTubeId(s.videoInput) || 'LQDT39WpCJk';
+        var domain = s.noCookie ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
+        var params = [];
+        if (s.autoplay) params.push('autoplay=1');
+        if (s.mute) params.push('mute=1');
+        var query = params.length ? '?' + params.join('&') : '';
+        var embedSrc = domain + '/embed/' + encodeURIComponent(videoId) + query;
+
+        var fontEntry = FONT_CONFIG[s.fontFamily] || FONT_CONFIG.system;
+        var fontFamiliesToLoad = [];
+        if (fontEntry.googleParam) {
+          fontFamiliesToLoad.push(fontEntry.googleParam);
+        }
+        if (s.includeGoogleFonts) {
+          if (s.fontFamily !== 'Inter') {
+            fontFamiliesToLoad.push('family=Inter:wght@400;500;600;700');
+          }
+          fontFamiliesToLoad.push('family=IBM+Plex+Mono:wght@400;500;600');
+        }
+
+        var fontLinks = '';
+        if (fontFamiliesToLoad.length > 0) {
+          fontLinks =
+            '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+            '<link href="https://fonts.googleapis.com/css2?' + fontFamiliesToLoad.join('&') + '&display=swap" rel="stylesheet">\n';
+        }
+
+        var headerImgHtml = '';
+        if (!s.showHeaderImg) {
+          headerImgHtml = s.headerSpacer > 0
+            ? '    <div style="height:' + s.headerSpacer + 'px;"></div>'
+            : '';
+        } else if (!s.headerImg || s.headerImg === '[Header Image]') {
+          headerImgHtml = '    <div style="text-align:left;">\n      [Header Image]\n    </div>';
+        } else {
+          headerImgHtml = '    <div style="text-align:left;">\n      <img src="' + escapeHtml(s.headerImg) + '" class="cf-image" style="width:100%;" alt="Header Image">\n    </div>';
+        }
+
+        var buttonsHtml = '';
+        var btnParts = [];
+        if (s.btn1Text.trim()) {
+          btnParts.push('<a href="' + escapeHtml(s.btn1Url) + '" class="cf-inline-btn" style="background:' + s.accentColor + ';color:' + s.btnTextColor + ';">' + escapeHtml(s.btn1Text) + '</a>');
+        }
+        if (s.btn2Text.trim()) {
+          btnParts.push('<a href="' + escapeHtml(s.btn2Url) + '" class="cf-inline-btn" style="background:' + s.accentColor + ';color:' + s.btnTextColor + ';">' + escapeHtml(s.btn2Text) + '</a>');
+        }
+        if (btnParts.length) {
+          buttonsHtml = '<p class="cf-para" style="text-align:center;">' + btnParts.join(' ') + '</p>';
+        }
+
+        var lines = [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '<meta charset="UTF-8">',
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+          '<title>' + escapeHtml(s.pageHeader || '[Page Header]') + '</title>',
+          fontLinks + '<style>',
+          '  *{box-sizing:border-box;}',
+          '  body{margin:0;background:' + s.bgColor + ';color:' + s.textColor + ';font-family:' + fontEntry.css + ';line-height:1.7;}',
+          '  .cf-wrap{max-width:' + s.maxWidth + 'px;margin:0 auto;padding:28px 28px;}',
+          '  .cf-wrap > *:last-child{margin-bottom:0;}',
+          '  .cf-h1{font-weight:700;font-size:clamp(28px,4.4vw,42px);line-height:1.2;margin:0 0 20px;color:' + s.textColor + ';}',
+          '  .cf-h2{font-weight:700;font-size:clamp(22px,3.2vw,30px);line-height:1.25;margin:0 0 18px;color:' + s.textColor + ';}',
+          '  .cf-h3{font-weight:700;font-size:clamp(18px,2.4vw,22px);line-height:1.3;margin:0 0 14px;color:' + s.textColor + ';}',
+          '  .cf-para{font-size:16.5px;margin:0 0 20px;color:' + s.textColor + ';}',
+          '  .cf-list{margin:0 0 20px;padding-left:26px;}',
+          '  .cf-list li{font-size:16.5px;margin-bottom:10px;color:' + s.textColor + ';}',
+          '  .cf-inline-btn{display:inline-block;font-weight:700;text-decoration:none;border-radius:6px;padding:6px 14px;margin:4px;background:' + s.accentColor + ';color:' + s.btnTextColor + ';}',
+          '  .cf-block-btn-wrap{margin:26px 0;}',
+          '  .cf-block-btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;border-radius:8px;padding:15px 32px;background:' + s.accentColor + ';color:' + s.btnTextColor + ';}',
+          '  .cf-image{display:inline-block;max-width:100%;height:auto;border-radius:8px;margin:0 0 20px;}',
+          '  .cf-video-wrap{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto 20px;border-radius:0;overflow:hidden;background:#000;}',
+          '  .cf-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}',
+          '  .cf-table tr:nth-child(even) td{background:rgba(200,155,60,0.06);}',
+          '  .cf-table tr:last-child td{border-bottom:none;}',
+          '  .cf-faq{margin:0 0 20px;}',
+          '  .cf-faq-item{border-bottom:1px solid rgba(0,0,0,0.1);}',
+          '  .cf-faq-q{width:100%;background:none;border:none;text-align:left;padding:16px 4px;font-weight:600;font-size:15.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:inherit;font-family:inherit;}',
+          '  .cf-faq-icon{font-size:18px;transition:transform 0.2s ease;flex:0 0 auto;margin-left:12px;}',
+          '  .cf-faq-item.cf-faq-open .cf-faq-icon{transform:rotate(45deg);}',
+          '  .cf-faq-a{max-height:0;overflow:hidden;transition:max-height 0.25s ease;}',
+          '  .cf-faq-item.cf-faq-open .cf-faq-a{max-height:300px;}',
+          '  .cf-faq-a p{font-size:14.5px;opacity:0.85;margin:0 4px 16px;}',
+          '  .cf-sticky-bar{position:fixed;left:0;right:0;bottom:0;background:#1B1F3B;padding:14px 20px;transform:translateY(100%);transition:transform 0.3s ease;z-index:100;}',
+          '  .cf-sticky-bar.show{transform:translateY(0);}',
+          '  .cf-sticky-bar-inner{max-width:' + s.maxWidth + 'px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}',
+          '  .cf-sticky-text{color:#fff;font-size:14px;font-weight:600;}',
+          '  .cf-sticky-btn{display:inline-block;font-weight:700;font-size:14px;text-decoration:none;border-radius:7px;padding:10px 20px;white-space:nowrap;background:' + s.accentColor + ';color:' + s.btnTextColor + ';}',
+          '</style>',
+          '</head>',
+          '<body>',
+          '  <div class="cf-wrap">',
+          headerImgHtml,
+          '',
+          '    <h1 class="cf-h1" style="text-align:center;">' + escapeHtml(s.pageHeader) + '</h1>',
+          '    <p class="cf-para" style="text-align:center;font-size:' + s.subHeaderSize + 'px;">' + escapeHtml(s.pageSubHeader) + '</p>',
+          '',
+          '    <div class="cf-video-wrap">',
+          '      <iframe',
+          '        src="' + escapeHtml(embedSrc) + '"',
+          '        title="YouTube video player"',
+          '        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"',
+          '        referrerpolicy="strict-origin-when-cross-origin"',
+          '        allowfullscreen>',
+          '      </iframe>',
+          '    </div>',
+          '',
+          '    <div style="padding-bottom:20px;">&nbsp;</div>',
+          '    ' + buttonsHtml,
+          '    <div style="padding-bottom:60px;">&nbsp;</div>',
+          '    <hr style="border:none;border-top:1px solid rgba(0,0,0,0.12);">',
+          '    <p class="cf-para" style="text-align:center;margin-top:16px;">' + (s.footerHtml ? s.footerText : escapeHtml(s.footerText)) + '</p>',
+          '  </div>',
+          '</body>',
+          '</html>'
+        ];
+
+        return lines.join('\n');
+      }
+
+      function renderOutput() {
+        var state = getState();
+        var html = buildTemplateHtml(state);
+        els.codeOutput.value = html;
+        els.previewFrame.srcdoc = html;
+      }
+
+      // Bind live input listeners
+      var liveInputs = [
+        els.showHeaderImg, els.headerImg, els.pageHeader, els.pageSubHeader,
+        els.videoInput, els.noCookie, els.autoplay, els.mute,
+        els.btn1Text, els.btn1Url, els.btn2Text, els.btn2Url,
+        els.footerText, els.footerHtml, els.fontFamily, els.includeGoogleFonts
+      ];
+      liveInputs.forEach(function (el) {
+        el.addEventListener('input', renderOutput);
+        el.addEventListener('change', renderOutput);
+      });
+
+      // Toggle Header Image vs Top Spacer UI
+      els.showHeaderImg.addEventListener('change', function () {
+        updateHeaderImgUi();
+        renderOutput();
+      });
+
+      els.headerSpacer.addEventListener('input', function () {
+        els.lblHeaderSpacer.textContent = els.headerSpacer.value + 'px';
+        renderOutput();
+      });
+
+      els.subHeaderSize.addEventListener('input', function () {
+        els.lblSubHeaderSize.textContent = els.subHeaderSize.value + 'px';
+        renderOutput();
+      });
+
+      // Auto-enable Google Fonts link when a web font is chosen
+      els.fontFamily.addEventListener('change', function () {
+        if (els.fontFamily.value !== 'system') {
+          els.includeGoogleFonts.checked = true;
+        }
+        renderOutput();
+      });
+
+      // Color pickers
+      function bindColor(input, label) {
+        input.addEventListener('input', function () {
+          label.textContent = input.value;
+          renderOutput();
+        });
+      }
+      bindColor(els.bgColor, els.lblBgColor);
+      bindColor(els.textColor, els.lblTextColor);
+      bindColor(els.accentColor, els.lblAccentColor);
+      bindColor(els.btnTextColor, els.lblBtnTextColor);
+
+      // Container max width slider
+      els.maxWidth.addEventListener('input', function () {
+        els.lblMaxWidth.textContent = els.maxWidth.value + 'px';
+        renderOutput();
+      });
+
+      // Local Header Image Upload (Base64 data URI)
+      els.headerImgFile.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (evt) {
+          els.headerImg.value = evt.target.result;
+          renderOutput();
+          showToast('Image embedded as offline Base64!');
+        };
+        reader.onerror = function () {
+          showToast('Could not read the selected image.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      els.btnClearImg.addEventListener('click', function () {
+        els.headerImg.value = '[Header Image]';
+        els.headerImgFile.value = '';
+        renderOutput();
+        showToast('Reverted to [Header Image] placeholder');
+      });
+
+      // Tabs: Live Preview vs HTML Code
+      els.tabPreview.addEventListener('click', function () {
+        els.tabPreview.classList.add('active');
+        els.tabCode.classList.remove('active');
+        els.tabPreview.setAttribute('aria-selected', 'true');
+        els.tabCode.setAttribute('aria-selected', 'false');
+        els.previewStage.style.display = 'flex';
+        els.codeViewWrap.classList.remove('active');
+        els.viewportControls.style.display = 'inline-flex';
+        els.btnCopyCode.style.display = 'none';
+      });
+
+      els.tabCode.addEventListener('click', function () {
+        els.tabCode.classList.add('active');
+        els.tabPreview.classList.remove('active');
+        els.tabCode.setAttribute('aria-selected', 'true');
+        els.tabPreview.setAttribute('aria-selected', 'false');
+        els.previewStage.style.display = 'none';
+        els.codeViewWrap.classList.add('active');
+        els.viewportControls.style.display = 'none';
+        els.btnCopyCode.style.display = 'inline-flex';
+      });
+
+      // Viewport Switcher
+      var vpButtons = els.viewportControls.querySelectorAll('.vp-btn');
+      vpButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vpButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          els.previewFrame.style.width = btn.getAttribute('data-width');
+        });
+      });
+
+      // One-Click Copy Code (iFrame-safe using execCommand fallback)
+      els.btnCopyCode.addEventListener('click', function () {
+        els.codeOutput.select();
+        els.codeOutput.setSelectionRange(0, els.codeOutput.value.length);
+        try {
+          var ok = document.execCommand('copy');
+          if (ok) {
+            showToast('HTML code copied to clipboard!');
+          } else {
+            showToast('Press Ctrl+C / Cmd+C to copy.');
+          }
+        } catch (err) {
+          showToast('Press Ctrl+C / Cmd+C to copy.');
+        }
+      });
+
+      // Save Draft to localStorage
+      els.btnSaveDraft.addEventListener('click', function () {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getState()));
+          showToast('Draft saved to localStorage!');
+        } catch (err) {
+          showToast('Unable to save draft (storage full or blocked).');
+        }
+      });
+
+      // Load Draft from localStorage
+      els.btnLoadDraft.addEventListener('click', function () {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            showToast('No saved draft found.');
+            return;
+          }
+          var parsed = JSON.parse(raw);
+          applyState(parsed);
+          showToast('Saved draft loaded!');
+        } catch (err) {
+          showToast('Could not load draft.');
+        }
+      });
+
+      // Reset to Placeholders
+      els.btnReset.addEventListener('click', function () {
+        els.headerImgFile.value = '';
+        applyState(DEFAULT_STATE);
+        showToast('Reset to original placeholders.');
+      });
+
+      // Download Standalone .html File
+      els.btnDownload.addEventListener('click', function () {
+        var html = buildTemplateHtml(getState());
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'sales-page.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 500);
+        showToast('Downloaded sales-page.html!');
+      });
+
+      // Initial render
+      applyState(DEFAULT_STATE);
+    })();
+  </script>
+</body>
+</html>
