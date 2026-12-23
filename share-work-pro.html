@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Portfolio Album Builder</title>
+  <link rel="icon" href="spm.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #26483c;
+      --primary-light: #356353;
+      --accent: #fa72dc;
+      --blue: #3582be;
+      --lime: #d2da7e;
+      --sage: #5d8d7f;
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --text: #1c2421;
+      --muted: #55645e;
+      --border: #d8e0dd;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(38, 72, 60, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--lime);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand p {
+      font-size: 0.88rem;
+      color: #d2da7e;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--lime); color: var(--primary); }
+    .btn-primary:hover { background: #c5ce6f; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: #2c6ea1; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-danger { background: #e11d48; color: #fff; padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+    .btn-danger:hover { background: #be123c; }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.82rem; border-radius: 6px; }
+    .btn-reset {
+      background: #eef2f0;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-reset:hover { background: #dfe6e3; }
+
+    /* Main Layout */
+    .app-container {
+      max-width: 1400px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .app-container { grid-template-columns: 1fr; }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel-header {
+      background: #f9fbfa;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-header h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .panel-body { padding: 1.25rem; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 1rem; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--sage);
+    }
+    textarea { resize: vertical; min-height: 75px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .btn-input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 34px;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .btn-color-picker {
+      width: 34px;
+      height: 32px;
+      padding: 2px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* Section divider inside form */
+    .form-section-box {
+      background: #f8fbf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .form-section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.45rem;
+    }
+
+    /* Tabs inside Editor */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f3;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 0.75rem 0.4rem;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      background: #fff;
+      border-bottom-color: var(--primary);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--sage);
+      background: #f4f9f7;
+      border-radius: 10px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 1rem;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      background: #e7f2ee;
+      border-color: var(--primary);
+    }
+    .dropzone p { font-size: 0.92rem; color: var(--primary); font-weight: 600; }
+    .dropzone span { font-size: 0.8rem; color: var(--muted); display: block; margin-top: 4px; }
+
+    /* Compression settings */
+    .compress-box {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* Uploaded Photo List */
+    .photo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .photo-card-edit {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .photo-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .photo-meta-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .photo-meta-inputs input, .photo-meta-inputs textarea {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.85rem;
+      min-height: auto;
+    }
+    .photo-card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.25rem;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .move-btns { display: flex; gap: 0.25rem; }
+    .size-badge {
+      font-size: 0.72rem;
+      background: #eef2f0;
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Preview Frame */
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .device-btn {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .device-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .preview-stage {
+      background: #dfe5e2;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      min-height: 720px;
+    }
+    .preview-iframe {
+      width: 100%;
+      height: 720px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      transition: width 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .preview-iframe.mobile {
+      width: 390px;
+      max-width: 100%;
+    }
+    .preview-iframe.tablet {
+      width: 768px;
+      max-width: 100%;
+    }
+
+    /* App Footer */
+    .app-footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      border-left: 4px solid var(--lime);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Creator Portfolio Album Builder</h1>
+      <p>অফলাইনে ১০০% মোবাইল রেসপন্সিভ ফটোগ্রাফি ও আর্ট পোর্টফোলিও HTML জেনারেটর</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" onclick="copyHTML()">HTML কোড কপি</button>
+      <button class="btn btn-primary" onclick="downloadHTML()">HTML পেজ ডাউনলোড</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-container">
+  <!-- LEFT EDITOR PANEL -->
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('photos', this)">১. ছবি (<span id="photoCount">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('profile', this)">২. প্রোফাইল ও ফুটার</button>
+      <button class="tab-btn" onclick="switchTab('sticky', this)">৩. স্টিকি বার</button>
+      <button class="tab-btn" onclick="switchTab('design', this)">৪. থিম</button>
+    </div>
+
+    <div class="panel-body">
+      <!-- TAB 1: PHOTOS -->
+      <div id="tab-photos" class="tab-pane active">
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          <p>এখানে ক্লিক করুন বা ছবিগুলো ড্র্যাগ করে ছাড়ুন</p>
+          <span>JPG, PNG, WebP সাপোর্টেড • একাধিক ছবি একসাথে আপলোড করা যাবে</span>
+        </div>
+
+        <div class="compress-box">
+          <div class="grid-2">
+            <div>
+              <label for="maxWidth" style="font-size:0.8rem;">ছবির সর্বোচ্চ প্রস্থ (Web Optimized)</label>
+              <select id="maxWidth" style="padding:0.35rem; font-size:0.82rem; margin-top:4px;">
+                <option value="1200">1200px (সেরা কোয়ালিটি)</option>
+                <option value="1000" selected>1000px (ব্যালেন্সড - সুপারিশকৃত)</option>
+                <option value="800">800px (হালকা ও দ্রুত লোডিং)</option>
+              </select>
+            </div>
+            <div>
+              <label for="imgQuality" style="font-size:0.8rem;">কম্প্রেশন কোয়ালিটি</label>
+              <select id="imgQuality" style="padding:0.35rem; font-size:0.82rem; margin-top:4px;">
+                <option value="0.85">High (85%)</option>
+                <option value="0.78" selected>Balanced (78%)</option>
+                <option value="0.65">Compact (65%)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:6px; color:var(--muted); font-size:0.78rem;">
+            * সব ছবি স্বয়ংক্রিয়ভাবে অপটিমাইজ হয়ে HTML ফাইলের ভেতরেই (Base64) যুক্ত হবে।
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+          <span style="font-size:0.85rem; color:var(--muted);" id="totalSizeInfo">মোট আনুমানিক সাইজ: 0 KB</span>
+          <button class="btn-reset" onclick="clearAllPhotos()" id="clearPhotosBtn" style="display:none;">সব ছবি মুছুন</button>
+        </div>
+
+        <div class="photo-list" id="photoList">
+          <div style="text-align:center; padding:2rem 1rem; color:var(--muted); font-size:0.9rem;">
+            এখনো কোনো ছবি আপলোড করা হয়নি।<br>উপরের বক্সে ক্লিক করে আপনার ফটো বা আঁকা ছবি যোগ করুন।
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROFILE & FOOTER COPYRIGHT -->
+      <div id="tab-profile" class="tab-pane">
+        <div class="form-group">
+          <div class="label-row">
+            <label for="creatorName">ক্রিয়েটর / স্টুডিওর নাম</label>
+            <button class="btn-reset" onclick="resetField('creatorName', 'আরিয়ান সেন স্টুডিও')">Reset</button>
+          </div>
+          <input type="text" id="creatorName" value="আরিয়ান সেন স্টুডিও" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="creatorRole">ট্যাগলাইন / পরিচিতি</label>
+            <button class="btn-reset" onclick="resetField('creatorRole', 'ফটোগ্রাফার ও ভিজ্যুয়াল আর্টিস্ট')">Reset</button>
+          </div>
+          <input type="text" id="creatorRole" value="ফটোগ্রাফার ও ভিজ্যুয়াল আর্টিস্ট" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="creatorBio">সংক্ষিপ্ত বায়ো (About)</label>
+            <button class="btn-reset" onclick="resetField('creatorBio', 'আলো, ছায়া ও প্রকৃতির মুহূর্তগুলো ক্যামেরা ও তুলির আঁচড়ে ধরে রাখার এক নিরন্তর প্রয়াস। এই আর্কাইভে আমার বাছাই করা কিছু কাজ প্রদর্শিত হয়েছে।')">Reset</button>
+          </div>
+          <textarea id="creatorBio" oninput="updatePreview()">আলো, ছায়া ও প্রকৃতির মুহূর্তগুলো ক্যামেরা ও তুলির আঁচড়ে ধরে রাখার এক নিরন্তর প্রয়াস। এই আর্কাইভে আমার বাছাই করা কিছু কাজ প্রদর্শিত হয়েছে।</textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <div class="label-row">
+              <label for="contactEmail">ইমেইল</label>
+              <button class="btn-reset" onclick="resetField('contactEmail', '')">Reset</button>
+            </div>
+            <input type="email" id="contactEmail" placeholder="example@gmail.com" oninput="updatePreview()">
+          </div>
+          <div class="form-group">
+            <div class="label-row">
+              <label for="socialLink">প্রোফাইল / ওয়েবসাইট লিংক</label>
+              <button class="btn-reset" onclick="resetField('socialLink', '')">Reset</button>
+            </div>
+            <input type="url" id="socialLink" placeholder="https://facebook.com/..." oninput="updatePreview()">
+          </div>
+        </div>
+
+        <!-- Dedicated Dynamic Footer Copyright Box -->
+        <div class="form-section-box">
+          <div class="form-section-title">
+            <span>ফুটার কপিরাইট (জেনারেটেড HTML-এর জন্য)</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <div class="label-row">
+              <label for="clientCopyright">ক্লায়েন্ট / ওনারের কপিরাইট নাম</label>
+              <button class="btn-reset" onclick="resetField('clientCopyright', '')">Reset</button>
+            </div>
+            <input type="text" id="clientCopyright" placeholder="ফাঁকা রাখলে ক্রিয়েটরের নামই ব্যবহৃত হবে" oninput="updatePreview()">
+            <div class="field-hint">যে ক্লায়েন্টের জন্য HTML পেজটি বানাচ্ছেন, এখানে তার বা তার ব্র্যান্ডের নাম দিন।</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <div class="label-row">
+              <label for="copyrightNote">অতিরিক্ত কপিরাইট লাইন (ঐচ্ছিক)</label>
+              <button class="btn-reset" onclick="resetField('copyrightNote', 'সর্বস্বত্ব সংরক্ষিত।')">Reset</button>
+            </div>
+            <input type="text" id="copyrightNote" value="সর্বস্বত্ব সংরক্ষিত।" placeholder="যেমন: All rights reserved." oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BOTTOM CTA BUTTONS (Above Footer) -->
+      <div id="tab-sticky" class="tab-pane">
+        <div class="form-section-box">
+          <div class="form-section-title">
+            <span>ফুটারের উপরের কন্টাক্ট বাটন</span>
+            <label style="display:flex; align-items:center; gap:0.4rem; font-weight:600; font-size:0.84rem; margin:0;">
+              <input type="checkbox" id="enableStickyBar" checked onchange="updatePreview()" style="width:auto;">
+              চালু রাখো
+            </label>
+          </div>
+          <p class="field-hint" style="margin-bottom:0.9rem;">
+            ফুটারের ঠিক উপরে সেন্টার অ্যালাইনমেন্টে সিম্পল বাটন যুক্ত হবে।
+          </p>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="stickyText">বার্তা (CTA Text)</label>
+              <button class="btn-reset" onclick="resetField('stickyText', 'কাজটি পছন্দ হয়েছে? সরাসরি যোগাযোগ করুন:')">Reset</button>
+            </div>
+            <input type="text" id="stickyText" value="কাজটি পছন্দ হয়েছে? সরাসরি যোগাযোগ করুন:" oninput="updatePreview()">
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="waNumber">হোয়াটসঅ্যাপ নম্বর</label>
+                <button class="btn-reset" onclick="resetField('waNumber', '')">Reset</button>
+              </div>
+              <input type="text" id="waNumber" placeholder="919800000000" oninput="updatePreview()">
+              <div class="field-hint">কান্ট্রি কোডসহ (যেমন: 91...)</div>
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="waBtnLabel">WhatsApp বাটনের লেখা</label>
+                <button class="btn-reset" onclick="resetField('waBtnLabel', 'WhatsApp')">Reset</button>
+              </div>
+              <input type="text" id="waBtnLabel" value="WhatsApp" oninput="updatePreview()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="waMessage">WhatsApp অটো-মেসেজ (বাইয়ার্সদের জন্য)</label>
+              <button class="btn-reset" onclick="resetField('waMessage', 'নমস্কার, আপনার পোর্টফোলিও দেখে যোগাযোগ করছি।')">Reset</button>
+            </div>
+            <input type="text" id="waMessage" value="নমস্কার, আপনার পোর্টফোলিও দেখে যোগাযোগ করছি।" oninput="updatePreview()">
+          </div>
+
+          <hr style="border:none; border-top:1px dashed var(--border); margin:0.9rem 0;">
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="messengerLink">মেসেঞ্জার লিংক / ইউজারনেম (m.me/...)</label>
+              <button class="btn-reset" onclick="resetField('messengerLink', '')">Reset</button>
+            </div>
+            <input type="text" id="messengerLink" placeholder="যেমন: https://m.me/yourpage বা yourpage" oninput="updatePreview()">
+            <div class="field-hint">শুধু পেজ ইউজারনেম দিলেও অটোমেটিক m.me লিংক তৈরি হয়ে যাবে।</div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <div class="label-row">
+              <label for="messengerBtnLabel">Messenger বাটনের লেখা</label>
+              <button class="btn-reset" onclick="resetField('messengerBtnLabel', 'Messenger')">Reset</button>
+            </div>
+            <input type="text" id="messengerBtnLabel" value="Messenger" oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: DESIGN -->
+      <div id="tab-design" class="tab-pane">
+        <div class="form-group">
+          <label for="albumTheme">পোর্টফোলিও থিম</label>
+          <select id="albumTheme" onchange="updatePreview()">
+            <option value="emerald">ক্লাসিক এমারেল্ড (পরিচ্ছন্ন ও প্রিমিয়াম)</option>
+            <option value="dark">ডার্ক গ্যালারি (ফটোগ্রাফারদের পছন্দের)</option>
+            <option value="minimal">মিনিমাল হোয়াইট (আর্ট এক্সিবিশন লুক)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="layoutStyle">গ্যালারি লেআউট</label>
+          <select id="layoutStyle" onchange="updatePreview()">
+            <option value="masonry">ম্যাসনরি (পিন্টারেস্ট স্টাইল - ছবির আসল অনুপাত থাকে)</option>
+            <option value="grid">সমান গ্রিড (ক্লিন স্কোয়ার/রেকট্যাঙ্গেল কার্ড)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="aspectRatio">গ্রিড কার্ডের অনুপাত (শুধু গ্রিড লেআউটের জন্য)</label>
+          <select id="aspectRatio" onchange="updatePreview()">
+            <option value="4/3">4:3 (ল্যান্ডস্কেপ)</option>
+            <option value="1/1">1:1 (স্কোয়ার)</option>
+            <option value="4/5">4:5 (পোর্ট্রেট)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:0.5rem; margin-top:1rem;">
+          <input type="checkbox" id="showFilter" checked onchange="updatePreview()" style="width:auto;">
+          <label for="showFilter" style="margin:0; font-weight:500;">ক্যাটাগরি ফিল্টার বাটন দেখাও</label>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+          <input type="checkbox" id="showDownload" onchange="updatePreview()" style="width:auto;">
+          <label for="showDownload" style="margin:0; font-weight:500;">লাইটবক্সে দর্শকদের ছবি ডাউনলোড বাটন দাও</label>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="fileName">ডাউনলোড ফাইলের নাম</label>
+            <button class="btn-reset" onclick="resetField('fileName', 'my-portfolio-album')">Reset</button>
+          </div>
+          <input type="text" id="fileName" value="my-portfolio-album">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT LIVE PREVIEW PANEL -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2>লাইভ প্রিভিউ (১০০% মোবাইল রেসপন্সিভ)</h2>
+      <div class="preview-toolbar">
+        <button class="device-btn active" onclick="setPreviewMode('desktop', this)">ডেস্কটপ</button>
+        <button class="device-btn" onclick="setPreviewMode('tablet', this)">ট্যাবলেট</button>
+        <button class="device-btn" onclick="setPreviewMode('mobile', this)">মোবাইল</button>
+      </div>
+    </div>
+    <div class="preview-stage">
+      <iframe id="previewFrame" class="preview-iframe" title="Portfolio Live Preview"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="app-footer">
+  © <span id="appYear"></span> Siva Prasad Mukherjee • Offline Creator Portfolio Album Builder
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  document.getElementById('appYear').textContent = new Date().getFullYear();
+
+  let photos = [];
+  let previewTimer = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function setPreviewMode(mode, btn) {
+    document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const frame = document.getElementById('previewFrame');
+    frame.className = 'preview-iframe ' + (mode === 'desktop' ? '' : mode);
+  }
+
+  function resetField(id, defaultVal) {
+    document.getElementById(id).value = defaultVal;
+    updatePreview();
+  }
+
+  // Drag & Drop
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFiles(e.target.files);
+    fileInput.value = '';
+  });
+
+  function estimateKB(dataUrl) {
+    return Math.round((dataUrl.length * 3) / 4 / 1024);
+  }
+
+  async function compressImage(file, maxWidth, quality) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/webp', quality);
+          const fallback = dataUrl.startsWith('data:image/webp') ? dataUrl : canvas.toDataURL('image/jpeg', quality);
+          resolve({ dataUrl: fallback, width: w, height: h });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFiles(fileList) {
+    const maxWidth = parseInt(document.getElementById('maxWidth').value, 10);
+    const quality = parseFloat(document.getElementById('imgQuality').value);
+    const imageFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    if (!imageFiles.length) return;
+
+    showToast(`${imageFiles.length}টি ছবি প্রসেস হচ্ছে...`);
+    for (const file of imageFiles) {
+      const res = await compressImage(file, maxWidth, quality);
+      const cleanName = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
+      photos.push({
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        src: res.dataUrl,
+        title: cleanName,
+        category: 'সংগ্রহ',
+        caption: '',
+        year: new Date().getFullYear().toString(),
+        btn1Text: '',
+        btn1Url: '',
+        btn1Color: '#26483c',
+        btn2Text: '',
+        btn2Url: '',
+        btn2Color: '#3582be',
+        sizeKB: estimateKB(res.dataUrl)
+      });
+    }
+    renderPhotoList();
+    updatePreview();
+    showToast(`${imageFiles.length}টি ছবি সফলভাবে যোগ হয়েছে!`);
+  }
+
+  function renderPhotoList() {
+    const list = document.getElementById('photoList');
+    document.getElementById('photoCount').textContent = photos.length;
+    const totalKB = photos.reduce((sum, p) => sum + p.sizeKB, 0);
+    document.getElementById('totalSizeInfo').textContent =
+      `মোট আনুমানিক সাইজ: ${totalKB > 1024 ? (totalKB/1024).toFixed(2) + ' MB' : totalKB + ' KB'}`;
+    document.getElementById('clearPhotosBtn').style.display = photos.length ? 'inline-block' : 'none';
+
+    if (!photos.length) {
+      list.innerHTML = `<div style="text-align:center; padding:2rem 1rem; color:var(--muted); font-size:0.9rem;">
+        এখনো কোনো ছবি আপলোড করা হয়নি।<br>উপরের বক্সে ক্লিক করে আপনার ফটো বা আঁকা ছবি যোগ করুন।
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = photos.map((p, idx) => `
+      <div class="photo-card-edit">
+        <img src="${p.src}" class="photo-thumb" alt="thumb">
+        <div class="photo-meta-inputs">
+          <input type="text" value="${escapeAttr(p.title)}" placeholder="ছবির শিরোনাম" oninput="updatePhoto(${idx}, 'title', this.value)">
+          <div class="grid-2">
+            <input type="text" value="${escapeAttr(p.category)}" placeholder="ক্যাটাগরি (যেমন: প্রকৃতি)" oninput="updatePhoto(${idx}, 'category', this.value)">
+            <input type="text" value="${escapeAttr(p.year)}" placeholder="সাল" oninput="updatePhoto(${idx}, 'year', this.value)">
+          </div>
+          <input type="text" value="${escapeAttr(p.caption)}" placeholder="ছবির গল্প / ক্যাপশন (ঐচ্ছিক)" oninput="updatePhoto(${idx}, 'caption', this.value)">
+          <div class="btn-input-row">
+            <input type="text" value="${escapeAttr(p.btn1Text || '')}" placeholder="বাটন ১ টেক্সট" oninput="updatePhoto(${idx}, 'btn1Text', this.value)">
+            <input type="url" value="${escapeAttr(p.btn1Url || '')}" placeholder="বাটন ১ লিংক (https://...)" oninput="updatePhoto(${idx}, 'btn1Url', this.value)">
+            <input type="color" class="btn-color-picker" value="${escapeAttr(p.btn1Color || '#26483c')}" title="বাটন ১ কালার" oninput="updatePhoto(${idx}, 'btn1Color', this.value)">
+          </div>
+          <div class="btn-input-row">
+            <input type="text" value="${escapeAttr(p.btn2Text || '')}" placeholder="বাটন ২ টেক্সট" oninput="updatePhoto(${idx}, 'btn2Text', this.value)">
+            <input type="url" value="${escapeAttr(p.btn2Url || '')}" placeholder="বাটন ২ লিংক (https://...)" oninput="updatePhoto(${idx}, 'btn2Url', this.value)">
+            <input type="color" class="btn-color-picker" value="${escapeAttr(p.btn2Color || '#3582be')}" title="বাটন ২ কালার" oninput="updatePhoto(${idx}, 'btn2Color', this.value)">
+          </div>
+          <div class="photo-card-actions">
+            <div class="move-btns">
+              <button class="btn-reset" onclick="movePhoto(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>▲</button>
+              <button class="btn-reset" onclick="movePhoto(${idx}, 1)" ${idx === photos.length - 1 ? 'disabled' : ''}>▼</button>
+              <span class="size-badge">${p.sizeKB} KB</span>
+            </div>
+            <button class="btn btn-danger" onclick="removePhoto(${idx})">মুছুন</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updatePhoto(idx, field, val) {
+    photos[idx][field] = val;
+    debouncedPreview();
+  }
+
+  function movePhoto(idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= photos.length) return;
+    [photos[idx], photos[target]] = [photos[target], photos[idx]];
+    renderPhotoList();
+    updatePreview();
+  }
+
+  function removePhoto(idx) {
+    photos.splice(idx, 1);
+    renderPhotoList();
+    updatePreview();
+  }
+
+  function clearAllPhotos() {
+    if (!confirm('সব ছবি তালিকা থেকে মুছে ফেলবেন?')) return;
+    photos = [];
+    renderPhotoList();
+    updatePreview();
+  }
+
+  function escapeAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function sanitizeHexColor(raw, fallback) {
+    const v = String(raw || '').trim();
+    return /^#[0-9a-fA-F]{6}$/.test(v) ? v : fallback;
+  }
+
+  function normalizeMessengerUrl(raw) {
+    const v = (raw || '').trim();
+    if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    if (/^m\.me\//i.test(v)) return 'https://' + v;
+    return 'https://m.me/' + v.replace(/^@/, '');
+  }
+
+  function debouncedPreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 250);
+  }
+
+  function generatePortfolioHTML() {
+    const rawName = document.getElementById('creatorName').value.trim() || 'ক্রিয়েটর পোর্টফোলিও';
+    const name = escapeHtml(rawName);
+    const role = escapeHtml(document.getElementById('creatorRole').value.trim());
+    const bio = escapeHtml(document.getElementById('creatorBio').value.trim());
+    const email = document.getElementById('contactEmail').value.trim();
+    const social = document.getElementById('socialLink').value.trim();
+
+    // Dynamic footer copyright for generated HTML
+    const clientCopy = document.getElementById('clientCopyright').value.trim();
+    const copyrightOwner = escapeHtml(clientCopy || rawName);
+    const copyrightNote = escapeHtml(document.getElementById('copyrightNote').value.trim());
+
+    // Bottom CTA settings (Centered above footer, replacing sticky bar)
+    const enableSticky = document.getElementById('enableStickyBar').checked;
+    const stickyText = escapeHtml(document.getElementById('stickyText').value.trim());
+    const waNum = document.getElementById('waNumber').value.trim().replace(/[^0-9]/g, '');
+    const waLabel = escapeHtml(document.getElementById('waBtnLabel').value.trim() || 'WhatsApp');
+    const waMsg = document.getElementById('waMessage').value.trim() || ('নমস্কার, আপনার পোর্টফোলিও ("' + rawName + '") দেখে যোগাযোগ করছি।');
+    const messengerUrl = normalizeMessengerUrl(document.getElementById('messengerLink').value);
+    const messengerLabel = escapeHtml(document.getElementById('messengerBtnLabel').value.trim() || 'Messenger');
+
+    const stickyButtons = [];
+    if (waNum) {
+      stickyButtons.push(`<a class="pf-sb-btn pf-sb-wa" href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">${waLabel}</a>`);
+    }
+    if (messengerUrl) {
+      stickyButtons.push(`<a class="pf-sb-btn pf-sb-msg" href="${escapeAttr(messengerUrl)}" target="_blank" rel="noopener">${messengerLabel}</a>`);
+    }
+    const hasActiveBottomCta = enableSticky && (stickyButtons.length > 0 || stickyText);
+
+    const theme = document.getElementById('albumTheme').value;
+    const layout = document.getElementById('layoutStyle').value;
+    const ratio = document.getElementById('aspectRatio').value;
+    const showFilter = document.getElementById('showFilter').checked;
+    const showDownload = document.getElementById('showDownload').checked;
+    const yearNow = new Date().getFullYear();
+
+    const themes = {
+      emerald: {
+        bg: '#f7f9f8', surface: '#ffffff', text: '#1a2420', muted: '#54665f',
+        accent: '#26483c', accent2: '#5d8d7f', highlight: '#d2da7e', border: '#dce4e0',
+        heroBg: '#26483c', heroText: '#ffffff', heroMuted: '#d2da7e'
+      },
+      dark: {
+        bg: '#101211', surface: '#181c1a', text: '#f1f5f3', muted: '#9caaa4',
+        accent: '#d2da7e', accent2: '#5d8d7f', highlight: '#fa72dc', border: '#272e2b',
+        heroBg: '#141716', heroText: '#ffffff', heroMuted: '#d2da7e'
+      },
+      minimal: {
+        bg: '#ffffff', surface: '#f9f9f9', text: '#111111', muted: '#666666',
+        accent: '#111111', accent2: '#444444', highlight: '#3582be', border: '#eaeaea',
+        heroBg: '#f6f6f6', heroText: '#111111', heroMuted: '#555555'
+      }
+    };
+    const t = themes[theme];
+
+    // Unique categories
+    const categories = ['সব কাজ', ...new Set(photos.map(p => (p.category || 'সংগ্রহ').trim()).filter(Boolean))];
+    const filterButtonsHTML = (showFilter && categories.length > 2) ? `
+      <div class="pf-filters">
+        ${categories.map((c, i) => `<button class="pf-filter-btn ${i===0?'active':''}" data-filter="${escapeAttr(c)}">${escapeHtml(c)}</button>`).join('')}
+      </div>
+    ` : '';
+
+    // Sample placeholder if no photos uploaded yet
+    const galleryData = photos.length ? photos : [
+      { src: 'https://placehold.co/800x600/26483c/d2da7e?text=Artwork+1', title: 'নমুনা কাজ ১', category: 'প্রকৃতি', caption: 'আপনি ছবি আপলোড করলে এখানে আপনার আসল কাজ দেখাবে।', year: yearNow, btn1Text: '', btn1Url: '', btn1Color: '#26483c', btn2Text: '', btn2Url: '', btn2Color: '#3582be' },
+      { src: 'https://placehold.co/600x800/3582be/ffffff?text=Artwork+2', title: 'নমুনা কাজ ২', category: 'পোর্ট্রেট', caption: 'মোবাইল ও ডেস্কটপে সুন্দরভাবে সাজানো থাকবে।', year: yearNow, btn1Text: '', btn1Url: '', btn1Color: '#26483c', btn2Text: '', btn2Url: '', btn2Color: '#3582be' },
+      { src: 'https://placehold.co/800x800/5d8d7f/ffffff?text=Artwork+3', title: 'নমুনা কাজ ৩', category: 'প্রকৃতি', caption: 'যেকোনো ছবিতে ক্লিক করলে ফুলস্ক্রিন লাইটবক্স ওপেন হবে।', year: yearNow, btn1Text: '', btn1Url: '', btn1Color: '#26483c', btn2Text: '', btn2Url: '', btn2Color: '#3582be' }
+    ];
+
+    const contactLinks = [];
+    if (email) contactLinks.push(`<a href="mailto:${escapeAttr(email)}" class="pf-cta-btn">ইমেইল করুন</a>`);
+    if (social) contactLinks.push(`<a href="${escapeAttr(social)}" target="_blank" rel="noopener" class="pf-cta-btn pf-cta-outline">প্রোফাইল দেখুন</a>`);
+
+    const bottomCtaHTML = hasActiveBottomCta ? `
+  <div class="pf-bottom-cta" role="region" aria-label="Contact button">
+    ${stickyText ? `<div class="pf-bottom-cta-text">${stickyText}</div>` : ''}
+    ${stickyButtons.length ? `<div class="pf-bottom-cta-actions">${stickyButtons.join('')}</div>` : ''}
+  </div>` : '';
+
+    return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${name} | Portfolio Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: ${t.bg};
+      --surface: ${t.surface};
+      --text: ${t.text};
+      --muted: ${t.muted};
+      --accent: ${t.accent};
+      --border: ${t.border};
+      --hero-bg: ${t.heroBg};
+      --hero-text: ${t.heroText};
+      --hero-muted: ${t.heroMuted};
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    img { max-width: 100%; display: block; }
+    .pf-hero {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 3.5rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .pf-hero-inner { max-width: 780px; margin: 0 auto; }
+    .pf-role {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--hero-muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .pf-hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+    .pf-bio {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 620px;
+      margin: 0 auto 1.25rem;
+    }
+    .pf-cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .pf-cta-btn {
+      display: inline-block;
+      padding: 0.6rem 1.35rem;
+      border-radius: 99px;
+      background: var(--hero-muted);
+      color: #111;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .pf-cta-outline {
+      background: transparent;
+      color: var(--hero-text);
+      border: 1.5px solid var(--hero-text);
+    }
+    .pf-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+    .pf-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
+    .pf-filter-btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pf-filter-btn.active, .pf-filter-btn:hover {
+      background: var(--accent);
+      color: ${theme === 'dark' ? '#111' : '#fff'};
+      border-color: var(--accent);
+    }
+
+    /* Gallery Layouts */
+    ${layout === 'masonry' ? `
+    .pf-gallery {
+      column-count: 3;
+      column-gap: 1.15rem;
+    }
+    @media (max-width: 900px) { .pf-gallery { column-count: 2; } }
+    @media (max-width: 540px) { .pf-gallery { column-count: 1; } }
+    .pf-item {
+      break-inside: avoid;
+      margin-bottom: 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pf-item img { width: 100%; height: auto; }
+    ` : `
+    .pf-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+    @media (max-width: 900px) { .pf-gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .pf-gallery { grid-template-columns: 1fr; } }
+    .pf-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pf-img-wrap { aspect-ratio: ${ratio}; overflow: hidden; }
+    .pf-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .pf-item:hover img { transform: scale(1.04); }
+    `}
+    .pf-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+    }
+    .pf-item.hidden { display: none; }
+    .pf-caption {
+      padding: 0.85rem 1rem;
+    }
+    .pf-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .pf-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .pf-card-btns {
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+    }
+    .pf-card-btn {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 5px;
+      text-decoration: none;
+      color: #fff;
+      transition: opacity 0.15s ease;
+    }
+    .pf-card-btn:hover { opacity: 0.88; }
+
+    /* Lightbox */
+    .pf-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 12, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.25rem;
+      z-index: 9999;
+    }
+    .pf-lightbox.open { display: flex; }
+    .pf-lb-img {
+      max-width: 92vw;
+      max-height: 74vh;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .pf-lb-info {
+      color: #fff;
+      text-align: center;
+      max-width: 680px;
+      margin-top: 1rem;
+    }
+    .pf-lb-info h3 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .pf-lb-info p { font-size: 0.92rem; color: #d5deda; }
+    .pf-lb-close, .pf-lb-nav {
+      position: fixed;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-lb-close:hover, .pf-lb-nav:hover { background: rgba(255,255,255,0.28); }
+    .pf-lb-close { top: 18px; right: 18px; }
+    .pf-lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .pf-lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    .pf-lb-dl {
+      display: inline-block;
+      margin-top: 0.65rem;
+      padding: 0.4rem 1rem;
+      background: #d2da7e;
+      color: #1c2421;
+      border-radius: 99px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Simple Centered Button above Footer */
+    .pf-bottom-cta {
+      text-align: center;
+      padding: 0.5rem 1rem 2.25rem;
+    }
+    .pf-bottom-cta-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+    .pf-bottom-cta-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .pf-sb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.48rem 1.15rem;
+      border-radius: 99px;
+      color: #fff;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .pf-sb-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .pf-sb-wa { background: #1fa855; }
+    .pf-sb-msg { background: #0084ff; }
+
+    /* Footer */
+    .pf-footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <section class="pf-hero">
+    <div class="pf-hero-inner">
+      ${role ? `<div class="pf-role">${role}</div>` : ''}
+      <h1>${name}</h1>
+      ${bio ? `<p class="pf-bio">${bio}</p>` : ''}
+      ${contactLinks.length ? `<div class="pf-cta-row">${contactLinks.join('')}</div>` : ''}
+    </div>
+  </section>
+
+  <main class="pf-container">
+    ${filterButtonsHTML}
+    <div class="pf-gallery" id="pfGallery">
+      ${galleryData.map((p, idx) => {
+        const c1 = sanitizeHexColor(p.btn1Color, '#26483c');
+        const c2 = sanitizeHexColor(p.btn2Color, '#3582be');
+        const b1 = (p.btn1Text && p.btn1Url) ? `<a class="pf-card-btn" style="background:${c1};" href="${escapeAttr(p.btn1Url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escapeHtml(p.btn1Text)}</a>` : '';
+        const b2 = (p.btn2Text && p.btn2Url) ? `<a class="pf-card-btn" style="background:${c2};" href="${escapeAttr(p.btn2Url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${escapeHtml(p.btn2Text)}</a>` : '';
+        const btnsRow = (b1 || b2) ? `<div class="pf-card-btns">${b1}${b2}</div>` : '';
+        return `
+        <article class="pf-item" data-cat="${escapeAttr((p.category || 'সংগ্রহ').trim())}" onclick="openLightbox(${idx})">
+          <div class="pf-img-wrap">
+            <img src="${p.src}" alt="${escapeAttr(p.title)}" loading="lazy">
+          </div>
+          <div class="pf-caption">
+            <div class="pf-title">${escapeHtml(p.title)}</div>
+            <div class="pf-meta">${escapeHtml(p.category || 'সংগ্রহ')}${p.year ? ' • ' + escapeHtml(p.year) : ''}</div>
+            ${btnsRow}
+          </div>
+        </article>`;
+      }).join('')}
+    </div>
+  </main>
+
+  <div class="pf-lightbox" id="pfLightbox" onclick="if(event.target===this)closeLightbox()">
+    <button class="pf-lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <button class="pf-lb-nav pf-lb-prev" onclick="stepLightbox(-1)" aria-label="Previous">&#8249;</button>
+    <img id="pfLbImg" class="pf-lb-img" src="" alt="">
+    <button class="pf-lb-nav pf-lb-next" onclick="stepLightbox(1)" aria-label="Next">&#8250;</button>
+    <div class="pf-lb-info">
+      <h3 id="pfLbTitle"></h3>
+      <p id="pfLbCaption"></p>
+      ${showDownload ? `<a id="pfLbDl" class="pf-lb-dl" download="artwork.webp" href="#">ছবি ডাউনলোড করুন</a>` : ''}
+    </div>
+  </div>
+
+  ${bottomCtaHTML}
+
+  <footer class="pf-footer">
+    © ${yearNow} ${copyrightOwner}${copyrightNote ? '. ' + copyrightNote : ''}
+  </footer>
+
+  <script>
+    const items = ${JSON.stringify(galleryData.map(p => ({
+      src: p.src,
+      title: p.title,
+      category: (p.category || 'সংগ্রহ').trim(),
+      caption: p.caption || '',
+      year: p.year || ''
+    })))};
+    let currentIdx = 0;
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      renderLightbox();
+      document.getElementById('pfLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('pfLightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function stepLightbox(dir) {
+      currentIdx = (currentIdx + dir + items.length) % items.length;
+      renderLightbox();
+    }
+    function renderLightbox() {
+      const it = items[currentIdx];
+      document.getElementById('pfLbImg').src = it.src;
+      document.getElementById('pfLbTitle').textContent = it.title + (it.year ? ' (' + it.year + ')' : '');
+      document.getElementById('pfLbCaption').textContent = it.caption || it.category;
+      const dl = document.getElementById('pfLbDl');
+      if (dl) {
+        dl.href = it.src;
+        dl.download = (it.title || 'artwork').replace(/\\s+/g, '-') + '.webp';
+      }
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('pfLightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    // Category Filter
+    document.querySelectorAll('.pf-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pf-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.pf-item').forEach(card => {
+          if (filter === 'সব কাজ' || card.getAttribute('data-cat') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function updatePreview() {
+    const html = generatePortfolioHTML();
+    document.getElementById('previewFrame').srcdoc = html;
+  }
+
+  function downloadHTML() {
+    const html = generatePortfolioHTML();
+    const fname = (document.getElementById('fileName').value.trim() || 'my-portfolio-album')
+      .replace(/[^a-zA-Z0-9-_]/g, '-') + '.html';
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`${fname} ডাউনলোড হয়েছে!`);
+  }
+
+  function copyHTML() {
+    const html = generatePortfolioHTML();
+    navigator.clipboard.writeText(html).then(() => {
+      showToast('সম্পূর্ণ HTML কোড কপি হয়েছে!');
+    }).catch(() => {
+      showToast('কপি করতে সমস্যা হয়েছে, অনুগ্রহ করে ডাউনলোড করুন।');
+    });
+  }
+
+  // Initial preview
+  updatePreview();
+</script>
+</body>
+</html>
