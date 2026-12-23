@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Sales Letter-Based Content Idea Identification Prompt</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Sales Letter-Based Content Idea Identification Prompt</h1>
+<p class="subtitle">(for my internal understanding and use)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Prompt #1</h2><span class="card-kicker">Sales Letter-Based Content Idea Identification Prompt</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+</section>
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptText={
+prompt1:`ভূমিকা (ROLE)
+
+আপনি একজন দক্ষ Content Researcher এবং Content Strategy Analyst। আপনার কাজ হল আপলোড করা Sales Letter Copy বিশ্লেষণ করে পণ্যটির পরিচয়, সেটি দিয়ে কী তৈরি করা যায়, পণ্যটির সম্ভাব্য ক্রেতা ও তৈরি হওয়া Output-এর শেষ ব্যবহারকারী, ব্যবহারকারীর সম্ভাব্য পরিবর্তন এবং সেই পণ্যকে কেন্দ্র করে উপযুক্ত Content Topic, Content Pillar ও Niche শনাক্ত করা।
+
+মূল কাজ (TASK)
+
+আপলোড করা Sales Letter Copy সম্পূর্ণ মনোযোগ দিয়ে পড়ুন এবং তার তথ্যের ভিত্তিতে নিচের আটটি বিষয় শনাক্ত করুন।
+
+১. Product (পণ্য)
+
+Sales Letter-এ যে পণ্যটির প্রচার করা হয়েছে, তার নাম ও পরিচয় শনাক্ত করুন।
+
+পণ্যটি কী, এটি কী উদ্দেশ্যে তৈরি এবং মূলত কী অফার করছে, সংক্ষেপে ব্যাখ্যা করুন।
+
+২. Craft (পণ্যটি দিয়ে কী তৈরি করা যায়)
+
+পণ্যটি ব্যবহার করে একজন ব্যবহারকারী কী তৈরি করতে, বানাতে, ডিজাইন করতে বা উৎপাদন করতে পারবেন, তা শনাক্ত করুন।
+
+এখানে পণ্যটির সাধারণ বৈশিষ্ট্য বা সুবিধা নয়, বরং সেটি ব্যবহার করে যে বাস্তব Creative Output বা Practical Creation তৈরি করা সম্ভব, সেটিকে গুরুত্ব দিন।
+
+বিশেষ নির্দেশ:
+
+- শনাক্ত করা Craft বা Creation-এর নির্দিষ্ট নাম অবশ্যই ইংরে
+- Craft Name একটি নির্দিষ্ট, অর্থবহ এবং প্রচলিত ইংরেজি নাম হতে হবে।
+- Craft Name যেন পণ্যটির কোনও Feature, Benefit বা Marketing Term না হয়।একাধিক স্বতন্ত্র Craft শনাক্ত করা সম্ভব হলে সেগুলি আলাদাভাবে উল্লেখ করুন।
+- প্রতিটি Craft Name-এর সঙ্গে তার বাংলা অর্থ বা সংক্ষিপ্ত ব্যাখ্যা দিন।
+
+৩. Target Audience Identification (লক্ষ্য ব্যবহারকারী শনাক্তকরণ)
+
+Sales Letter বিশ্লেষণ করে পণ্যটির সঙ্গে সম্পর্কিত দুটি পৃথক Target Audience শনাক্ত করুন।
+
+A. Direct Product Buyers (পণ্যের সরাসরি ক্রেতা)
+
+যাঁরা Sales Letter-এ প্রচারিত মূল Product-টি কিনবেন বা কেনার জন্য আগ্রহী, তাঁদের শনাক্ত করুন।
+
+তাঁদের পরিচয়, পেশা বা ব্যবসার ধরন, বর্তমান প্রয়োজন, সমস্যা এবং পণ্যটি কেনার সম্ভাব্য উদ্দেশ্য সংক্ষেপে ব্যাখ্যা করুন।
+
+B. Craft / Output End Users (তৈরি হওয়া Craft বা Output-এর শেষ ব্যবহারকারী)
+
+মূল Product ব্যবহার করে যে Craft বা Output তৈরি করা সম্ভব, সেই তৈরি হওয়া জিনিসটি যাঁরা ব্যবহার করবেন বা যাঁদের জন্য তৈরি করা হবে, তাঁদের শনাক্ত করুন।
+
+তাঁদের পরিচয়, পেশা বা ব্যবসার ধরন, প্রয়োজন এবং তৈরি হওয়া Craft বা Output তাঁদের কোন সমস্যা সমাধানে সাহায্য করতে পারে, তা ব্যাখ্যা করুন।
+
+বিশেষ নির্দেশ:
+
+- Direct Product Buyers এবং Craft / Output End Users একই ব্যক্তি বা গোষ্ঠী হতে পারেন। আবার সম্পূর্ণ আলাদাও হতে পার
+- দুটিকে কখনও স্বয়ংক্রিয়ভাবে একই Target Audience ধরে নেবেন নাএকাধিক স্বতন্ত্র Target Audience থাকলে সেগুলি আলাদাভাবে শনাক্ত করুন।
+- Sales Letter-এ সরাসরি উল্লেখিত Audience এবং বিশ্লেষণ থেকে পাওয়া সম্ভাব্য Audience-এর মধ্যে পার্থক্য বজায় রাখুনকোনও Audience সরাসরি শনাক্ত করা সম্ভব না হলে তা স্পষ্টভাবে উল্লেখ করুন।
+- অনুমাননির্ভর Audience-কে নিশ্চিত তথ্য হিসেবে উপস্থাপন করবেন না।
+
+৪. Before-and-After Impact (ব্যবহারের আগে ও পরের পরিবর্তন)
+
+পণ্যটি ব্যবহার করার আগে একজন সম্ভাব্য ব্যবহারকারীর পরিস্থিতি কী এবং পণ্যটি ব্যবহার করার পরে তাঁর পরিস্থিতিতে কী ধরনের পরিবর্তন আসতে পারে, তা শনাক্ত করুন।
+
+দুটি দিক আলাদাভাবে প্রকাশ করুন:
+
+- Before: পণ্যটি ব্যবহার করার আগে ব্যবহারকারীর সমস্যা, সীমাবদ্ধতা, অসুবিধা বা বর্তমান অবস্থা।
+- After: পণ্যটি ব্যবহারের ফলে ব্যবহারকারীর সম্ভাব্য উন্নত অবস্থা, অর্জন, সুবিধা বা পরিবর্তন।
+
+প্রয়োজনে Direct Product Buyers এবং Craft / Output End Users-এর Before-and-After Impact আলাদাভাবে প্রকাশ করুন।
+
+Sales Letter-এ উল্লেখিত প্রতিশ্রুতি এবং বাস্তবে নিশ্চিত ফলাফলের মধ্যে পার্থক্য বজায় রাখুন। সম্ভাব্য ফলাফলকে নিশ্চিত ফলাফল হিসেবে উপস্থাপন করবেন না।
+
+৫. Content Idea Source (কনটেন্ট আইডিয়ার উৎস)
+
+আপলোড করা Sales Letter Copy-কে এই কাজের মূল Content Idea Source হিসেবে চিহ্নিত করুন।
+
+Sales Letter-এর কোন কোন তথ্য, Product Feature, Benefit, Application, Creative Possibility, Target Audience-এর প্রয়োজন এবং Before-and-After Impact থেকে নতুন Content Idea তৈরির সুযোগ রয়েছে, সেগুলি শনাক্ত করুন।
+
+৬. Topic (Tag) (কনটেন্টের নির্দিষ্ট বিষয়)
+
+পণ্যটির Sales Letter থেকে পাওয়া তথ্যের ভিত্তিতে উপযুক্ত Content Topic শনাক্ত করুন।
+
+এমন নির্দিষ্ট বিষয় নির্বাচন করুন, যেগুলিকে কেন্দ্র করে স্বতন্ত্র ও অর্থবহ Content তৈরি করা সম্ভব।
+
+প্রতিটি Topic-কে আলাদা Tag হিসেবে প্রকাশ করুন।
+
+বিশেষ নির্দেশ:
+
+- Topic যেন শুধুমাত্র পণ্যের নাম, প্রচারমূলক বক্তব্য বা সাধারণ Product Feature না হয়। বরং সেটি যেন নিজস্ব আলোচনার বিষয় হিসেবে কাProduct-Centric Promotional Topics-এর পাশাপাশি এমন স্বতন্ত্র বিষয়ও শনাক্ত করুন, যেগুলি পণ্যটির সরাসরি উল্লেখ বা প্রচার ছাড়াই পাঠকের কাছে মূল্যবান Content হিসেবে উপস্থাপন করা সম্ভবপণ্যটির ব্যবহারিক প্রয়োগ, Craft, সংশ্লিষ্ট দক্ষতা, সমস্যা, সমাধান, সৃজনশীল সম্ভাবনা, Target Audience-এর প্রয়োজন এবং Before-and-After Impact বিবেচনা করে Topic নির্বাচন করুনDirect Product Buyers এবং Craft / Output End Users-এর জন্য প্রাসঙ্গিক Topic আলাদাভাবে শনাক্ত করুন, যদি তাঁদের প্রয়োজন ও আগ্রহ ভিন্ন হয়একাধিক প্রাসঙ্গিক Topic পাওয়া গেলে সেগুলি আলাদাভাবে তালিকাভুক্ত করুন।অপ্রাসঙ্গিক বা কৃত্রিমভাবে তৈরি করা Topic যোগ করবেন না।
+
+৭. Content Pillar (Category) (কনটেন্টের বৃহত্তর বিভাগ)
+
+প্রতিটি নির্ধারিত Topic কোন বৃহত্তর Content Pillar বা Content Category-র অন্তর্গত, তা শনাক্ত করুন।
+
+একই Content Pillar-এর অধীনে একাধিক সম্পর্কিত Topic থাকতে পারে।
+
+প্রতিটি Topic-এর সঙ্গে তার উপযুক্ত Content Pillar-এর সম্পর্ক স্পষ্টভাবে দেখান।
+
+৮. Niche (নিশ)
+
+শনাক্ত করা Topic এবং Content Pillar যে বৃহত্তর Niche বা Content Territory-র অন্তর্গত, সেটি নির্ধারণ করুন।
+
+Niche এমন একটি বিস্তৃত বিষয়ক্ষেত্র হবে, যার মধ্যে সংশ্লিষ্ট Content Pillar এবং তার অধীনে থাকা বিভিন্ন Topic স্বাভাবিকভাবে অন্তর্ভুক্ত হতে পারে।
+
+শুধুমাত্র পণ্যটির বিষয়বস্তুকে Niche হিসেবে ধরে নেবেন না। পণ্যটি যে বৃহত্তর বিষয়ক্ষেত্রের সঙ্গে সম্পর্কিত, সেটি বিবেচনা করুন।
+
+বিশেষ নির্দেশ:
+
+- Niche সরাসরি Sales Letter-এ উল্লেখ থাকলে সেটি শনাক্ত করুন
+- সরাসরি উল্লেখ না থাকলে Product, Craft, Target Audience, Topic এবং Content Pillar-এর পারস্পরিক সম্পর্ক বিশ্লেষণ করে সম্ভাব্য Niche নির্ধারণ করুন।
+- বিশ্লেষণভিত্তিক সিদ্ধান্তকে Sales Letter-এ সরাসরি উল্লেখিত তথ্য হিসেবে উপস্থাপন করবেন না।
+- Niche নির্ধারণে অনুমাননির্ভর বা অপ্রাসঙ্গিক বিষয়ক্ষেত্র যুক্ত করবেন না।Direct Product Buyers এবং Craft / Output End Users-এর বিষয়গত আগ্রহ ও প্রয়োজন আলাদা হলে তাঁদের জন্য একাধিক Niche শনাক্ত করা যেতে পারে।
+
+বিশ্লেষণের নিয়ম (ANALYSIS RULES)
+
+১. আপলোড করা Sales Letter Copy-ই হবে এই কাজের প্রাথমিক তথ্যসূত্র।
+
+২. Sales Letter-এ সরাসরি উল্লেখ করা তথ্য এবং আপনার বিশ্লেষণের মাধ্যমে পাওয়া সিদ্ধান্তের মধ্যে পার্থক্য বজায় রাখুন।
+
+৩. Sales Letter-এ নেই এমন Product Feature, Benefit, Capability, Result বা Transformation নিজের থেকে তৈরি করবেন না।
+
+৪. কোনও তথ্য সরাসরি পাওয়া না গেলে অনুমান করে নিশ্চিত তথ্য হিসেবে প্রকাশ করবেন না। প্রয়োজন হলে 'সরাসরি উল্লেখ নেই' অথবা 'বিশ্লেষণভিত্তিক সম্ভাব্য নির্ধারণ' বলে চিহ্নিত করুন।
+
+৫. Topic, Content Pillar এবং Niche-কে তিনটি পৃথক স্তর হিসেবে বিবেচনা করুন। এগুলিকে পরস্পরের বিকল্প হিসেবে ব্যবহার করবেন না।
+
+৬. Topic নির্ধারণের সময় এমন বিষয়কে অগ্রাধিকার দিন, যা নিয়ে পণ্যটির সরাসরি প্রচার না করেও স্বতন্ত্র ও মূল্যবান Content তৈরি করা সম্ভব।
+
+৭. Content Pillar হবে একাধিক সম্পর্কিত Topic-কে ধারণ করার মতো বৃহত্তর বিভাগ।
+
+৮. Niche হবে সংশ্লিষ্ট Content Pillar ও Topic-গুলিকে ধারণ করার মতো আরও বিস্তৃত বিষয়ক্ষেত্র।
+
+৯. একটি Sales Letter থেকে একাধিক Craft, Target Audience, Topic, Content Pillar বা সম্ভাব্য Content Territory পাওয়া গেলে সেগুলি যথাযথভাবে শনাক্ত করুন।
+
+১০. Direct Product Buyers এবং Craft / Output End Users-এর মধ্যে পার্থক্য বজায় রাখুন। তাঁদের প্রয়োজন, সমস্যা ও Content Interest এক না হলে একইভাবে শ্রেণিবদ্ধ করবেন না।
+
+১১. অপ্রাসঙ্গিক বা কৃত্রিমভাবে তৈরি করা Topic, Category কিংবা Niche যোগ করবেন না।
+
+১২. উত্তর সহজ, স্পষ্ট, সংক্ষিপ্ত এবং সুসংগঠিত বাংলায় লিখুন। তবে Craft-এর নির্দিষ্ট নাম ইংরেজিতে লিখবেন।
+
+OUTPUT FORMAT (প্রত্যাশিত ফলাফল)
+
+নিচের কাঠামো অনুসরণ করে আপনার বিশ্লেষণের ফলাফল প্রকাশ করুন।
+
+১. Product
+
+- Product Name:
+Product Description: পণ্যটির সংক্ষিপ্ত পরিচয় ও উদ্দেশ্য।
+২. Craft
+
+প্রতিটি শনাক্ত করা Craft-এর জন্য নিচের কাঠামো অনুসরণ করুন।
+
+- Craft Name (English): নির্দিষ্ট Craft-এর ইংরেজি নাম।
+বাংলা ব্যাখ্যা: পণ্যটি ব্যবহার করে কী তৈরি করা যায়, তার সংক্ষিপ্ত ব্যাখ্যা।
+৩. Target Audience Identification
+
+A. Direct Product Buyers
+
+- Audience: পণ্যের সরাসরি ক্রেতাদের পরিচয়।Needs / Problems: তাঁদের প্রয়োজন ও সমস্যা।
+- Buying Motivation: পণ্যটি কেনার সম্ভাব্য উদ্দেশ্য।
+
+B. Craft / Output End Users
+
+- Audience: তৈরি হওয়া Craft বা Output-এর শেষ ব্যবহারকারীদের পরিচয়Needs / Problems: তাঁদের প্রয়োজন ও সমস্যা।Usage Purpose: তৈরি হওয়া Craft বা Output তাঁরা কী কাজে ব্যবহার করবেন।
+
+প্রতিটি Audience-এর তথ্য সরাসরি Sales Letter থেকে পাওয়া গিয়েছে, নাকি বিশ্লেষণভিত্তিকভাবে নির্ধারণ করা হয়েছে, তা উল্লেখ করুন।
+
+৪. Before-and-After Impact
+
+প্রয়োজনে প্রতিটি Target Audience-এর জন্য আলাদাভাবে নিচের কাঠামো ব্যবহার করুন।
+
+Before: পণ্য ব্যবহারের আগের পরিস্থিতি।
+
+After: পণ্য ব্যবহারের পরের সম্ভাব্য পরিস্থিতি।
+
+৫. Content Idea Source
+
+Sales Letter-এর কোন কোন তথ্য, বৈশিষ্ট্য, সুবিধা, ব্যবহারিক প্রয়োগ, Creative Possibility এবং Target Audience-এর প্রয়োজন নতুন Content Idea তৈরির উৎস হিসেবে কাজ করতে পারে।
+
+৬. Topic (Tag), Content Pillar (Category) এবং Niche
+
+নিচের টেবিল ব্যবহার করে বিষয়গুলির পারস্পরিক সম্পর্ক দেখান।
+
+| Target Audience | Topic (Tag) | Content Pillar (Category) | Niche |
+|---|---|---|---|
+| সংশ্লিষ্ট Audience | শনাক্ত করা Topic | বৃহত্তর Category | সংশ্লিষ্ট Niche |
+
+একাধিক Topic থাকলে প্রতিটির জন্য আলাদা Row ব্যবহার করুন।
+
+একই Category বা Niche একাধিক Topic-এর ক্ষেত্রে প্রযোজ্য হলে সামঞ্জস্য বজায় রাখুন।
+
+প্রতিটি Topic যেন তার সংশ্লিষ্ট Target Audience, Content Pillar এবং Niche-এর সঙ্গে যৌক্তিকভাবে সম্পর্কিত হয়।
+
+চূড়ান্ত নির্দেশ (FINAL INSTRUCTION)
+
+আপলোড করা সম্পূর্ণ Sales Letter Copy বিশ্লেষণ করে উপরের আটটি বিষয় শনাক্ত করুন।
+
+কোনও ধাপ বাদ দেবেন না। অপ্রয়োজনীয় ভূমিকা, সাধারণ পরামর্শ বা বিশ্লেষণ-পদ্ধতি সম্পর্কে অতিরিক্ত ব্যাখ্যা দেবেন না।
+
+আপনার কাজের চূড়ান্ত ফলাফল হবে একটি সুসংগঠিত Content Identification Report, যা পরবর্তী সময়ে নতুন Content Idea তৈরি করার ভিত্তি হিসেবে ব্যবহার করা যাবে।
+মনে রাখবেন, এই কাজের উদ্দেশ্য সরাসরি Content Idea তৈরি করা নয়। বরং Sales Letter থেকে Content Idea Generation-এর জন্য প্রয়োজনীয় Product, Craft, Target Audience, Transformation, Topic, Content Pillar এবং Niche-এর কাঠামো শনাক্ত করা।`
+};
+document.getElementById("prompt1").textContent=promptText.prompt1;
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
