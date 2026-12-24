@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Requirement Analysis</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 36px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+
+.note-box{margin:0 auto 28px;padding:22px 26px;border:1px solid rgba(217,189,131,.28);border-radius:18px;background:linear-gradient(145deg,rgba(217,189,131,.07),rgba(13,21,35,.92));box-shadow:var(--shadow);color:#e8eef7;font-family:"Noto Sans Bengali","Hind Siliguri","DM Sans",sans-serif;font-size:.98rem;line-height:1.8}
+.note-box-title{margin:0 0 8px;color:var(--gold-light);font-weight:700;font-size:1.05rem}
+.note-box p{margin:0}
+
+.inputs-panel{margin:0 auto 28px;padding:26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.inputs-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.inputs-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.05rem;font-weight:700}
+.inputs-kicker{color:var(--subtle);font-size:.82rem}
+.input-grid{display:grid;gap:18px}
+.input-group{display:flex;flex-direction:column;gap:8px}
+.input-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.input-label{color:var(--gold-light);font-family:Manrope,"DM Sans",sans-serif;font-size:.9rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border:1px solid rgba(191,208,233,.24);border-radius:8px;color:var(--muted);background:rgba(255,255,255,.04);font:600 .78rem "DM Sans",sans-serif;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.reset-btn:hover{color:#fff;border-color:rgba(217,189,131,.55);background:rgba(217,189,131,.12)}
+.reset-btn:focus-visible{outline:2px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-textarea{width:100%;min-height:92px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#0b1220;color:var(--text);font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.88rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-textarea:focus{outline:none;border-color:rgba(217,189,131,.55);box-shadow:0 0 0 3px rgba(217,189,131,.12)}
+.dynamic-textarea::placeholder{color:#5e6c82}
+
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.note-box,.inputs-panel{padding:18px 16px}.inputs-header{flex-direction:column;align-items:flex-start;gap:4px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Requirement Analysis</h1>
+<p class="subtitle">(to understand - 1, Expected Output; 2, Reason for producing that Output; 3, Its immediate next use)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="note-box" aria-label="ব্যবহারের উদ্দেশ্য">
+<p class="note-box-title">ব্যবহারের উদ্দেশ্য:</p>
+<p>1. Expected Output: এই অংশটি থেকে ঠিক কী তৈরি হবে বা কী পাওয়া যাবে<br>2, Reason for Producing That Output: এই Output কেন তৈরি করা প্রয়োজন? এর উদ্দেশ্য কী?<br>3, Immediate Next Use: তৈরি হওয়া Output-টি পরবর্তী কোন কাজে এবং কীভাবে ব্যবহার করা হবে?</p>
+</section>
+
+<section class="inputs-panel" aria-label="Dynamic Input Fields">
+<div class="inputs-header">
+<h2 class="inputs-title">Dynamic Inputs</h2>
+<span class="inputs-kicker">Fields update the relevant prompt boxes live</span>
+</div>
+<div class="input-grid">
+<div class="input-group">
+<div class="input-label-row">
+<label class="input-label" for="inputSteps">Complete Operational Steps:</label>
+<button class="reset-btn" type="button" data-reset="inputSteps">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputSteps" placeholder="[Paste the complete step-by-step operational guide here]"></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-label-row">
+<label class="input-label" for="inputProductName">Digital Product Name:</label>
+<button class="reset-btn" type="button" data-reset="inputProductName">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputProductName" placeholder="[Enter product name, if available]"></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-label-row">
+<label class="input-label" for="inputProductType">Digital Product Type:</label>
+<button class="reset-btn" type="button" data-reset="inputProductType">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputProductType" placeholder="[Report / Cheat Sheet / E-book / Workbook / Guide / Playbook / AI Prompt / Template / Digital Tool / Other]"></textarea>
+</div>
+
+<div class="input-group">
+<div class="input-label-row">
+<label class="input-label" for="inputProductContent">Complete Product Content:</label>
+<button class="reset-btn" type="button" data-reset="inputProductContent">Reset</button>
+</div>
+<textarea class="dynamic-textarea" id="inputProductContent" placeholder="[Paste the complete content or upload the digital product here]"></textarea>
+</div>
+</div>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Step Analysis</h2><span class="card-kicker">Prompt #1</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #1</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">Product or Prompt Analysis</h2><span class="card-kicker">Prompt #2</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Prompt #2</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates = {
+prompt1: `ROLE
+
+Act as a Senior Process Analyst and Operational Workflow Specialist.
+
+TASK
+
+I will provide you with a complete set of sequential operational steps from a step-by-step operational guide.
+
+Your task is to analyse the entire workflow and identify, for each individual step, the following three dimensions:
+
+1. Expected Output
+
+What specific output, result, information, decision, deliverable, or change of state is this step expected to produce upon execution?
+
+Identify the actual outcome of performing the step, not merely the activity or action being performed.
+
+2. Reason for Output
+
+Why is this particular output necessary?
+
+Explain what purpose it serves in the overall workflow and what would become impossible, incomplete, or more difficult if this output were not produced.
+
+3. Immediate Next Use
+
+How will this output be used in the immediately following step?
+
+Identify the specific way in which the next step uses, processes, references, depends on, or builds upon the output of the current step.
+
+If multiple outputs are produced, explain the immediate next use of each meaningful output.
+
+ANALYSIS INSTRUCTIONS
+
+A. Understand the Complete Workflow
+
+- Analyse the complete sequence of operational steps before evaluating individual steps.
+- Understand the purpose, progression, and interrelationships of the steps.
+- Maintain the original step numbering and sequence.
+- Analyse each step in the context of the overall workflow, not in isolation.
+
+B. Identify Actual Outputs
+
+- Distinguish clearly between an action and the output produced by that action.
+- Identify tangible deliverables as well as intangible outcomes, such as information, decisions, approvals, confirmations, or changes in state.
+- Do not simply rephrase the original step description as its Expected Output.
+- If a step produces multiple meaningful outputs, identify them separately.
+- Do not invent outputs that are not supported by the supplied workflow.
+
+C. Establish the Necessity of Each Output
+
+- Explain why each identified output is necessary.
+- Identify its specific purpose within the overall workflow.
+- Where applicable, explain what would become impossible, incomplete, or more difficult if the output were not produced.
+- Avoid generic explanations that could apply equally to any step.
+
+D. Trace the Immediate Next Use
+
+- Examine the immediately following step to determine how it uses or benefits from the current step's output.
+- Identify the specific output and the corresponding activity, input, decision, or operation in the next step.
+- Distinguish between direct use, indirect support, and no identifiable use.
+- Do not assume that every output must be used in the immediately following step.
+- If an output is intended for a later step rather than the immediately following one, identify this distinction instead of incorrectly attributing its use to the next step.
+
+E. Verify Workflow Dependencies
+
+- Verify whether the immediately following step genuinely depends on the output of the current step.
+- Determine whether the output is essential, supportive, or unrelated to the next step.
+- If the next step requires an input that the current step does not appear to produce, identify this as a potential dependency gap.
+- If the next step can proceed independently, explicitly state that no direct dependency has been established.
+- Do not fabricate dependencies or assume relationships merely because two steps appear consecutively.
+
+F. Handle Missing Information and Uncertainty
+
+- Base your analysis on the supplied operational guide.
+- Clearly distinguish between explicitly stated information and reasonable inferences.
+- Where an output, purpose, or dependency is unclear, identify the information gap.
+- Do not silently fill gaps with assumptions.
+- Do not present an inferred relationship as an established fact.
+
+OUTPUT FORMAT
+
+Analyse every step individually using the following structure:
+
+Step #[N]: [Original Step Name]
+
+1. Expected Output:
+
+[Identify the specific output, result, information, decision, deliverable, or state change produced by this step.]
+
+2. Reason for Output:
+
+[Explain why this output is necessary, what purpose it serves, and what could become impossible, incomplete, or more difficult without it.]
+
+3. Immediate Next Use:
+
+[Explain exactly how the output will be used in the immediately following step. Identify the corresponding activity or operation. If the output is intended for a later step, clarify that instead.]
+
+4. Dependency Verification:
+
+[State whether the next step depends on this output. Classify the relationship as Essential, Supportive, No Direct Dependency, or Unclear. Briefly explain the classification.]
+
+IMPORTANT RESTRICTIONS
+
+- Do not provide a general summary of the operational guide.
+- Do not explain how to execute the steps.
+- Do not evaluate the quality or effectiveness of the steps.
+- Do not suggest improvements or alternative workflows.
+- Do not rewrite, modify, reorganise, or add steps to the supplied workflow.
+- Do not confuse the activity performed with the output produced.
+- Do not force a dependency between consecutive steps where none exists.
+- Do not invent missing outputs, purposes, or relationships.
+- Focus exclusively on the requested analytical dimensions for every step.
+
+INPUT
+
+Complete Operational Steps:
+
+{{COMPLETE_OPERATIONAL_STEPS}}`,
+
+prompt2: `ROLE AND EXPERTISE
+
+Act as a Senior Digital Product Analyst, Content Architect, and Functional Workflow Analyst.
+
+You specialise in analysing digital products, including:
+
+- Reports
+- Cheat Sheets
+- E-books
+- Workbooks
+- Guides and Playbooks
+- Templates
+- AI Prompts and Prompt Systems
+- Digital Tools and Resources
+- Other informational, instructional, or functional digital products.
+
+TASK
+
+I will provide you with a digital product, its complete content, or an individual component of it.
+
+Your task is to analyse the supplied material and identify, for each meaningful section, component, instruction, activity, or functional element, the following three dimensions:
+
+1. Expected Output
+
+What specific output, result, information, decision, deliverable, or outcome is this particular section, component, instruction, activity, or functional element expected to produce?
+
+Identify what the user, reader, or product operator is expected to obtain after engaging with or executing it.
+
+Do not merely describe what the section contains or what the user is instructed to do. Identify the actual output or outcome.
+
+2. Reason for Producing That Output
+
+Why is this particular output necessary?
+
+Explain:
+
+- What purpose does this output serve?
+- What problem does it help solve?
+- What does it enable the user to understand, decide, create, complete, or accomplish?
+- Why is producing this output important within the context of the overall digital product?
+- What would become impossible, incomplete, or more difficult if this output were not produced?
+
+Focus on the underlying purpose and practical value of the output, rather than simply repeating the section's content.
+
+3. Immediate Next Use
+
+Once this output has been produced or obtained, what is its immediate next use?
+
+Identify:
+
+- What will the user do with this output next?
+- Where, when, or in which subsequent activity will it be used?
+- Does it become an input, reference, resource, decision, or prerequisite for another activity?
+- How does it contribute to the user's next action or progress towards the intended outcome?
+
+If the output has no identifiable immediate next use, explicitly state that rather than inventing one.
+
+ANALYSIS INSTRUCTIONS
+
+A. Understand the Product Before Analysing Its Components
+
+- First, understand the overall purpose, intended audience, intended use, and functional logic of the complete digital product.
+- Identify the product's primary intended outcome.
+- Then analyse its individual meaningful sections, components, instructions, activities, and functional elements.
+- Maintain the original structure, section names, headings, and sequence wherever possible.
+- Do not unnecessarily divide a single functional unit into smaller fragments merely to increase the number of analytical entries.
+- If the supplied material is a standalone AI prompt or a small, self-contained resource, analyse it as a complete functional unit where appropriate.
+
+B. Identify the Actual Nature of Each Output
+
+Outputs can take different forms depending on the product and its purpose.
+
+For example:
+
+- Knowledge or Understanding
+- Information or Insights
+- Decisions or Conclusions
+- Plans or Strategies
+- Completed Tasks or Activities
+- Generated Content
+- Documents or Ready-to-Use Assets
+- Data or Reference Materials
+- Functional Results or Changes in State
+
+Identify the actual nature of each output instead of automatically treating every output as a document, file, or tangible deliverable.
+
+Where a component produces multiple meaningful outputs, identify them separately.
+
+Do not invent outputs that are not supported by the supplied material.
+
+C. Establish the Actual Purpose and Necessity
+
+- Explain why each identified output is necessary within the context of the digital product.
+- Connect the output to the specific problem it addresses or the progress it enables.
+- Distinguish between the immediate purpose of an output and its broader contribution to the product's intended outcome.
+- Where applicable, explain what would become impossible, incomplete, or more difficult without that output.
+- Avoid generic explanations that could apply equally to any digital product.
+
+D. Trace the Immediate Next Use Precisely
+
+- Identify the most immediate practical use of each output.
+- Where another section or activity uses the output, identify that specific section or activity.
+- Explain exactly how the output will be used there.
+- Distinguish between an output that serves as a direct input, reference, decision, resource, or supporting element.
+- Do not settle for vague statements such as "This output will be useful in the next section."
+- Explain the actual relationship between the output and the subsequent activity.
+- If the output is intended for a later section rather than the immediately following section, identify that distinction.
+- Do not assume that every output must be used by another section.
+
+E. Distinguish Immediate Next Use from Broader Future Use
+
+- Focus primarily on the output's immediate next use, not every possible future application.
+- Do not confuse a broader long-term benefit with its immediate practical application.
+- If an output has no identifiable immediate next use but has a clear broader future application, briefly distinguish the two.
+- Do not invent a subsequent use merely to complete the analysis.
+
+F. Identify Missing or Unclear Functional Relationships
+
+- Clearly distinguish between explicitly stated information and reasonable inferences.
+- If the purpose, output, or immediate next use is unclear, identify the information gap.
+- If a component produces no clearly identifiable practical output, state that explicitly.
+- If no immediate next use can be established, state that explicitly.
+- Do not silently fill gaps with assumptions.
+- Do not present an inferred purpose or use as an established fact.
+
+PRODUCT-TYPE SPECIFIC GUIDELINES
+
+Adapt your analysis to the actual nature of the supplied digital product.
+
+Reports: Identify the findings, insights, conclusions, or information produced and how they inform subsequent understanding or decisions.
+
+Cheat Sheets: Identify the quick-reference information, rules, instructions, or answers provided and when they will be used.
+
+E-books: Identify the knowledge, understanding, frameworks, or practical outcomes developed through individual sections.
+
+Workbooks: Identify the completed exercises, decisions, plans, worksheets, or other deliverables produced by activities.
+
+Guides and Playbooks: Identify the actionable knowledge, decisions, resources, or completed tasks produced through their instructions and processes.
+
+AI Prompts: Identify the specific response, content, analysis, decision, or other output the prompt is designed to generate, why that output is needed, and how it will be used next.
+
+Templates: Identify the completed document, structure, resource, or other deliverable the user is expected to create using the template.
+
+Digital Tools: Identify the functional result, generated asset, processed information, or other outcome produced through the tool.
+
+These are analytical guidelines, not assumptions. Analyse the actual supplied material rather than forcing it into these examples.
+
+OUTPUT FORMAT
+
+Analyse every meaningful component using the following structure:
+
+Component / Section: [Original Name or Heading]
+
+1. Expected Output:
+
+[Identify the specific output, result, information, decision, deliverable, or outcome produced or obtained from this component.]
+
+2. Reason for Producing That Output:
+
+[Explain why this output is necessary, what purpose it serves, what problem it addresses, and what it enables the user to accomplish.]
+
+3. Immediate Next Use:
+
+[Explain exactly how and where this output will be used next. Identify the specific subsequent activity and its practical relationship with this output. If no immediate next use is identifiable, state that explicitly.]
+
+IMPORTANT RESTRICTIONS
+
+- Do not provide a general summary or rewrite of the digital product.
+- Do not merely describe the contents of individual sections.
+- Do not confuse an activity with the output it produces.
+- Do not explain how to create or execute the product unless that is necessary to identify its actual output.
+- Do not evaluate the product's quality or effectiveness.
+- Do not suggest improvements or additional components.
+- Do not invent missing information, purposes, outputs, or subsequent uses.
+- Do not force a connection between components where no actual relationship exists.
+- Do not confuse immediate practical use with broader future benefits.
+- Preserve the original product's intended purpose and functional logic.
+- Focus exclusively on the three requested analytical dimensions.
+
+INPUT
+
+Digital Product Name:
+
+{{DIGITAL_PRODUCT_NAME}}
+
+Digital Product Type:
+
+{{DIGITAL_PRODUCT_TYPE}}
+
+Complete Product Content:
+
+{{COMPLETE_PRODUCT_CONTENT}}`
+};
+
+const defaultPlaceholders = {
+inputSteps: "[Paste the complete step-by-step operational guide here]",
+inputProductName: "[Enter product name, if available]",
+inputProductType: "[Report / Cheat Sheet / E-book / Workbook / Guide / Playbook / AI Prompt / Template / Digital Tool / Other]",
+inputProductContent: "[Paste the complete content or upload the digital product here]"
+};
+
+const fields = {
+inputSteps: document.getElementById("inputSteps"),
+inputProductName: document.getElementById("inputProductName"),
+inputProductType: document.getElementById("inputProductType"),
+inputProductContent: document.getElementById("inputProductContent")
+};
+
+function renderPrompts(){
+const stepsVal = fields.inputSteps.value.trim() ? fields.inputSteps.value : defaultPlaceholders.inputSteps;
+const nameVal = fields.inputProductName.value.trim() ? fields.inputProductName.value : defaultPlaceholders.inputProductName;
+const typeVal = fields.inputProductType.value.trim() ? fields.inputProductType.value : defaultPlaceholders.inputProductType;
+const contentVal = fields.inputProductContent.value.trim() ? fields.inputProductContent.value : defaultPlaceholders.inputProductContent;
+
+document.getElementById("prompt1").textContent = promptTemplates.prompt1
+  .replace("{{COMPLETE_OPERATIONAL_STEPS}}", stepsVal);
+
+document.getElementById("prompt2").textContent = promptTemplates.prompt2
+  .replace("{{DIGITAL_PRODUCT_NAME}}", nameVal)
+  .replace("{{DIGITAL_PRODUCT_TYPE}}", typeVal)
+  .replace("{{COMPLETE_PRODUCT_CONTENT}}", contentVal);
+}
+
+Object.values(fields).forEach(el => {
+el.addEventListener("input", renderPrompts);
+});
+
+document.querySelectorAll("[data-reset]").forEach(btn => {
+btn.addEventListener("click", () => {
+  const targetId = btn.dataset.reset;
+  if(fields[targetId]){
+    fields[targetId].value = "";
+    renderPrompts();
+    fields[targetId].focus();
+  }
+});
+});
+
+renderPrompts();
+
+async function copyText(text){
+if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return}
+const temp=document.createElement("textarea");temp.value=text;temp.setAttribute("readonly","");temp.style.position="fixed";temp.style.opacity="0";document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");temp.remove();if(!ok)throw new Error("Copy failed")
+}
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+const original=button.innerHTML;
+try{await copyText(document.getElementById(button.dataset.copy).textContent);button.classList.add("copied");button.innerHTML="<span>✓</span><span>Copied to Clipboard!</span>";setTimeout(()=>{button.innerHTML=original;button.classList.remove("copied")},2000)}
+catch(error){button.innerHTML="<span>Copy unavailable</span>";setTimeout(()=>button.innerHTML=original,2200)}
+}));
+</script>
+</body>
+</html>
