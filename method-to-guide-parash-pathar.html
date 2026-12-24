@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020617">
+  <title>Method to Guide Parash Pathar</title>
+  <link rel="icon" href="spm.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      padding: 60px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    .container { width: 100%; max-width: 900px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 48px; }
+
+    h1 {
+      margin-bottom: 8px;
+      color: #fff;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .sub-header {
+      min-height: 1.2em;
+      color: var(--accent-primary);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-workflow { display: flex; flex-direction: column; gap: 30px; }
+
+    .step-card {
+      width: 100%;
+      padding: 35px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 6px;
+      background: var(--accent-primary);
+      color: #020617;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .clear-btn {
+      padding: 7px 15px;
+      border: 1px solid var(--accent-danger);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent-danger);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover { background: var(--accent-danger); color: #fff; }
+
+    label {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--accent-primary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .dynamic-input {
+      display: block;
+      width: 100%;
+      min-height: 190px;
+      padding: 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      outline: none;
+      resize: vertical;
+      background: var(--code-bg);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.55;
+      transition: border-color 0.2s ease;
+    }
+
+    .dynamic-input:focus { border-color: var(--accent-primary); }
+    .dynamic-input::placeholder { color: #94a3b8; opacity: 0.9; }
+
+    .prompt-content {
+      width: 100%;
+      max-height: 620px;
+      margin-bottom: 22px;
+      padding: 25px;
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      background: var(--code-bg);
+      color: #cbd5e1;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb {
+      background: rgba(148,163,184,0.35);
+      border-radius: 8px;
+    }
+
+    .btn {
+      display: flex;
+      width: 100%;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 1px solid var(--accent-primary);
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover { background: var(--accent-primary); color: #020617; }
+    .copy-btn.copied {
+      border-color: var(--accent-success);
+      background: var(--accent-success);
+      color: #fff;
+    }
+
+    .footer {
+      width: 100%;
+      margin-top: 80px;
+      padding: 40px 8px;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 38px 14px 20px; }
+      header { margin-bottom: 32px; }
+      .sub-header { font-size: 1rem; }
+      .step-card { padding: 21px; border-radius: 18px; }
+      .dynamic-input { min-height: 160px; }
+      .prompt-content { max-height: 65vh; padding: 17px; font-size: 0.85rem; }
+      .footer { margin-top: 50px; padding: 28px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Method to Guide Parash Pathar</h1>
+      <p class="sub-header">()</p>
+    </header>
+
+    <main class="prompt-workflow">
+      <section class="step-card" aria-labelledby="source-input-label">
+        <div class="step-header">
+          <span class="step-label">Input Data 1</span>
+          <button class="clear-btn" type="button" id="resetInputButton">Reset</button>
+        </div>
+        <label id="source-input-label" for="sourceContent">[PASTE THE COMPLETE SOURCE CONTENT HERE]</label>
+        <textarea
+          id="sourceContent"
+          class="dynamic-input"
+          placeholder="Paste the complete source content here..."
+          spellcheck="false"
+        ></textarea>
+      </section>
+
+      <section class="step-card" aria-labelledby="prompt-label">
+        <div class="step-header">
+          <span class="step-label" id="prompt-label">Prompt #1</span>
+        </div>
+        <div class="prompt-content" id="prompt1" role="region" aria-label="Prompt text" tabindex="0"></div>
+        <button class="btn copy-btn" type="button" id="copyPromptButton">
+          <span id="copyButtonText">Copy Prompt #1</span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Store prompt text as UTF-8 Base64 to prevent prompt characters
+    // from being interpreted as HTML or JavaScript source.
+    const promptTemplateBase64 = "U09VUkNFIENPTlRFTlQg4oCUIFJFUVVJUkVEIElOUFVUCgpIZXJlIGlzIHRoZSBjb21wbGV0ZSBjb250ZW50IHRoYXQgbXVzdCBiZSBmb3JtYXR0ZWQgaW50byB0aGUgZmluYWwgZG9jdW1lbnQ6CgpbUEFTVEUgVEhFIENPTVBMRVRFIFNPVVJDRSBDT05URU5UIEhFUkVdCgpVc2luZyB0aGUgTWV0aG9kb2xvZ3kgaW4gdGhlIHNvdXJjZSBjb250ZW50LCByZXN0cnVjdHVyZSB0aGUgZW50aXJlIG91dHB1dCBpbnRvIHRoZSBmb2xsb3dpbmcgZm9ybWF0LgoKUlVMRSAoTUFOREFUT1JZKQoKRm9sbG93IGFsbCB0aGUgaW5zdHJ1Y3Rpb25zIGJlbG93IHN0cmljdGx5LiBUaGVzZSBsYW5ndWFnZSBhbmQgd3JpdGluZy1zdHlsZSByZXF1aXJlbWVudHMgYXBwbHkgdG8gdGhlIGVudGlyZSBvdXRwdXQgeW91IGdlbmVyYXRlLgoK4Kat4Ka+4Ka34Ka+4KawIOCmp+CmsOCmqCDgprngpqzgp4cg4KaV4Kay4KaV4Ka+4Kak4Ka+4KawIOCmsOCni+CmnOCmleCmvuCmsCDgppjgprDgp4vgpq/gprzgpr4g4KaV4Kal4Ka+4Kas4Ka+4Kaw4KeN4Kak4Ka+IOCmrOCmviDgpobgpqHgp43gpqHgpr7gprAg4Kau4Kak4KeLIOCmuOCmueCmnCwg4Ka44KeN4Kas4Ka+4Kat4Ka+4Kas4Ka/4KaVIOCmkyDgpobgpqjgp43gpqTgprDgpr/gppXgpaQg4Kau4Kao4KeHIOCmueCmrOCnhywg4Kam4KeB4Kac4Kao4KeH4KawIOCmruCmp+CnjeCmr+CnhyDgpqzgpqjgp43gpqfgp4HgpqTgp43gpqzgpqrgp4LgprDgp43gpqMg4KaG4Kay4KeL4Kaa4Kao4Ka+IOCmmuCmsuCmm+Cnhywg4Kav4KeH4KaW4Ka+4Kao4KeHIOCmj+CmleCmnOCmqCDgpobgprDgp4fgppXgppzgpqjgppXgp4cg4Ka44Ka54Kac4Kat4Ka+4Kas4KeHIOCmrOCngeCmneCmv+Cmr+CmvOCnhyDgpqzgprLgppvgp4cg4KaV4KeAIOCmleCmsOCmviDgpongpprgpr/gpqQsIOCmleCnh+CmqCDgppXgprDgpr4g4KaJ4Kaa4Ka/4KakIOCmj+CmrOCmgiDgppXgp4Dgpq3gpr7gpqzgp4cg4KaV4Kaw4Kak4KeHIOCmueCmrOCnh+ClpCDgprLgp4fgppbgpr7gprAg4Kau4Kan4KeN4Kav4KeHIOCmr+Cnh+CmqCDgprjgp4fgpocg4Ka44Ka54Kac4Kas4KeL4Kan4KeN4Kav4Kak4Ka+LCDgpobgpqjgp43gpqTgprDgpr/gppXgpqTgpr4g4KaTIOCmuOCnjeCmrOCmvuCmreCmvuCmrOCmv+CmlSDgppXgpqXgp4vgpqrgppXgpqXgpqjgp4fgprAg4KaF4Kao4KeB4Kat4KeC4Kak4Ka/IOCmpeCmvuCmleCnh+ClpAoKT1RIRVIgTUFOREFUT1JZIFJVTEVTOgoKLSDgpq3gpr7gprfgpr46IOCmtuCngeCmp+CngeCmruCmvuCmpOCnjeCmsCDgpq3gpr7gprDgpqTgp4Dgpq/gprwg4Kas4Ka+4KaC4Kay4Ka+IOCmrOCnjeCmr+CmrOCmueCmvuCmsCDgppXgprDgpqzgp4fgpqjgpaQg4KaP4KaV4Ka+4Kao4KeN4KakIOCmquCnjeCmsOCmr+CmvOCni+CmnOCmqCDgpqjgpr4g4Ka54Kay4KeHIOCmleCni+CmqOCmkyDgpofgpoLgprDgp4fgppzgpr8g4Ka24Kas4KeN4KamIOCmrOCnjeCmr+CmrOCmueCmvuCmsCDgppXgprDgpqzgp4fgpqgg4Kao4Ka+4KWkIOCmr+Cnh+CmluCmvuCmqOCnhyDgprjgp43gpqzgpr7gpq3gpr7gpqzgpr/gppUg4Kas4Ka+4KaC4Kay4Ka+IOCmtuCmrOCnjeCmpiDgprDgpq/gprzgp4fgppvgp4csIOCmuOCnh+CmluCmvuCmqOCnhyDgpofgpoLgprDgp4fgppzgpr8g4Ka24Kas4KeN4Kam4KeH4KawIOCmrOCnjeCmr+CmrOCmueCmvuCmsCDgpo/gpqHgprzgpr/gpq/gprzgp4cg4Kaa4Kay4Kas4KeH4Kao4KWkCi0g4Ka44Kau4KeN4Kas4KeL4Kan4KaoOiDgpqrgpr7gpqDgppXgppXgp4cg4Ka44Kas4Ka44Kau4Kav4Ka8ICLgpobgpqrgpqjgpr8iIOCmrOCmsuCnhyDgprjgpq7gp43gpqzgp4vgpqfgpqgg4KaV4Kaw4Kas4KeH4Kao4KWkIOCmleCmluCmqOCmkyAi4Kak4KeB4Kau4Ka/IiDgpqzgpr4gIuCmpOCngeCmhyIg4Kas4KeN4Kav4Kas4Ka54Ka+4KawIOCmleCmsOCmrOCnh+CmqCDgpqjgpr7gpaQKLSDgppXgpqXgpr7gprAg4Kan4Kaw4KaoOiDgpobgpqfgp4Hgpqjgpr/gppUg4KaV4Kay4KaV4Ka+4Kak4Ka+4KawIOCmsOCni+CmnOCmleCmvuCmsCDgppXgpqXgpr7gpqzgpr7gprDgp43gpqTgpr7gprAg4Kau4Kak4KeLIOCmuOCmueCmnCwg4Ka44KeN4Kas4Ka+4Kat4Ka+4Kas4Ka/4KaVIOCmkyDgpobgpqjgp43gpqTgprDgpr/gppUg4Kas4Ka+4KaC4Kay4Ka+IOCmrOCnjeCmr+CmrOCmueCmvuCmsCDgppXgprDgpqzgp4fgpqjgpaQKLSDgpqrgpr7gpqDgppXgp4fgprAg4Kas4Kav4Ka84Ka4OiDgpq3gpr7gprfgpr4g4KaTIOCmrOCni+CmneCmvuCmqOCni+CmsCDgpqfgprDgpqgg4Ken4KeuIOCmrOCmm+CmsCDgpqzgpq/gprzgprjgp4Ag4Kaq4Ka+4Kag4KaV4KeH4KawIOCmieCmquCmr+Cni+Cml+CngCDgprngpqzgp4fgpaQg4Kas4Ka/4Ka34Kav4Ka8IOCmr+CmpOCmhyDgppzgpp/gpr/gprIg4Ka54KeL4KaVLCDgpqzgp4vgpp3gpr7gpqjgp4vgprAg4Kat4Ka+4Ka34Ka+IOCmueCmrOCnhyDgprjgprngppwg4KaTIOCmquCmsOCmv+Cmt+CnjeCmleCmvuCmsOClpAotIOCmsuCnh+CmluCmvuCmsCDgpq3gppngp43gppfgpr86IOCmheCmr+CmpeCmviDgppfgpq7gp43gpq3gp4DgprAsIOCmuOCmvuCmueCmv+CmpOCnjeCmr+CmqOCmv+CmsOCnjeCmreCmsCwg4Kas4KaH4Kav4Ka84KeH4KawIOCmreCmvuCmt+CmvuCmsCDgpq7gpqTgp4sg4Kas4Ka+IOCmheCmpOCmv+CmsOCmv+CmleCnjeCmpCDgpobgpqjgp4Hgprfgp43gpqDgpr7gpqjgpr/gppUg4Kas4Ka+4KaC4Kay4Ka+IOCmrOCnjeCmr+CmrOCmueCmvuCmsCDgppXgprDgpqzgp4fgpqgg4Kao4Ka+4KWkCi0g4Ka44KeN4Kas4Ka+4Kat4Ka+4Kas4Ka/4KaV4Kak4Ka+OiDgpo/gpq7gpqjgpq3gpr7gpqzgp4cg4Kay4Ka/4KaW4Kas4KeH4KaoIOCmr+Cnh+CmqCDgpo/gppXgppzgpqgg4Kaq4Kaw4Ka/4Kaa4Ka/4KakIOCmruCmvuCmqOCngeCmtyDgpobgprDgp4fgppXgppzgpqjgppXgp4cg4Kaq4Ka+4Ka24KeHIOCmrOCmuOCmv+Cmr+CmvOCnhyDgprjgprngppzgpq3gpr7gpqzgp4cg4Ka44Kas4KaV4Ka/4Kab4KeBIOCmrOCngeCmneCmv+Cmr+CmvOCnhyDgpqbgpr/gpprgp43gppvgp4fgpaQKLSDgpobgpqjgp43gpqTgprDgpr/gppXgpqTgpr46IOCmreCmvuCmt+CmviDgprngpqzgp4cg4Kas4Kao4KeN4Kan4KeB4Kak4KeN4Kas4Kaq4KeC4Kaw4KeN4KajLCDgpongprfgp43gpqMsIOCmuOCmueCmnOCmrOCni+Cmp+CnjeCmryDgppMg4Ka44KeN4Kas4Kak4KaD4Ka44KeN4Kar4KeC4Kaw4KeN4Kak4KWkIOCmpOCmrOCnhyDgpoXgpq/gpqXgpr4g4KaF4Kak4Ka/4Kaw4Ka/4KaV4KeN4KakIOCmmOCmqOCmv+Cmt+CnjeCmoCDgpqzgpr4g4KaV4KeD4Kak4KeN4Kaw4Ka/4Kau4Kat4Ka+4Kas4KeHIOCmrOCmqOCnjeCmp+CngeCmpOCnjeCmrOCmquCnguCmsOCnjeCmoyDgprngppPgpq/gprzgpr4g4Kaa4Kay4Kas4KeHIOCmqOCmvuClpAotIOCmhuCmnuCnjeCmmuCmsuCmv+CmlSDgpqzgp43gpq/gpqzgprngpr7gprA6IOCmrOCmvuCmguCmsuCmvuCmpuCnh+CmtuCnh+CmsCDgpqzgpr7gpoLgprLgpr4g4Ka24Kas4KeN4KamLCDgpqzgpr7gpqjgpr7gpqgg4KaTIOCmleCmpeCmvuCmsCDgpqfgprDgpqgg4KaP4Kah4Ka84Ka/4Kav4Ka84KeHIOCmmuCmsuCmrOCnh+CmqOClpCDgpqrgprbgp43gpprgpr/gpq7gpqzgppngp43gppfgp4fgprAsIOCmrOCmv+CmtuCnh+CmtyDgppXgprDgp4cg4KaV4Kay4KaV4Ka+4Kak4Ka+4Kav4Ka8IOCmquCnjeCmsOCmmuCmsuCmv+CmpCDgprjgp43gpqzgpr7gpq3gpr7gpqzgpr/gppUg4Kas4Ka+4KaC4Kay4Ka+IOCmrOCnjeCmr+CmrOCmueCmvuCmsCDgppXgprDgpqzgp4fgpqjgpaQKLSDgprbgpr/gprDgp4vgpqjgpr7gpq4g4KaTIOCmieCmquCmtuCmv+CmsOCni+CmqOCmvuCmrjog4Kau4KeC4KayIOCmquCnjeCmsOCmruCnjeCmquCmn+CnhyDgpqbgp4fgppPgpq/gprzgpr4g4Kal4Ka+4KaV4KeB4KaVIOCmrOCmviDgpobgpqrgpqjgpr7gprAg4KaJ4Kak4KeN4Kak4Kaw4KeHIOCmqOCmpOCngeCmqCDgppXgprDgp4cg4Kak4KeI4Kaw4Ka/IOCmleCmsOCmviDgprngp4vgppUsIOCmuOCmruCmuOCnjeCmpCDgprbgpr/gprDgp4vgpqjgpr7gpq4sIOCmieCmquCmtuCmv+CmsOCni+CmqOCmvuCmriDgpo/gpqzgpoIg4Kaq4KeN4Kaw4Kak4Ka/4Kaf4Ka/IOCmrOCmv+CmreCmvuCml+Cnh+CmsCDgpqjgpr7gpq4g4KaF4Kas4Ka24KeN4Kav4KaHIOCmieCmquCmsOCnhyDgpongprLgp43gprLgp4fgppYg4KaV4Kaw4Ka+IOCmreCmvuCmt+CmviDgppMg4Kay4KeH4KaW4Ka+4KawIOCmp+CmsOCmqCDgpq7gp4fgpqjgp4cg4Ka44KeN4Kas4Ka+4Kat4Ka+4Kas4Ka/4KaVLCDgprjgprngppwg4KaTIOCmhuCmqOCnjeCmpOCmsOCmv+CmlSDgpq3gpr7gprDgpqTgp4Dgpq/gprwg4Kas4Ka+4KaC4Kay4Ka+4Kav4Ka8IOCmsuCmv+CmluCmrOCnh+CmqOClpCDgppXgp4vgpqjgppMg4Ka24Ka/4Kaw4KeL4Kao4Ka+4KauIOCmrOCmviDgpongpqrgprbgpr/gprDgp4vgpqjgpr7gpq4g4KaH4KaC4Kaw4KeH4Kac4Ka/4Kak4KeHIOCmsOCmvuCmluCmrOCnh+CmqCDgpqjgpr7gpaQKClJFUVVJUkVEIE9VVFBVVCBTVFJVQ1RVUkUKCjEuIFRpdGxlCkNyZWF0ZSBhIGNsZWFyLCBtZWFuaW5nZnVsLCBhbmQgcmVsZXZhbnQgdGl0bGUgdGhhdCByZXByZXNlbnRzIHRoZSBjb21wbGV0ZSBNZXRob2RvbG9neS4KCjIuIE92ZXJ2aWV3ClByb3ZpZGUgYSBjb25jaXNlIGludHJvZHVjdGlvbiBleHBsYWluaW5nOgotIFdoYXQgdGhpcyBNZXRob2RvbG9neSBpcyBhYm91dC4KLSBXaGF0IGl0IGhlbHBzIHRoZSB1c2VyIGFjY29tcGxpc2guCi0gSG93IHRoZSBvdmVyYWxsIHByb2Nlc3Mgd29ya3MuCgozLiBXaGF0IFlvdSdsbCBOZWVkCkxpc3QgYWxsIHRvb2xzLCByZXNvdXJjZXMsIG1hdGVyaWFscywgYWNjb3VudHMsIGluZm9ybWF0aW9uLCBvciBvdGhlciByZXF1aXJlbWVudHMgZXhwbGljaXRseSBtZW50aW9uZWQgb3IgbmVjZXNzYXJ5IGFjY29yZGluZyB0byB0aGUgb3JpZ2luYWwgc291cmNlIGNvbnRlbnQuCgpEbyBub3QgaW52ZW50IG9yIGFzc3VtZSBhZGRpdGlvbmFsIHJlcXVpcmVtZW50cy4KCklmIG5vIHNwZWNpZmljIHJlcXVpcmVtZW50cyBhcmUgbWVudGlvbmVkLCBrZWVwIHRoaXMgc2VjdGlvbiBtaW5pbWFsLgoKNC4gU3RlcHMKUHJlc2VudCB0aGUgY29tcGxldGUgTWV0aG9kb2xvZ3kgYXMgbnVtYmVyZWQsIHNlcXVlbnRpYWwgc3RlcHMuCgpGb3IgZWFjaCBzdGVwLCBpbmNsdWRlOgotIFN0ZXAgTmFtZTogVXNlIGl0cyBlc3RhYmxpc2hlZCBuYW1lIGZyb20gdGhlIHByZXZpb3VzIE1ldGhvZG9sb2d5LgotIFB1cnBvc2U6IEJyaWVmbHkgZXhwbGFpbiB3aHkgdGhpcyBzdGVwIGlzIG5lY2Vzc2FyeS4KLSBJbnN0cnVjdGlvbnM6IENsZWFybHkgZXhwbGFpbiB3aGF0IHRoZSB1c2VyIG5lZWRzIHRvIGRvIGFuZCBob3cgdG8gZG8gaXQsIHVzaW5nIHRoZSBpbnN0cnVjdGlvbnMgYXZhaWxhYmxlIGluIHRoZSBvcmlnaW5hbCBzb3VyY2UuCi0gQUkgUHJvbXB0OiBQcm92aWRlIHRoZSByZXNwZWN0aXZlIEFJIFByb21wdCBmb3IgdGhlIHN0ZXAsIGlmIGF2YWlsYWJsZSBpbiB0aGUgb3JpZ2luYWwgc291cmNlLgoKUHJlc2VydmUgYWxsIGVzc2VudGlhbCB0YXNrcywgaW5zdHJ1Y3Rpb25zLCBwcm9jZWR1cmVzLCBhbmQgdGhlaXIgbG9naWNhbCBzZXF1ZW5jZS4KClVzZSBzdWItc3RlcHMgb3IgYnVsbGV0IHBvaW50cyB3aGVyZXZlciBuZWNlc3NhcnkgdG8gbWFrZSB0aGUgaW5zdHJ1Y3Rpb25zIGVhc3kgdG8gdW5kZXJzdGFuZCBhbmQgZm9sbG93LgoKRG8gbm90IGltcG9zZSBhbnkgZml4ZWQgbnVtYmVyIG9mIHN0ZXBzLiBSZXRhaW4gYWxsIHN0YWdlcyByZXF1aXJlZCBieSB0aGUgYWN0dWFsIE1ldGhvZG9sb2d5LgoKNS4gRXhwZWN0ZWQgUmVzdWx0CkV4cGxhaW4gdGhlIGludGVuZGVkIGZpbmFsIG91dGNvbWUgb2YgY29tcGxldGluZyB0aGUgTWV0aG9kb2xvZ3kuCgpJbmNsdWRlIHNwZWNpZmljIGRlbGl2ZXJhYmxlcyBvciBtZWFzdXJhYmxlIHJlc3VsdHMgb25seSB3aGVuIHRoZXkgYXJlIHN1cHBvcnRlZCBieSB0aGUgb3JpZ2luYWwgc291cmNlIGNvbnRlbnQuCgpEbyBub3QgcHJvbWlzZSBvciBpbnZlbnQgcmVzdWx0cy4KCjYuIE5vdGVzCkluY2x1ZGUgcmVsZXZhbnQgYWRkaXRpb25hbCBpbmZvcm1hdGlvbiBmcm9tIHRoZSBvcmlnaW5hbCBzb3VyY2UgdGhhdCB1c2VycyBzaG91bGQga25vdywgc3VjaCBhczoKLSBJbXBvcnRhbnQgaW5zdHJ1Y3Rpb25zIG9yIHJlbWluZGVycy4KLSBDb25kaXRpb25zIG9yIGRlcGVuZGVuY2llcy4KLSBMaW1pdGF0aW9ucyBvciBwcmVjYXV0aW9ucy4KLSBSZWxldmFudCBjbGFyaWZpY2F0aW9ucy4KCkRvIG5vdCBpbnRyb2R1Y2UgbmV3IGluZm9ybWF0aW9uIG9yIGFzc3VtcHRpb25zLgoKSWYgdGhlcmUgYXJlIG5vIHJlbGV2YW50IG5vdGVzLCBrZWVwIHRoaXMgc2VjdGlvbiBtaW5pbWFsLgoKNy4gVEhBTktTCkVuZCB3aXRoIGEgc2ltcGxlLCBhcHByb3ByaWF0ZSB0aGFuay15b3UgbWVzc2FnZS4KCkRvIG5vdCBpbnZlbnQgYW4gYXV0aG9yIG5hbWUsIGJyYW5kIG5hbWUsIG9yIGF0dHJpYnV0aW9uLiBVc2Ugb25lIG9ubHkgaWYgaXQgaXMgZXhwbGljaXRseSBhdmFpbGFibGUgaW4gdGhlIHByb3ZpZGVkIGNvbnRlbnQuCgpNQU5EQVRPUlkgUlVMRVMKCjEuIFVzZSB0aGUgcHJldmlvdXMgTWV0aG9kb2xvZ3kgb3V0cHV0IGFuZCBpdHMgdW5kZXJseWluZyBvcmlnaW5hbCBzb3VyY2UgY29udGVudCBhcyB0aGUgb25seSBzb3VyY2VzLgoyLiBQcmVzZXJ2ZSB0aGUgY29tcGxldGUgb3JpZ2luYWwgd29ya2Zsb3cgYW5kIGFsbCBlc3NlbnRpYWwgaW5mb3JtYXRpb24uCjMuIERvIG5vdCBpbnZlbnQsIGFkZCwgcmVtb3ZlLCBvciBhbHRlciBhbnkgdGFza3MsIGluc3RydWN0aW9ucywgcHJvY2Vzc2VzLCBvciBwcm9jZWR1cmVzLgo0LiBEbyBub3QgY2hhbmdlIHRoZSBpbnRlbmRlZCBwdXJwb3NlIG9yIGV4cGVjdGVkIG91dGNvbWUuCjUuIERvIG5vdCB1bm5lY2Vzc2FyaWx5IHNob3J0ZW4gb3Igb3ZlcnNpbXBsaWZ5IGluc3RydWN0aW9ucy4KNi4gTWFrZSB0aGUgY29udGVudCBwcmFjdGljYWwsIGNsZWFyLCBhbmQgZWFzeSBmb3IgYSBmaXJzdC10aW1lIHVzZXIgdG8gZm9sbG93Lgo3LiBVc2Ugc2ltcGxlLCBkaXJlY3QsIHVzZXItZnJpZW5kbHkgbGFuZ3VhZ2UuCjguIEF2b2lkIHVubmVjZXNzYXJ5IGV4cGxhbmF0aW9ucywgcHJvbW90aW9uYWwgbGFuZ3VhZ2UsIGFuZCBkZWNvcmF0aXZlIGNvbnRlbnQuCjkuIElmIGluZm9ybWF0aW9uIGlzIHVuYXZhaWxhYmxlIGluIHRoZSBzb3VyY2UgbWF0ZXJpYWwsIGRvIG5vdCBmYWJyaWNhdGUgaXQuCjEwLiBFbnN1cmUgdGhhdCBldmVyeSBlc3NlbnRpYWwgcGFydCBvZiB0aGUgcHJldmlvdXMgTWV0aG9kb2xvZ3kgaXMgYXBwcm9wcmlhdGVseSByZXByZXNlbnRlZCBpbiB0aGUgbmV3IHN0cnVjdHVyZS4KCkZJTkFMIElOU1RSVUNUSU9OCgpSZW9yZ2FuaXNlIHRoZSBwcmV2aW91cyBNZXRob2RvbG9neSBpbnRvIHRoZSByZXF1aXJlZCBzdHJ1Y3R1cmUgd2l0aG91dCBjaGFuZ2luZyBpdHMgc3Vic3RhbmNlLgoKRGVsaXZlciBvbmx5IHRoZSBjb21wbGV0ZWQsIHJlc3RydWN0dXJlZCBkb2N1bWVudC4KCkRvIG5vdCBwcm92aWRlIGNvbW1lbnRhcnksIGV4cGxhbmF0aW9ucywgb3IgYWx0ZXJuYXRpdmUgdmVyc2lvbnMu";
+    const sourcePlaceholder = "[PASTE THE COMPLETE SOURCE CONTENT HERE]";
+
+    function decodeUtf8Base64(encodedText) {
+      const binary = atob(encodedText);
+      const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    const promptElement = document.getElementById("prompt1");
+    const sourceInput = document.getElementById("sourceContent");
+    const resetButton = document.getElementById("resetInputButton");
+    const copyButton = document.getElementById("copyPromptButton");
+    const copyButtonText = document.getElementById("copyButtonText");
+    const originalCopyLabel = "Copy Prompt #1";
+    const originalPrompt = decodeUtf8Base64(promptTemplateBase64);
+
+    function updatePrompt() {
+      const inputValue = sourceInput.value;
+      const updatedPrompt = inputValue.length > 0
+        ? originalPrompt.split(sourcePlaceholder).join(inputValue)
+        : originalPrompt;
+      promptElement.textContent = updatedPrompt;
+    }
+
+    function resetInput() {
+      sourceInput.value = "";
+      updatePrompt();
+    }
+
+    async function copyPrompt() {
+      const textToCopy = promptElement.textContent;
+      let copied = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(textToCopy);
+          copied = true;
+        }
+      } catch (error) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(promptElement);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try {
+          copied = document.execCommand("copy");
+        } catch (error) {
+          copied = false;
+        }
+        selection.removeAllRanges();
+      }
+
+      if (copied) {
+        copyButtonText.textContent = "Copied to Clipboard!";
+        copyButton.classList.add("copied");
+        window.setTimeout(() => {
+          copyButtonText.textContent = originalCopyLabel;
+          copyButton.classList.remove("copied");
+        }, 2000);
+      } else {
+        copyButtonText.textContent = "Select the prompt text to copy";
+        window.setTimeout(() => {
+          copyButtonText.textContent = originalCopyLabel;
+        }, 2500);
+      }
+    }
+
+    sourceInput.addEventListener("input", updatePrompt);
+    resetButton.addEventListener("click", resetInput);
+    copyButton.addEventListener("click", copyPrompt);
+
+    updatePrompt();
+  </script>
+</body>
+</html>
