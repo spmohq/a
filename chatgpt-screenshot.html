@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChatGPT Screenshot</title>
+  <link rel="icon" href="spm.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sub-header {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 25px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 22px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 650px;
+      overflow-y: auto;
+    }
+
+    .prompt-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .prompt-content::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.2);
+    }
+
+    .prompt-content::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 4px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+      padding-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 40px 15px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .sub-header {
+        font-size: 1rem;
+      }
+
+      .step-card {
+        padding: 22px;
+      }
+
+      .prompt-content {
+        font-size: 0.85rem;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>ChatGPT Screenshot</h1>
+      <p class="sub-header">(of my product)</p>
+    </header>
+
+    <div class="prompt-workflow">
+
+      <!-- Prompt Card 1 -->
+
+      <div class="step-card">
+
+        <div class="step-header">
+          <span class="step-label">Prompt #1</span>
+        </div>
+
+        <div class="prompt-content" id="p1">Review the AI app's purpose, functionality, features, and intended user experience.
+
+Create a single, high-quality promotional app preview image featuring ChatGPT's interface as the visual representation of the AI app.
+
+The composition must include two realistic interface mockups within the same image:
+
+1. Desktop Interface (Main View): Create a fictional but highly realistic screenshot-style representation of ChatGPT's desktop interface. It should occupy most of the image and showcase the familiar ChatGPT layout, including the sidebar, conversation area, message input box, and other relevant interface elements. Adapt the conversation content and visible interactions to reflect the purpose and functionality of the AI app being promoted.
+
+2. Mobile Interface (Secondary View): Create a realistic screenshot-style representation of ChatGPT's mobile interface. Position it in the bottom-right corner, partially overlapping the desktop interface, as a smaller mobile screen preview. Its visible conversation content should be consistent with the desktop version.
+
+Both interfaces must clearly represent ChatGPT and maintain consistent visual styling, colours, typography, and interface elements. Adapt each layout appropriately to its respective screen size.
+
+The final composition should look like a professionally designed SaaS product showcase image, with realistic ChatGPT interface details, polished UI elements, balanced proportions, and a clean, premium appearance. Optimise the overall composition for use as the main hero image on the AI app's sales page.
+
+IMAGE GENERATION REQUIREMENT
+
+Generate the entire composition directly using ChatGPT's built-in image generation capability. Do not use, request, or rely on any uploaded app, HTML page, screenshot, reference image, or external file.
+
+IMPORTANT: The image should visually communicate that the AI app provides an experience through ChatGPT. Do not create or display a separate, fictional AI app dashboard or an unrelated application interface.</div>
+
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Prompt #1</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function copyText(id, btn) {
+
+      const text = document.getElementById(id).innerText;
+
+      navigator.clipboard.writeText(text).then(() => {
+
+        const originalText = btn.innerHTML;
+
+        btn.innerHTML = '<span>Copied to Clipboard!</span>';
+        btn.classList.add('copied');
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+
+      }).catch(() => {
+
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        const originalText = btn.innerHTML;
+
+        btn.innerHTML = '<span>Copied to Clipboard!</span>';
+        btn.classList.add('copied');
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+
+      });
+
+    }
+  </script>
+
+</body>
+</html>
