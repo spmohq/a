@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Lesson HTML Builder | Siva Prasad Mukherjee</title>
+    <!-- Custom Favicon -->
+    <link rel="icon" href="spm.ico" type="image/x-icon">
+
+    <!-- Google Fonts: Inter, Noto Sans Bengali, Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           Brand Palette: Couleurs aléatoires 185
+           ========================================================= */
+        :root {
+            --spm-primary: #26483c;     /* Deep Forest Green */
+            --spm-accent-pink: #fa72dc; /* Vibrant Pink */
+            --spm-accent-blue: #3582be; /* Ocean Blue */
+            --spm-accent-lime: #d2da7e; /* Soft Lime */
+            --spm-muted-green: #5d8d7f; /* Sage Green */
+
+            --bg-app: #edf1ef;
+            --bg-panel: #ffffff;
+            --bg-subtle: #f4f7f5;
+            --border-color: #cbd7d2;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+
+            --safe-bg: #dcfce7;
+            --safe-text: #166534;
+            --safe-border: #86efac;
+
+            --warn-bg: #fef9c3;
+            --warn-text: #854d0e;
+            --warn-border: #fde047;
+
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+            --danger-border: #fca5a5;
+
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-app);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================================
+           1. Top Header Bar
+           ========================================================= */
+        .app-header {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-bottom: 4px solid var(--spm-accent-lime);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-pill {
+            background-color: var(--spm-accent-pink);
+            color: #111827;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1.5px solid var(--spm-accent-lime);
+            background-color: #1c362d;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(210, 218, 126, 0.35);
+        }
+
+        .size-badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1.5px solid transparent;
+            white-space: nowrap;
+        }
+
+        .size-badge.safe {
+            background-color: var(--safe-bg);
+            color: var(--safe-text);
+            border-color: var(--safe-border);
+        }
+
+        .size-badge.warn {
+            background-color: var(--warn-bg);
+            color: var(--warn-text);
+            border-color: var(--warn-border);
+        }
+
+        .size-badge.danger {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            border-color: var(--danger-border);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-lime {
+            background-color: var(--spm-accent-lime);
+            color: var(--spm-primary);
+        }
+
+        .btn-lime:hover {
+            background-color: #c4cd6e;
+        }
+
+        .btn-blue {
+            background-color: var(--spm-accent-blue);
+            color: #ffffff;
+        }
+
+        .btn-blue:hover {
+            background-color: #296b9e;
+        }
+
+        .btn-primary {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1c362d;
+        }
+
+        .btn-outline-light {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-muted {
+            background-color: #e4ebe8;
+            color: var(--spm-primary);
+        }
+
+        .btn-muted:hover {
+            background-color: #d2ded9;
+        }
+
+        .btn-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-danger:hover {
+            background-color: #fecaca;
+        }
+
+        .btn-sm {
+            padding: 4px 9px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        /* =========================================================
+           Main Two-Column Workbench
+           ========================================================= */
+        .workbench {
+            display: grid;
+            grid-template-columns: minmax(360px, 520px) 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1580px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .workbench {
+                grid-template-columns: 1fr;
+                padding: 14px;
+            }
+        }
+
+        .panel {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 16px rgba(38, 72, 60, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: var(--bg-subtle);
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 17px;
+            color: var(--spm-primary);
+            font-weight: 700;
+        }
+
+        .panel-body {
+            padding: 18px;
+            overflow-y: auto;
+            max-height: calc(100vh - 170px);
+        }
+
+        @media (max-width: 1024px) {
+            .panel-body {
+                max-height: none;
+            }
+        }
+
+        /* Metadata Card */
+        .meta-card {
+            background-color: #fafcfb;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .meta-card h3 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            color: var(--spm-primary);
+            border-bottom: 2px solid var(--spm-muted-green);
+            padding-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 9px 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5d0;
+            border-radius: 8px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--spm-accent-blue);
+            box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.16);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+            line-height: 1.55;
+        }
+
+        /* Sticky Add-Block Toolbar */
+        .sticky-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background-color: #eef3f1;
+            border: 1.5px solid var(--spm-muted-green);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(38, 72, 60, 0.08);
+        }
+
+        .btn-reorder-modal {
+            background-color: var(--spm-accent-lime);
+            color: var(--spm-primary);
+            border: 1.5px solid var(--spm-primary);
+            font-weight: 700;
+        }
+
+        .btn-reorder-modal:hover {
+            background-color: #c5ce6f;
+        }
+
+        @media (max-width: 520px) {
+            .sticky-toolbar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Block Cards */
+        .block-card {
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-left: 5px solid var(--spm-primary);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .block-card.type-screenshot {
+            border-left-color: var(--spm-muted-green);
+        }
+
+        .block-card.type-prompt {
+            border-left-color: var(--spm-accent-blue);
+        }
+
+        /* Drag-and-Drop Reordering Visual Feedback */
+        .block-card.dragging {
+            opacity: 0.45;
+            border: 2px dashed var(--spm-accent-blue);
+            box-shadow: 0 8px 20px rgba(38, 72, 60, 0.16);
+        }
+
+        .block-card.drag-over-top {
+            border-top: 4px solid var(--spm-accent-pink);
+        }
+
+        .block-card.drag-over-bottom {
+            border-bottom: 4px solid var(--spm-accent-pink);
+        }
+
+        .drag-handle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 7px;
+            margin-right: 4px;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--spm-muted-green);
+            background-color: #f1f5f3;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: grab;
+            user-select: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .drag-handle:hover {
+            background-color: var(--spm-accent-lime);
+            color: var(--spm-primary);
+            border-color: var(--spm-primary);
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #d5e0db;
+        }
+
+        .block-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--spm-primary);
+        }
+
+        .block-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background-color: #e5ece9;
+            color: var(--spm-primary);
+            text-transform: uppercase;
+        }
+
+        .block-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Rich Text Editor Toolbar */
+        .rte-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background-color: #f1f5f3;
+            border: 1.5px solid #cbd5d0;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            padding: 6px;
+        }
+
+        .rte-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5d0;
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .rte-btn:hover {
+            background-color: var(--spm-accent-lime);
+            border-color: var(--spm-primary);
+            color: var(--spm-primary);
+        }
+
+        .rte-editor {
+            min-height: 115px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 12px;
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5d0;
+            border-radius: 0 0 8px 8px;
+            font-size: 16px;
+            line-height: 1.65;
+            outline: none;
+        }
+
+        .rte-editor:focus {
+            border-color: var(--spm-accent-blue);
+            box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.14);
+        }
+
+        .rte-editor h1 { font-size: 22px; color: var(--spm-primary); margin: 6px 0; }
+        .rte-editor h2 { font-size: 19px; color: var(--spm-primary); margin: 6px 0; }
+        .rte-editor p { margin: 0 0 8px 0; }
+        .rte-editor ul { margin: 6px 0 10px 20px; padding: 0; }
+
+        /* Screenshot Drop / Paste Zone */
+        .screenshot-drop {
+            border: 2px dashed var(--spm-muted-green);
+            background-color: var(--bg-subtle);
+            border-radius: 8px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 10px;
+            outline: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .screenshot-drop:hover,
+        .screenshot-drop:focus,
+        .screenshot-drop.dragover {
+            border-color: var(--spm-accent-blue);
+            background-color: rgba(53, 130, 190, 0.08);
+        }
+
+        .screenshot-drop p {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--spm-primary);
+        }
+
+        .screenshot-drop small {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .screenshot-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .screenshot-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 8px 10px;
+            background-color: var(--bg-subtle);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .screenshot-thumb {
+            width: 56px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5d0;
+            background: #ffffff;
+        }
+
+        /* Right Panel Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tab-btn {
+            background-color: #e4ebe8;
+            color: var(--text-main);
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .preview-stage {
+            background-color: #e5ebe8;
+            border: 1px solid #cbd5d0;
+            border-radius: 10px;
+            padding: 16px;
+            min-height: 460px;
+        }
+
+        .code-view {
+            width: 100%;
+            min-height: 520px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.55;
+            padding: 16px;
+            border-radius: 10px;
+            border: none;
+            resize: vertical;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--spm-accent-lime);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* App Footer */
+        .app-footer {
+            text-align: center;
+            padding: 14px 20px;
+            background-color: #ffffff;
+            border-top: 2px solid var(--spm-muted-green);
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           Pop-up Reorder Modal Window
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 2000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .reorder-modal {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 740px;
+            max-height: 85vh;
+            border-radius: 16px;
+            border: 2px solid var(--spm-primary);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .reorder-modal-header {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            padding: 16px 20px;
+            border-bottom: 4px solid var(--spm-accent-lime);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .reorder-modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--spm-accent-pink);
+            color: #111827;
+        }
+
+        .reorder-modal-body {
+            padding: 16px 20px;
+            overflow-y: auto;
+            flex: 1;
+            background-color: #f4f7f5;
+        }
+
+        .reorder-hint {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .compact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .compact-card {
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-left: 5px solid var(--spm-primary);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: grab;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+        }
+
+        .compact-card:active {
+            cursor: grabbing;
+        }
+
+        .compact-card.type-screenshot {
+            border-left-color: var(--spm-muted-green);
+        }
+
+        .compact-card.type-prompt {
+            border-left-color: var(--spm-accent-blue);
+        }
+
+        .compact-card.dragging {
+            opacity: 0.45;
+            border: 2px dashed var(--spm-accent-blue);
+            box-shadow: 0 8px 20px rgba(38, 72, 60, 0.18);
+        }
+
+        .compact-card.drag-over-top {
+            border-top: 4px solid var(--spm-accent-pink);
+        }
+
+        .compact-card.drag-over-bottom {
+            border-bottom: 4px solid var(--spm-accent-pink);
+        }
+
+        .compact-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .compact-order {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--spm-primary);
+            min-width: 26px;
+        }
+
+        .compact-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .compact-pill.text {
+            background-color: #e4ebe8;
+            color: var(--spm-primary);
+        }
+
+        .compact-pill.screenshot {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .compact-pill.prompt {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .compact-thumb {
+            width: 40px;
+            height: 28px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #cbd5d0;
+            flex-shrink: 0;
+        }
+
+        .compact-snippet {
+            font-size: 14px;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .compact-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .reorder-modal-footer {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-color);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* =========================================================
+           Preview Scoped Styles
+           ========================================================= */
+        .spm-lesson-wrapper {
+            --spm-primary: #26483c;
+            --spm-accent-pink: #fa72dc;
+            --spm-accent-blue: #3582be;
+            --spm-accent-lime: #d2da7e;
+            --spm-muted-green: #5d8d7f;
+            --spm-bg: #f8faf9;
+            --spm-card-bg: #ffffff;
+            --spm-text: #1f2937;
+            --spm-text-light: #4b5563;
+
+            font-family: 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--spm-text);
+            background-color: var(--spm-bg);
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+        .spm-lesson-wrapper * { box-sizing: border-box; }
+        .spm-lesson-wrapper .spm-header {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            padding: 26px 24px;
+            border-radius: 12px;
+            border-bottom: 5px solid var(--spm-accent-lime);
+            margin-bottom: 22px;
+        }
+        .spm-lesson-wrapper .spm-badge {
+            display: inline-block;
+            background-color: var(--spm-accent-pink);
+            color: #111827;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .spm-lesson-wrapper .spm-header h1 {
+            margin: 0 0 8px 0;
+            font-size: 25px;
+            line-height: 1.35;
+            color: #ffffff;
+        }
+        .spm-lesson-wrapper .spm-subtitle {
+            margin: 0;
+            font-size: 16px;
+            color: #e5e7eb;
+        }
+        .spm-lesson-wrapper .spm-card {
+            background: var(--spm-card-bg);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(38, 72, 60, 0.06);
+            border-left: 4px solid var(--spm-muted-green);
+        }
+        .spm-lesson-wrapper .spm-rich-text h1 { font-size: 24px; color: var(--spm-primary); margin: 0 0 12px 0; }
+        .spm-lesson-wrapper .spm-rich-text h2 { font-size: 20px; color: var(--spm-primary); margin: 0 0 10px 0; }
+        .spm-lesson-wrapper .spm-rich-text p { margin: 0 0 12px 0; }
+        .spm-lesson-wrapper .spm-rich-text ul { margin: 8px 0 14px 22px; padding: 0; }
+        .spm-lesson-wrapper .spm-highlight {
+            background-color: var(--spm-accent-lime);
+            color: #111827;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .spm-lesson-wrapper .spm-callout {
+            background-color: rgba(210, 218, 126, 0.28);
+            border-left: 4px solid var(--spm-primary);
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin: 14px 0;
+        }
+        .spm-lesson-wrapper .spm-image-box {
+            text-align: center;
+        }
+        .spm-lesson-wrapper .spm-image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .spm-lesson-wrapper .spm-caption {
+            font-size: 14px;
+            color: var(--spm-text-light);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .spm-lesson-wrapper .spm-prompt-container {
+            border: 2px solid var(--spm-accent-blue);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .spm-lesson-wrapper .spm-prompt-header {
+            background-color: var(--spm-accent-blue);
+            color: #ffffff;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .spm-lesson-wrapper .spm-copy-btn {
+            background-color: var(--spm-accent-lime);
+            color: var(--spm-primary);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .spm-lesson-wrapper .spm-copy-btn.copied {
+            background-color: var(--spm-accent-pink);
+            color: #111827;
+        }
+        .spm-lesson-wrapper .spm-prompt-text {
+            padding: 16px 18px;
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #0f172a;
+            background-color: #f8fafc;
+        }
+        .spm-lesson-wrapper .spm-footer {
+            text-align: center;
+            padding: 18px;
+            margin-top: 24px;
+            border-top: 2px solid var(--spm-muted-green);
+            font-size: 14px;
+            color: var(--spm-text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Top Header Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <span class="brand-pill">SPM Brand</span>
+            <h1>Course Lesson HTML Builder</h1>
+        </div>
+        <div class="header-controls">
+            <select id="languagePreset" class="lang-select" aria-label="Language Preset">
+                <option value="bn" selected>বাংলা (BN)</option>
+                <option value="en">English (EN)</option>
+                <option value="hi">हिंदी (HI)</option>
+            </select>
+            <span id="totalSizeBadge" class="size-badge safe">Embed Size: 0 KB</span>
+            <button type="button" class="btn btn-lime" id="btnCopyEmbed">Copy Embed Code</button>
+            <button type="button" class="btn btn-outline-light" id="btnDownloadHtml">Download Full .html</button>
+        </div>
+    </header>
+
+    <!-- 2. Responsive Two-Column Workbench -->
+    <main class="workbench">
+
+        <!-- LEFT PANEL: Lesson Editor -->
+        <section class="panel" aria-label="Lesson Editor">
+            <div class="panel-header">
+                <h2>Lesson Editor</h2>
+                <button type="button" class="btn btn-danger btn-sm" id="btnClearBlocks">Clear All Blocks</button>
+            </div>
+            <div class="panel-body">
+
+                <!-- Metadata Card -->
+                <div class="meta-card">
+                    <h3>Lesson Metadata</h3>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="metaBadge">Module / Lesson Badge</label>
+                            <button type="button" class="btn btn-muted btn-sm" data-reset-input="metaBadge">Reset</button>
+                        </div>
+                        <input type="text" id="metaBadge" value="Module 1 • Lesson 1" placeholder="e.g., Module 1 • Lesson 1">
+                    </div>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="metaTitle">Lesson Title</label>
+                            <button type="button" class="btn btn-muted btn-sm" data-reset-input="metaTitle">Reset</button>
+                        </div>
+                        <input type="text" id="metaTitle" value="প্রম্পট ইঞ্জিনিয়ারিংয়ের মূল কৌশল" placeholder="Enter lesson title...">
+                    </div>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="metaSubtitle">Lesson Subtitle</label>
+                            <button type="button" class="btn btn-muted btn-sm" data-reset-input="metaSubtitle">Reset</button>
+                        </div>
+                        <input type="text" id="metaSubtitle" value="টেক্সট, স্ক্রিনশট এবং প্রম্পট বক্স দিয়ে সহজ ও কার্যকর লেসন গাইড।" placeholder="Enter lesson subtitle...">
+                    </div>
+                </div>
+
+                <!-- Sticky Toolbar to Add Unlimited Blocks -->
+                <div class="sticky-toolbar" role="toolbar" aria-label="Add Content Blocks">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnAddText">+ Add Text Box</button>
+                    <button type="button" class="btn btn-muted btn-sm" id="btnAddScreenshot">+ Add Screenshot (Base64)</button>
+                    <button type="button" class="btn btn-blue btn-sm" id="btnAddPrompt">+ Add Prompt Box</button>
+                    <button type="button" class="btn btn-reorder-modal btn-sm" id="btnOpenReorderModal">⇅ Reorder Blocks (<span id="reorderCountBadge">2</span>)</button>
+                </div>
+
+                <!-- Reorderable Blocks List -->
+                <div id="blocksList"></div>
+
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: Live Preview & Embed Code View -->
+        <section class="panel" aria-label="Live Preview and Embed Code">
+            <div class="panel-header">
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="preview">Live Preview</button>
+                    <button type="button" class="tab-btn" data-tab="code">Embed Code View</button>
+                </div>
+                <button type="button" class="btn btn-blue btn-sm" id="btnCopyEmbedSecondary">Copy Embed Code</button>
+            </div>
+            <div class="panel-body">
+                <div class="tab-pane active" id="pane-preview">
+                    <div class="preview-stage" id="livePreview"></div>
+                </div>
+                <div class="tab-pane" id="pane-code">
+                    <textarea class="code-view" id="embedCodeView" readonly aria-label="Generated Embed Code"></textarea>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden Canvas for Client-Side JPEG Screenshot Compression -->
+    <canvas id="compressCanvas" style="display:none;"></canvas>
+
+    <!-- Pop-up Reorder Modal Window -->
+    <div class="modal-backdrop" id="reorderModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="reorderModalTitle">
+        <div class="reorder-modal">
+            <div class="reorder-modal-header">
+                <h3 id="reorderModalTitle">Drag &amp; Drop to Reorder Blocks / ব্লকগুলো ড্র্যাগ করে সাজান</h3>
+                <button type="button" class="modal-close-btn" id="btnCloseReorderModal" aria-label="Close modal">×</button>
+            </div>
+            <div class="reorder-modal-body">
+                <p class="reorder-hint">যেকোনো কার্ড ধরে উপরে বা নিচে ড্র্যাগ করুন, অথবা <strong>↑ / ↓</strong> বাটন ব্যবহার করুন। শেষে <strong>Apply New Order</strong> ক্লিক করুন।</p>
+                <div class="compact-list" id="modalCompactList"></div>
+            </div>
+            <div class="reorder-modal-footer">
+                <button type="button" class="btn btn-muted" id="btnCancelReorder">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnApplyReorder">Apply New Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Dynamic Copyright Footer -->
+    <footer class="app-footer">
+        &copy; <span id="appFooterYear"></span> <strong>Siva Prasad Mukherjee</strong>. All Rights Reserved.
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Auto-update footer copyright year
+            document.getElementById('appFooterYear').textContent = new Date().getFullYear();
+
+            // Language Presets
+            const LANG_PRESETS = {
+                bn: { copy: 'কপি প্রম্পট', copied: 'কপি হয়েছে ✓' },
+                en: { copy: 'Copy Prompt', copied: 'Copied ✓' },
+                hi: { copy: 'प्रॉम्प्ट कॉपी करें', copied: 'कॉपी हो गया ✓' }
+            };
+
+            // Initial Blocks
+            let nextBlockId = 3;
+            let blocks = [
+                {
+                    id: 1,
+                    type: 'text',
+                    html: '<h2>১. মূল ধারণা (Core Concept)</h2><p>এখানে আপনার লেসনের মূল আলোচনা লিখুন। উপরের টুলবার ব্যবহার করে <b>বোল্ড</b>, <u>আন্ডারলাইন</u>, এবং <span class="spm-highlight">হাইলাইট</span> করতে পারবেন।</p>'
+                },
+                {
+                    id: 2,
+                    type: 'prompt',
+                    title: 'প্রম্পট #১: সহজ ব্যাখ্যা তৈরি',
+                    copyLabel: LANG_PRESETS.bn.copy,
+                    copiedLabel: LANG_PRESETS.bn.copied,
+                    text: 'একজন অভিজ্ঞ শিক্ষক হিসেবে [বিষয়] সহজ বাংলায় ৩টি বাস্তব উদাহরণসহ ব্যাখ্যা করো।'
+                }
+            ];
+
+            // DOM References
+            const elLang = document.getElementById('languagePreset');
+            const elBadge = document.getElementById('metaBadge');
+            const elTitle = document.getElementById('metaTitle');
+            const elSubtitle = document.getElementById('metaSubtitle');
+            const elTotalSizeBadge = document.getElementById('totalSizeBadge');
+            const elBlocksList = document.getElementById('blocksList');
+            const elLivePreview = document.getElementById('livePreview');
+            const elEmbedCodeView = document.getElementById('embedCodeView');
+            const elCanvas = document.getElementById('compressCanvas');
+            const elToast = document.getElementById('toast');
+            const elReorderCountBadge = document.getElementById('reorderCountBadge');
+            const elReorderBackdrop = document.getElementById('reorderModalBackdrop');
+            const elModalCompactList = document.getElementById('modalCompactList');
+
+            // Utility: Escape HTML
+            function esc(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // Utility: Toast Notification
+            let toastTimer = null;
+            function showToast(msg) {
+                elToast.textContent = msg;
+                elToast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => elToast.classList.remove('show'), 2200);
+            }
+
+            // Utility: Clipboard Copy with iframe textarea fallback
+            function copyText(text, successMsg) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(successMsg))
+                        .catch(() => fallbackCopy(text, successMsg));
+                } else {
+                    fallbackCopy(text, successMsg);
+                }
+            }
+
+            function fallbackCopy(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg);
+                } catch (e) {
+                    showToast('Copy failed. Please copy manually.');
+                }
+                ta.remove();
+            }
+
+            // Helper: Compress Image File/Blob to JPEG Base64 using Canvas
+            function compressToJpegBase64(fileOrBlob, maxWidth, quality, callback) {
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const img = new Image();
+                    img.onload = function () {
+                        let w = img.naturalWidth;
+                        let h = img.naturalHeight;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        elCanvas.width = w;
+                        elCanvas.height = h;
+                        const ctx = elCanvas.getContext('2d');
+                        // White background for transparent screenshots converted to JPEG
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = elCanvas.toDataURL('image/jpeg', quality);
+                        const kb = (new Blob([dataUrl]).size / 1024);
+                        callback(dataUrl, kb, w, h);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(fileOrBlob);
+            }
+
+            // Helper: Apply Rich-Text Command
+            function runRichCommand(editor, cmd) {
+                editor.focus();
+                if (cmd === 'h1') {
+                    document.execCommand('formatBlock', false, '<h1>');
+                } else if (cmd === 'h2') {
+                    document.execCommand('formatBlock', false, '<h2>');
+                } else if (cmd === 'bold' || cmd === 'italic' || cmd === 'underline') {
+                    document.execCommand(cmd, false, null);
+                } else if (cmd === 'list') {
+                    document.execCommand('insertUnorderedList', false, null);
+                } else if (cmd === 'highlight') {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+                        const span = document.createElement('span');
+                        span.className = 'spm-highlight';
+                        span.textContent = sel.toString();
+                        const range = sel.getRangeAt(0);
+                        range.deleteContents();
+                        range.insertNode(span);
+                        sel.collapseToEnd();
+                    } else {
+                        document.execCommand('insertHTML', false, '<span class="spm-highlight">Highlighted text</span>');
+                    }
+                } else if (cmd === 'callout') {
+                    const sel = window.getSelection();
+                    const text = (sel && !sel.isCollapsed) ? sel.toString() : 'গুরুত্বপূর্ণ টিপস বা নোট এখানে লিখুন।';
+                    document.execCommand('insertHTML', false, `<div class="spm-callout"><strong>Pro Tip:</strong> ${esc(text)}</div><p></p>`);
+                }
+            }
+
+            // Helper: Screenshot KB badge class
+            function getImgBadgeClass(kb) {
+                if (kb <= 120) return 'safe';
+                if (kb <= 250) return 'warn';
+                return 'danger';
+            }
+
+            // Track currently dragged block ID for smooth reordering
+            let draggedBlockId = null;
+
+            // Render All Blocks in Editor
+            function renderBlocks() {
+                elBlocksList.innerHTML = '';
+
+                if (blocks.length === 0) {
+                    elBlocksList.innerHTML = '<p style="text-align:center;color:var(--text-muted);font-size:14px;padding:16px 0;">No blocks yet. Use the sticky toolbar above to add Text, Screenshot, or Prompt blocks.</p>';
+                    return;
+                }
+
+                blocks.forEach((block, index) => {
+                    const card = document.createElement('div');
+                    card.className = `block-card type-${block.type}`;
+                    card.dataset.blockId = String(block.id);
+                    card.setAttribute('draggable', 'false');
+
+                    const typeLabel = block.type === 'text'
+                        ? 'Text Box'
+                        : block.type === 'screenshot'
+                            ? 'Screenshot (Base64)'
+                            : 'Prompt Box';
+
+                    // Block Header (Drag Handle, Move Up, Move Down, Delete)
+                    const header = document.createElement('div');
+                    header.className = 'block-header';
+                    header.innerHTML = `
+                        <div class="block-title">
+                            <span class="drag-handle" title="Drag to reorder" aria-label="Drag handle">⋮⋮</span>
+                            <span>#${index + 1}</span>
+                            <span class="block-pill">${typeLabel}</span>
+                        </div>
+                        <div class="block-actions">
+                            <button type="button" class="btn btn-muted btn-sm" data-move-up="${block.id}" title="Move Up" ${index === 0 ? 'disabled' : ''}>↑</button>
+                            <button type="button" class="btn btn-muted btn-sm" data-move-down="${block.id}" title="Move Down" ${index === blocks.length - 1 ? 'disabled' : ''}>↓</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-delete="${block.id}" title="Delete">×</button>
+                        </div>
+                    `;
+
+                    // Enable draggable ONLY when pressing the drag handle so typing/selecting stays smooth
+                    const handle = header.querySelector('.drag-handle');
+                    handle.addEventListener('mousedown', () => card.setAttribute('draggable', 'true'));
+                    handle.addEventListener('mouseup', () => card.setAttribute('draggable', 'false'));
+                    handle.addEventListener('mouseleave', () => {
+                        if (draggedBlockId !== block.id) card.setAttribute('draggable', 'false');
+                    });
+
+                    // Drag lifecycle events on each block card
+                    card.addEventListener('dragstart', (e) => {
+                        draggedBlockId = block.id;
+                        card.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', String(block.id));
+                    });
+
+                    card.addEventListener('dragend', () => {
+                        draggedBlockId = null;
+                        card.classList.remove('dragging');
+                        card.setAttribute('draggable', 'false');
+                        document.querySelectorAll('.block-card').forEach(el => {
+                            el.classList.remove('drag-over-top', 'drag-over-bottom');
+                        });
+                    });
+
+                    card.addEventListener('dragover', (e) => {
+                        if (draggedBlockId === null || draggedBlockId === block.id) return;
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        const rect = card.getBoundingClientRect();
+                        const isAfter = (e.clientY - rect.top) > (rect.height / 2);
+                        card.classList.toggle('drag-over-top', !isAfter);
+                        card.classList.toggle('drag-over-bottom', isAfter);
+                    });
+
+                    card.addEventListener('dragleave', () => {
+                        card.classList.remove('drag-over-top', 'drag-over-bottom');
+                    });
+
+                    card.addEventListener('drop', (e) => {
+                        if (draggedBlockId === null || draggedBlockId === block.id) return;
+                        e.preventDefault();
+                        const rect = card.getBoundingClientRect();
+                        const insertAfter = (e.clientY - rect.top) > (rect.height / 2);
+                        card.classList.remove('drag-over-top', 'drag-over-bottom');
+
+                        const fromIdx = blocks.findIndex(b => b.id === draggedBlockId);
+                        const toIdx = blocks.findIndex(b => b.id === block.id);
+                        if (fromIdx === -1 || toIdx === -1) return;
+
+                        const [moved] = blocks.splice(fromIdx, 1);
+                        let targetIdx = blocks.findIndex(b => b.id === block.id);
+                        if (insertAfter) targetIdx += 1;
+                        blocks.splice(targetIdx, 0, moved);
+
+                        draggedBlockId = null;
+                        renderBlocks();
+                        updateOutputs();
+                        showToast('Block order updated ✓');
+                    });
+
+                    card.appendChild(header);
+
+                    // Block Body
+                    if (block.type === 'text') {
+                        const toolbar = document.createElement('div');
+                        toolbar.className = 'rte-toolbar';
+                        toolbar.innerHTML = `
+                            <button type="button" class="rte-btn" data-cmd="h1">H1</button>
+                            <button type="button" class="rte-btn" data-cmd="h2">H2</button>
+                            <button type="button" class="rte-btn" data-cmd="bold"><b>B</b></button>
+                            <button type="button" class="rte-btn" data-cmd="italic"><i>I</i></button>
+                            <button type="button" class="rte-btn" data-cmd="underline"><u>U</u></button>
+                            <button type="button" class="rte-btn" data-cmd="highlight" style="background:var(--spm-accent-lime);color:var(--spm-primary);">Highlight</button>
+                            <button type="button" class="rte-btn" data-cmd="list">• List</button>
+                            <button type="button" class="rte-btn" data-cmd="callout">Pro Tip</button>
+                        `;
+
+                        const editor = document.createElement('div');
+                        editor.className = 'rte-editor';
+                        editor.contentEditable = 'true';
+                        editor.innerHTML = block.html;
+
+                        toolbar.addEventListener('click', (e) => {
+                            const btn = e.target.closest('.rte-btn');
+                            if (!btn) return;
+                            e.preventDefault();
+                            runRichCommand(editor, btn.dataset.cmd);
+                            block.html = editor.innerHTML;
+                            updateOutputs();
+                        });
+
+                        editor.addEventListener('input', () => {
+                            block.html = editor.innerHTML;
+                            updateOutputs();
+                        });
+
+                        card.appendChild(toolbar);
+                        card.appendChild(editor);
+
+                    } else if (block.type === 'screenshot') {
+                        const maxW = block.maxWidth || 800;
+                        const quality = block.quality !== undefined ? block.quality : 0.75;
+                        const kb = block.sizeKB || 0;
+
+                        const body = document.createElement('div');
+                        body.innerHTML = `
+                            <div class="screenshot-drop" tabindex="0" data-drop-zone>
+                                <p>Click to Upload, Drag &amp; Drop, or Press Ctrl+V to Paste Screenshot</p>
+                                <small>Auto-resizes &amp; compresses to JPEG Base64 in browser</small>
+                                <input type="file" accept="image/*" style="display:none;" data-file-input>
+                            </div>
+                            <div class="screenshot-controls">
+                                <div class="form-group">
+                                    <label>Max Width</label>
+                                    <select data-max-width>
+                                        <option value="600" ${maxW === 600 ? 'selected' : ''}>600px</option>
+                                        <option value="800" ${maxW === 800 ? 'selected' : ''}>800px</option>
+                                        <option value="1000" ${maxW === 1000 ? 'selected' : ''}>1000px</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>JPEG Quality: <span data-q-label>${Math.round(quality * 100)}%</span></label>
+                                    <input type="range" min="0.2" max="0.95" step="0.05" value="${quality}" data-quality style="width:100%;margin-top:10px;accent-color:var(--spm-accent-blue);">
+                                </div>
+                            </div>
+                            ${block.base64 ? `
+                            <div class="screenshot-meta">
+                                <div style="display:flex;align-items:center;gap:10px;">
+                                    <img src="${block.base64}" class="screenshot-thumb" alt="Thumb">
+                                    <span class="size-badge ${getImgBadgeClass(kb)}">${kb.toFixed(1)} KB</span>
+                                </div>
+                                <button type="button" class="btn btn-danger btn-sm" data-clear-img>Remove Image</button>
+                            </div>` : ''}
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label>Image Caption</label>
+                                    <button type="button" class="btn btn-muted btn-sm" data-reset-caption>Reset</button>
+                                </div>
+                                <input type="text" value="${esc(block.caption || '')}" data-caption placeholder="স্ক্রিনশটের ক্যাপশন লিখুন...">
+                            </div>
+                        `;
+
+                        const dropZone = body.querySelector('[data-drop-zone]');
+                        const fileInput = body.querySelector('[data-file-input]');
+                        const maxWidthSel = body.querySelector('[data-max-width]');
+                        const qualityInput = body.querySelector('[data-quality]');
+                        const qLabel = body.querySelector('[data-q-label]');
+                        const captionInput = body.querySelector('[data-caption]');
+
+                        function processFile(file) {
+                            if (!file || !file.type.startsWith('image/')) {
+                                showToast('Please provide a valid image file.');
+                                return;
+                            }
+                            block.rawFile = file;
+                            compressToJpegBase64(file, block.maxWidth || 800, block.quality || 0.75, (dataUrl, sizeKB) => {
+                                block.base64 = dataUrl;
+                                block.sizeKB = sizeKB;
+                                renderBlocks();
+                                updateOutputs();
+                                showToast(`Screenshot compressed to ${sizeKB.toFixed(1)} KB (JPEG Base64)!`);
+                            });
+                        }
+
+                        dropZone.addEventListener('click', () => fileInput.click());
+                        fileInput.addEventListener('change', () => {
+                            if (fileInput.files && fileInput.files[0]) processFile(fileInput.files[0]);
+                        });
+
+                        dropZone.addEventListener('dragover', (e) => {
+                            e.preventDefault();
+                            dropZone.classList.add('dragover');
+                        });
+                        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+                        dropZone.addEventListener('drop', (e) => {
+                            e.preventDefault();
+                            dropZone.classList.remove('dragover');
+                            if (e.dataTransfer.files && e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+                        });
+
+                        // Ctrl+V Paste directly on drop zone
+                        dropZone.addEventListener('paste', (e) => {
+                            const items = (e.clipboardData || window.clipboardData).items;
+                            for (let i = 0; i < items.length; i++) {
+                                if (items[i].type.indexOf('image') !== -1) {
+                                    e.preventDefault();
+                                    processFile(items[i].getAsFile());
+                                    break;
+                                }
+                            }
+                        });
+
+                        maxWidthSel.addEventListener('change', () => {
+                            block.maxWidth = Number(maxWidthSel.value);
+                            if (block.rawFile) {
+                                processFile(block.rawFile);
+                            }
+                        });
+
+                        qualityInput.addEventListener('input', () => {
+                            block.quality = parseFloat(qualityInput.value);
+                            qLabel.textContent = `${Math.round(block.quality * 100)}%`;
+                            if (block.rawFile) {
+                                compressToJpegBase64(block.rawFile, block.maxWidth || 800, block.quality, (dataUrl, sizeKB) => {
+                                    block.base64 = dataUrl;
+                                    block.sizeKB = sizeKB;
+                                    const badge = body.querySelector('.size-badge');
+                                    const thumb = body.querySelector('.screenshot-thumb');
+                                    if (badge) {
+                                        badge.textContent = `${sizeKB.toFixed(1)} KB`;
+                                        badge.className = `size-badge ${getImgBadgeClass(sizeKB)}`;
+                                    }
+                                    if (thumb) thumb.src = dataUrl;
+                                    updateOutputs();
+                                });
+                            }
+                        });
+
+                        const clearImgBtn = body.querySelector('[data-clear-img]');
+                        if (clearImgBtn) {
+                            clearImgBtn.addEventListener('click', () => {
+                                block.base64 = '';
+                                block.sizeKB = 0;
+                                block.rawFile = null;
+                                renderBlocks();
+                                updateOutputs();
+                            });
+                        }
+
+                        captionInput.addEventListener('input', () => {
+                            block.caption = captionInput.value;
+                            updateOutputs();
+                        });
+
+                        body.querySelector('[data-reset-caption]').addEventListener('click', () => {
+                            block.caption = '';
+                            captionInput.value = '';
+                            updateOutputs();
+                        });
+
+                        card.appendChild(body);
+
+                    } else if (block.type === 'prompt') {
+                        const preset = LANG_PRESETS[elLang.value] || LANG_PRESETS.bn;
+                        const copyLabel = block.copyLabel || preset.copy;
+
+                        const body = document.createElement('div');
+                        body.innerHTML = `
+                            <div class="form-group">
+                                <label>Prompt Title / Label</label>
+                                <input type="text" data-p-title value="${esc(block.title || '')}" placeholder="e.g., Prompt #1">
+                            </div>
+                            <div class="form-group">
+                                <label>Copy Button Label</label>
+                                <input type="text" data-p-copy value="${esc(copyLabel)}" placeholder="Copy Prompt">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label>Prompt Text</label>
+                                    <button type="button" class="btn btn-muted btn-sm" data-p-reset>Reset</button>
+                                </div>
+                                <textarea data-p-text rows="3" placeholder="Enter prompt text...">${esc(block.text || '')}</textarea>
+                            </div>
+                        `;
+
+                        body.querySelector('[data-p-title]').addEventListener('input', (e) => {
+                            block.title = e.target.value;
+                            updateOutputs();
+                        });
+
+                        body.querySelector('[data-p-copy]').addEventListener('input', (e) => {
+                            block.copyLabel = e.target.value;
+                            updateOutputs();
+                        });
+
+                        const pText = body.querySelector('[data-p-text]');
+                        pText.addEventListener('input', (e) => {
+                            block.text = e.target.value;
+                            updateOutputs();
+                        });
+
+                        body.querySelector('[data-p-reset]').addEventListener('click', () => {
+                            block.text = '';
+                            pText.value = '';
+                            updateOutputs();
+                        });
+
+                        card.appendChild(body);
+                    }
+
+                    elBlocksList.appendChild(card);
+                });
+            }
+
+            // Build Scoped CSS for Export
+            function buildScopedCSS() {
+                return `<style>
+.spm-lesson-wrapper{--spm-primary:#26483c;--spm-accent-pink:#fa72dc;--spm-accent-blue:#3582be;--spm-accent-lime:#d2da7e;--spm-muted-green:#5d8d7f;--spm-bg:#f8faf9;--spm-card-bg:#ffffff;--spm-text:#1f2937;--spm-text-light:#4b5563;font-family:'Noto Sans Bengali','Noto Sans Devanagari','Inter',sans-serif;font-size:16px;line-height:1.75;color:var(--spm-text);background-color:var(--spm-bg);max-width:860px;margin:0 auto;padding:20px;box-sizing:border-box;border-radius:10px}
+.spm-lesson-wrapper *{box-sizing:border-box}
+.spm-lesson-wrapper .spm-header{background-color:var(--spm-primary);color:#fff;padding:26px 24px;border-radius:12px;border-bottom:5px solid var(--spm-accent-lime);margin-bottom:22px}
+.spm-lesson-wrapper .spm-badge{display:inline-block;background-color:var(--spm-accent-pink);color:#111827;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.spm-lesson-wrapper .spm-header h1{margin:0 0 8px 0;font-size:25px;line-height:1.35;color:#fff}
+.spm-lesson-wrapper .spm-subtitle{margin:0;font-size:16px;color:#e5e7eb}
+.spm-lesson-wrapper .spm-card{background:var(--spm-card-bg);border-radius:10px;padding:22px;margin-bottom:20px;box-shadow:0 2px 8px rgba(38,72,60,.06);border-left:4px solid var(--spm-muted-green)}
+.spm-lesson-wrapper .spm-rich-text h1{font-size:24px;color:var(--spm-primary);margin:0 0 12px 0}
+.spm-lesson-wrapper .spm-rich-text h2{font-size:20px;color:var(--spm-primary);margin:0 0 10px 0}
+.spm-lesson-wrapper .spm-rich-text p{margin:0 0 12px 0}
+.spm-lesson-wrapper .spm-rich-text ul{margin:8px 0 14px 22px;padding:0}
+.spm-lesson-wrapper .spm-highlight{background-color:var(--spm-accent-lime);color:#111827;padding:1px 6px;border-radius:4px;font-weight:600}
+.spm-lesson-wrapper .spm-callout{background-color:rgba(210,218,126,.28);border-left:4px solid var(--spm-primary);padding:14px 18px;border-radius:6px;margin:14px 0}
+.spm-lesson-wrapper .spm-image-box{text-align:center}
+.spm-lesson-wrapper .spm-image-box img{max-width:100%;height:auto;border-radius:8px;border:1px solid #e5e7eb;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+.spm-lesson-wrapper .spm-caption{font-size:14px;color:var(--spm-text-light);margin-top:8px;font-style:italic}
+.spm-lesson-wrapper .spm-prompt-container{border:2px solid var(--spm-accent-blue);border-radius:10px;overflow:hidden}
+.spm-lesson-wrapper .spm-prompt-header{background-color:var(--spm-accent-blue);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-weight:600;font-size:15px}
+.spm-lesson-wrapper .spm-copy-btn{background-color:var(--spm-accent-lime);color:var(--spm-primary);border:none;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.spm-lesson-wrapper .spm-copy-btn.copied{background-color:var(--spm-accent-pink);color:#111827}
+.spm-lesson-wrapper .spm-prompt-text{padding:16px 18px;margin:0;font-size:15px;line-height:1.65;white-space:pre-wrap;word-wrap:break-word;color:#0f172a;background-color:#f8fafc}
+.spm-lesson-wrapper .spm-footer{text-align:center;padding:18px;margin-top:24px;border-top:2px solid var(--spm-muted-green);font-size:14px;color:var(--spm-text-light)}
+@media(max-width:600px){.spm-lesson-wrapper{padding:12px}.spm-lesson-wrapper .spm-header{padding:20px 16px}.spm-lesson-wrapper .spm-header h1{font-size:21px}.spm-lesson-wrapper .spm-card{padding:16px}.spm-lesson-wrapper .spm-copy-btn{width:100%;text-align:center}}
+</style>`;
+            }
+
+            // Build Guarded Script
+            function buildScriptTag() {
+                return `<script>
+if (!window.spmLessonInit) {
+  window.spmLessonInit = true;
+  document.querySelectorAll('.spm-year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+  window.spmCopyPrompt = function (btn) {
+    var box = btn.closest('.spm-prompt-container');
+    if (!box) return;
+    var textEl = box.querySelector('.spm-prompt-text');
+    if (!textEl) return;
+    var text = textEl.innerText;
+    function done() {
+      var orig = btn.dataset.copyLabel || btn.innerText;
+      btn.innerText = btn.dataset.copiedLabel || 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(function () {
+        btn.innerText = orig;
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fb(text, done); });
+    } else {
+      fb(text, done);
+    }
+  };
+  function fb(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+}
+<\/script>`;
+            }
+
+            // Build Inner Lesson HTML
+            function buildLessonInnerHTML() {
+                const preset = LANG_PRESETS[elLang.value] || LANG_PRESETS.bn;
+                const badge = elBadge.value.trim();
+                const title = elTitle.value.trim();
+                const subtitle = elSubtitle.value.trim();
+
+                const blocksHTML = blocks.map(block => {
+                    if (block.type === 'text') {
+                        return `    <section class="spm-card spm-rich-text">\n        ${block.html}\n    </section>`;
+                    } else if (block.type === 'screenshot') {
+                        if (!block.base64) return '';
+                        return `    <section class="spm-card">\n        <div class="spm-image-box">\n            <img src="${esc(block.base64)}" alt="${esc(block.caption || 'Lesson Screenshot')}">\n            ${block.caption ? `<div class="spm-caption">${esc(block.caption)}</div>` : ''}\n        </div>\n    </section>`;
+                    } else if (block.type === 'prompt') {
+                        const cLabel = block.copyLabel || preset.copy;
+                        const cdLabel = block.copiedLabel || preset.copied;
+                        return `    <section class="spm-card">\n        <div class="spm-prompt-container">\n            <div class="spm-prompt-header">\n                <span>${esc(block.title || 'Prompt')}</span>\n                <button type="button" class="spm-copy-btn" data-copy-label="${esc(cLabel)}" data-copied-label="${esc(cdLabel)}" onclick="spmCopyPrompt(this)">${esc(cLabel)}</button>\n            </div>\n            <div class="spm-prompt-text">${esc(block.text || '')}</div>\n        </div>\n    </section>`;
+                    }
+                    return '';
+                }).filter(Boolean).join('\n\n');
+
+                return `<div class="spm-lesson-wrapper">
+    <header class="spm-header">
+        ${badge ? `<span class="spm-badge">${esc(badge)}</span>` : ''}
+        <h1>${esc(title || 'Lesson Title')}</h1>
+        ${subtitle ? `<p class="spm-subtitle">${esc(subtitle)}</p>` : ''}
+    </header>
+
+${blocksHTML}
+
+    <footer class="spm-footer">
+        <p>&copy; <span class="spm-year"></span> <strong>Siva Prasad Mukherjee</strong>. All Rights Reserved.</p>
+    </footer>
+</div>`;
+            }
+
+            // Build Embed Snippet
+            function getEmbedSnippet() {
+                return `<!-- EMBED SNIPPET START -->\n${buildScopedCSS()}\n${buildLessonInnerHTML()}\n${buildScriptTag()}\n<!-- EMBED SNIPPET END -->`;
+            }
+
+            // Build Full Standalone HTML
+            function getFullStandaloneHTML() {
+                const lang = elLang.value;
+                const title = elTitle.value.trim() || 'Lesson';
+                return `<!DOCTYPE html>
+<html lang="${esc(lang)}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${esc(title)} | Siva Prasad Mukherjee</title>
+    <link rel="icon" href="spm.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    ${buildScopedCSS()}
+</head>
+<body style="margin:0;padding:16px;background:#edf1ef;">
+${buildLessonInnerHTML()}
+${buildScriptTag()}
+</body>
+</html>`;
+            }
+
+            // Update Live Preview, Code View & Total Embed Size Badge
+            function updateOutputs() {
+                const innerHTML = buildLessonInnerHTML();
+                const embedSnippet = getEmbedSnippet();
+
+                // Update live block count badge on Reorder button
+                if (elReorderCountBadge) {
+                    elReorderCountBadge.textContent = String(blocks.length);
+                }
+
+                elLivePreview.innerHTML = innerHTML;
+                elLivePreview.querySelectorAll('.spm-year').forEach(el => {
+                    el.textContent = new Date().getFullYear();
+                });
+
+                elEmbedCodeView.value = embedSnippet;
+
+                const totalKB = new Blob([embedSnippet]).size / 1024;
+                elTotalSizeBadge.textContent = `Embed Size: ${totalKB.toFixed(1)} KB`;
+                elTotalSizeBadge.classList.remove('safe', 'warn', 'danger');
+                if (totalKB <= 400) {
+                    elTotalSizeBadge.classList.add('safe');
+                } else if (totalKB <= 1000) {
+                    elTotalSizeBadge.classList.add('warn');
+                } else {
+                    elTotalSizeBadge.classList.add('danger');
+                }
+            }
+
+            // Live Copy Prompt inside Preview
+            window.spmCopyPrompt = function (btn) {
+                const box = btn.closest('.spm-prompt-container');
+                if (!box) return;
+                const textEl = box.querySelector('.spm-prompt-text');
+                if (!textEl) return;
+                copyText(textEl.innerText, btn.dataset.copiedLabel || 'Copied ✓');
+                const orig = btn.dataset.copyLabel || btn.innerText;
+                btn.innerText = btn.dataset.copiedLabel || 'Copied ✓';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerText = orig;
+                    btn.classList.remove('copied');
+                }, 2000);
+            };
+
+            // Download Full .html File
+            function downloadFullHTML() {
+                const slug = (elTitle.value.trim() || 'spm-lesson')
+                    .toLowerCase()
+                    .replace(/[^\w\u0980-\u09FF\u0900-\u097F-]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .slice(0, 48) || 'spm-lesson';
+                const blob = new Blob([getFullStandaloneHTML()], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${slug}.html`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('Downloaded full .html file!');
+            }
+
+            // Event Listeners: Language Preset
+            elLang.addEventListener('change', () => {
+                const preset = LANG_PRESETS[elLang.value] || LANG_PRESETS.bn;
+                blocks.forEach(b => {
+                    if (b.type === 'prompt') {
+                        b.copyLabel = preset.copy;
+                        b.copiedLabel = preset.copied;
+                    }
+                });
+                renderBlocks();
+                updateOutputs();
+                showToast(`Language preset updated to ${elLang.value.toUpperCase()}`);
+            });
+
+            // Metadata Listeners
+            [elBadge, elTitle, elSubtitle].forEach(el => el.addEventListener('input', updateOutputs));
+
+            document.querySelectorAll('[data-reset-input]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.resetInput);
+                    if (target) {
+                        target.value = '';
+                        updateOutputs();
+                    }
+                });
+            });
+
+            // Add Block Buttons
+            document.getElementById('btnAddText').addEventListener('click', () => {
+                blocks.push({
+                    id: nextBlockId++,
+                    type: 'text',
+                    html: '<h2>নতুন সেকশন</h2><p>এখানে আপনার টেক্সট লিখুন...</p>'
+                });
+                renderBlocks();
+                updateOutputs();
+                showToast('Added Text Box.');
+            });
+
+            document.getElementById('btnAddScreenshot').addEventListener('click', () => {
+                blocks.push({
+                    id: nextBlockId++,
+                    type: 'screenshot',
+                    maxWidth: 800,
+                    quality: 0.75,
+                    base64: '',
+                    sizeKB: 0,
+                    rawFile: null,
+                    caption: ''
+                });
+                renderBlocks();
+                updateOutputs();
+                showToast('Added Screenshot (Base64) Block.');
+            });
+
+            document.getElementById('btnAddPrompt').addEventListener('click', () => {
+                const preset = LANG_PRESETS[elLang.value] || LANG_PRESETS.bn;
+                const count = blocks.filter(b => b.type === 'prompt').length + 1;
+                blocks.push({
+                    id: nextBlockId++,
+                    type: 'prompt',
+                    title: `Prompt #${count}`,
+                    copyLabel: preset.copy,
+                    copiedLabel: preset.copied,
+                    text: ''
+                });
+                renderBlocks();
+                updateOutputs();
+                showToast('Added Prompt Box.');
+            });
+
+            // Reorder & Delete Delegation
+            elBlocksList.addEventListener('click', (e) => {
+                const upId = Number(e.target.dataset.moveUp);
+                if (upId) {
+                    const idx = blocks.findIndex(b => b.id === upId);
+                    if (idx > 0) {
+                        [blocks[idx - 1], blocks[idx]] = [blocks[idx], blocks[idx - 1]];
+                        renderBlocks();
+                        updateOutputs();
+                    }
+                    return;
+                }
+                const downId = Number(e.target.dataset.moveDown);
+                if (downId) {
+                    const idx = blocks.findIndex(b => b.id === downId);
+                    if (idx >= 0 && idx < blocks.length - 1) {
+                        [blocks[idx + 1], blocks[idx]] = [blocks[idx], blocks[idx + 1]];
+                        renderBlocks();
+                        updateOutputs();
+                    }
+                    return;
+                }
+                const delId = Number(e.target.dataset.delete);
+                if (delId) {
+                    blocks = blocks.filter(b => b.id !== delId);
+                    renderBlocks();
+                    updateOutputs();
+                    showToast('Block deleted.');
+                }
+            });
+
+            // Clear All Blocks
+            document.getElementById('btnClearBlocks').addEventListener('click', () => {
+                blocks = [];
+                renderBlocks();
+                updateOutputs();
+                showToast('All blocks cleared.');
+            });
+
+            // Right Panel Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.getElementById(`pane-${tab}`).classList.add('active');
+                });
+            });
+
+            // Copy & Download Actions
+            document.getElementById('btnCopyEmbed').addEventListener('click', () => copyText(getEmbedSnippet(), 'Embed Code copied ✓'));
+            document.getElementById('btnCopyEmbedSecondary').addEventListener('click', () => copyText(getEmbedSnippet(), 'Embed Code copied ✓'));
+            document.getElementById('btnDownloadHtml').addEventListener('click', downloadFullHTML);
+
+            // =========================================================
+            // Pop-up Reorder Modal Logic
+            // =========================================================
+            let modalDraftBlocks = [];
+            let modalDraggedId = null;
+
+            function getBlockSnippet(block) {
+                if (block.type === 'text') {
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = block.html || '';
+                    const txt = (tmp.textContent || tmp.innerText || '').trim().replace(/\s+/g, ' ');
+                    return txt || '(Empty Text Box)';
+                } else if (block.type === 'screenshot') {
+                    if (block.caption && block.caption.trim()) return block.caption.trim();
+                    return block.base64 ? `Screenshot (${(block.sizeKB || 0).toFixed(1)} KB)` : '(No screenshot uploaded)';
+                } else {
+                    const t = (block.title || '').trim();
+                    const p = (block.text || '').trim().replace(/\s+/g, ' ');
+                    return t ? `${t}${p ? ' — ' + p : ''}` : (p || '(Empty Prompt Box)');
+                }
+            }
+
+            function renderModalCompactList() {
+                elModalCompactList.innerHTML = '';
+
+                if (modalDraftBlocks.length === 0) {
+                    elModalCompactList.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px 0;">No blocks to reorder.</p>';
+                    return;
+                }
+
+                modalDraftBlocks.forEach((block, idx) => {
+                    const item = document.createElement('div');
+                    item.className = `compact-card type-${block.type}`;
+                    item.setAttribute('draggable', 'true');
+                    item.dataset.draftId = String(block.id);
+
+                    const pillText = block.type === 'text' ? 'Text' : block.type === 'screenshot' ? 'Screenshot' : 'Prompt';
+                    const snippet = getBlockSnippet(block);
+                    const thumbHtml = (block.type === 'screenshot' && block.base64)
+                        ? `<img src="${block.base64}" class="compact-thumb" alt="Thumb">`
+                        : '';
+
+                    item.innerHTML = `
+                        <div class="compact-left">
+                            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+                            <span class="compact-order">#${idx + 1}</span>
+                            <span class="compact-pill ${block.type}">${pillText}</span>
+                            ${thumbHtml}
+                            <span class="compact-snippet" title="${esc(snippet)}">${esc(snippet)}</span>
+                        </div>
+                        <div class="compact-actions">
+                            <button type="button" class="btn btn-muted btn-sm" data-m-up="${block.id}" title="Move Up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                            <button type="button" class="btn btn-muted btn-sm" data-m-down="${block.id}" title="Move Down" ${idx === modalDraftBlocks.length - 1 ? 'disabled' : ''}>↓</button>
+                        </div>
+                    `;
+
+                    item.addEventListener('dragstart', (e) => {
+                        modalDraggedId = block.id;
+                        item.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', String(block.id));
+                    });
+
+                    item.addEventListener('dragend', () => {
+                        modalDraggedId = null;
+                        item.classList.remove('dragging');
+                        elModalCompactList.querySelectorAll('.compact-card').forEach(el => {
+                            el.classList.remove('drag-over-top', 'drag-over-bottom');
+                        });
+                    });
+
+                    item.addEventListener('dragover', (e) => {
+                        if (modalDraggedId === null || modalDraggedId === block.id) return;
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        const rect = item.getBoundingClientRect();
+                        const isAfter = (e.clientY - rect.top) > (rect.height / 2);
+                        item.classList.toggle('drag-over-top', !isAfter);
+                        item.classList.toggle('drag-over-bottom', isAfter);
+                    });
+
+                    item.addEventListener('dragleave', () => {
+                        item.classList.remove('drag-over-top', 'drag-over-bottom');
+                    });
+
+                    item.addEventListener('drop', (e) => {
+                        if (modalDraggedId === null || modalDraggedId === block.id) return;
+                        e.preventDefault();
+                        const rect = item.getBoundingClientRect();
+                        const insertAfter = (e.clientY - rect.top) > (rect.height / 2);
+                        item.classList.remove('drag-over-top', 'drag-over-bottom');
+
+                        const fromIdx = modalDraftBlocks.findIndex(b => b.id === modalDraggedId);
+                        if (fromIdx === -1) return;
+                        const [moved] = modalDraftBlocks.splice(fromIdx, 1);
+                        let targetIdx = modalDraftBlocks.findIndex(b => b.id === block.id);
+                        if (insertAfter) targetIdx += 1;
+                        modalDraftBlocks.splice(targetIdx, 0, moved);
+                        modalDraggedId = null;
+                        renderModalCompactList();
+                    });
+
+                    elModalCompactList.appendChild(item);
+                });
+            }
+
+            elModalCompactList.addEventListener('click', (e) => {
+                const upId = Number(e.target.dataset.mUp);
+                if (upId) {
+                    const idx = modalDraftBlocks.findIndex(b => b.id === upId);
+                    if (idx > 0) {
+                        [modalDraftBlocks[idx - 1], modalDraftBlocks[idx]] = [modalDraftBlocks[idx], modalDraftBlocks[idx - 1]];
+                        renderModalCompactList();
+                    }
+                    return;
+                }
+                const downId = Number(e.target.dataset.mDown);
+                if (downId) {
+                    const idx = modalDraftBlocks.findIndex(b => b.id === downId);
+                    if (idx >= 0 && idx < modalDraftBlocks.length - 1) {
+                        [modalDraftBlocks[idx + 1], modalDraftBlocks[idx]] = [modalDraftBlocks[idx], modalDraftBlocks[idx + 1]];
+                        renderModalCompactList();
+                    }
+                }
+            });
+
+            function openReorderModal() {
+                modalDraftBlocks = blocks.slice();
+                renderModalCompactList();
+                elReorderBackdrop.classList.add('open');
+            }
+
+            function closeReorderModal() {
+                elReorderBackdrop.classList.remove('open');
+            }
+
+            document.getElementById('btnOpenReorderModal').addEventListener('click', openReorderModal);
+            document.getElementById('btnCloseReorderModal').addEventListener('click', closeReorderModal);
+            document.getElementById('btnCancelReorder').addEventListener('click', closeReorderModal);
+
+            elReorderBackdrop.addEventListener('click', (e) => {
+                if (e.target === elReorderBackdrop) closeReorderModal();
+            });
+
+            document.getElementById('btnApplyReorder').addEventListener('click', () => {
+                blocks = modalDraftBlocks.slice();
+                renderBlocks();
+                updateOutputs();
+                closeReorderModal();
+                showToast('New block order applied ✓');
+            });
+
+            // Initial Render
+            renderBlocks();
+            updateOutputs();
+        })();
+    </script>
+</body>
+</html>
