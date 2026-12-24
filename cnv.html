@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPM Paste Cleaner & Prompt Formatter</title>
+    <link rel="icon" href="spm.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --spm-primary: #26483c;
+            --spm-pink: #fa72dc;
+            --spm-blue: #3582be;
+            --spm-lime: #d2da7e;
+            --spm-sage: #5d8d7f;
+            --bg: #edf1ef;
+            --card: #ffffff;
+            --border: #cbd7d2;
+            --text: #1f2937;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            background: var(--spm-primary);
+            color: #fff;
+            padding: 16px 22px;
+            border-bottom: 4px solid var(--spm-lime);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        header h1 { margin: 0; font-size: 20px; }
+        .badge {
+            background: var(--spm-pink);
+            color: #111827;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-right: 8px;
+        }
+        .wrap {
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(38, 72, 60, 0.06);
+        }
+        .card-head {
+            background: #f4f7f5;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--spm-primary);
+        }
+        .editor {
+            min-height: 360px;
+            max-height: 540px;
+            overflow-y: auto;
+            padding: 16px;
+            outline: none;
+            background: #fff;
+        }
+        .editor h1 { font-size: 24px; color: var(--spm-primary); margin: 10px 0; }
+        .editor h2 { font-size: 20px; color: var(--spm-primary); margin: 10px 0; }
+        .editor h3 { font-size: 17px; color: var(--spm-sage); margin: 8px 0; }
+        .editor .spm-highlight, .editor mark {
+            background: var(--spm-lime);
+            color: #111827;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-lime { background: var(--spm-lime); color: var(--spm-primary); }
+        .btn-blue { background: var(--spm-blue); color: #fff; }
+        .btn-muted { background: #e3eae6; color: var(--spm-primary); }
+        .stats {
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+            background: #fafcfb;
+            font-size: 13px;
+            color: #4b5563;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 14px;
+            margin-top: 24px;
+            color: #4b5563;
+            font-size: 14px;
+            border-top: 2px solid var(--spm-sage);
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div><span class="badge">SPM Tool</span><strong>Paste Cleaner &amp; Prompt Formatter</strong></div>
+    <div class="actions">
+        <button type="button" class="btn-lime" id="copyPromptReady">Copy for Prompt Box</button>
+        <button type="button" class="btn-blue" id="copyCleanHtml">Copy Clean HTML</button>
+        <button type="button" class="btn-muted" id="clearAll">Reset</button>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="card">
+        <div class="card-head">
+            <span>১. এখানে কাঁচা লেখা পেস্ট করুন (Ctrl+V)</span>
+            <button type="button" class="btn-muted" id="markHighlight">Highlight Selection</button>
+        </div>
+        <div class="editor" id="rawEditor" contenteditable="true"></div>
+        <div class="stats">
+            <span id="junkReport">মুছে ফেলা জাংক: ০টি</span>
+            <span>NFC + XSS + Style Sanitized</span>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-head">
+            <span>২. পরিষ্কার প্রিভিউ (Header, Bold, Highlight অক্ষত)</span>
+            <span id="statusTag" style="font-size:12px;color:var(--spm-blue);">Ready</span>
+        </div>
+        <div class="editor" id="cleanPreview" contenteditable="false"></div>
+        <div class="stats">
+            <span id="charCount">অক্ষর: ০</span>
+            <span>প্রম্পট বক্সে পেস্ট করার জন্য প্রস্তুত</span>
+        </div>
+    </section>
+</main>
+
+<footer>
+    &copy; <span id="yr"></span> <strong>Siva Prasad Mukherjee</strong>. All Rights Reserved.
+</footer>
+
+<script>
+(function () {
+    'use strict';
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const ALLOWED_TAGS = new Set(['H1','H2','H3','P','BR','UL','OL','LI','STRONG','B','EM','I','U','MARK','SPAN','BLOCKQUOTE']);
+    const rawEditor = document.getElementById('rawEditor');
+    const cleanPreview = document.getElementById('cleanPreview');
+    const junkReport = document.getElementById('junkReport');
+    const charCount = document.getElementById('charCount');
+    const statusTag = document.getElementById('statusTag');
+    let removedJunkCount = 0;
+
+    function stripInvisible(str) {
+        const cleaned = str
+            .normalize('NFC')
+            .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, (m) => {
+                removedJunkCount += 1;
+                return m === '\u00A0' ? ' ' : '';
+            });
+        return cleaned;
+    }
+
+    function sanitizeHtml(dirtyHtml) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(dirtyHtml, 'text/html');
+        doc.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(el => {
+            removedJunkCount += 1;
+            el.remove();
+        });
+
+        function walk(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                node.nodeValue = stripInvisible(node.nodeValue);
+                return node;
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return null;
+
+            const tag = node.tagName.toUpperCase();
+            const isHighlighted = tag === 'MARK' ||
+                node.classList.contains('spm-highlight') ||
+                (node.style && /background|yellow|lime|rgb\(210|rgb\(255/i.test(node.style.backgroundColor || ''));
+
+            const children = Array.from(node.childNodes).map(walk).filter(Boolean);
+
+            if (tag === 'STRONG' || tag === 'B') {
+                const el = document.createElement('b');
+                children.forEach(c => el.appendChild(c));
+                return el;
+            }
+            if (tag === 'EM' || tag === 'I') {
+                const el = document.createElement('i');
+                children.forEach(c => el.appendChild(c));
+                return el;
+            }
+            if (isHighlighted) {
+                const span = document.createElement('span');
+                span.className = 'spm-highlight';
+                children.forEach(c => span.appendChild(c));
+                return span;
+            }
+            if (ALLOWED_TAGS.has(tag)) {
+                const el = document.createElement(tag.toLowerCase());
+                children.forEach(c => el.appendChild(c));
+                return el;
+            }
+            const frag = document.createDocumentFragment();
+            children.forEach(c => frag.appendChild(c));
+            return frag;
+        }
+
+        const out = document.createElement('div');
+        Array.from(doc.body.childNodes).forEach(n => {
+            const cleanNode = walk(n);
+            if (cleanNode) out.appendChild(cleanNode);
+        });
+        return out.innerHTML.trim();
+    }
+
+    function syncPreview() {
+        const clean = sanitizeHtml(rawEditor.innerHTML);
+        cleanPreview.innerHTML = clean;
+        junkReport.textContent = `মুছে ফেলা জাংক: ${removedJunkCount}টি`;
+        charCount.textContent = `অক্ষর: ${(cleanPreview.innerText || '').trim().length}`;
+    }
+
+    rawEditor.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const cd = e.clipboardData || window.clipboardData;
+        const html = cd.getData('text/html');
+        const plain = cd.getData('text/plain');
+        const source = html || plain.replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+        const clean = sanitizeHtml(source);
+        document.execCommand('insertHTML', false, clean);
+        syncPreview();
+        statusTag.textContent = 'Cleaned on Paste ✓';
+    });
+
+    rawEditor.addEventListener('input', syncPreview);
+
+    document.getElementById('markHighlight').addEventListener('click', () => {
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const span = document.createElement('span');
+            span.className = 'spm-highlight';
+            span.textContent = sel.toString();
+            range.deleteContents();
+            range.insertNode(span);
+            syncPreview();
+        }
+    });
+
+    function copyPayload(text, label) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text);
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+        }
+        statusTag.textContent = `${label} ✓`;
+    }
+
+    document.getElementById('copyPromptReady').addEventListener('click', () => {
+        const walker = document.createTreeWalker(cleanPreview, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        let out = '';
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                const t = node.tagName;
+                if (t === 'H1') out += '\n# ';
+                else if (t === 'H2') out += '\n## ';
+                else if (t === 'H3') out += '\n### ';
+                else if (t === 'LI') out += '\n- ';
+                else if (t === 'P' || t === 'BR') out += '\n';
+            } else if (node.parentElement && node.parentElement.tagName === 'B') {
+                out += `**${node.nodeValue}**`;
+            } else if (node.parentElement && node.parentElement.classList.contains('spm-highlight')) {
+                out += `==${node.nodeValue}==`;
+            } else {
+                out += node.nodeValue;
+            }
+        }
+        copyPayload(stripInvisible(out).replace(/\n{3,}/g, '\n\n').trim(), 'Copied for Prompt Box');
+    });
+
+    document.getElementById('copyCleanHtml').addEventListener('click', () => {
+        copyPayload(sanitizeHtml(cleanPreview.innerHTML), 'Copied Clean HTML');
+    });
+
+    document.getElementById('clearAll').addEventListener('click', () => {
+        rawEditor.innerHTML = '';
+        cleanPreview.innerHTML = '';
+        removedJunkCount = 0;
+        syncPreview();
+        statusTag.textContent = 'Reset';
+    });
+})();
+</script>
+</body>
+</html>
