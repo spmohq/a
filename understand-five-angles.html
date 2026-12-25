@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Understand Five Angles</title>
+<link rel="icon" href="spm.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--text:#f4f7fc;--muted:#9ba9bd;--subtle:#8290a5;--gold:#d9bd83;--gold-light:#f0d9a8;--border:rgba(191,208,233,.14);--success:#4bd2a0;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:56px 22px 28px;color:var(--text);background:radial-gradient(ellipse at 50% -12%,rgba(217,189,131,.14),transparent 42%),radial-gradient(ellipse at 100% 35%,rgba(68,99,145,.10),transparent 35%),var(--bg);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{width:min(100%,960px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.topline:before,.topline:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+.topline:after{transform:scaleX(-1)}
+header{text-align:center;margin:0 auto 42px}
+h1{margin:0;font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(2.15rem,6vw,3.65rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;color:#fff}
+.subtitle{margin:14px 0 0;color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:clamp(.98rem,2.4vw,1.15rem);font-weight:600}
+.intro-rule{width:58px;height:2px;margin:25px auto 0;border-radius:2px;background:var(--gold)}
+.input-panel{margin-bottom:28px;padding:24px 26px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.input-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.input-label{color:var(--gold-light);font-family:Manrope,"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.98rem;font-weight:700}
+.reset-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border:1px solid rgba(217,189,131,.4);border-radius:9px;color:var(--gold-light);background:rgba(217,189,131,.08);font:600 .82rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.reset-btn:hover{background:rgba(217,189,131,.16);border-color:var(--gold);transform:translateY(-1px)}
+.reset-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:2px}
+.dynamic-input{width:100%;min-height:130px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:#0b1220;color:var(--text);font-family:"DM Sans","Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:.95rem;line-height:1.65;resize:vertical;transition:border-color .18s,box-shadow .18s}
+.dynamic-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,189,131,.18)}
+.dynamic-input::placeholder{color:var(--subtle)}
+.prompt-stack{display:grid;gap:24px}
+.prompt-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(21,32,50,.97),rgba(13,21,35,.99));box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.018)}
+.number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,189,131,.42);border-radius:12px;color:var(--gold-light);background:rgba(217,189,131,.09);font-family:Manrope,sans-serif;font-size:.88rem;font-weight:800}
+.card-title{margin:0;color:var(--text);font-family:Manrope,sans-serif;font-size:1.02rem;font-weight:700}
+.card-kicker{display:block;margin-top:2px;color:var(--subtle);font-size:.78rem}
+.prompt-content{margin:0;padding:27px 29px;max-height:560px;overflow:auto;color:#d5deeb;background:#0b1220;font-family:"Source Code Pro","Noto Sans Bengali","Hind Siliguri",monospace;font-size:.9rem;line-height:1.82;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#46536a #101827;scrollbar-width:thin}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 21px;border-top:1px solid var(--border);background:rgba(255,255,255,.012)}
+.foot-note{color:var(--subtle);font-size:.78rem}
+.copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:1px solid rgba(217,189,131,.55);border-radius:11px;color:#1b1a17;background:linear-gradient(135deg,#f0d9a8,#c9a96b);box-shadow:0 5px 18px rgba(201,169,107,.13);font:700 .88rem "DM Sans",sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s;white-space:nowrap}
+.copy-btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 9px 24px rgba(201,169,107,.2)}
+.copy-btn:focus-visible{outline:3px solid rgba(240,217,168,.45);outline-offset:3px}
+.copy-btn.copied{color:#06251a;border-color:var(--success);background:var(--success)}
+.copy-icon{width:16px;height:16px;flex:0 0 auto}
+footer{margin:48px auto 0;padding:23px 12px 4px;border-top:1px solid var(--border);color:var(--subtle);text-align:center;font-size:.78rem;font-family:"DM Sans",sans-serif}
+@media(max-width:640px){body{padding:35px 13px 20px}header{margin-bottom:30px}.topline{margin-bottom:20px;font-size:.65rem}.input-panel{padding:18px 17px;border-radius:16px}.prompt-stack{gap:17px}.prompt-card{border-radius:16px}.card-head{padding:17px}.number{width:35px;height:35px;flex-basis:35px;border-radius:10px}.card-title{font-size:.95rem}.prompt-content{padding:20px 17px;font-size:.84rem;line-height:1.78;max-height:500px}.card-foot{align-items:stretch;flex-direction:column;padding:15px 17px 17px;gap:12px}.foot-note{text-align:center}.copy-btn{width:100%;min-height:48px}footer{margin-top:35px;font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="topline">A Practical Creation Workspace</div>
+<header>
+<h1>Understand Five Angles</h1>
+<p class="subtitle">(for own understanding)</p>
+<div class="intro-rule" aria-hidden="true"></div>
+</header>
+
+<section class="input-panel" aria-label="Dynamic input">
+<div class="input-head">
+<label class="input-label" for="contentInput">[কনটেন্ট এখানে পেস্ট করো]</label>
+<button class="reset-btn" type="button" id="resetContentBtn">Reset</button>
+</div>
+<textarea class="dynamic-input" id="contentInput" placeholder="[কনটেন্ট এখানে পেস্ট করো]"></textarea>
+</section>
+
+<section class="prompt-stack" aria-label="Prompt library">
+<article class="prompt-card">
+<div class="card-head"><span class="number">01</span><div><h2 class="card-title">Content</h2><span class="card-kicker">Prompt #1</span></div></div>
+<pre class="prompt-content" id="prompt1"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt1"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy Content</span></button></div>
+</article>
+
+<article class="prompt-card">
+<div class="card-head"><span class="number">02</span><div><h2 class="card-title">SLC</h2><span class="card-kicker">Prompt #2</span></div></div>
+<pre class="prompt-content" id="prompt2"></pre>
+<div class="card-foot"><span class="foot-note">Copy this prompt to use it in your AI assistant.</span><button class="copy-btn" type="button" data-copy="prompt2"><svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg><span>Copy SLC</span></button></div>
+</article>
+</section>
+
+<footer>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</footer>
+</main>
+<script>
+const promptTemplates = {
+prompt1: `নিচের কনটেন্টটা মনোযোগ দিয়ে রিভিউ করো এবং কনটেন্টের মধ্যে নিচের প্রশ্নগুলোর কী উত্তর দেওয়া হয়েছে তা Identify করো।
+
+প্রশ্নাবলী:
+
+১. Requirement / Desire
+
+কনটেন্টে যে Requirement বা Desire পূরণের কথা বলা হয়েছে, সেটা কী?
+
+Requirement এবং Desire দুটো আলাদা হলে আলাদাভাবে Identify করো।
+
+২. Obstacle
+
+সেই Requirement বা Desire পূরণের পথে মূল বাধা বা সমস্যাগুলো কী কী?
+
+৩. Solution
+
+সেই বাধাগুলো কাটিয়ে Requirement বা Desire পূরণ করার জন্য কী সমাধানের কথা বলা হয়েছে?
+
+৪. Process
+
+বাধাগুলো কাটিয়ে ওঠার জন্য সম্পূর্ণ Process-টা কী?
+
+প্রসেসের প্রতিটি ধাপ এবং ধাপগুলোর পারস্পরিক ধারাবাহিকতা Identify করো।
+
+৫. Execution
+
+পুরো Process-টা বাস্তবে Execute করতে হলে কী কী করতে হবে?
+
+প্রতিটি ধাপের ক্ষেত্রে Identify করো:
+- ঠিক কী করতে হবে?
+- কীভাবে করতে হবে?
+- কী কী Resource বা Input প্রয়োজন?
+- সেই ধাপের Expected Output কী?
+
+বিশেষ নির্দেশনা:
+
+- কনটেন্টে সরাসরি যা বলা হয়েছে এবং যা পরোক্ষভাবে বোঝানো হয়েছে, দুটো আলাদা করে Identify করো।
+- কনটেন্টে কোনও প্রশ্নের উত্তর না থাকলে নিজের থেকে উত্তর তৈরি করবে না। স্পষ্টভাবে উল্লেখ করবে যে কনটেন্টে এই তথ্য দেওয়া নেই।
+- কনটেন্টে কোনও তথ্য অস্পষ্ট বা অসম্পূর্ণ থাকলে সেটাও উল্লেখ করবে।
+- কনটেন্টের বক্তব্যের বাইরে গিয়ে কোনও Requirement, Obstacle, Solution বা Process কল্পনা করে যোগ করবে না।
+- প্রতিটি উত্তরের ক্ষেত্রে কনটেন্টের প্রাসঙ্গিক বক্তব্য বা তথ্যের ভিত্তি উল্লেখ করবে।
+
+কনটেন্ট:
+
+[কনটেন্ট এখানে পেস্ট করো]`,
+
+prompt2: `আপলোড করা Sales Letter Copy-টি মনোযোগ দিয়ে সম্পূর্ণ রিভিউ করো এবং Sales Letter-এর মধ্যে নিচের প্রশ্নগুলোর কী উত্তর দেওয়া হয়েছে তা Identify করো।
+
+ANALYSIS FRAMEWORK
+
+১. Requirement / Desire
+
+- Target Customer-এর মূল Requirement বা Desire কী?
+- তিনি শেষ পর্যন্ত কী অর্জন করতে চান?
+- তাঁর কাঙ্ক্ষিত Transformation কী?
+- তাঁর বর্তমান অবস্থা (Starting Point) এবং কাঙ্ক্ষিত অবস্থা (Desired End Point) কী?
+
+২. Obstacle
+
+- সেই Requirement বা Desire পূরণের পথে প্রধান বাধা বা সমস্যাগুলো কী?
+- Target Customer কেন এখনও কাঙ্ক্ষিত ফলাফল অর্জন করতে পারছেন না?
+- বাধাগুলো কি Knowledge Gap, Skill Gap, Resource Gap, Process Gap, নাকি অন্য কোনও ধরনের সমস্যা?
+- Sales Letter-এ সরাসরি উল্লেখ করা বাধা এবং পরোক্ষভাবে বোঝানো বাধাগুলো কী?
+
+৩. Solution
+
+- Sales Letter-এ সেই বাধাগুলো কাটানোর জন্য কী Solution-এর প্রতিশ্রুতি দেওয়া হয়েছে?
+- এই Solution কীভাবে Target Customer-এর Requirement বা Desire পূরণ করতে সাহায্য করবে বলে দাবি করা হয়েছে?
+- Solution-টি কি কোনও Product, Service, System, Method, Framework বা অন্য কোনও কিছুর মাধ্যমে দেওয়া হচ্ছে?
+
+৪. Process
+
+- প্রতিশ্রুত Solution কার্যকর করার সম্পূর্ণ Process-টা কী?
+- Process-এর প্রতিটি ধাপ কী?
+- ধাপগুলোর পারস্পরিক ধারাবাহিকতা কী?
+- একটি ধাপ সম্পন্ন হলে পরবর্তী ধাপে কীভাবে এগোতে হবে?
+- Product বা Offer কীভাবে এই Process-এ সাহায্য করবে?
+
+৫. Execution
+
+পুরো Process-টা বাস্তবে Execute করতে হলে কী কী করতে হবে?
+
+প্রতিটি ধাপের ক্ষেত্রে Identify করো:
+
+- ঠিক কী করতে হবে?
+- কীভাবে করতে হবে?
+- কী কী Resource, Tool বা Input প্রয়োজন?
+- সেই ধাপের Expected Output কী?
+- একটি ধাপের Output কীভাবে পরবর্তী ধাপে কাজে লাগবে?
+
+৬. Product's Mechanism
+
+- Product বা Offer-টি ঠিক কীভাবে কাজ করে?
+- এটি কোন পদ্ধতি, System, Framework, Technology বা Mechanism ব্যবহার করে?
+- এই Mechanism কীভাবে কাঙ্ক্ষিত ফলাফল অর্জনে সাহায্য করে বলে Sales Letter-এ দাবি করা হয়েছে?
+- Product-এর কোন Features কীভাবে Customer-এর সমস্যার সমাধানে সাহায্য করে?
+- Product-এর Features এবং Customer Benefits-এর মধ্যে সম্পর্ক কী?
+
+ANALYSIS RULES
+
+১. Source-Based Analysis: আপলোড করা Sales Letter Copy-কে মূল Reference হিসেবে ব্যবহার করবে। সম্পূর্ণ Sales Letter পড়ে বিশ্লেষণ করবে। শুধু Headline, Subheadline বা নির্বাচিত কিছু অংশের ভিত্তিতে সিদ্ধান্ত নেবে না।
+
+২. Direct vs. Implied Information: Sales Letter-এ সরাসরি যা বলা হয়েছে এবং যা পরোক্ষভাবে বোঝানো হয়েছে, দুটো আলাদা করে Identify করবে।
+
+৩. No Fabrication: Sales Letter-এ কোনও প্রশ্নের উত্তর না থাকলে নিজের থেকে উত্তর তৈরি করবে না। স্পষ্টভাবে উল্লেখ করবে যে Sales Letter-এ এই তথ্য দেওয়া নেই।
+
+৪. Identify Gaps: কোনও তথ্য অস্পষ্ট, অসম্পূর্ণ বা পরস্পরবিরোধী হলে তা উল্লেখ করবে।
+
+৫. Claims vs. Facts: Product Owner-এর Claims এবং বাস্তবিকভাবে প্রমাণিত Facts-কে এক করে দেখবে না। Sales Letter-এ করা কোনও প্রতিশ্রুতিকে স্বাধীনভাবে প্রমাণিত সত্য হিসেবে উপস্থাপন করবে না।
+
+৬. Preserve Context: Sales Letter-এর বক্তব্যের মূল অর্থ ও প্রেক্ষাপট বজায় রাখবে। কোনও বক্তব্যকে তার মূল প্রেক্ষাপট থেকে বিচ্ছিন্ন করে ব্যাখ্যা করবে না।
+
+৭. Evidence-Based Findings: প্রতিটি উত্তরের ক্ষেত্রে Sales Letter-এর প্রাসঙ্গিক বক্তব্য, বাক্য বা তথ্যের ভিত্তি উল্লেখ করবে।
+
+৮. No Unnecessary Recommendations: এই পর্যায়ে Sales Letter কীভাবে উন্নত করা যায়, সে বিষয়ে কোনও পরামর্শ দেবে না। শুধুমাত্র চাওয়া Analysis সম্পন্ন করবে।
+
+FINAL OUTPUT
+
+উপরের ছয়টি Analysis Category অনুযায়ী আলাদা Heading ব্যবহার করে সম্পূর্ণ Analysis সাজিয়ে দাও।
+
+প্রতিটি Category-তে প্রাসঙ্গিক তথ্য Bullet Points বা Numbered Steps-এর মাধ্যমে উপস্থাপন করো।
+
+যেখানে প্রয়োজন, Explanation, Examples এবং Step-by-Step Breakdown ব্যবহার করো।
+
+বিশেষভাবে নিশ্চিত করবে যে Requirement / Desire থেকে শুরু করে Obstacle, Solution, Process এবং Execution পর্যন্ত সম্পূর্ণ ধারাবাহিকতা পরিষ্কারভাবে বোঝা যায়।
+
+শেষে একটি সংক্ষিপ্ত Overall Analysis দেবে, যেখানে নিচের বিষয়গুলো একসঙ্গে তুলে ধরবে:
+
+- Customer কী চান?
+- তাঁকে কী বাধা দিচ্ছে?
+- Product কী Solution দেওয়ার প্রতিশ্রুতি দিচ্ছে?
+- Product-এর Mechanism কী?
+- কাঙ্ক্ষিত ফলাফল অর্জনের জন্য সম্পূর্ণ Process কী?
+
+SOURCE MATERIAL:
+
+Uploaded Sales Letter Copy.`
+};
+
+const contentInput = document.getElementById("contentInput");
+const resetContentBtn = document.getElementById("resetContentBtn");
+const prompt1El = document.getElementById("prompt1");
+const prompt2El = document.getElementById("prompt2");
+
+function updatePrompts() {
+  const val = contentInput.value;
+  const replacement = val.trim() ? val : "[কনটেন্ট এখানে পেস্ট করো]";
+  prompt1El.textContent = promptTemplates.prompt1.replace("[কনটেন্ট এখানে পেস্ট করো]", replacement);
+  prompt2El.textContent = promptTemplates.prompt2;
+}
+
+contentInput.addEventListener("input", updatePrompts);
+
+resetContentBtn.addEventListener("click", () => {
+  contentInput.value = "";
+  updatePrompts();
+  contentInput.focus();
+});
+
+updatePrompts();
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const temp = document.createElement("textarea");
+  temp.value = text;
+  temp.setAttribute("readonly", "");
+  temp.style.position = "fixed";
+  temp.style.opacity = "0";
+  document.body.appendChild(temp);
+  temp.select();
+  const ok = document.execCommand("copy");
+  temp.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+  const original = button.innerHTML;
+  try {
+    await copyText(document.getElementById(button.dataset.copy).textContent);
+    button.classList.add("copied");
+    button.innerHTML = "<span>✓</span><span>Copied to Clipboard!</span>";
+    setTimeout(() => {
+      button.innerHTML = original;
+      button.classList.remove("copied");
+    }, 2000);
+  } catch (error) {
+    button.innerHTML = "<span>Copy unavailable</span>";
+    setTimeout(() => button.innerHTML = original, 2200);
+  }
+}));
+</script>
+</body>
+</html>
