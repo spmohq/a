@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Image Resizer & Base64 Optimizer | Siva Prasad Mukherjee</title>
+    <!-- Custom Favicon -->
+    <link rel="icon" href="spm.ico" type="image/x-icon">
+
+    <!-- Google Fonts: Inter & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           Brand Palette: Couleurs aléatoires 185
+           ========================================================= */
+        :root {
+            --spm-primary: #26483c;     /* Primary Deep Green */
+            --spm-accent-pink: #fa72dc; /* Accent Pink */
+            --spm-accent-blue: #3582be; /* Ocean Blue */
+            --spm-accent-lime: #d2da7e; /* Soft Lime */
+            --spm-muted-green: #5d8d7f; /* Muted Green */
+
+            --bg-page: #edf1ef;
+            --bg-card: #ffffff;
+            --bg-subtle: #f4f7f5;
+            --border-color: #cbd7d2;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+
+            --safe-bg: #dcfce7;
+            --safe-text: #166534;
+            --safe-border: #86efac;
+
+            --warn-bg: #fef9c3;
+            --warn-text: #854d0e;
+            --warn-border: #fde047;
+
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+            --danger-border: #fca5a5;
+
+            --radius: 14px;
+            --shadow: 0 4px 16px rgba(38, 72, 60, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--text-main);
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .app-header {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            padding: 20px 24px;
+            border-bottom: 5px solid var(--spm-accent-lime);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background-color: var(--spm-accent-pink);
+            color: #111827;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 24px;
+            line-height: 1.3;
+        }
+
+        .app-header p {
+            margin: 4px 0 0 0;
+            font-size: 15px;
+            color: #d6e4de;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .card-title {
+            margin: 0 0 16px 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--spm-primary);
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--spm-muted-green);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            border: 2.5px dashed var(--spm-muted-green);
+            background-color: var(--bg-subtle);
+            border-radius: var(--radius);
+            padding: 36px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--spm-accent-blue);
+            background-color: rgba(53, 130, 190, 0.08);
+            transform: scale(1.005);
+        }
+
+        .drop-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .drop-zone p {
+            margin: 6px 0;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .drop-zone small {
+            color: var(--text-muted);
+            font-size: 14px;
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* Controls Grid */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 860px) {
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .control-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .control-header label {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--spm-primary);
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .preset-btn {
+            background-color: #ffffff;
+            color: var(--spm-primary);
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .preset-btn:hover,
+        .preset-btn.active {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            border-color: var(--spm-primary);
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 16px;
+            font-family: inherit;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: var(--text-main);
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--spm-accent-blue);
+            box-shadow: 0 0 0 3px rgba(53, 130, 190, 0.18);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--spm-accent-blue);
+            cursor: pointer;
+            margin: 10px 0 4px 0;
+        }
+
+        .range-value-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background-color: var(--spm-primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1c362d;
+        }
+
+        .btn-blue {
+            background-color: var(--spm-accent-blue);
+            color: #ffffff;
+        }
+
+        .btn-blue:hover {
+            background-color: #296b9e;
+        }
+
+        .btn-lime {
+            background-color: var(--spm-accent-lime);
+            color: var(--spm-primary);
+        }
+
+        .btn-lime:hover {
+            background-color: #c3cd6e;
+        }
+
+        .btn-reset {
+            background-color: #e2e8e5;
+            color: var(--spm-primary);
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .btn-reset:hover {
+            background-color: #cfd9d4;
+        }
+
+        /* Results Section (hidden until image loaded) */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.visible {
+            display: block;
+        }
+
+        /* Safety Badge */
+        .safety-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .safety-banner.safe {
+            background-color: var(--safe-bg);
+            color: var(--safe-text);
+            border-color: var(--safe-border);
+        }
+
+        .safety-banner.warn {
+            background-color: var(--warn-bg);
+            color: var(--warn-text);
+            border-color: var(--warn-border);
+        }
+
+        .safety-banner.danger {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            border-color: var(--danger-border);
+        }
+
+        /* Stats Dashboard Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--spm-muted-green);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .stat-box.highlight {
+            border-left-color: var(--spm-accent-blue);
+            background-color: #f0f6fb;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--spm-primary);
+            word-break: break-word;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Side-by-Side Preview */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .preview-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .preview-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: var(--spm-primary);
+        }
+
+        .preview-img-wrap {
+            background: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .preview-img-wrap img {
+            max-width: 100%;
+            height: auto;
+            max-height: 360px;
+            border-radius: 6px;
+        }
+
+        /* Output Box */
+        .output-textarea {
+            width: 100%;
+            min-height: 130px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            resize: vertical;
+            word-break: break-all;
+            margin-bottom: 14px;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--spm-primary);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--spm-accent-lime);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            font-size: 15px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 9999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border-top: 2px solid var(--spm-muted-green);
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div>
+                <span class="brand-badge">Course Utility • SPM Tool</span>
+                <h1>Course Image Resizer &amp; Base64 Optimizer</h1>
+                <p>ব্রাউজারেই ছবি রিসাইজ ও WebP/JPEG কম্প্রেস করে নিরাপদ Base64 স্ট্রিং তৈরি করুন</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="container">
+
+        <!-- 1. Upload Card -->
+        <section class="card" aria-label="Image Upload">
+            <h2 class="card-title">১. ছবি আপলোড করুন (Upload Image)</h2>
+            <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drag and drop image or click to browse">
+                <div class="drop-icon">🖼️</div>
+                <p>ছবি এখানে ড্র্যাগ অ্যান্ড ড্রপ করুন / Drag &amp; Drop Image Here</p>
+                <small>সমর্থিত ফরম্যাট: JPEG, PNG, WebP (Supported locally in browser — no server upload)</small>
+                <button type="button" class="btn btn-blue" id="btnBrowse">ছবি বেছে নিন (Choose File)</button>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+            </div>
+        </section>
+
+        <!-- 2. Controls Card -->
+        <section class="card" aria-label="Optimization Controls">
+            <h2 class="card-title">২. রিসাইজ ও কম্প্রেশন সেটিংস (Settings)</h2>
+            <div class="controls-grid">
+
+                <!-- Max Width -->
+                <div class="control-box">
+                    <div class="control-header">
+                        <label for="maxWidth">সর্বোচ্চ প্রস্থ / Max Width (px)</label>
+                        <button type="button" class="btn btn-reset" id="resetWidth">Reset</button>
+                    </div>
+                    <div class="preset-row">
+                        <button type="button" class="preset-btn" data-width="600">600</button>
+                        <button type="button" class="preset-btn active" data-width="800">800</button>
+                        <button type="button" class="preset-btn" data-width="1000">1000</button>
+                        <button type="button" class="preset-btn" data-width="1200">1200</button>
+                    </div>
+                    <input type="number" id="maxWidth" value="800" min="100" max="4000" step="10">
+                </div>
+
+                <!-- Output Format -->
+                <div class="control-box">
+                    <div class="control-header">
+                        <label for="outputFormat">আউটপুট ফরম্যাট / Format</label>
+                        <button type="button" class="btn btn-reset" id="resetFormat">Reset</button>
+                    </div>
+                    <select id="outputFormat">
+                        <option value="image/webp" selected>WebP (সেরা কম্প্রেশন / Recommended)</option>
+                        <option value="image/jpeg">JPEG (সর্বত্র সমর্থিত / Universal)</option>
+                    </select>
+                </div>
+
+                <!-- Quality Slider -->
+                <div class="control-box">
+                    <div class="control-header">
+                        <label for="qualitySlider">কোয়ালিটি / Quality</label>
+                        <button type="button" class="btn btn-reset" id="resetQuality">Reset</button>
+                    </div>
+                    <input type="range" id="qualitySlider" min="0.1" max="1.0" step="0.05" value="0.75">
+                    <div class="range-value-row">
+                        <span>0.1 (হালকা)</span>
+                        <span id="qualityVal" style="color:var(--spm-primary);font-weight:700;">0.75 (75%)</span>
+                        <span>1.0 (উচ্চ)</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Results Section -->
+        <div class="results-section" id="resultsSection">
+
+            <!-- Detailed Size Dashboard -->
+            <section class="card" aria-label="Size Dashboard">
+                <h2 class="card-title">৩. সাইজ ও সেফটি ড্যাশবোর্ড (Size Dashboard)</h2>
+
+                <!-- Color-coded Safety Badge -->
+                <div class="safety-banner safe" id="safetyBanner">
+                    <span id="safetyText">নিরাপদ সাইজ (Safe for Course Platforms)</span>
+                    <span id="safetyBadgeValue">&le; 120 KB Base64</span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">আসল সাইজ (Original Size)</div>
+                        <div class="stat-value" id="statOrigSize">-</div>
+                        <div class="stat-sub" id="statOrigDim">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">অপ্টিমাইজড সাইজ (Optimized)</div>
+                        <div class="stat-value" id="statOptSize">-</div>
+                        <div class="stat-sub" id="statOptDim">-</div>
+                    </div>
+                    <div class="stat-box highlight">
+                        <div class="stat-label">Base64 সাইজ (Exact Base64)</div>
+                        <div class="stat-value" id="statBase64KB">-</div>
+                        <div class="stat-sub" id="statBase64Chars">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">সাশ্রয় (Percentage Saved)</div>
+                        <div class="stat-value" id="statSaved">-</div>
+                        <div class="stat-sub" id="statFormatLabel">WebP</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Side-by-Side Preview -->
+            <section class="card" aria-label="Side by Side Preview">
+                <h2 class="card-title">৪. তুলনামূলক প্রিভিউ (Original vs Optimized)</h2>
+                <div class="preview-grid">
+                    <div class="preview-box">
+                        <h3>আসল ছবি (Original Image)</h3>
+                        <div class="preview-img-wrap">
+                            <img id="previewOriginal" alt="Original Preview">
+                        </div>
+                    </div>
+                    <div class="preview-box">
+                        <h3>অপ্টিমাইজড ছবি (Optimized Image)</h3>
+                        <div class="preview-img-wrap">
+                            <img id="previewOptimized" alt="Optimized Preview">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Base64 Output & Actions -->
+            <section class="card" aria-label="Base64 Output">
+                <div class="card-title">
+                    <span>৫. Base64 আউটপুট ও এক্সপোর্ট (Export &amp; Copy)</span>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="truncateToggle" checked>
+                        <span>পারফরম্যান্সের জন্য সংক্ষিপ্ত প্রিভিউ (Truncate preview)</span>
+                    </label>
+                </div>
+
+                <textarea class="output-textarea" id="base64Output" readonly aria-label="Base64 String Output"></textarea>
+
+                <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="btnCopyBase64">📋 Copy Base64 String</button>
+                    <button type="button" class="btn btn-blue" id="btnCopyImgTag">&lt;/&gt; Copy HTML &lt;img&gt; Tag</button>
+                    <button type="button" class="btn btn-lime" id="btnDownload">⬇️ Download Optimized Image</button>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Hidden processing canvas -->
+    <canvas id="workCanvas" style="display:none;"></canvas>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Footer with Dynamic Year -->
+    <footer class="app-footer">
+        &copy; <span id="currentYear"></span> <strong>Siva Prasad Mukherjee</strong>. All Rights Reserved.
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Auto-updating copyright year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+            // State
+            let origFile = null;
+            let origImage = new Image();
+            let origObjectUrl = null;
+            let fullBase64 = '';
+            let optBlob = null;
+            let optWidth = 0;
+            let optHeight = 0;
+
+            // DOM Elements
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+            const btnBrowse = document.getElementById('btnBrowse');
+            const maxWidthInput = document.getElementById('maxWidth');
+            const outputFormatSelect = document.getElementById('outputFormat');
+            const qualitySlider = document.getElementById('qualitySlider');
+            const qualityVal = document.getElementById('qualityVal');
+            const presetBtns = document.querySelectorAll('.preset-btn');
+
+            const resultsSection = document.getElementById('resultsSection');
+            const safetyBanner = document.getElementById('safetyBanner');
+            const safetyText = document.getElementById('safetyText');
+            const safetyBadgeValue = document.getElementById('safetyBadgeValue');
+
+            const statOrigSize = document.getElementById('statOrigSize');
+            const statOrigDim = document.getElementById('statOrigDim');
+            const statOptSize = document.getElementById('statOptSize');
+            const statOptDim = document.getElementById('statOptDim');
+            const statBase64KB = document.getElementById('statBase64KB');
+            const statBase64Chars = document.getElementById('statBase64Chars');
+            const statSaved = document.getElementById('statSaved');
+            const statFormatLabel = document.getElementById('statFormatLabel');
+
+            const previewOriginal = document.getElementById('previewOriginal');
+            const previewOptimized = document.getElementById('previewOptimized');
+            const base64Output = document.getElementById('base64Output');
+            const truncateToggle = document.getElementById('truncateToggle');
+            const workCanvas = document.getElementById('workCanvas');
+            const toast = document.getElementById('toast');
+
+            // Helpers
+            let toastTimer = null;
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+            }
+
+            function formatBytes(bytes) {
+                if (bytes < 1024) return `${bytes} B`;
+                if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(2)} KB`;
+                return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+            }
+
+            function updatePresetActiveState() {
+                const current = String(maxWidthInput.value);
+                presetBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.width === current);
+                });
+            }
+
+            function updateBase64Preview() {
+                if (!fullBase64) {
+                    base64Output.value = '';
+                    return;
+                }
+                if (truncateToggle.checked && fullBase64.length > 600) {
+                    base64Output.value = `${fullBase64.slice(0, 320)}\n\n... [ ${fullBase64.length - 500} characters hidden for smooth preview — Copy button copies the FULL string ] ...\n\n${fullBase64.slice(-180)}`;
+                } else {
+                    base64Output.value = fullBase64;
+                }
+            }
+
+            function copyText(text, successMsg) {
+                if (!text) return;
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(successMsg))
+                        .catch(() => fallbackCopy(text, successMsg));
+                } else {
+                    fallbackCopy(text, successMsg);
+                }
+            }
+
+            function fallbackCopy(text, successMsg) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg);
+                } catch (e) {
+                    showToast('কপি করা যায়নি, অনুগ্রহ করে ম্যানুয়ালি কপি করুন।');
+                }
+                ta.remove();
+            }
+
+            // Main Canvas Resize & Compression
+            function processImage() {
+                if (!origFile || !origImage.naturalWidth) return;
+
+                const maxW = Math.max(50, Number(maxWidthInput.value) || 800);
+                const mimeType = outputFormatSelect.value;
+                const quality = parseFloat(qualitySlider.value) || 0.75;
+
+                // Calculate aspect-ratio-preserving dimensions
+                let targetW = origImage.naturalWidth;
+                let targetH = origImage.naturalHeight;
+                if (targetW > maxW) {
+                    targetH = Math.round((targetH * maxW) / targetW);
+                    targetW = maxW;
+                }
+
+                optWidth = targetW;
+                optHeight = targetH;
+
+                workCanvas.width = targetW;
+                workCanvas.height = targetH;
+                const ctx = workCanvas.getContext('2d');
+
+                // White background when exporting to JPEG (handles PNG transparency)
+                if (mimeType === 'image/jpeg') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, targetW, targetH);
+                } else {
+                    ctx.clearRect(0, 0, targetW, targetH);
+                }
+
+                ctx.drawImage(origImage, 0, 0, targetW, targetH);
+
+                // Export Data URL (Base64)
+                fullBase64 = workCanvas.toDataURL(mimeType, quality);
+                previewOptimized.src = fullBase64;
+                updateBase64Preview();
+
+                // Export Blob for exact byte size & download
+                workCanvas.toBlob(blob => {
+                    if (!blob) return;
+                    optBlob = blob;
+
+                    const base64Bytes = new Blob([fullBase64]).size;
+                    const base64KB = base64Bytes / 1024;
+                    const savedPct = origFile.size > 0
+                        ? (((origFile.size - blob.size) / origFile.size) * 100)
+                        : 0;
+
+                    // Update Dashboard Stats
+                    statOrigSize.textContent = formatBytes(origFile.size);
+                    statOrigDim.textContent = `${origImage.naturalWidth} × ${origImage.naturalHeight} px`;
+                    statOptSize.textContent = `${formatBytes(blob.size)} (${blob.size.toLocaleString()} B)`;
+                    statOptDim.textContent = `${optWidth} × ${optHeight} px`;
+                    statBase64KB.textContent = `${base64KB.toFixed(2)} KB`;
+                    statBase64Chars.textContent = `${fullBase64.length.toLocaleString()} chars`;
+                    statSaved.textContent = savedPct >= 0
+                        ? `${savedPct.toFixed(1)}% কম`
+                        : `+${Math.abs(savedPct).toFixed(1)}% বেশি`;
+                    statFormatLabel.textContent = mimeType === 'image/webp' ? 'WebP' : 'JPEG';
+
+                    // Color-coded Safety Badge for Course Platforms
+                    safetyBanner.classList.remove('safe', 'warn', 'danger');
+                    if (base64KB <= 120) {
+                        safetyBanner.classList.add('safe');
+                        safetyText.textContent = '✅ কোর্স প্ল্যাটফর্মের জন্য নিরাপদ (Safe for Embedding)';
+                        safetyBadgeValue.textContent = `${base64KB.toFixed(1)} KB (≤ 120 KB)`;
+                    } else if (base64KB <= 300) {
+                        safetyBanner.classList.add('warn');
+                        safetyText.textContent = '⚠️ মাঝারি সাইজ — একাধিক ছবির ক্ষেত্রে সতর্ক থাকুন (Moderate)';
+                        safetyBadgeValue.textContent = `${base64KB.toFixed(1)} KB (120–300 KB)`;
+                    } else {
+                        safetyBanner.classList.add('danger');
+                        safetyText.textContent = '❌ অনেক বড়! কোয়ালিটি বা প্রস্থ কমান (Too Large for Base64)';
+                        safetyBadgeValue.textContent = `${base64KB.toFixed(1)} KB (> 300 KB)`;
+                    }
+
+                    resultsSection.classList.add('visible');
+                }, mimeType, quality);
+            }
+
+            // Load Selected File
+            function handleFile(file) {
+                if (!file) return;
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                    showToast('অনুগ্রহ করে JPEG, PNG অথবা WebP ছবি আপলোড করুন।');
+                    return;
+                }
+
+                origFile = file;
+                if (origObjectUrl) URL.revokeObjectURL(origObjectUrl);
+                origObjectUrl = URL.createObjectURL(file);
+
+                origImage = new Image();
+                origImage.onload = () => {
+                    previewOriginal.src = origObjectUrl;
+                    processImage();
+                    showToast('ছবি অপ্টিমাইজ সম্পন্ন হয়েছে ✓');
+                };
+                origImage.src = origObjectUrl;
+            }
+
+            // Event Listeners: Upload
+            btnBrowse.addEventListener('click', (e) => {
+                e.stopPropagation();
+                fileInput.click();
+            });
+
+            dropZone.addEventListener('click', () => fileInput.click());
+            dropZone.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInput.click();
+                }
+            });
+
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files && fileInput.files[0]) {
+                    handleFile(fileInput.files[0]);
+                }
+            });
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+
+            dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Event Listeners: Controls
+            presetBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    maxWidthInput.value = btn.dataset.width;
+                    updatePresetActiveState();
+                    processImage();
+                });
+            });
+
+            maxWidthInput.addEventListener('input', () => {
+                updatePresetActiveState();
+                processImage();
+            });
+
+            outputFormatSelect.addEventListener('change', processImage);
+
+            qualitySlider.addEventListener('input', () => {
+                const q = parseFloat(qualitySlider.value);
+                qualityVal.textContent = `${q.toFixed(2)} (${Math.round(q * 100)}%)`;
+                processImage();
+            });
+
+            // Individual Reset Buttons
+            document.getElementById('resetWidth').addEventListener('click', () => {
+                maxWidthInput.value = 800;
+                updatePresetActiveState();
+                processImage();
+                showToast('Max Width 800px-এ রিসেট হয়েছে।');
+            });
+
+            document.getElementById('resetFormat').addEventListener('click', () => {
+                outputFormatSelect.value = 'image/webp';
+                processImage();
+                showToast('Format WebP-তে রিসেট হয়েছে।');
+            });
+
+            document.getElementById('resetQuality').addEventListener('click', () => {
+                qualitySlider.value = 0.75;
+                qualityVal.textContent = '0.75 (75%)';
+                processImage();
+                showToast('Quality 0.75-এ রিসেট হয়েছে।');
+            });
+
+            // Truncate Preview Toggle
+            truncateToggle.addEventListener('change', updateBase64Preview);
+
+            // Output Actions
+            document.getElementById('btnCopyBase64').addEventListener('click', () => {
+                copyText(fullBase64, 'সম্পূর্ণ Base64 স্ট্রিং কপি হয়েছে ✓');
+            });
+
+            document.getElementById('btnCopyImgTag').addEventListener('click', () => {
+                if (!fullBase64) return;
+                const altName = origFile ? origFile.name.replace(/\.[^.]+$/, '') : 'Course Lesson Image';
+                const imgTag = `<img src="${fullBase64}" alt="${altName}" width="${optWidth}" height="${optHeight}" loading="lazy" style="max-width:100%;height:auto;">`;
+                copyText(imgTag, 'HTML <img> ট্যাগ কপি হয়েছে ✓');
+            });
+
+            document.getElementById('btnDownload').addEventListener('click', () => {
+                if (!optBlob) return;
+                const ext = outputFormatSelect.value === 'image/webp' ? 'webp' : 'jpg';
+                const baseName = origFile ? origFile.name.replace(/\.[^.]+$/, '') : 'optimized-course-image';
+                const url = URL.createObjectURL(optBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${baseName}-${optWidth}w.${ext}`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast(`ডাউনলোড শুরু হয়েছে (.${ext})!`);
+            });
+        })();
+    </script>
+</body>
+</html>
