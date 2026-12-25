@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Background Remover</title>
+  <!-- Favicon referencing spm.ico with an inline SVG fallback -->
+  <link rel="icon" href="spm.ico" type="image/x-icon">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2326483c'/%3E%3Crect x='14' y='14' width='18' height='18' fill='%23d2da7e'/%3E%3Crect x='32' y='14' width='18' height='18' fill='%235d8d7f'/%3E%3Crect x='14' y='32' width='18' height='18' fill='%235d8d7f'/%3E%3Crect x='32' y='32' width='18' height='18' fill='%23fa72dc'/%3E%3C/svg%3E" type="image/svg+xml">
+  <style>
+    /* =====================================================================
+       Couleurs aléatoires 185 Palette & Design Tokens
+       100% Offline CSS (No CDNs, No External Fonts)
+    ===================================================================== */
+    :root {
+      --primary: #26483c;        /* Deep forest green */
+      --primary-hover: #1d382f;
+      --accent-pink: #fa72dc;    /* Pink accent */
+      --accent-pink-dark: #d94eb8;
+      --secondary-blue: #3582be; /* Blue secondary/action */
+      --secondary-blue-hover: #296b9e;
+      --highlight-lime: #d2da7e; /* Olive-lime soft highlight */
+      --sage: #5d8d7f;           /* Sage green accents/borders */
+      --sage-light: #e8f0ed;
+      --bg-page: #f4f7f6;
+      --bg-surface: #ffffff;
+      --text-main: #1b2e27;
+      --text-muted: #4e695f;
+      --border-color: #c5d6d0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 6px rgba(38, 72, 60, 0.08);
+      --shadow-md: 0 6px 20px rgba(38, 72, 60, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* =====================================================================
+       Header
+    ===================================================================== */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 3px solid var(--accent-pink);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--highlight-lime) 50%, var(--accent-pink) 50%);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--highlight-lime);
+      opacity: 0.95;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       Buttons & Inputs
+    ===================================================================== */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-secondary {
+      background-color: var(--secondary-blue);
+      color: #ffffff;
+      border-color: var(--secondary-blue);
+    }
+    .btn-secondary:hover { background-color: var(--secondary-blue-hover); }
+
+    .btn-accent {
+      background-color: var(--accent-pink);
+      color: #1a0d17;
+      border-color: var(--accent-pink-dark);
+    }
+    .btn-accent:hover { filter: brightness(0.95); }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--sage);
+    }
+    .btn-outline:hover {
+      background-color: var(--sage-light);
+    }
+
+    .btn-header {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: var(--sage);
+    }
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+    }
+
+    .btn-mini-reset {
+      background: var(--sage-light);
+      color: var(--primary);
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .btn-mini-reset:hover {
+      background: var(--highlight-lime);
+      border-color: var(--primary);
+    }
+
+    /* =====================================================================
+       Main Layout (Responsive Sidebar + Canvas Workspace)
+    ===================================================================== */
+    .app-layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Sidebar Toolbar */
+    .sidebar {
+      width: 315px;
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+      border-right: 2px solid var(--border-color);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+    }
+
+    /* Tool Selector Grid */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      flex-direction: column;
+      padding: 10px 8px;
+      font-size: 0.78rem;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      gap: 4px;
+    }
+    .tool-btn:hover {
+      border-color: var(--sage);
+      background-color: var(--sage-light);
+    }
+    .tool-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--accent-pink);
+    }
+    .tool-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .control-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .control-value {
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary-blue);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .control-header-right {
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid var(--sage);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--secondary-blue);
+      box-shadow: 0 0 0 2px rgba(53, 130, 190, 0.2);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .color-swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preview-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+    .preview-swatch:hover { transform: scale(1.08); }
+    .preview-swatch.active {
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .swatch-checker {
+      background-image:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      background-color: #ffffff;
+    }
+
+    input[type="color"] {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 2px solid var(--sage);
+      border-radius: 6px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .picked-color-display {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      background: #ffffff;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+    .picked-chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #888;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       Canvas Workspace
+    ===================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background-color: #e2eae7;
+      position: relative;
+    }
+
+    .workspace-topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1.5px solid var(--border-color);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .status-pill {
+      background-color: var(--highlight-lime);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: auto;
+      position: relative;
+    }
+
+    /* Dropzone (Empty State) */
+    .dropzone {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--bg-surface);
+      border: 3px dashed var(--sage);
+      border-radius: var(--radius-lg);
+      padding: 48px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--accent-pink);
+      background-color: #fef6fc;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .dropzone-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--sage-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dropzone h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .dropzone p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Canvas Wrapper with live transparency background */
+    .canvas-wrapper {
+      display: none;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--sage);
+      overflow: hidden;
+      max-width: 100%;
+      max-height: 100%;
+      line-height: 0;
+      touch-action: none;
+    }
+    .canvas-wrapper.visible {
+      display: inline-block;
+    }
+
+    .canvas-wrapper.bg-checker {
+      background-image:
+        linear-gradient(45deg, #d0d7d5 25%, transparent 25%),
+        linear-gradient(-45deg, #d0d7d5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d0d7d5 75%),
+        linear-gradient(-45deg, transparent 75%, #d0d7d5 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #ffffff;
+    }
+
+    #canvasTransform {
+      transform-origin: center center;
+      transition: transform 0.06s ease-out;
+      will-change: transform;
+    }
+
+    #mainCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 210px);
+      width: auto;
+      height: auto;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--sage-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px 4px;
+    }
+    .zoom-level {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 42px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .export-note {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: var(--sage-light);
+      border-left: 3px solid var(--secondary-blue);
+      padding: 6px 8px;
+      border-radius: 4px;
+      line-height: 1.35;
+    }
+
+    /* Custom brush cursor overlay */
+    #brushCursor {
+      position: fixed;
+      pointer-events: none;
+      border: 2px solid var(--accent-pink);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      z-index: 100;
+    }
+
+    /* Toast notification (instead of alert) */
+    #toast {
+      position: fixed;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 2px solid var(--highlight-lime);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       Footer
+    ===================================================================== */
+    footer {
+      background-color: var(--primary);
+      color: #d7e4df;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      border-top: 2px solid var(--sage);
+    }
+    footer strong {
+      color: var(--highlight-lime);
+    }
+
+    /* =====================================================================
+       Responsive Mobile Adaptations
+    ===================================================================== */
+    @media (max-width: 860px) {
+      .app-layout {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+        max-height: none;
+      }
+      #mainCanvas {
+        max-height: 60vh;
+      }
+      .canvas-stage {
+        min-height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26483c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Offline Background Remover</h1>
+        <p>100% private browser-based transparent PNG creator</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/*" hidden>
+      <button type="button" class="btn-header" id="uploadBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload Image
+      </button>
+      <button type="button" class="btn-header" id="undoBtn" disabled title="Undo (Ctrl+Z)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        Undo
+      </button>
+      <button type="button" class="btn-header" id="redoBtn" disabled title="Redo (Ctrl+Y)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        Redo
+      </button>
+      <button type="button" class="btn-header" id="resetImageBtn" disabled>
+        Reset Image
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="app-layout">
+
+    <!-- Left Sidebar Toolbar -->
+    <aside class="sidebar">
+
+      <!-- Tools Panel -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Removal Tools</span>
+        </div>
+        <div class="tool-grid">
+          <button type="button" class="tool-btn active" data-tool="auto" title="Remove matching outer corner background">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8L19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2L19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2L11 5"/></svg>
+            Auto Corner
+          </button>
+          <button type="button" class="tool-btn" data-tool="wand" title="Click inside trapped gaps (under arms, saree folds) to flood-fill remove">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>
+            Magic Wand
+          </button>
+          <button type="button" class="tool-btn" data-tool="global" title="Click any color to remove it everywhere in the image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+            Global Color
+          </button>
+          <button type="button" class="tool-btn" data-tool="pan" title="Drag to pan around zoomed image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+            Pan / Move
+          </button>
+          <button type="button" class="tool-btn" data-tool="erase" title="Manually erase pixels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+            Eraser Brush
+          </button>
+          <button type="button" class="tool-btn" data-tool="restore" title="Restore erased pixels from original image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+            Restore Brush
+          </button>
+        </div>
+      </section>
+
+      <!-- Magic Wand / Color Removal Settings -->
+      <section class="panel" id="colorSettingsPanel">
+        <div class="panel-title">
+          <span>Color Removal Settings</span>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="toleranceSlider">Tolerance / Sensitivity</label>
+            <div class="control-header-right">
+              <span class="control-value" id="toleranceValue">30</span>
+              <button type="button" class="btn-mini-reset" id="resetToleranceBtn">Reset</button>
+            </div>
+          </div>
+          <input type="range" id="toleranceSlider" min="0" max="100" value="30">
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="featherSlider">Edge Feathering</label>
+            <div class="control-header-right">
+              <span class="control-value" id="featherValue">12</span>
+              <button type="button" class="btn-mini-reset" id="resetFeatherBtn">Reset</button>
+            </div>
+          </div>
+          <input type="range" id="featherSlider" min="0" max="50" value="12">
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="contiguousCheck" checked>
+          <span>Contiguous flood-fill (connected area)</span>
+        </label>
+
+        <div class="picked-color-display" id="pickedColorBox">
+          <div class="picked-chip" id="pickedColorChip" style="background-color: #ffffff;"></div>
+          <span id="pickedColorLabel">Sample: Auto Corners</span>
+        </div>
+
+        <button type="button" class="btn-secondary" id="applyAutoBtn" disabled>
+          Apply Auto Corner Removal
+        </button>
+      </section>
+
+      <!-- Brush Settings -->
+      <section class="panel" id="brushSettingsPanel">
+        <div class="panel-title">
+          <span>Brush Settings</span>
+        </div>
+        <div class="control-group">
+          <div class="control-header">
+            <label for="brushSizeSlider">Brush Size</label>
+            <div class="control-header-right">
+              <span class="control-value" id="brushSizeValue">28px</span>
+              <button type="button" class="btn-mini-reset" id="resetBrushSizeBtn">Reset</button>
+            </div>
+          </div>
+          <input type="range" id="brushSizeSlider" min="4" max="150" value="28">
+        </div>
+        <div class="control-group">
+          <div class="control-header">
+            <label for="brushHardnessSlider">Brush Softness</label>
+            <div class="control-header-right">
+              <span class="control-value" id="brushHardnessValue">20%</span>
+              <button type="button" class="btn-mini-reset" id="resetBrushHardnessBtn">Reset</button>
+            </div>
+          </div>
+          <input type="range" id="brushHardnessSlider" min="0" max="100" value="20">
+        </div>
+      </section>
+
+      <!-- Preview Background -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Preview Background</span>
+        </div>
+        <div class="color-swatch-row">
+          <button type="button" class="preview-swatch swatch-checker active" data-bg="checker" title="Checkerboard (Transparent)"></button>
+          <button type="button" class="preview-swatch" data-bg="#ffffff" style="background:#ffffff;" title="White Preview"></button>
+          <button type="button" class="preview-swatch" data-bg="#000000" style="background:#000000;" title="Black Preview"></button>
+          <button type="button" class="preview-swatch" data-bg="#26483c" style="background:#26483c;" title="Forest Green"></button>
+          <button type="button" class="preview-swatch" data-bg="#fa72dc" style="background:#fa72dc;" title="Pink Accent"></button>
+          <input type="color" id="customBgColor" value="#3582be" title="Custom Preview Color">
+        </div>
+      </section>
+
+      <!-- Export Panel -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Export Transparent PNG</span>
+        </div>
+        <div class="control-group">
+          <div class="control-header">
+            <label for="filenameInput">Filename</label>
+            <button type="button" class="btn-mini-reset" id="resetFilenameBtn">Reset</button>
+          </div>
+          <input type="text" id="filenameInput" value="image-no-bg" placeholder="output-filename">
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="cropContentCheck" checked>
+          <span>Auto-trim empty transparent borders</span>
+        </label>
+        <button type="button" class="btn-primary" id="downloadBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Transparent PNG
+        </button>
+        <p class="export-note">
+          <strong>Tip:</strong> Always export as <strong>PNG</strong> (not JPG). JPG files cannot store transparency and will turn empty areas solid black.
+        </p>
+      </section>
+
+    </aside>
+
+    <!-- Main Canvas Area -->
+    <main class="workspace">
+      <div class="workspace-topbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="status-pill" id="modeBadge">Mode: Auto Corner</span>
+          <span id="imageMeta" style="color:var(--text-muted); font-weight:600;">No image loaded</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="zoom-controls" aria-label="Zoom controls">
+            <button type="button" class="btn-mini-reset" id="zoomOutBtn" title="Zoom Out">−</button>
+            <span class="zoom-level" id="zoomLevel">100%</span>
+            <button type="button" class="btn-mini-reset" id="zoomInBtn" title="Zoom In">+</button>
+            <button type="button" class="btn-mini-reset" id="zoomResetBtn" title="Reset Zoom & Pan">100%</button>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="compareBtn" disabled>
+            Hold to Compare (Original)
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <!-- Empty State Dropzone -->
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload or drop an image">
+          <div class="dropzone-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <h2>Drop an image here or click to browse</h2>
+          <p>Supports PNG, JPG, and WebP. Processed 100% locally in your browser — nothing is ever uploaded.</p>
+          <span class="btn btn-accent">Choose Image File</span>
+        </div>
+
+        <!-- Live Canvas -->
+        <div class="canvas-wrapper bg-checker" id="canvasWrapper">
+          <div id="canvasTransform">
+            <canvas id="mainCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Custom Brush Cursor -->
+  <div id="brushCursor"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; <span id="copyrightYear"></span> <strong>Siva Prasad Mukherjee</strong>. Offline Background Remover — 100% Client-Side Canvas Engine.
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         Dynamic Copyright Year
+      ------------------------------------------------------------------- */
+      document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+
+      /* -------------------------------------------------------------------
+         DOM References
+      ------------------------------------------------------------------- */
+      const fileInput = document.getElementById("fileInput");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const dropzone = document.getElementById("dropzone");
+      const canvasWrapper = document.getElementById("canvasWrapper");
+      const canvasTransform = document.getElementById("canvasTransform");
+      const mainCanvas = document.getElementById("mainCanvas");
+      const ctx = mainCanvas.getContext("2d", { willReadFrequently: true });
+      const brushCursor = document.getElementById("brushCursor");
+
+      const zoomOutBtn = document.getElementById("zoomOutBtn");
+      const zoomInBtn = document.getElementById("zoomInBtn");
+      const zoomResetBtn = document.getElementById("zoomResetBtn");
+      const zoomLevelEl = document.getElementById("zoomLevel");
+      const canvasStage = document.getElementById("canvasStage");
+
+      const undoBtn = document.getElementById("undoBtn");
+      const redoBtn = document.getElementById("redoBtn");
+      const resetImageBtn = document.getElementById("resetImageBtn");
+      const compareBtn = document.getElementById("compareBtn");
+      const applyAutoBtn = document.getElementById("applyAutoBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+
+      const toolBtns = document.querySelectorAll(".tool-btn");
+      const modeBadge = document.getElementById("modeBadge");
+      const imageMeta = document.getElementById("imageMeta");
+
+      const toleranceSlider = document.getElementById("toleranceSlider");
+      const toleranceValue = document.getElementById("toleranceValue");
+      const featherSlider = document.getElementById("featherSlider");
+      const featherValue = document.getElementById("featherValue");
+      const contiguousCheck = document.getElementById("contiguousCheck");
+      const pickedColorChip = document.getElementById("pickedColorChip");
+      const pickedColorLabel = document.getElementById("pickedColorLabel");
+
+      const brushSizeSlider = document.getElementById("brushSizeSlider");
+      const brushSizeValue = document.getElementById("brushSizeValue");
+      const brushHardnessSlider = document.getElementById("brushHardnessSlider");
+      const brushHardnessValue = document.getElementById("brushHardnessValue");
+
+      const previewSwatches = document.querySelectorAll(".preview-swatch");
+      const customBgColor = document.getElementById("customBgColor");
+
+      const filenameInput = document.getElementById("filenameInput");
+      const cropContentCheck = document.getElementById("cropContentCheck");
+      const toastEl = document.getElementById("toast");
+
+      /* -------------------------------------------------------------------
+         Application State
+      ------------------------------------------------------------------- */
+      let hasImage = false;
+      let originalFileName = "image";
+      let currentTool = "auto"; // auto | wand | global | pan | erase | restore
+
+      // Zoom & Pan state
+      let zoom = 1;
+      let panX = 0;
+      let panY = 0;
+      let isPanning = false;
+      let panStartX = 0;
+      let panStartY = 0;
+      let panOriginX = 0;
+      let panOriginY = 0;
+
+      // Original untouched pixel buffer & working canvas
+      let originalImageData = null;
+      let workingImageData = null;
+
+      // Undo / Redo History (stored as ImageData snapshots, capped for memory)
+      const MAX_HISTORY = 20;
+      let historyStack = [];
+      let historyIndex = -1;
+
+      // Brush drawing state
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      // Compare original toggle state
+      let isComparing = false;
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      /* -------------------------------------------------------------------
+         Undo / Redo History Management
+      ------------------------------------------------------------------- */
+      function updateHistoryButtons() {
+        undoBtn.disabled = historyIndex <= 0;
+        redoBtn.disabled = historyIndex >= historyStack.length - 1;
+      }
+
+      function cloneImageData(imgData) {
+        return new ImageData(new Uint8ClampedArray(imgData.data), imgData.width, imgData.height);
+      }
+
+      function pushHistory() {
+        if (!workingImageData) return;
+        // Trim any redo branch ahead of current index
+        if (historyIndex < historyStack.length - 1) {
+          historyStack = historyStack.slice(0, historyIndex + 1);
+        }
+        historyStack.push(cloneImageData(workingImageData));
+        if (historyStack.length > MAX_HISTORY) {
+          historyStack.shift();
+        } else {
+          historyIndex++;
+        }
+        updateHistoryButtons();
+      }
+
+      undoBtn.addEventListener("click", () => {
+        if (historyIndex > 0) {
+          historyIndex--;
+          workingImageData = cloneImageData(historyStack[historyIndex]);
+          ctx.putImageData(workingImageData, 0, 0);
+          updateHistoryButtons();
+          showToast("Undid last change");
+        }
+      });
+
+      redoBtn.addEventListener("click", () => {
+        if (historyIndex < historyStack.length - 1) {
+          historyIndex++;
+          workingImageData = cloneImageData(historyStack[historyIndex]);
+          ctx.putImageData(workingImageData, 0, 0);
+          updateHistoryButtons();
+          showToast("Redid change");
+        }
+      });
+
+      resetImageBtn.addEventListener("click", () => {
+        if (!hasImage || !originalImageData) return;
+        workingImageData = cloneImageData(originalImageData);
+        ctx.putImageData(workingImageData, 0, 0);
+        pushHistory();
+        zoom = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+        showToast("Image reset to original");
+      });
+
+      // Keyboard shortcuts for Undo (Ctrl+Z) & Redo (Ctrl+Y / Ctrl+Shift+Z)
+      window.addEventListener("keydown", (e) => {
+        if (!hasImage) return;
+        const isMod = e.ctrlKey || e.metaKey;
+        if (!isMod) return;
+        if (e.key.toLowerCase() === "z" && !e.shiftKey) {
+          e.preventDefault();
+          undoBtn.click();
+        } else if (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey)) {
+          e.preventDefault();
+          redoBtn.click();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         Robust Offline Image Loading (File Input, Drag & Drop, Paste)
+      ------------------------------------------------------------------- */
+      function initCanvasWithImage(img, fileName) {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        if (!w || !h) {
+          showToast("Could not read image dimensions.");
+          return;
+        }
+
+        mainCanvas.width = w;
+        mainCanvas.height = h;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        originalImageData = ctx.getImageData(0, 0, w, h);
+        workingImageData = cloneImageData(originalImageData);
+
+        hasImage = true;
+        originalFileName = (fileName || "image").replace(/\.[^/.]+$/, "");
+        filenameInput.value = `${originalFileName}-no-bg`;
+        imageMeta.textContent = `${w} × ${h} px`;
+
+        // Reset zoom & pan
+        zoom = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+
+        // Reset history
+        historyStack = [cloneImageData(workingImageData)];
+        historyIndex = 0;
+        updateHistoryButtons();
+
+        // Switch UI from dropzone to canvas
+        dropzone.style.display = "none";
+        canvasWrapper.classList.add("visible");
+
+        // Enable action buttons
+        applyAutoBtn.disabled = false;
+        downloadBtn.disabled = false;
+        resetImageBtn.disabled = false;
+        compareBtn.disabled = false;
+
+        showToast(`Loaded ${w} × ${h} image`);
+      }
+
+      function loadImageFile(file) {
+        if (!file) return;
+        const isImage = (file.type && file.type.startsWith("image/")) ||
+          /\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name || "");
+        if (!isImage) {
+          showToast("Please select a valid image file (PNG, JPG, WebP, GIF, BMP).");
+          return;
+        }
+
+        showToast("Loading image...");
+
+        const loadViaObjectURL = () => {
+          let objectUrl = "";
+          try {
+            objectUrl = URL.createObjectURL(file);
+            const fallbackImg = new Image();
+            fallbackImg.onload = () => {
+              initCanvasWithImage(fallbackImg, file.name);
+              URL.revokeObjectURL(objectUrl);
+            };
+            fallbackImg.onerror = () => {
+              if (objectUrl) URL.revokeObjectURL(objectUrl);
+              showToast("Failed to decode image file.");
+            };
+            fallbackImg.src = objectUrl;
+          } catch (err) {
+            showToast("Unable to load this image in your browser.");
+          }
+        };
+
+        try {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => initCanvasWithImage(img, file.name);
+            img.onerror = () => loadViaObjectURL();
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => loadViaObjectURL();
+          reader.readAsDataURL(file);
+        } catch (err) {
+          loadViaObjectURL();
+        }
+      }
+
+      // Direct click triggers on Upload button and Dropzone
+      uploadBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      // Handle file selection and clear input so the same file can be re-uploaded
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          loadImageFile(file);
+        }
+        fileInput.value = "";
+      });
+
+      // Drag-and-drop on both the empty dropzone and active canvas workspace
+      [dropzone, canvasStage].forEach((zone) => {
+        zone.addEventListener("dragenter", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove("drag-over");
+        });
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove("drag-over");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) {
+            loadImageFile(file);
+          }
+        });
+      });
+
+      // Paste image from clipboard (Ctrl+V / Cmd+V)
+      window.addEventListener("paste", (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.startsWith("image/")) {
+            const file = items[i].getAsFile();
+            if (file) {
+              loadImageFile(file);
+              break;
+            }
+          }
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         Zoom & Pan Controls
+      ------------------------------------------------------------------- */
+      function applyTransform() {
+        canvasTransform.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+        zoomLevelEl.textContent = `${Math.round(zoom * 100)}%`;
+      }
+
+      function setZoom(nextZoom) {
+        zoom = Math.max(0.5, Math.min(8, nextZoom));
+        if (zoom === 1) {
+          panX = 0;
+          panY = 0;
+        }
+        applyTransform();
+      }
+
+      zoomInBtn.addEventListener("click", () => setZoom(zoom * 1.25));
+      zoomOutBtn.addEventListener("click", () => setZoom(zoom / 1.25));
+      zoomResetBtn.addEventListener("click", () => {
+        zoom = 1;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      });
+
+      canvasStage.addEventListener("wheel", (e) => {
+        if (!hasImage) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        setZoom(zoom * factor);
+      }, { passive: false });
+
+      /* -------------------------------------------------------------------
+         Tool Selection
+      ------------------------------------------------------------------- */
+      const toolNames = {
+        auto: "Auto Corner",
+        wand: "Magic Wand (Click Inside Gap)",
+        global: "Global Color Remove (Click Color)",
+        pan: "Pan / Move (Drag Image)",
+        erase: "Eraser Brush",
+        restore: "Restore Brush"
+      };
+
+      toolBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toolBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTool = btn.dataset.tool;
+          modeBadge.textContent = `Mode: ${toolNames[currentTool]}`;
+          updateCursorStyle();
+        });
+      });
+
+      function updateCursorStyle() {
+        if (currentTool === "wand" || currentTool === "global") {
+          mainCanvas.style.cursor = "crosshair";
+          brushCursor.style.display = "none";
+        } else if (currentTool === "pan") {
+          mainCanvas.style.cursor = isPanning ? "grabbing" : "grab";
+          brushCursor.style.display = "none";
+        } else if (currentTool === "erase" || currentTool === "restore") {
+          mainCanvas.style.cursor = "none";
+        } else {
+          mainCanvas.style.cursor = "default";
+          brushCursor.style.display = "none";
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         Sliders & Individual Reset Buttons
+      ------------------------------------------------------------------- */
+      toleranceSlider.addEventListener("input", () => {
+        toleranceValue.textContent = toleranceSlider.value;
+      });
+      document.getElementById("resetToleranceBtn").addEventListener("click", () => {
+        toleranceSlider.value = 30;
+        toleranceValue.textContent = "30";
+      });
+
+      featherSlider.addEventListener("input", () => {
+        featherValue.textContent = featherSlider.value;
+      });
+      document.getElementById("resetFeatherBtn").addEventListener("click", () => {
+        featherSlider.value = 12;
+        featherValue.textContent = "12";
+      });
+
+      brushSizeSlider.addEventListener("input", () => {
+        brushSizeValue.textContent = `${brushSizeSlider.value}px`;
+      });
+      document.getElementById("resetBrushSizeBtn").addEventListener("click", () => {
+        brushSizeSlider.value = 28;
+        brushSizeValue.textContent = "28px";
+      });
+
+      brushHardnessSlider.addEventListener("input", () => {
+        brushHardnessValue.textContent = `${brushHardnessSlider.value}%`;
+      });
+      document.getElementById("resetBrushHardnessBtn").addEventListener("click", () => {
+        brushHardnessSlider.value = 20;
+        brushHardnessValue.textContent = "20%";
+      });
+
+      document.getElementById("resetFilenameBtn").addEventListener("click", () => {
+        filenameInput.value = hasImage ? `${originalFileName}-no-bg` : "image-no-bg";
+      });
+
+      /* -------------------------------------------------------------------
+         Live Transparency Preview Background
+      ------------------------------------------------------------------- */
+      previewSwatches.forEach((swatch) => {
+        swatch.addEventListener("click", () => {
+          previewSwatches.forEach((s) => s.classList.remove("active"));
+          swatch.classList.add("active");
+          const bg = swatch.dataset.bg;
+          if (bg === "checker") {
+            canvasWrapper.classList.add("bg-checker");
+            canvasWrapper.style.backgroundColor = "";
+          } else {
+            canvasWrapper.classList.remove("bg-checker");
+            canvasWrapper.style.backgroundColor = bg;
+          }
+        });
+      });
+
+      customBgColor.addEventListener("input", () => {
+        previewSwatches.forEach((s) => s.classList.remove("active"));
+        canvasWrapper.classList.remove("bg-checker");
+        canvasWrapper.style.backgroundColor = customBgColor.value;
+      });
+
+      /* -------------------------------------------------------------------
+         Before / After Quick Compare (Hold Button)
+      ------------------------------------------------------------------- */
+      function showOriginal() {
+        if (!hasImage || !originalImageData) return;
+        isComparing = true;
+        ctx.putImageData(originalImageData, 0, 0);
+      }
+      function showEdited() {
+        if (!hasImage || !workingImageData || !isComparing) return;
+        isComparing = false;
+        ctx.putImageData(workingImageData, 0, 0);
+      }
+      compareBtn.addEventListener("mousedown", showOriginal);
+      compareBtn.addEventListener("touchstart", (e) => { e.preventDefault(); showOriginal(); }, { passive: false });
+      window.addEventListener("mouseup", showEdited);
+      window.addEventListener("touchend", showEdited);
+      compareBtn.addEventListener("mouseleave", showEdited);
+
+      /* -------------------------------------------------------------------
+         Background Removal Algorithms (Color Distance, Feather, Flood Fill)
+      ------------------------------------------------------------------- */
+      function colorDistance(r1, g1, b1, r2, g2, b2) {
+        // Weighted Euclidean RGB distance normalized roughly to 0-441
+        const dr = r1 - r2;
+        const dg = g1 - g2;
+        const db = b1 - b2;
+        return Math.sqrt(dr * dr + dg * dg + db * db);
+      }
+
+      function removeColorFromImage(targetR, targetG, targetB, seedPoints, contiguous) {
+        if (!workingImageData) return;
+        const w = workingImageData.width;
+        const h = workingImageData.height;
+        const data = workingImageData.data;
+
+        // Map slider 0..100 to RGB Euclidean distance 0..255
+        const tol = parseInt(toleranceSlider.value, 10) * 2.55;
+        const feather = parseInt(featherSlider.value, 10) * 2.0;
+        const maxDist = tol + feather;
+
+        if (contiguous && seedPoints && seedPoints.length > 0) {
+          const visited = new Uint8Array(w * h);
+          const stack = [];
+
+          for (const pt of seedPoints) {
+            const x = Math.max(0, Math.min(w - 1, Math.floor(pt.x)));
+            const y = Math.max(0, Math.min(h - 1, Math.floor(pt.y)));
+            const idx = y * w + x;
+            if (!visited[idx]) {
+              visited[idx] = 1;
+              stack.push(idx);
+            }
+          }
+
+          while (stack.length > 0) {
+            const idx = stack.pop();
+            const p = idx * 4;
+            const a = data[p + 3];
+            if (a === 0) continue;
+
+            const dist = colorDistance(data[p], data[p + 1], data[p + 2], targetR, targetG, targetB);
+            if (dist <= maxDist) {
+              if (dist <= tol) {
+                data[p + 3] = 0;
+              } else {
+                // Smooth feathering ramp
+                const factor = (dist - tol) / Math.max(1, feather);
+                data[p + 3] = Math.min(a, Math.round(255 * factor));
+              }
+
+              const x = idx % w;
+              const y = (idx - x) / w;
+              if (x > 0 && !visited[idx - 1]) { visited[idx - 1] = 1; stack.push(idx - 1); }
+              if (x < w - 1 && !visited[idx + 1]) { visited[idx + 1] = 1; stack.push(idx + 1); }
+              if (y > 0 && !visited[idx - w]) { visited[idx - w] = 1; stack.push(idx - w); }
+              if (y < h - 1 && !visited[idx + w]) { visited[idx + w] = 1; stack.push(idx + w); }
+            }
+          }
+        } else {
+          // Global color removal across entire image
+          const len = data.length;
+          for (let p = 0; p < len; p += 4) {
+            const a = data[p + 3];
+            if (a === 0) continue;
+            const dist = colorDistance(data[p], data[p + 1], data[p + 2], targetR, targetG, targetB);
+            if (dist <= tol) {
+              data[p + 3] = 0;
+            } else if (dist <= maxDist) {
+              const factor = (dist - tol) / Math.max(1, feather);
+              data[p + 3] = Math.min(a, Math.round(255 * factor));
+            }
+          }
+        }
+
+        ctx.putImageData(workingImageData, 0, 0);
+        pushHistory();
+      }
+
+      // Auto Corner Color Sampling & Removal
+      applyAutoBtn.addEventListener("click", () => {
+        if (!hasImage || !workingImageData) return;
+        const w = workingImageData.width;
+        const h = workingImageData.height;
+        const data = workingImageData.data;
+
+        const corners = [
+          { x: 0, y: 0 },
+          { x: w - 1, y: 0 },
+          { x: 0, y: h - 1 },
+          { x: w - 1, y: h - 1 }
+        ];
+
+        // Average RGB of non-transparent corner pixels (or fallback to top-left)
+        let sr = 0, sg = 0, sb = 0, count = 0;
+        for (const c of corners) {
+          const p = (c.y * w + c.x) * 4;
+          if (data[p + 3] > 0) {
+            sr += data[p];
+            sg += data[p + 1];
+            sb += data[p + 2];
+            count++;
+          }
+        }
+
+        if (count === 0) {
+          showToast("Corners are already transparent. Try Pick Color or Eraser.");
+          return;
+        }
+
+        const avgR = Math.round(sr / count);
+        const avgG = Math.round(sg / count);
+        const avgB = Math.round(sb / count);
+
+        pickedColorChip.style.backgroundColor = `rgb(${avgR}, ${avgG}, ${avgB})`;
+        pickedColorLabel.textContent = `Auto: rgb(${avgR}, ${avgG}, ${avgB})`;
+
+        removeColorFromImage(avgR, avgG, avgB, corners, contiguousCheck.checked);
+        showToast("Auto corner background removed!");
+      });
+
+      /* -------------------------------------------------------------------
+         Canvas Coordinate Helper
+      ------------------------------------------------------------------- */
+      function getCanvasPoint(clientX, clientY) {
+        const rect = mainCanvas.getBoundingClientRect();
+        const scaleX = mainCanvas.width / rect.width;
+        const scaleY = mainCanvas.height / rect.height;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY,
+          rect
+        };
+      }
+
+      /* -------------------------------------------------------------------
+         Manual Eraser & Restore Brush Engine
+      ------------------------------------------------------------------- */
+      function applyBrushDab(cx, cy) {
+        const w = workingImageData.width;
+        const h = workingImageData.height;
+        const dst = workingImageData.data;
+        const src = originalImageData.data;
+
+        const radius = parseInt(brushSizeSlider.value, 10) / 2;
+        const softness = parseInt(brushHardnessSlider.value, 10) / 100; // 0 = hard, 1 = very soft
+        const innerRadius = radius * (1 - softness);
+        const isErase = currentTool === "erase";
+
+        const minX = Math.max(0, Math.floor(cx - radius));
+        const maxX = Math.min(w - 1, Math.ceil(cx + radius));
+        const minY = Math.max(0, Math.floor(cy - radius));
+        const maxY = Math.min(h - 1, Math.ceil(cy + radius));
+
+        for (let y = minY; y <= maxY; y++) {
+          const dy = y - cy;
+          for (let x = minX; x <= maxX; x++) {
+            const dx = x - cx;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist > radius) continue;
+
+            let strength = 1;
+            if (dist > innerRadius && radius > innerRadius) {
+              strength = 1 - (dist - innerRadius) / (radius - innerRadius);
+            }
+
+            const p = (y * w + x) * 4;
+            if (isErase) {
+              const newAlpha = Math.round(dst[p + 3] * (1 - strength));
+              if (newAlpha < dst[p + 3]) dst[p + 3] = newAlpha;
+            } else {
+              // Restore RGB + alpha from original image
+              dst[p] = src[p];
+              dst[p + 1] = src[p + 1];
+              dst[p + 2] = src[p + 2];
+              const targetA = src[p + 3];
+              dst[p + 3] = Math.round(dst[p + 3] + (targetA - dst[p + 3]) * strength);
+            }
+          }
+        }
+      }
+
+      function strokeBrushLine(x0, y0, x1, y1) {
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const step = Math.max(2, parseInt(brushSizeSlider.value, 10) * 0.18);
+        const steps = Math.max(1, Math.ceil(dist / step));
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          applyBrushDab(x0 + dx * t, y0 + dy * t);
+        }
+        ctx.putImageData(workingImageData, 0, 0);
+      }
+
+      /* -------------------------------------------------------------------
+         Pointer Events (Mouse + Touch)
+      ------------------------------------------------------------------- */
+      function handlePointerDown(clientX, clientY) {
+        if (!hasImage || !workingImageData) return;
+
+        if (currentTool === "pan") {
+          isPanning = true;
+          panStartX = clientX;
+          panStartY = clientY;
+          panOriginX = panX;
+          panOriginY = panY;
+          updateCursorStyle();
+          return;
+        }
+
+        const pt = getCanvasPoint(clientX, clientY);
+
+        if (currentTool === "wand" || currentTool === "global") {
+          const ix = Math.max(0, Math.min(workingImageData.width - 1, Math.floor(pt.x)));
+          const iy = Math.max(0, Math.min(workingImageData.height - 1, Math.floor(pt.y)));
+          const p = (iy * workingImageData.width + ix) * 4;
+          const r = workingImageData.data[p];
+          const g = workingImageData.data[p + 1];
+          const b = workingImageData.data[p + 2];
+
+          const isWand = currentTool === "wand";
+          pickedColorChip.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+          pickedColorLabel.textContent = `${isWand ? "Wand" : "Global"}: rgb(${r}, ${g}, ${b})`;
+
+          // Magic Wand always flood-fills from clicked point (ideal for enclosed gaps);
+          // Global Color removes matching color everywhere in the image.
+          removeColorFromImage(r, g, b, [{ x: ix, y: iy }], isWand);
+          showToast(isWand ? "Cleared enclosed pocket with Magic Wand!" : `Removed global color rgb(${r}, ${g}, ${b})`);
+        } else if (currentTool === "erase" || currentTool === "restore") {
+          isDrawing = true;
+          lastX = pt.x;
+          lastY = pt.y;
+          applyBrushDab(pt.x, pt.y);
+          ctx.putImageData(workingImageData, 0, 0);
+        }
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        if (!hasImage) return;
+
+        if (isPanning) {
+          panX = panOriginX + (clientX - panStartX);
+          panY = panOriginY + (clientY - panStartY);
+          applyTransform();
+          return;
+        }
+
+        // Update floating brush cursor preview
+        if (currentTool === "erase" || currentTool === "restore") {
+          const rect = mainCanvas.getBoundingClientRect();
+          const scale = rect.width / mainCanvas.width;
+          const displaySize = Math.max(8, parseInt(brushSizeSlider.value, 10) * scale);
+          brushCursor.style.width = `${displaySize}px`;
+          brushCursor.style.height = `${displaySize}px`;
+          brushCursor.style.left = `${clientX}px`;
+          brushCursor.style.top = `${clientY}px`;
+          brushCursor.style.display = "block";
+        } else {
+          brushCursor.style.display = "none";
+        }
+
+        if (!isDrawing) return;
+        const pt = getCanvasPoint(clientX, clientY);
+        strokeBrushLine(lastX, lastY, pt.x, pt.y);
+        lastX = pt.x;
+        lastY = pt.y;
+      }
+
+      function handlePointerUp() {
+        if (isPanning) {
+          isPanning = false;
+          updateCursorStyle();
+        }
+        if (isDrawing) {
+          isDrawing = false;
+          pushHistory();
+        }
+      }
+
+      mainCanvas.addEventListener("mousedown", (e) => handlePointerDown(e.clientX, e.clientY));
+      mainCanvas.addEventListener("mousemove", (e) => handlePointerMove(e.clientX, e.clientY));
+      mainCanvas.addEventListener("mouseleave", () => {
+        brushCursor.style.display = "none";
+      });
+      window.addEventListener("mouseup", handlePointerUp);
+
+      mainCanvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          e.preventDefault();
+          handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      mainCanvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1) {
+          e.preventDefault();
+          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      window.addEventListener("touchend", handlePointerUp);
+
+      /* -------------------------------------------------------------------
+         Export Transparent PNG (with optional Auto-Trim)
+      ------------------------------------------------------------------- */
+      downloadBtn.addEventListener("click", () => {
+        if (!hasImage || !workingImageData) return;
+
+        let exportCanvas = document.createElement("canvas");
+        const w = workingImageData.width;
+        const h = workingImageData.height;
+
+        if (cropContentCheck.checked) {
+          const data = workingImageData.data;
+          let minX = w, minY = h, maxX = -1, maxY = -1;
+
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (data[(y * w + x) * 4 + 3] > 0) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          if (maxX >= minX && maxY >= minY) {
+            const cw = maxX - minX + 1;
+            const ch = maxY - minY + 1;
+            exportCanvas.width = cw;
+            exportCanvas.height = ch;
+            const eCtx = exportCanvas.getContext("2d");
+            eCtx.putImageData(workingImageData, -minX, -minY);
+          } else {
+            exportCanvas.width = w;
+            exportCanvas.height = h;
+            exportCanvas.getContext("2d").putImageData(workingImageData, 0, 0);
+          }
+        } else {
+          exportCanvas.width = w;
+          exportCanvas.height = h;
+          exportCanvas.getContext("2d").putImageData(workingImageData, 0, 0);
+        }
+
+        const safeName = (filenameInput.value.trim() || "image-no-bg").replace(/\.png$/i, "");
+        const link = document.createElement("a");
+        link.download = `${safeName}.png`;
+        link.href = exportCanvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`Downloaded ${safeName}.png`);
+      });
+    })();
+  </script>
+</body>
+</html>
