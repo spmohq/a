@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crimson Promo Frame Generator</title>
+  <style>
+    :root {
+      --bg-app: #0f1115;
+      --bg-panel: #171a21;
+      --bg-card: #1f242e;
+      --bg-input: #11141a;
+      --border: #2c3340;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --crimson: #8b0a14;
+      --danger: #ef4444;
+      --radius: 10px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #b91c1c, #8b0a14);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fde047;
+      box-shadow: 0 2px 10px rgba(139, 10, 20, 0.5);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #111827;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #282e3b;
+      border-color: #3f4859;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      flex: 1;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* Left Sidebar Controls */
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 65px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label span.val {
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.4;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 34px;
+      padding: 2px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Ratio pills */
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ratio-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ratio-btn.active {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--accent);
+      color: #fde68a;
+    }
+    .ratio-btn small {
+      font-size: 0.68rem;
+      opacity: 0.8;
+    }
+
+    /* Logo Upload Area */
+    .upload-dropzone {
+      border: 1.5px dashed #4b5563;
+      background: rgba(17, 20, 26, 0.7);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .upload-dropzone:hover,
+    .upload-dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .upload-dropzone p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .upload-dropzone strong {
+      color: #fde68a;
+    }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .pos-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 6px 4px;
+    }
+    .pos-btn:hover {
+      color: var(--text-main);
+      border-color: #6b7280;
+    }
+
+    /* Right Preview Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      position: relative;
+      background:
+        radial-gradient(circle at center, rgba(139, 10, 20, 0.14) 0%, transparent 65%),
+        var(--bg-app);
+      overflow: auto;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      background: #000;
+      transition: outline 0.15s ease;
+    }
+
+    .canvas-wrapper.dragover-file {
+      outline: 3px dashed var(--accent);
+      outline-offset: 8px;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 170px);
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+      touch-action: none;
+    }
+
+    .stage-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hint-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      color: #d1d5db;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        order: 2;
+      }
+      .stage {
+        order: 1;
+        padding: 20px 14px;
+      }
+      canvas {
+        max-height: 62vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">CP</div>
+      <div>
+        <h1>Crimson Promo Frame Studio</h1>
+        <p>100% Offline Graphic Generator &bull; Drag &amp; Place Logo</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-secondary" id="resetBtn">Reset Defaults</button>
+      <button type="button" class="btn-primary" id="downloadBtn">Download PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Controls Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Canvas Format -->
+      <section class="control-group">
+        <div class="group-title">
+          <span>Canvas Size &amp; Ratio</span>
+          <span id="dimLabel" style="color: var(--accent); font-weight: 600;">1080×1080</span>
+        </div>
+        <div class="ratio-grid">
+          <button type="button" class="ratio-btn active" data-w="1080" data-h="1080">
+            Square 1:1
+            <small>1080×1080</small>
+          </button>
+          <button type="button" class="ratio-btn" data-w="1280" data-h="720">
+            Landscape
+            <small>1280×720</small>
+          </button>
+          <button type="button" class="ratio-btn" data-w="1080" data-h="1350">
+            Portrait 4:5
+            <small>1080×1350</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- Logo Upload & Placement -->
+      <section class="control-group">
+        <div class="group-title">
+          <span>Logo Upload &amp; Placement</span>
+        </div>
+
+        <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+        <div class="upload-dropzone" id="logoDropzone">
+          <div style="font-size: 0.86rem; font-weight: 600;">Upload PNG / JPG / SVG Logo</div>
+          <p>Click here or <strong>drag &amp; drop</strong> an image onto the canvas</p>
+        </div>
+
+        <div id="logoControls" style="display: none; flex-direction: column; gap: 10px;">
+          <div class="field">
+            <label>Logo Size <span class="val" id="logoScaleVal">18%</span></label>
+            <input type="range" id="logoScale" min="5" max="60" value="18" />
+          </div>
+          <div class="field">
+            <label>Opacity <span class="val" id="logoOpacityVal">100%</span></label>
+            <input type="range" id="logoOpacity" min="10" max="100" value="100" />
+          </div>
+          <div class="field">
+            <label>Quick Position</label>
+            <div class="pos-grid">
+              <button type="button" class="pos-btn" data-pos="tl">Top Left</button>
+              <button type="button" class="pos-btn" data-pos="tc">Top Center</button>
+              <button type="button" class="pos-btn" data-pos="tr">Top Right</button>
+              <button type="button" class="pos-btn" data-pos="bl">Bot Left</button>
+              <button type="button" class="pos-btn" data-pos="bc">Bot Center</button>
+              <button type="button" class="pos-btn" data-pos="br">Bot Right</button>
+            </div>
+          </div>
+          <button type="button" class="btn-danger" id="removeLogoBtn">Remove Logo</button>
+        </div>
+      </section>
+
+      <!-- Background & Border Frame -->
+      <section class="control-group">
+        <div class="group-title">
+          <span>Background &amp; Frame</span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Background</label>
+            <input type="color" id="bgColor" value="#8B0A14" />
+          </div>
+          <div class="field">
+            <label>Border Color</label>
+            <input type="color" id="borderColor" value="#FFFFFF" />
+          </div>
+        </div>
+        <div class="field-row" style="align-items: center;">
+          <label class="toggle-label">
+            <input type="checkbox" id="showBorder" checked />
+            Show Border
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="doubleBorder" checked />
+            Double Line
+          </label>
+        </div>
+        <div class="field">
+          <label>Border Thickness <span class="val" id="borderWidthVal">10px</span></label>
+          <input type="range" id="borderWidth" min="2" max="26" value="10" />
+        </div>
+        <div class="field">
+          <label>Frame Inset Margin <span class="val" id="borderInsetVal">48px</span></label>
+          <input type="range" id="borderInset" min="16" max="110" value="48" />
+        </div>
+      </section>
+
+      <!-- Main Headline -->
+      <section class="control-group">
+        <div class="group-title">
+          <span>Headline Text</span>
+        </div>
+        <div class="field">
+          <label>Lines (Uppercased Automatically)</label>
+          <textarea id="headlineText">I HELP INDIVIDUALS START
+PROFITABLE BUSINESS ONLINE</textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Font Size <span class="val" id="headlineSizeVal">56px</span></label>
+            <input type="range" id="headlineSize" min="28" max="96" value="56" />
+          </div>
+          <div class="field">
+            <label>Text Color</label>
+            <input type="color" id="headlineColor" value="#FFFFFF" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Row -->
+      <section class="control-group">
+        <div class="group-title">
+          <span>Call-to-Action Row</span>
+        </div>
+        <div class="field">
+          <label>Lead Text (Bold Amber)</label>
+          <input type="text" id="ctaLeadText" value="CLICK HERE TO" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Lead Color</label>
+            <input type="color" id="ctaLeadColor" value="#FBBF24" />
+          </div>
+          <div class="field">
+            <label>Lead Size <span class="val" id="ctaLeadSizeVal">42px</span></label>
+            <input type="range" id="ctaLeadSize" min="22" max="72" value="42" />
+          </div>
+        </div>
+
+        <label class="toggle-label" style="margin-top: 2px;">
+          <input type="checkbox" id="showArrow" checked />
+          Show Gradient Arrow
+        </label>
+        <div class="field-row">
+          <div class="field">
+            <label>Arrow Start</label>
+            <input type="color" id="arrowStartColor" value="#E11D48" />
+          </div>
+          <div class="field">
+            <label>Arrow End</label>
+            <input type="color" id="arrowEndColor" value="#FBBF24" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 4px;">
+          <label>Neon Script Text</label>
+          <input type="text" id="ctaScriptText" value="Get Started" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Script Color</label>
+            <input type="color" id="ctaScriptColor" value="#FDE68A" />
+          </div>
+          <div class="field">
+            <label>Glow Color</label>
+            <input type="color" id="ctaGlowColor" value="#F59E0B" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Script Size <span class="val" id="ctaScriptSizeVal">84px</span></label>
+            <input type="range" id="ctaScriptSize" min="40" max="140" value="84" />
+          </div>
+          <div class="field">
+            <label>Glow Intensity <span class="val" id="glowVal">28</span></label>
+            <input type="range" id="glowIntensity" min="0" max="60" value="28" />
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Canvas Preview Stage -->
+    <section class="stage">
+      <div class="canvas-wrapper" id="canvasWrapper">
+        <canvas id="promoCanvas" width="1080" height="1080"></canvas>
+      </div>
+      <div class="stage-hint">
+        <span class="hint-pill">Drag &amp; drop an image file onto the canvas to upload a logo</span>
+        <span class="hint-pill">Click &amp; drag your logo anywhere on the frame</span>
+        <span class="hint-pill">Editor bounding box is hidden on PNG export</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">PNG downloaded!</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const canvas = document.getElementById("promoCanvas");
+      const ctx = canvas.getContext("2d");
+      const canvasWrapper = document.getElementById("canvasWrapper");
+      const toastEl = document.getElementById("toast");
+
+      // Default application state
+      const defaults = {
+        width: 1080,
+        height: 1080,
+        bgColor: "#8B0A14",
+        borderColor: "#FFFFFF",
+        showBorder: true,
+        doubleBorder: true,
+        borderWidth: 10,
+        borderInset: 48,
+        headlineText: "I HELP INDIVIDUALS START\nPROFITABLE BUSINESS ONLINE",
+        headlineSize: 56,
+        headlineColor: "#FFFFFF",
+        ctaLeadText: "CLICK HERE TO",
+        ctaLeadColor: "#FBBF24",
+        ctaLeadSize: 42,
+        showArrow: true,
+        arrowStartColor: "#E11D48",
+        arrowEndColor: "#FBBF24",
+        ctaScriptText: "Get Started",
+        ctaScriptColor: "#FDE68A",
+        ctaGlowColor: "#F59E0B",
+        ctaScriptSize: 84,
+        glowIntensity: 28,
+        logoScale: 18,    // percentage of canvas width
+        logoOpacity: 100, // percentage
+        logoX: 0.5,       // normalized 0..1 center X
+        logoY: 0.16       // normalized 0..1 center Y
+      };
+
+      const state = { ...defaults };
+
+      // Logo image & interaction state
+      let logoImg = null;
+      let isDraggingLogo = false;
+      let isHoveringLogo = false;
+      let dragOffsetX = 0;
+      let dragOffsetY = 0;
+
+      // Utility: toast notification
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
+
+      // Compute logo bounding rectangle in canvas coordinates
+      function getLogoRect() {
+        if (!logoImg || !logoImg.complete || !logoImg.naturalWidth) return null;
+        const targetW = (state.logoScale / 100) * canvas.width;
+        const aspect = logoImg.naturalHeight / logoImg.naturalWidth;
+        const targetH = targetW * aspect;
+        const cx = state.logoX * canvas.width;
+        const cy = state.logoY * canvas.height;
+        return {
+          x: cx - targetW / 2,
+          y: cy - targetH / 2,
+          w: targetW,
+          h: targetH,
+          cx,
+          cy
+        };
+      }
+
+      // Convert pointer/touch event to canvas coordinate space
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      // Draw gradient arrow
+      function drawArrow(cx, cy, length, startColor, endColor) {
+        const half = length / 2;
+        const headSize = Math.max(18, length * 0.28);
+        const shaftThick = Math.max(7, length * 0.085);
+
+        ctx.save();
+        const grad = ctx.createLinearGradient(cx - half, cy, cx + half, cy);
+        grad.addColorStop(0, startColor);
+        grad.addColorStop(1, endColor);
+
+        ctx.strokeStyle = grad;
+        ctx.fillStyle = grad;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Subtle warm glow behind arrow
+        ctx.shadowColor = endColor;
+        ctx.shadowBlur = 14;
+
+        // Shaft
+        ctx.lineWidth = shaftThick;
+        ctx.beginPath();
+        ctx.moveTo(cx - half, cy);
+        ctx.lineTo(cx + half - shaftThick * 0.5, cy);
+        ctx.stroke();
+
+        // Chevron Arrowhead
+        ctx.beginPath();
+        ctx.moveTo(cx + half - headSize * 0.85, cy - headSize * 0.72);
+        ctx.lineTo(cx + half, cy);
+        ctx.lineTo(cx + half - headSize * 0.85, cy + headSize * 0.72);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Main render function
+      function render(forExport = false) {
+        const W = canvas.width;
+        const H = canvas.height;
+
+        // 1. Deep crimson background with subtle radial vignette for depth
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, W, H);
+
+        const vignette = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.15, W / 2, H / 2, Math.max(W, H) * 0.75);
+        vignette.addColorStop(0, "rgba(255, 255, 255, 0.04)");
+        vignette.addColorStop(1, "rgba(0, 0, 0, 0.22)");
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Crisp border frame (single or double line)
+        if (state.showBorder) {
+          ctx.save();
+          ctx.strokeStyle = state.borderColor;
+          ctx.lineWidth = state.borderWidth;
+          const inset = state.borderInset;
+          ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
+
+          if (state.doubleBorder) {
+            const innerGap = Math.max(12, state.borderWidth * 1.9);
+            ctx.lineWidth = Math.max(2, state.borderWidth * 0.42);
+            ctx.strokeRect(
+              inset + innerGap,
+              inset + innerGap,
+              W - (inset + innerGap) * 2,
+              H - (inset + innerGap) * 2
+            );
+          }
+          ctx.restore();
+        }
+
+        // 3. Headline text (uppercase bold sans-serif)
+        const lines = (state.headlineText || "")
+          .toUpperCase()
+          .split(/\r?\n/)
+          .filter(l => l.trim().length > 0);
+
+        const hSize = state.headlineSize;
+        const lineHeight = hSize * 1.24;
+        const totalHeadlineHeight = lines.length * lineHeight;
+
+        // Vertical centering anchor for headline + CTA block
+        const ctaBlockGap = Math.max(40, hSize * 0.9);
+        const estimatedCtaHeight = Math.max(state.ctaLeadSize, state.ctaScriptSize);
+        const totalContentH = totalHeadlineHeight + ctaBlockGap + estimatedCtaHeight;
+        let currentY = H / 2 - totalContentH / 2 + hSize * 0.85;
+
+        ctx.save();
+        ctx.font = `800 ${hSize}px "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif`;
+        ctx.fillStyle = state.headlineColor;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 3;
+
+        for (let i = 0; i < lines.length; i++) {
+          ctx.fillText(lines[i], W / 2, currentY);
+          currentY += lineHeight;
+        }
+        ctx.restore();
+
+        // 4. Call-to-action row: Lead text + Gradient Arrow + Neon Script
+        const ctaCenterY = currentY - lineHeight / 2 + ctaBlockGap + estimatedCtaHeight * 0.25;
+        const leadText = (state.ctaLeadText || "").toUpperCase();
+        const scriptText = state.ctaScriptText || "";
+
+        ctx.save();
+        ctx.font = `900 ${state.ctaLeadSize}px Georgia, "Times New Roman", "Segoe UI", serif`;
+        const leadWidth = leadText ? ctx.measureText(leadText).width : 0;
+
+        const arrowLength = state.showArrow ? Math.max(70, Math.min(130, W * 0.105)) : 0;
+        const gapAfterLead = leadText && (state.showArrow || scriptText) ? 26 : 0;
+        const gapAfterArrow = state.showArrow && scriptText ? 26 : 0;
+
+        ctx.font = `400 ${state.ctaScriptSize}px "Dancing Script", "Brush Script MT", "Segoe Script", "Apple Chancery", cursive`;
+        const scriptWidth = scriptText ? ctx.measureText(scriptText).width : 0;
+
+        const totalRowWidth = leadWidth + gapAfterLead + arrowLength + gapAfterArrow + scriptWidth;
+        const maxAllowedWidth = W - (state.borderInset + 56) * 2;
+        const rowScale = totalRowWidth > maxAllowedWidth ? maxAllowedWidth / totalRowWidth : 1;
+
+        ctx.translate(W / 2, ctaCenterY);
+        ctx.scale(rowScale, rowScale);
+
+        let cursorX = -totalRowWidth / 2;
+
+        // 4a. Lead text
+        if (leadText) {
+          ctx.save();
+          ctx.font = `900 ${state.ctaLeadSize}px Georgia, "Times New Roman", "Segoe UI", serif`;
+          ctx.fillStyle = state.ctaLeadColor;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.shadowColor = "rgba(0,0,0,0.4)";
+          ctx.shadowBlur = 8;
+          ctx.fillText(leadText, cursorX, 0);
+          ctx.restore();
+          cursorX += leadWidth + gapAfterLead;
+        }
+
+        // 4b. Gradient arrow
+        if (state.showArrow) {
+          drawArrow(cursorX + arrowLength / 2, 0, arrowLength, state.arrowStartColor, state.arrowEndColor);
+          cursorX += arrowLength + gapAfterArrow;
+        }
+
+        // 4c. Glowing neon amber script text
+        if (scriptText) {
+          ctx.save();
+          ctx.font = `400 ${state.ctaScriptSize}px "Dancing Script", "Brush Script MT", "Segoe Script", "Apple Chancery", cursive`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = state.ctaScriptColor;
+
+          if (state.glowIntensity > 0) {
+            // Outer warm halo
+            ctx.shadowColor = state.ctaGlowColor;
+            ctx.shadowBlur = state.glowIntensity * 1.6;
+            ctx.fillText(scriptText, cursorX, 0);
+            // Tight inner neon core
+            ctx.shadowColor = state.ctaGlowColor;
+            ctx.shadowBlur = state.glowIntensity * 0.65;
+            ctx.fillText(scriptText, cursorX, 0);
+          } else {
+            ctx.fillText(scriptText, cursorX, 0);
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+
+        // 5. Uploaded Logo (with editor-only dashed bounding box when hovered/dragged)
+        const logoRect = getLogoRect();
+        if (logoRect) {
+          ctx.save();
+          ctx.globalAlpha = state.logoOpacity / 100;
+          ctx.drawImage(logoImg, logoRect.x, logoRect.y, logoRect.w, logoRect.h);
+          ctx.restore();
+
+          if (!forExport && (isDraggingLogo || isHoveringLogo)) {
+            ctx.save();
+            ctx.strokeStyle = "rgba(253, 224, 71, 0.9)";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 6]);
+            ctx.strokeRect(logoRect.x - 6, logoRect.y - 6, logoRect.w + 12, logoRect.h + 12);
+            ctx.restore();
+          }
+        }
+      }
+
+      // Bind standard form inputs to state
+      function bindInput(id, key, isCheckbox = false, isNumber = false, valLabelId = null, suffix = "") {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const handler = () => {
+          if (isCheckbox) {
+            state[key] = el.checked;
+          } else if (isNumber) {
+            state[key] = Number(el.value);
+            if (valLabelId) {
+              document.getElementById(valLabelId).textContent = el.value + suffix;
+            }
+          } else {
+            state[key] = el.value;
+          }
+          render();
+        };
+        el.addEventListener("input", handler);
+        el.addEventListener("change", handler);
+      }
+
+      bindInput("bgColor", "bgColor");
+      bindInput("borderColor", "borderColor");
+      bindInput("showBorder", "showBorder", true);
+      bindInput("doubleBorder", "doubleBorder", true);
+      bindInput("borderWidth", "borderWidth", false, true, "borderWidthVal", "px");
+      bindInput("borderInset", "borderInset", false, true, "borderInsetVal", "px");
+
+      bindInput("headlineText", "headlineText");
+      bindInput("headlineSize", "headlineSize", false, true, "headlineSizeVal", "px");
+      bindInput("headlineColor", "headlineColor");
+
+      bindInput("ctaLeadText", "ctaLeadText");
+      bindInput("ctaLeadColor", "ctaLeadColor");
+      bindInput("ctaLeadSize", "ctaLeadSize", false, true, "ctaLeadSizeVal", "px");
+
+      bindInput("showArrow", "showArrow", true);
+      bindInput("arrowStartColor", "arrowStartColor");
+      bindInput("arrowEndColor", "arrowEndColor");
+
+      bindInput("ctaScriptText", "ctaScriptText");
+      bindInput("ctaScriptColor", "ctaScriptColor");
+      bindInput("ctaGlowColor", "ctaGlowColor");
+      bindInput("ctaScriptSize", "ctaScriptSize", false, true, "ctaScriptSizeVal", "px");
+      bindInput("glowIntensity", "glowIntensity", false, true, "glowVal", "");
+
+      bindInput("logoScale", "logoScale", false, true, "logoScaleVal", "%");
+      bindInput("logoOpacity", "logoOpacity", false, true, "logoOpacityVal", "%");
+
+      // Aspect ratio buttons
+      const ratioButtons = document.querySelectorAll(".ratio-btn");
+      ratioButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          ratioButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.width = Number(btn.dataset.w);
+          state.height = Number(btn.dataset.h);
+          canvas.width = state.width;
+          canvas.height = state.height;
+          document.getElementById("dimLabel").textContent = `${state.width}×${state.height}`;
+          render();
+        });
+      });
+
+      // Load logo image file safely via FileReader (100% offline)
+      function loadLogoFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Please select a PNG, JPG, SVG, or WebP image.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const img = new Image();
+          img.onload = function () {
+            logoImg = img;
+            state.logoX = 0.5;
+            state.logoY = 0.16;
+            document.getElementById("logoControls").style.display = "flex";
+            render();
+            showToast("Logo loaded! Drag it directly on the canvas.");
+          };
+          img.onerror = function () {
+            showToast("Could not load that image file.");
+          };
+          img.src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      const logoInput = document.getElementById("logoInput");
+      const logoDropzone = document.getElementById("logoDropzone");
+
+      logoDropzone.addEventListener("click", () => logoInput.click());
+      logoInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          loadLogoFile(e.target.files[0]);
+        }
+        logoInput.value = "";
+      });
+
+      // Drag & drop file onto dropzone
+      ["dragenter", "dragover"].forEach(evtName => {
+        logoDropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          logoDropzone.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(evtName => {
+        logoDropzone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          logoDropzone.classList.remove("dragover");
+        });
+      });
+      logoDropzone.addEventListener("drop", (e) => {
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadLogoFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Drag & drop file directly onto the canvas wrapper
+      ["dragenter", "dragover"].forEach(evtName => {
+        canvasWrapper.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          canvasWrapper.classList.add("dragover-file");
+        });
+      });
+      ["dragleave", "drop"].forEach(evtName => {
+        canvasWrapper.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          canvasWrapper.classList.remove("dragover-file");
+        });
+      });
+      canvasWrapper.addEventListener("drop", (e) => {
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadLogoFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Quick logo positioning buttons
+      document.querySelectorAll(".pos-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rect = getLogoRect();
+          if (!rect) return;
+          const pad = state.borderInset + 36;
+          const pos = btn.dataset.pos;
+          if (pos.includes("l")) state.logoX = (pad + rect.w / 2) / canvas.width;
+          if (pos.includes("c")) state.logoX = 0.5;
+          if (pos.includes("r")) state.logoX = (canvas.width - pad - rect.w / 2) / canvas.width;
+          if (pos.includes("t")) state.logoY = (pad + rect.h / 2) / canvas.height;
+          if (pos.includes("b")) state.logoY = (canvas.height - pad - rect.h / 2) / canvas.height;
+          render();
+        });
+      });
+
+      // Remove logo
+      document.getElementById("removeLogoBtn").addEventListener("click", () => {
+        logoImg = null;
+        isDraggingLogo = false;
+        isHoveringLogo = false;
+        document.getElementById("logoControls").style.display = "none";
+        render();
+        showToast("Logo removed.");
+      });
+
+      // Interactive Drag & Place on Canvas (Pointer Events support Mouse + Touch)
+      canvas.addEventListener("pointerdown", (e) => {
+        const rect = getLogoRect();
+        if (!rect) return;
+        const pt = getCanvasPoint(e);
+        if (pt.x >= rect.x && pt.x <= rect.x + rect.w && pt.y >= rect.y && pt.y <= rect.y + rect.h) {
+          isDraggingLogo = true;
+          dragOffsetX = pt.x - rect.cx;
+          dragOffsetY = pt.y - rect.cy;
+          canvas.setPointerCapture(e.pointerId);
+          canvas.style.cursor = "grabbing";
+          render();
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = getLogoRect();
+        if (!rect) {
+          canvas.style.cursor = "default";
+          return;
+        }
+        const pt = getCanvasPoint(e);
+        if (isDraggingLogo) {
+          const newCx = Math.max(rect.w * 0.25, Math.min(canvas.width - rect.w * 0.25, pt.x - dragOffsetX));
+          const newCy = Math.max(rect.h * 0.25, Math.min(canvas.height - rect.h * 0.25, pt.y - dragOffsetY));
+          state.logoX = newCx / canvas.width;
+          state.logoY = newCy / canvas.height;
+          render();
+        } else {
+          const inside = pt.x >= rect.x && pt.x <= rect.x + rect.w && pt.y >= rect.y && pt.y <= rect.y + rect.h;
+          if (inside !== isHoveringLogo) {
+            isHoveringLogo = inside;
+            canvas.style.cursor = inside ? "grab" : "default";
+            render();
+          }
+        }
+      });
+
+      function stopDragging(e) {
+        if (isDraggingLogo) {
+          isDraggingLogo = false;
+          canvas.style.cursor = isHoveringLogo ? "grab" : "default";
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          render();
+        }
+      }
+      canvas.addEventListener("pointerup", stopDragging);
+      canvas.addEventListener("pointercancel", stopDragging);
+      canvas.addEventListener("pointerleave", () => {
+        if (!isDraggingLogo && isHoveringLogo) {
+          isHoveringLogo = false;
+          render();
+        }
+      });
+
+      // Reset Defaults
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        Object.assign(state, defaults);
+        canvas.width = state.width;
+        canvas.height = state.height;
+        document.getElementById("dimLabel").textContent = `${state.width}×${state.height}`;
+
+        ratioButtons.forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.w) === state.width && Number(b.dataset.h) === state.height);
+        });
+
+        document.getElementById("bgColor").value = state.bgColor;
+        document.getElementById("borderColor").value = state.borderColor;
+        document.getElementById("showBorder").checked = state.showBorder;
+        document.getElementById("doubleBorder").checked = state.doubleBorder;
+        document.getElementById("borderWidth").value = state.borderWidth;
+        document.getElementById("borderWidthVal").textContent = state.borderWidth + "px";
+        document.getElementById("borderInset").value = state.borderInset;
+        document.getElementById("borderInsetVal").textContent = state.borderInset + "px";
+
+        document.getElementById("headlineText").value = state.headlineText;
+        document.getElementById("headlineSize").value = state.headlineSize;
+        document.getElementById("headlineSizeVal").textContent = state.headlineSize + "px";
+        document.getElementById("headlineColor").value = state.headlineColor;
+
+        document.getElementById("ctaLeadText").value = state.ctaLeadText;
+        document.getElementById("ctaLeadColor").value = state.ctaLeadColor;
+        document.getElementById("ctaLeadSize").value = state.ctaLeadSize;
+        document.getElementById("ctaLeadSizeVal").textContent = state.ctaLeadSize + "px";
+
+        document.getElementById("showArrow").checked = state.showArrow;
+        document.getElementById("arrowStartColor").value = state.arrowStartColor;
+        document.getElementById("arrowEndColor").value = state.arrowEndColor;
+
+        document.getElementById("ctaScriptText").value = state.ctaScriptText;
+        document.getElementById("ctaScriptColor").value = state.ctaScriptColor;
+        document.getElementById("ctaGlowColor").value = state.ctaGlowColor;
+        document.getElementById("ctaScriptSize").value = state.ctaScriptSize;
+        document.getElementById("ctaScriptSizeVal").textContent = state.ctaScriptSize + "px";
+        document.getElementById("glowIntensity").value = state.glowIntensity;
+        document.getElementById("glowVal").textContent = state.glowIntensity;
+
+        document.getElementById("logoScale").value = state.logoScale;
+        document.getElementById("logoScaleVal").textContent = state.logoScale + "%";
+        document.getElementById("logoOpacity").value = state.logoOpacity;
+        document.getElementById("logoOpacityVal").textContent = state.logoOpacity + "%";
+
+        render();
+        showToast("Reset to default style.");
+      });
+
+      // Download clean PNG (no editor handles)
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        try {
+          render(true);
+          const dataUrl = canvas.toDataURL("image/png");
+          const link = document.createElement("a");
+          link.download = `crimson-promo-${state.width}x${state.height}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          render(false);
+          showToast("PNG downloaded!");
+        } catch (err) {
+          console.error(err);
+          showToast("Export failed. Check console.");
+        }
+      });
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>
