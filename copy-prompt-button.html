@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy Prompt Button Creator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle checkerboard background for preview */
+    .bg-checker {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    /* Custom scrollbar for code box and textareas */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Copy Prompt Button Creator</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Generate ready-to-paste HTML buttons for your AI prompts</p>
+        </div>
+      </div>
+      <button id="resetBtn" type="button" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition-colors">
+        Reset Defaults
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Panel: Configuration Form -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Configuration</h2>
+        </div>
+
+        <!-- Prompt Textarea -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="promptText" class="text-sm font-medium text-slate-700">AI Prompt Text</label>
+            <div class="flex items-center gap-2.5">
+              <span id="promptStats" class="text-xs text-slate-400 font-mono">0 chars • 0 words</span>
+              <button
+                id="resetPromptBtn"
+                type="button"
+                title="Clear AI Prompt Text"
+                class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 rounded-md transition-colors"
+              >
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Reset
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="promptText"
+            rows="5"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition resize-y"
+            placeholder="Paste the AI prompt that should be copied when the button is clicked..."
+          ></textarea>
+        </div>
+
+        <!-- Labels -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="btnLabel" class="text-sm font-medium text-slate-700">Button Label</label>
+            <input
+              id="btnLabel"
+              type="text"
+              value="Copy Prompt"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            />
+          </div>
+          <div class="space-y-1.5">
+            <label for="copiedLabel" class="text-sm font-medium text-slate-700">Copied State Label</label>
+            <input
+              id="copiedLabel"
+              type="text"
+              value="Copied!"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Colors -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <label for="bgColor" class="text-sm font-medium text-slate-700">Background Color</label>
+            <div class="flex items-center gap-2">
+              <input id="bgColor" type="color" value="#4f46e5" class="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
+              <input id="bgColorText" type="text" value="#4f46e5" class="flex-1 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-mono uppercase text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <!-- Preset Swatches -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <button type="button" data-swatch="#4f46e5" class="swatch w-6 h-6 rounded-full bg-indigo-600 border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" title="Indigo"></button>
+              <button type="button" data-swatch="#0f172a" class="swatch w-6 h-6 rounded-full bg-slate-900 border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" title="Slate Dark"></button>
+              <button type="button" data-swatch="#059669" class="swatch w-6 h-6 rounded-full bg-emerald-600 border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" title="Emerald"></button>
+              <button type="button" data-swatch="#2563eb" class="swatch w-6 h-6 rounded-full bg-blue-600 border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" title="Blue"></button>
+              <button type="button" data-swatch="#e11d48" class="swatch w-6 h-6 rounded-full bg-rose-600 border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" title="Rose"></button>
+              <button type="button" data-swatch="#7c3aed" class="swatch w-6 h-6 rounded-full bg-violet-600 border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" title="Violet"></button>
+              <!-- Couleurs aléatoires 185 -->
+              <button type="button" data-swatch="#26483c" class="swatch w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" style="background-color:#26483c;" title="Deep Forest (#26483c)"></button>
+              <button type="button" data-swatch="#3582be" class="swatch w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" style="background-color:#3582be;" title="Cerulean Blue (#3582be)"></button>
+              <button type="button" data-swatch="#5d8d7f" class="swatch w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" style="background-color:#5d8d7f;" title="Sage Green (#5d8d7f)"></button>
+              <button type="button" data-swatch="#d2da7e" class="swatch w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" style="background-color:#d2da7e;" title="Chartreuse Sage (#d2da7e)"></button>
+              <button type="button" data-swatch="#fa72dc" class="swatch w-6 h-6 rounded-full border-2 border-white ring-1 ring-slate-300 hover:scale-110 transition" style="background-color:#fa72dc;" title="Electric Pink (#fa72dc)"></button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="textColor" class="text-sm font-medium text-slate-700">Text Color</label>
+            <div class="flex items-center gap-2">
+              <input id="textColor" type="color" value="#ffffff" class="w-9 h-9 rounded-lg border border-slate-300 cursor-pointer p-0.5 bg-white" />
+              <input id="textColorText" type="text" value="#ffffff" class="flex-1 rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-mono uppercase text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="flex items-center gap-1.5 pt-0.5">
+              <button type="button" data-text-swatch="#ffffff" class="text-swatch w-6 h-6 rounded-full bg-white border border-slate-300 hover:scale-110 transition" title="White"></button>
+              <button type="button" data-text-swatch="#0f172a" class="text-swatch w-6 h-6 rounded-full bg-slate-900 border border-slate-300 hover:scale-110 transition" title="Dark Slate"></button>
+              <button type="button" data-text-swatch="#f1f5f9" class="text-swatch w-6 h-6 rounded-full bg-slate-100 border border-slate-300 hover:scale-110 transition" title="Light Gray"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Border Radius Slider -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="borderRadius" class="text-sm font-medium text-slate-700">Border Radius</label>
+            <span id="radiusValue" class="text-xs font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">8px</span>
+          </div>
+          <input id="borderRadius" type="range" min="0" max="32" value="8" class="w-full accent-indigo-600 cursor-pointer" />
+        </div>
+
+        <!-- Padding / Size & Font Weight -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-sm font-medium text-slate-700">Size / Padding</label>
+            <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+              <button type="button" data-size="compact" class="size-btn py-1.5 text-xs font-medium rounded-lg transition text-slate-600 hover:text-slate-900">Compact</button>
+              <button type="button" data-size="normal" class="size-btn py-1.5 text-xs font-medium rounded-lg transition bg-white text-slate-900 shadow-sm">Normal</button>
+              <button type="button" data-size="large" class="size-btn py-1.5 text-xs font-medium rounded-lg transition text-slate-600 hover:text-slate-900">Large</button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="fontWeight" class="text-sm font-medium text-slate-700">Font Weight</label>
+            <select id="fontWeight" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="400">Regular (400)</option>
+              <option value="500">Medium (500)</option>
+              <option value="600" selected>Semi-bold (600)</option>
+              <option value="700">Bold (700)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-sm font-medium text-slate-700">Include Clipboard / Check Icon</span>
+            <input id="includeIcon" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <span class="text-sm font-medium text-slate-700 block">Show Prompt Preview Card</span>
+              <span class="text-xs text-slate-400">Wraps prompt text + copy button in a styled card</span>
+            </div>
+            <input id="showCard" type="checkbox" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+          </label>
+
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <span class="text-sm font-medium text-slate-700 block">Snippet CSS Mode</span>
+              <span class="text-xs text-slate-400">Choose how styles are included</span>
+            </div>
+            <div class="flex bg-slate-100 p-1 rounded-xl">
+              <button type="button" data-css-mode="scoped" class="css-mode-btn px-2.5 py-1 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition">Scoped &lt;style&gt;</button>
+              <button type="button" data-css-mode="inline" class="css-mode-btn px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition">Inline CSS</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Live Preview & Generated Code -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- Live Preview Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Live Preview</h2>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+              <button type="button" data-preview-bg="checker" class="preview-bg-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm transition">Grid</button>
+              <button type="button" data-preview-bg="light" class="preview-bg-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition">Light</button>
+              <button type="button" data-preview-bg="dark" class="preview-bg-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition">Dark</button>
+            </div>
+          </div>
+
+          <div id="previewArea" class="bg-checker min-h-[200px] p-6 sm:p-10 flex flex-col items-center justify-center transition-colors duration-200">
+            <div id="previewMount" class="w-full flex justify-center"></div>
+            <p class="mt-4 text-xs text-slate-500 bg-white/80 backdrop-blur px-2.5 py-1 rounded-full border border-slate-200/70">
+              Click the button above to test copying the prompt!
+            </p>
+          </div>
+        </div>
+
+        <!-- Generated Code Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+              <button type="button" data-code-tab="complete" class="code-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
+                Complete Snippet
+              </button>
+              <button type="button" data-code-tab="inline" class="code-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+                Inline HTML Only
+              </button>
+            </div>
+
+            <button
+              id="copyCodeBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition active:scale-95"
+            >
+              <svg id="copyCodeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyCodeText">Copy Code</span>
+            </button>
+          </div>
+
+          <div class="relative bg-slate-950 text-slate-100">
+            <pre class="p-4 sm:p-5 text-xs sm:text-[13px] font-mono leading-relaxed overflow-x-auto max-h-[380px] overflow-y-auto"><code id="codeOutput"></code></pre>
+          </div>
+          <div id="codeHint" class="px-5 py-2.5 bg-slate-50 border-t border-slate-100 text-xs text-slate-500">
+            Paste this snippet anywhere inside your HTML page's <code class="font-mono bg-slate-200/70 px-1 rounded">&lt;body&gt;</code>.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Subtle Dynamic Copyright Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>&copy; <span id="copyrightYear">2026</span> Siva Prasad Mukherjee. All rights reserved.</p>
+      <p class="text-slate-400">Copy Prompt Button Creator</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    // Default Configuration
+    const DEFAULT_PROMPT = `Act as a senior product strategist. Analyze the following SaaS landing page idea and provide:
+1. A sharper value proposition (under 15 words)
+2. 3 key objections a skeptical buyer would have
+3. A 5-section page outline designed for high conversion
+
+[Paste your landing page idea here]`;
+
+    const state = {
+      prompt: DEFAULT_PROMPT,
+      label: 'Copy Prompt',
+      copiedLabel: 'Copied!',
+      bgColor: '#4f46e5',
+      textColor: '#ffffff',
+      borderRadius: 8,
+      size: 'normal', // compact | normal | large
+      fontWeight: '600',
+      includeIcon: true,
+      showCard: false,
+      cssMode: 'scoped', // scoped | inline
+      previewBg: 'checker', // checker | light | dark
+      codeTab: 'complete', // complete | inline
+    };
+
+    const SIZE_MAP = {
+      compact: { padding: '6px 12px', fontSize: '13px', iconSize: 14, gap: '6px' },
+      normal:  { padding: '10px 18px', fontSize: '14px', iconSize: 16, gap: '8px' },
+      large:   { padding: '14px 24px', fontSize: '16px', iconSize: 18, gap: '10px' },
+    };
+
+    // DOM Elements
+    const el = {
+      promptText: document.getElementById('promptText'),
+      promptStats: document.getElementById('promptStats'),
+      resetPromptBtn: document.getElementById('resetPromptBtn'),
+      btnLabel: document.getElementById('btnLabel'),
+      copiedLabel: document.getElementById('copiedLabel'),
+      bgColor: document.getElementById('bgColor'),
+      bgColorText: document.getElementById('bgColorText'),
+      textColor: document.getElementById('textColor'),
+      textColorText: document.getElementById('textColorText'),
+      borderRadius: document.getElementById('borderRadius'),
+      radiusValue: document.getElementById('radiusValue'),
+      fontWeight: document.getElementById('fontWeight'),
+      includeIcon: document.getElementById('includeIcon'),
+      showCard: document.getElementById('showCard'),
+      previewArea: document.getElementById('previewArea'),
+      previewMount: document.getElementById('previewMount'),
+      codeOutput: document.getElementById('codeOutput'),
+      codeHint: document.getElementById('codeHint'),
+      copyCodeBtn: document.getElementById('copyCodeBtn'),
+      copyCodeText: document.getElementById('copyCodeText'),
+      resetBtn: document.getElementById('resetBtn'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText'),
+    };
+
+    // Utility: Escape HTML characters safely
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Utility: Safely escape a JS string literal for single-quoted HTML attributes or script blocks
+    function escapeJsForAttr(str) {
+      return escapeHtml(
+        JSON.stringify(String(str))
+          .slice(1, -1) // remove surrounding double quotes
+          .replace(/`/g, '\\`')
+          .replace(/'/g, "\\'")
+      );
+    }
+
+    // Utility: Copy text to clipboard with fallback
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      return new Promise((resolve) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        ta.setAttribute('readonly', '');
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          console.error('Fallback copy failed', e);
+        }
+        document.body.removeChild(ta);
+        resolve();
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastText.textContent = msg;
+      el.toast.classList.remove('opacity-0', 'translate-y-2');
+      el.toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.add('opacity-0', 'translate-y-2');
+        el.toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function getCopySvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    }
+
+    function getCheckSvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    }
+
+    function updateStats() {
+      const text = state.prompt;
+      const chars = text.length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      el.promptStats.textContent = `${chars} char${chars === 1 ? '' : 's'} • ${words} word${words === 1 ? '' : 's'}`;
+    }
+
+    function renderPreview() {
+      const sz = SIZE_MAP[state.size];
+      const iconHtml = state.includeIcon ? getCopySvg(sz.iconSize) : '';
+
+      // Update preview background
+      el.previewArea.classList.remove('bg-checker', 'bg-white', 'bg-slate-900');
+      if (state.previewBg === 'checker') el.previewArea.classList.add('bg-checker');
+      if (state.previewBg === 'light') el.previewArea.classList.add('bg-white');
+      if (state.previewBg === 'dark') el.previewArea.classList.add('bg-slate-900');
+
+      const btnStyle = `
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: ${sz.gap};
+        background-color: ${state.bgColor};
+        color: ${state.textColor};
+        border: none;
+        border-radius: ${state.borderRadius}px;
+        padding: ${sz.padding};
+        font-size: ${sz.fontSize};
+        font-weight: ${state.fontWeight};
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.1s ease;
+        line-height: 1.2;
+      `.replace(/\s+/g, ' ').trim();
+
+      const buttonHtml = `<button id="livePreviewBtn" type="button" style="${btnStyle}">${iconHtml}<span>${escapeHtml(state.label || 'Copy Prompt')}</span></button>`;
+
+      if (state.showCard) {
+        const isDark = state.previewBg === 'dark';
+        const cardBg = isDark ? '#1e293b' : '#ffffff';
+        const cardBorder = isDark ? '#334155' : '#e2e8f0';
+        const cardText = isDark ? '#e2e8f0' : '#334155';
+        el.previewMount.innerHTML = `
+          <div style="width:100%;max-width:480px;background:${cardBg};border:1px solid ${cardBorder};border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <pre style="margin:0 0 14px 0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;color:${cardText};max-height:160px;overflow-y:auto;">${escapeHtml(state.prompt)}</pre>
+            <div style="display:flex;justify-content:flex-end;">
+              ${buttonHtml}
+            </div>
+          </div>
+        `;
+      } else {
+        el.previewMount.innerHTML = buttonHtml;
+      }
+
+      const liveBtn = document.getElementById('livePreviewBtn');
+      if (liveBtn) {
+        let timer = null;
+        liveBtn.addEventListener('click', () => {
+          copyTextToClipboard(state.prompt).then(() => {
+            showToast('Prompt copied to clipboard!');
+            const checkHtml = state.includeIcon ? getCheckSvg(sz.iconSize) : '';
+            liveBtn.innerHTML = `${checkHtml}<span>${escapeHtml(state.copiedLabel || 'Copied!')}</span>`;
+            liveBtn.style.opacity = '0.9';
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              liveBtn.innerHTML = `${iconHtml}<span>${escapeHtml(state.label || 'Copy Prompt')}</span>`;
+              liveBtn.style.opacity = '1';
+            }, 2000);
+          });
+        });
+      }
+    }
+
+    function generateCompleteSnippet() {
+      const sz = SIZE_MAP[state.size];
+      const safeLabel = escapeHtml(state.label || 'Copy Prompt');
+      const safeCopied = escapeHtml(state.copiedLabel || 'Copied!');
+      const safePromptAttr = escapeHtml(state.prompt);
+      const safePromptJson = JSON.stringify(state.prompt)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e')
+        .replace(/&/g, '\\u0026');
+
+      const copyIcon = state.includeIcon ? getCopySvg(sz.iconSize) : '';
+      const checkIcon = state.includeIcon ? getCheckSvg(sz.iconSize) : '';
+
+      const uid = 'cp-' + Math.random().toString(36).slice(2, 7);
+
+      const inlineBtnStyle = `display:inline-flex;align-items:center;justify-content:center;gap:${sz.gap};background-color:${state.bgColor};color:${state.textColor};border:none;border-radius:${state.borderRadius}px;padding:${sz.padding};font-size:${sz.fontSize};font-weight:${state.fontWeight};font-family:system-ui,-apple-system,sans-serif;cursor:pointer;transition:opacity 0.2s ease,transform 0.1s ease;line-height:1.2;`;
+
+      let styleBlock = '';
+      let btnMarkup = '';
+      let cardStart = '';
+      let cardEnd = '';
+
+      if (state.cssMode === 'scoped') {
+        styleBlock = `<style>
+  .${uid}-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: ${sz.gap};
+    background-color: ${state.bgColor};
+    color: ${state.textColor};
+    border: none;
+    border-radius: ${state.borderRadius}px;
+    padding: ${sz.padding};
+    font-size: ${sz.fontSize};
+    font-weight: ${state.fontWeight};
+    font-family: system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    line-height: 1.2;
+  }
+  .${uid}-btn:hover { opacity: 0.92; }
+  .${uid}-btn:active { transform: scale(0.98); }${state.showCard ? `
+  .${uid}-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 560px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+  .${uid}-prompt {
+    margin: 0 0 14px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #334155;
+  }
+  .${uid}-footer {
+    display: flex;
+    justify-content: flex-end;
+  }` : ''}
+</style>\n`;
+        btnMarkup = `<button id="${uid}" type="button" class="${uid}-btn">${copyIcon}<span>${safeLabel}</span></button>`;
+        if (state.showCard) {
+          cardStart = `<div class="${uid}-card">\n  <pre class="${uid}-prompt">${safePromptAttr}</pre>\n  <div class="${uid}-footer">\n    `;
+          cardEnd = `\n  </div>\n</div>`;
+        }
+      } else {
+        btnMarkup = `<button id="${uid}" type="button" style="${inlineBtnStyle}">${copyIcon}<span>${safeLabel}</span></button>`;
+        if (state.showCard) {
+          cardStart = `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;max-width:560px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">\n  <pre style="margin:0 0 14px 0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.55;color:#334155;">${safePromptAttr}</pre>\n  <div style="display:flex;justify-content:flex-end;">\n    `;
+          cardEnd = `\n  </div>\n</div>`;
+        }
+      }
+
+      const scriptBlock = `
+<script>
+  (function () {
+    const promptText = ${safePromptJson};
+    const btn = document.getElementById('${uid}');
+    const originalHTML = btn.innerHTML;
+    const copiedHTML = ${JSON.stringify(checkIcon + '<span>' + safeCopied + '</span>')};
+    let timer;
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.setAttribute('readonly', '');
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    btn.addEventListener('click', function () {
+      const done = function () {
+        btn.innerHTML = copiedHTML;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.innerHTML = originalHTML;
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(promptText).then(done).catch(function () {
+          fallbackCopy(promptText);
+          done();
+        });
+      } else {
+        fallbackCopy(promptText);
+        done();
+      }
+    });
+  })();
+<\/script>`;
+
+      return `${styleBlock}${cardStart}${btnMarkup}${cardEnd}${scriptBlock}`;
+    }
+
+    function generateInlineOnlySnippet() {
+      const sz = SIZE_MAP[state.size];
+      const safeLabel = escapeHtml(state.label || 'Copy Prompt');
+      const safeCopied = escapeJsForAttr(state.copiedLabel || 'Copied!');
+      const safePrompt = escapeJsForAttr(state.prompt);
+      const copyIcon = state.includeIcon ? getCopySvg(sz.iconSize) : '';
+      const checkIcon = state.includeIcon ? escapeHtml(getCheckSvg(sz.iconSize)).replace(/'/g, "\\'") : '';
+
+      const style = `display:inline-flex;align-items:center;justify-content:center;gap:${sz.gap};background-color:${state.bgColor};color:${state.textColor};border:none;border-radius:${state.borderRadius}px;padding:${sz.padding};font-size:${sz.fontSize};font-weight:${state.fontWeight};font-family:system-ui,-apple-system,sans-serif;cursor:pointer;line-height:1.2;`;
+
+      const onclick = `var b=this,t='${safePrompt}',o=b.innerHTML,d=function(){b.innerHTML='${checkIcon}<span>${safeCopied}</span>';clearTimeout(b._t);b._t=setTimeout(function(){b.innerHTML=o},2000)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(d).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();d()})}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();d()}`;
+
+      return `<button type="button" style="${style}" onclick="${onclick}">${copyIcon}<span>${safeLabel}</span></button>`;
+    }
+
+    function renderCode() {
+      const code = state.codeTab === 'complete'
+        ? generateCompleteSnippet()
+        : generateInlineOnlySnippet();
+      el.codeOutput.textContent = code;
+      el.codeHint.innerHTML = state.codeTab === 'complete'
+        ? 'Paste this snippet anywhere inside your HTML page\'s <code class="font-mono bg-slate-200/70 px-1 rounded">&lt;body&gt;</code>.'
+        : 'Ultra-quick single <code class="font-mono bg-slate-200/70 px-1 rounded">&lt;button&gt;</code> tag with inline styles and onclick handler.';
+    }
+
+    function updateAll() {
+      updateStats();
+      renderPreview();
+      renderCode();
+    }
+
+    // Event Bindings
+    el.promptText.addEventListener('input', (e) => { state.prompt = e.target.value; updateAll(); });
+    el.resetPromptBtn.addEventListener('click', () => {
+      state.prompt = '';
+      el.promptText.value = '';
+      updateAll();
+      el.promptText.focus();
+      showToast('AI Prompt Text cleared');
+    });
+    el.btnLabel.addEventListener('input', (e) => { state.label = e.target.value; updateAll(); });
+    el.copiedLabel.addEventListener('input', (e) => { state.copiedLabel = e.target.value; updateAll(); });
+
+    el.bgColor.addEventListener('input', (e) => {
+      state.bgColor = e.target.value;
+      el.bgColorText.value = e.target.value;
+      updateAll();
+    });
+    el.bgColorText.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+        state.bgColor = val;
+        el.bgColor.value = val;
+        updateAll();
+      }
+    });
+
+    el.textColor.addEventListener('input', (e) => {
+      state.textColor = e.target.value;
+      el.textColorText.value = e.target.value;
+      updateAll();
+    });
+    el.textColorText.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+        state.textColor = val;
+        el.textColor.value = val;
+        updateAll();
+      }
+    });
+
+    document.querySelectorAll('.swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.swatch;
+        state.bgColor = c;
+        el.bgColor.value = c;
+        el.bgColorText.value = c;
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('.text-swatch').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.textSwatch;
+        state.textColor = c;
+        el.textColor.value = c;
+        el.textColorText.value = c;
+        updateAll();
+      });
+    });
+
+    el.borderRadius.addEventListener('input', (e) => {
+      state.borderRadius = Number(e.target.value);
+      el.radiusValue.textContent = `${state.borderRadius}px`;
+      updateAll();
+    });
+
+    document.querySelectorAll('.size-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.size = btn.dataset.size;
+        document.querySelectorAll('.size-btn').forEach((b) => {
+          b.className = 'size-btn py-1.5 text-xs font-medium rounded-lg transition text-slate-600 hover:text-slate-900';
+        });
+        btn.className = 'size-btn py-1.5 text-xs font-medium rounded-lg transition bg-white text-slate-900 shadow-sm';
+        updateAll();
+      });
+    });
+
+    el.fontWeight.addEventListener('change', (e) => { state.fontWeight = e.target.value; updateAll(); });
+    el.includeIcon.addEventListener('change', (e) => { state.includeIcon = e.target.checked; updateAll(); });
+    el.showCard.addEventListener('change', (e) => { state.showCard = e.target.checked; updateAll(); });
+
+    document.querySelectorAll('.css-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cssMode = btn.dataset.cssMode;
+        document.querySelectorAll('.css-mode-btn').forEach((b) => {
+          b.className = 'css-mode-btn px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition';
+        });
+        btn.className = 'css-mode-btn px-2.5 py-1 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition';
+        renderCode();
+      });
+    });
+
+    document.querySelectorAll('.preview-bg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.previewBg = btn.dataset.previewBg;
+        document.querySelectorAll('.preview-bg-btn').forEach((b) => {
+          b.className = 'preview-bg-btn px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition';
+        });
+        btn.className = 'preview-bg-btn px-2.5 py-1 text-xs font-medium rounded-md bg-white text-slate-900 shadow-sm transition';
+        renderPreview();
+      });
+    });
+
+    document.querySelectorAll('.code-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.codeTab = btn.dataset.codeTab;
+        document.querySelectorAll('.code-tab-btn').forEach((b) => {
+          b.className = 'code-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+        });
+        btn.className = 'code-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition';
+        renderCode();
+      });
+    });
+
+    let copyCodeTimer = null;
+    el.copyCodeBtn.addEventListener('click', () => {
+      copyTextToClipboard(el.codeOutput.textContent).then(() => {
+        showToast('Snippet copied to clipboard!');
+        el.copyCodeText.textContent = 'Copied!';
+        el.copyCodeBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+        el.copyCodeBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+        clearTimeout(copyCodeTimer);
+        copyCodeTimer = setTimeout(() => {
+          el.copyCodeText.textContent = 'Copy Code';
+          el.copyCodeBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+          el.copyCodeBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+        }, 2000);
+      });
+    });
+
+    el.resetBtn.addEventListener('click', () => {
+      state.prompt = DEFAULT_PROMPT;
+      state.label = 'Copy Prompt';
+      state.copiedLabel = 'Copied!';
+      state.bgColor = '#4f46e5';
+      state.textColor = '#ffffff';
+      state.borderRadius = 8;
+      state.size = 'normal';
+      state.fontWeight = '600';
+      state.includeIcon = true;
+      state.showCard = false;
+      state.cssMode = 'scoped';
+
+      el.promptText.value = state.prompt;
+      el.btnLabel.value = state.label;
+      el.copiedLabel.value = state.copiedLabel;
+      el.bgColor.value = state.bgColor;
+      el.bgColorText.value = state.bgColor;
+      el.textColor.value = state.textColor;
+      el.textColorText.value = state.textColor;
+      el.borderRadius.value = state.borderRadius;
+      el.radiusValue.textContent = '8px';
+      el.fontWeight.value = state.fontWeight;
+      el.includeIcon.checked = state.includeIcon;
+      el.showCard.checked = state.showCard;
+
+      document.querySelectorAll('.size-btn').forEach((b) => {
+        b.className = b.dataset.size === 'normal'
+          ? 'size-btn py-1.5 text-xs font-medium rounded-lg transition bg-white text-slate-900 shadow-sm'
+          : 'size-btn py-1.5 text-xs font-medium rounded-lg transition text-slate-600 hover:text-slate-900';
+      });
+      document.querySelectorAll('.css-mode-btn').forEach((b) => {
+        b.className = b.dataset.cssMode === 'scoped'
+          ? 'css-mode-btn px-2.5 py-1 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-sm transition'
+          : 'css-mode-btn px-2.5 py-1 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition';
+      });
+
+      updateAll();
+      showToast('Defaults restored');
+    });
+
+    // Initialize
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+    el.promptText.value = state.prompt;
+    updateAll();
+  </script>
+</body>
+</html>
